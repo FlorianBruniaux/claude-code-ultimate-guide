@@ -36,10 +36,13 @@ tags: [guide, reference, russian]
 | [cheatsheet.md](./cheatsheet.md) | Ежедневная шпаргалка на английском языке | 5 мин |
 | [core/glossary.ru.md](./core/glossary.ru.md) | **Глоссарий (RU)**: терминология Claude Code и агентных систем (со ссылками на главы) | 5 мин |
 | [core/tools-reference.ru.md](./core/tools-reference.ru.md) | **Справочник инструментов (RU)**: все 40 встроенных инструментов, синтаксис правил разрешений | 20 мин |
+| [core/hooks-events-reference.ru.md](./core/hooks-events-reference.ru.md) | **Справочник хуков (RU)**: все 33 события, схемы данных, матчеры и коды блокировки | 20 мин |
+| [core/architecture.ru.md](./core/architecture.ru.md) | **Архитектура (RU)**: как Claude Code устроен изнутри: мастер-цикл, инструменты, контекст | 25 мин |
+| [core/memory-systems.ru.md](./core/memory-systems.ru.md) | **Системы памяти (RU)**: CLAUDE.md, Auto Memory, Auto Dream, межсессионные тулы | 20 мин |
 | [core/computer-use.ru.md](./core/computer-use.ru.md) | **Computer Use (RU)**: границы разрешений, безопасные процедуры и проверка | 12 мин |
 | [core/translations.md](./core/translations.md) | **Управление переводами и языками**: статус, коммиты источников, официальные и комьюнити-версии | 5 мин |
 | [cowork.md](./cowork.md) | Claude Cowork: десктопный агентный инструмент для нетехнических специалистов | 10 мин |
-| [core/architecture.md](./core/architecture.md) | Как Claude Code устроен изнутри: мастер-цикл, инструменты, контекст | 25 мин |
+| [core/architecture.md](./core/architecture.md) | Как Claude Code устроен изнутри: мастер-цикл, инструменты, контекст (EN) | 25 мин |
 | [core/computer-use.md](./core/computer-use.md) | **Computer Use**: границы разрешений, порядок отката, безопасные процедуры и проверка | 12 мин |
 | [core/agent-harness.md](./core/agent-harness.md) | **Agent Harness Engineering**: компоненты рантайма, горизонты циклов, безопасность, оптимизация обвязки | 35 мин |
 | [core/loop-graph-engineering.md](./core/loop-graph-engineering.md) | **Loop & Graph Engineering**: замкнутые циклы обратной связи, исполняемые графы воркфлоу, персистентное состояние | 25 мин |
@@ -86,7 +89,8 @@ tags: [guide, reference, russian]
 | Файл | Описание | Время |
 |------|----------|-------|
 | [security/security-hardening.md](./security/security-hardening.md) | Угрозы безопасности, аудит MCP, защита от prompt injection | 25 мин |
-| [security/sandbox-isolation.md](./security/sandbox-isolation.md) | Песочницы Docker, облачные среды, сценарии безопасной автономии | 10 мин |
+| [security/sandbox-isolation.ru.md](./security/sandbox-isolation.ru.md) | **Изоляция в песочницах (RU)**: Docker Sandboxes, нативный режим, сценарии автономии | 10 мин |
+| [security/sandbox-isolation.md](./security/sandbox-isolation.md) | Песочницы Docker, облачные среды, сценарии безопасной автономии (EN) | 10 мин |
 | [security/sandbox-native.md](./security/sandbox-native.md) | Нативная песочница Claude Code: конфигурация и модель безопасности | 10 мин |
 | [security/production-safety.md](./security/production-safety.md) | Безопасность в продакшене: защитные барьеры, гейты ревью, откат | 15 мин |
 | [security/data-privacy.md](./security/data-privacy.md) | Хранение данных и руководство по конфиденциальности | 10 мин |
@@ -144,12 +148,14 @@ tags: [guide, reference, russian]
 
 | Файл | Описание |
 |------|----------|
-| [workflows/tdd-with-claude.md](./workflows/tdd-with-claude.md) | Разработка через тестирование (TDD) с Claude Code |
-| [workflows/spec-first.md](./workflows/spec-first.md) | Разработка на основе спецификаций (Spec-First / SDD) |
-| [workflows/plan-driven.md](./workflows/plan-driven.md) | Эффективная работа в режиме планирования (/plan) |
-| [workflows/iterative-refinement.md](./workflows/iterative-refinement.md) | Итеративные циклы доработки и улучшения |
-| [workflows/best-of-n.md](./workflows/best-of-n.md) | Генерация независимых вариантов решения с оценкой по единой рубрике |
-| [workflows/task-management.md](./workflows/task-management.md) | Межсессионное управление задачами, миграция с TodoWrite на Tasks API |
+| [workflows/tdd-with-claude.ru.md](./workflows/tdd-with-claude.ru.md) | **TDD с Claude (RU)**: разработка через тестирование, швы (seams), дублеры, Red-Green-Refactor |
+| [workflows/spec-first.ru.md](./workflows/spec-first.ru.md) | **Spec-First (RU)**: разработка от спецификаций в CLAUDE.md, опрос Grill Me, feature_list.json |
+| [workflows/plan-driven.ru.md](./workflows/plan-driven.ru.md) | **Plan-Driven (RU)**: режим /plan, трехфазный цикл Бориса Тане, аннотирование планов |
+| [workflows/task-management.ru.md](./workflows/task-management.ru.md) | **Управление задачами (RU)**: Tasks API, координация сессий, прогресс-файлы progress.md |
+| [workflows/tdd-with-claude.md](./workflows/tdd-with-claude.md) | Разработка через тестирование (TDD) с Claude Code (EN) |
+| [workflows/spec-first.md](./workflows/spec-first.md) | Разработка на основе спецификаций (Spec-First / SDD) (EN) |
+| [workflows/plan-driven.md](./workflows/plan-driven.md) | Эффективная работа в режиме планирования (/plan) (EN) |
+| [workflows/task-management.md](./workflows/task-management.md) | Межсессионное управление задачами, миграция с TodoWrite на Tasks API (EN) |
 | [workflows/agent-teams.md](./workflows/agent-teams.md) | Оркестрация мульти-агентных команд для решения масштабных задач |
 | [workflows/agent-teams-quick-start.md](./workflows/agent-teams-quick-start.md) | Быстрый старт по организации команд агентов |
 | [workflows/dynamic-workflows.md](./workflows/dynamic-workflows.md) | Пайплайны на JavaScript: детерминированный поток управления, параллелизация |
