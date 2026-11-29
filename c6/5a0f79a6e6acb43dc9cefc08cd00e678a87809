@@ -1,0 +1,31 @@
+.claude/hooks/dangerous-actions-blocker.sh
+  s_e12c1124616984::t_66815aa6e2cc34 98-144
+.pre-commit-config.yaml
+  s_cae61190c692d7::t_0be255bfb3c5d8 2-9,20-25,29-36,44-46
+CHANGELOG.md
+  s_cae61190c692d7::t_890285847a7651 11-12,36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c65a0f79a6e6acb43dc9cefc08cd00e678a87809",
+  "prompts": {},
+  "sessions": {
+    "s_cae61190c692d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24f48277-6cc6-46a9-aaeb-6030ddcdeeb5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_e12c1124616984": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20eb7-a3da-7100-960e-e0a836a63621",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
