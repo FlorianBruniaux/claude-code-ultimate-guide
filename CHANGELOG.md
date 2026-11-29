@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **Security hook could time out before blocking**: the `PreToolUse` timeout of `.claude/hooks/dangerous-actions-blocker.sh` in `.claude/settings.json` goes from 3 to 30 seconds. A timed-out `PreToolUse` command hook does not block the tool call. On November 28, 2026, 2 of 10 blocked-write checks took more than 3 s (1.87 to 4.02 s, loaded machine, 13 `ALLOWED_PATHS` entries, outside a live Claude Code session). The Codex hook configuration is unchanged.
 - **Project Codex config**: `.codex/config.toml` no longer sets `GREPAI_PROJECT_PATH` or `ALLOWED_PATHS` to workstation paths. Set them in your user-level Codex config if you need them.
 - **Project Codex hooks**: `.codex/hooks.json` timeouts are now in seconds (3 and 2 instead of 3000 and 2000), and both hook commands resolve from `git rev-parse --show-toplevel` instead of a workstation path.
 - Synchronize the MCP bundle with the canonical translation metadata so the publication integrity check reads the same bilingual artifact references.
