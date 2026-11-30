@@ -17,7 +17,7 @@
 | **Report** | Bugs, outdated info, broken links | 2 min |
 | **Improve** | Fix typos, clarify explanations | 5-15 min |
 | **Add Examples** | New templates, workflows, hooks | 15-60 min |
-| **Translate** | Help reach non-English speakers | Varies |
+| **Translate** | Publish a translation in your own repository ([rules](./docs/community-translations.md)) | Varies |
 | **Share** | Your workflows, success stories | 5 min |
 
 **Not sure where to start?** Check [issues labeled `good first issue`](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
@@ -173,6 +173,7 @@ The maintainer works on macOS. If you're a Windows user:
 - Unverified or speculative claims
 - Large structural changes without prior discussion
 - Breaking changes to existing examples
+- Pull requests that add translated files (see [community translations](./docs/community-translations.md))
 
 ---
 

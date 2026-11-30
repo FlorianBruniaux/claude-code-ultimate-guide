@@ -1,0 +1,59 @@
+name: Community translation
+description: Ask for a link to your translation of the guide
+title: "[Translation]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read the [community translation rules](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/docs/community-translations.md) first. Translated files are not merged into this repository.
+
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: "Name and language code"
+    validations:
+      required: true
+
+  - type: input
+    id: repository
+    attributes:
+      label: Repository URL
+    validations:
+      required: true
+
+  - type: input
+    id: source-commit
+    attributes:
+      label: Upstream source commit
+      description: Full SHA of the upstream commit you translated from, or UNKNOWN
+    validations:
+      required: true
+
+  - type: textarea
+    id: coverage
+    attributes:
+      label: Coverage
+      description: Which pages are translated, which are outdated, and what is not translated
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: The license and the attribution to Florian Bruniaux are in place
+          required: true
+        - label: The README says that this is an unofficial community translation
+          required: true
+        - label: TRANSLATION_STATUS.md is at the root of the repository
+          required: true
+        - label: Every translated page is complete, with no content added, removed, summarized or rewritten
+          required: true
+        - label: Security warnings and prerequisites are all kept
+          required: true
+        - label: The README and each translated page link back to the original guide
+          required: true
+        - label: I reviewed the translation against the source
+          required: true

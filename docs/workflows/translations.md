@@ -66,6 +66,8 @@ That command binds the French output to the current English version and checksum
 
 ## Community translation review
 
+Contributor-facing rules for new editions: [`docs/community-translations.md`](../community-translations.md).
+
 Do not infer synchronization from the repository modification date alone. Record the following fields after reviewing the remote project:
 
 - reported version;
