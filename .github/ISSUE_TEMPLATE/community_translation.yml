@@ -34,7 +34,7 @@ body:
     id: coverage
     attributes:
       label: Coverage
-      description: Which pages are full, which are condensed, and what is not translated
+      description: Which pages are translated, which are outdated, and what is not translated
     validations:
       required: true
 
@@ -49,5 +49,11 @@ body:
           required: true
         - label: TRANSLATION_STATUS.md is at the root of the repository
           required: true
-        - label: Security warnings and prerequisites are kept, including in condensed pages
+        - label: Every translated page is complete, with no content added, removed, summarized or rewritten
+          required: true
+        - label: Security warnings and prerequisites are all kept
+          required: true
+        - label: The README and each translated page link back to the original guide
+          required: true
+        - label: I reviewed the translation against the source
           required: true
