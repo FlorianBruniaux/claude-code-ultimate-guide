@@ -7,7 +7,7 @@
           {
             "type": "command",
             "command": "bash \"$(git rev-parse --show-toplevel)/.codex/hooks/dangerous-actions-blocker.sh\"",
-            "timeout": 3
+            "timeout": 30
           }
         ]
       }

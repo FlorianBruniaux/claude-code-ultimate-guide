@@ -25,19 +25,39 @@ Run before every production deployment to verify:
 ### 🔴 Blockers (must pass)
 
 ```bash
-# 1. All tests passing
-npm test 2>/dev/null || pnpm test 2>/dev/null || yarn test 2>/dev/null
-echo "Exit code: $?"
+# One package manager, from the lockfile. A failing command never falls back to another one.
+PM=npm
+[ -f pnpm-lock.yaml ] && PM=pnpm
+[ -f yarn.lock ] && PM=yarn
 
-# 2. No TypeScript/lint errors
-npm run typecheck 2>/dev/null || npx tsc --noEmit
-npm run lint 2>/dev/null || npx eslint .
+# 1. All tests passing
+$PM test
+echo "Tests exit code: $?"
+
+# 2. No TypeScript/lint errors (npx only when the project defines no script)
+if node -e 'process.exit(require("./package.json").scripts?.typecheck ? 0 : 1)'; then
+  $PM run typecheck
+else
+  npx tsc --noEmit
+fi
+echo "Typecheck exit code: $?"
+if node -e 'process.exit(require("./package.json").scripts?.lint ? 0 : 1)'; then
+  $PM run lint
+else
+  npx eslint .
+fi
+echo "Lint exit code: $?"
 
 # 3. Build succeeds
-npm run build 2>/dev/null || pnpm build 2>/dev/null
+$PM run build
+echo "Build exit code: $?"
 
-# 4. No secrets in code
-grep -rn "API_KEY=\|SECRET=\|PASSWORD=" --include="*.ts" --include="*.js" --include="*.json" . 2>/dev/null | grep -v node_modules | grep -v ".env.example"
+# 4. No secrets in code. Lists file names only (-l): never print or quote matching values.
+# A file that grep cannot read is reported on stderr: count it as not checked, not as clean.
+grep -rliE '(api[_-]?key|secret|password|passwd|token)[a-z0-9_]*["'\'']?[[:space:]]*[=:][[:space:]]*["'\'']?[^"'\''[:space:]]{8,}' \
+  --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" --include="*.json" \
+  --include="*.yaml" --include="*.yml" --include=".env" --include=".env.*" --include="*.env" \
+  --exclude=".env.example" --exclude-dir={node_modules,.git,dist,build} .
 ```
 
 ### 🟠 High priority (should pass)

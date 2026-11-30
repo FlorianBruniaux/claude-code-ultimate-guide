@@ -17,7 +17,7 @@ Each criterion is scored **0-10**, where:
 - **3-4**: Problematic, significant refactoring needed
 - **0-2**: Incorrect or severely flawed
 
-**Overall Score** = Average of all criteria scores
+**Overall Score** = Weighted average of the criteria scores (see [Overall assessment formula](#overall-assessment-formula))
 
 ---
 
@@ -432,7 +432,7 @@ Overall Score = (
   Single Responsibility × 0.20 +
   Open/Closed × 0.15 +
   Documentation × 0.10
-) / 5
+)
 ```
 
 **Weighted** because correctness is most important, followed by testability.
@@ -467,7 +467,7 @@ Overall Score = (
 | Open/Closed | 7/10 | Can add new config keys, but config sources are hard-coded |
 | Documentation | 6/10 | Has JSDoc but missing rationale for singleton choice |
 
-**Overall Score**: **6.8/10** (Acceptable)
+**Overall Score**: **6.85/10** (Acceptable)
 
 #### Issues identified
 

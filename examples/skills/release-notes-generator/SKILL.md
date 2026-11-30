@@ -162,7 +162,7 @@ If migrations are detected, display prominently:
 ╚══════════════════════════════════════════════════════════════════╝
 ```
 
-If NO migrations:
+If the detection command below succeeded and listed no files:
 
 ```
 ✅ [OK] No database migrations required
@@ -173,9 +173,11 @@ If NO migrations:
 Check for new migration files since last release:
 
 ```bash
-# Find new migrations since last tag
-git diff <last-tag>..HEAD --name-only -- migrations/
+# Find changed files in any `migrations/` folder since the last tag
+git diff <last-tag>..HEAD --name-only -- ':(top,glob)**/migrations/**'
 ```
+
+If there is no previous tag or the command fails, print `[NOT CHECKED] Database migrations: <reason>` instead of the "no migrations" line. The pathspec only covers folders named `migrations`; if the project keeps migrations elsewhere (for example `db/migrate/`), add that path, or report `NOT CHECKED` if you cannot tell where they live.
 
 ## Example
 

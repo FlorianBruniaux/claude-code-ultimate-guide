@@ -29,8 +29,8 @@ Once you have a rough idea, ask the following questions in order. Skip a questio
 > b) It should fire automatically when Claude takes an action (writes a file, runs bash, finishes a session...)
 > c) It should apply all the time, every session, without me doing anything
 
-- If **b** → likely a **Hook** (jump to Q_hook)
-- If **c** → likely a **Rule** (jump to Q_rule)
+- If **b** → likely a **Hook** (skip the remaining questions and go to Phase 2)
+- If **c** → likely a **Rule** (skip the remaining questions and go to Phase 2)
 - If **a** → continue with Q2
 
 ### Q2: Domain expertise
@@ -38,7 +38,7 @@ Once you have a rough idea, ask the following questions in order. Skip a questio
 > Does this require deep, project-specific expertise?
 > For example: knowing your GraphQL schema, your migration conventions, your internal API patterns, your cost model...
 
-- If **yes, deep expertise** → likely an **Agent** (jump to Q_agent)
+- If **yes, deep expertise** → likely an **Agent** (skip Q3, continue with Q4)
 - If **no, more of a checklist or procedure** → continue with Q3
 
 ### Q3: Complexity

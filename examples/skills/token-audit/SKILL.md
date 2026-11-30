@@ -54,22 +54,32 @@ echo "=== GLOBAL ~/.claude ===" && ls -la ~/.claude/*.md 2>/dev/null \
 Then calculate the full budget:
 
 ```bash
-GLOBAL=$(cat ~/.claude/CLAUDE.md ~/.claude/*.md 2>/dev/null | wc -c)
+# Rules without a `paths` field in their frontmatter (the ones loaded at session start)
+always_loaded_rules() {
+  find -L "$@" -name "*.md" 2>/dev/null | while IFS= read -r f; do
+    awk 'NR==1 && !/^---$/{exit} NR>1 && /^---$/{exit} /^paths:/{found=1; exit} END{exit !found}' "$f" || cat "$f"
+  done
+}
+
+GLOBAL=$(cat ~/.claude/*.md 2>/dev/null | wc -c)
+USER_RULES=$(always_loaded_rules ~/.claude/rules | wc -c)
 PROJECT=$(wc -c < CLAUDE.md 2>/dev/null || echo 0)
-RULES=$(find .claude/rules -name "*.md" 2>/dev/null | xargs cat 2>/dev/null | wc -c || echo 0)
+RULES=$(always_loaded_rules .claude/rules | wc -c)
 MEMORY=$(find ~/.claude/projects -name "MEMORY.md" 2>/dev/null \
   | xargs grep -l "$(basename $(pwd))" 2>/dev/null | head -1 \
   | xargs wc -c 2>/dev/null | awk '{print \$1}' || echo 0)
-TOTAL=$(( GLOBAL + PROJECT + RULES + MEMORY + 30000 ))
+TOTAL=$(( GLOBAL + USER_RULES + PROJECT + RULES + MEMORY + 30000 ))
 
 echo "Global ~/.claude   : ~$(( GLOBAL / 4 )) tokens ($(( GLOBAL / 1000 ))K chars)"
 echo "Project CLAUDE.md  : ~$(( PROJECT / 4 )) tokens"
-echo "Rules (auto-loaded): ~$(( RULES / 4 )) tokens"
+echo "Project rules (no paths field): ~$(( RULES / 4 )) tokens"
+echo "User rules (no paths field)   : ~$(( USER_RULES / 4 )) tokens"
 echo "MEMORY.md          : ~$(( MEMORY / 4 )) tokens"
 echo "System prompt      : ~7,500 tokens"
 echo "---"
 echo "TOTAL fixed context: ~$(( TOTAL / 4 )) tokens"
 echo "% of 200K window   : $(( TOTAL / 4 * 100 / 200000 ))%"
+echo "NOT MEASURED: @imports. Add the size of each imported file to the total."
 ```
 
 ---
@@ -169,7 +179,9 @@ After running the audit, produce this report:
 |-----------|--------|------------|
 | Global ~/.claude | X | Y% |
 | Project CLAUDE.md | X | Y% |
-| Rules (auto-loaded) | X | Y% |
+| Project rules (no `paths`) | X | Y% |
+| User rules (no `paths`) | X | Y% |
+| @imports | X or NOT MEASURED | Y% |
 | MEMORY.md | X | Y% |
 | System prompt | 7,500 | Y% |
 | **TOTAL** | **X** | **100%** |

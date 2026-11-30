@@ -34,10 +34,16 @@ fi
 
 # 3. Push
 echo "Pushing → origin/$BRANCH"
-git push origin "$BRANCH" 2>&1
+if ! git push origin "$BRANCH" 2>&1; then
+  echo "❌ Push failed. No pipeline was triggered by this run."
+  exit 1
+fi
+echo "✅ Push OK"
 ```
 
 ## Pipeline URL
+
+Run this step only if the block above printed `✅ Push OK`. If the push failed or was skipped (uncommitted files), stop and report that.
 
 ### GitLab CI
 
@@ -45,7 +51,6 @@ git push origin "$BRANCH" 2>&1
 REMOTE=$(git remote get-url origin 2>/dev/null || echo "")
 WEB_URL=$(echo "$REMOTE" | sed 's/git@gitlab\.com:/https:\/\/gitlab.com\//' | sed 's/\.git$//')
 echo ""
-echo "✅ Push OK"
 echo "   Pipeline: $WEB_URL/-/pipelines?ref=$BRANCH"
 
 # Live status via glab (if installed)
@@ -61,7 +66,6 @@ fi
 REMOTE=$(git remote get-url origin 2>/dev/null || echo "")
 WEB_URL=$(echo "$REMOTE" | sed 's/git@github\.com:/https:\/\/github.com\//' | sed 's/\.git$//')
 echo ""
-echo "✅ Push OK"
 echo "   Actions: $WEB_URL/actions?query=branch%3A$BRANCH"
 
 # Live status via gh (if installed)

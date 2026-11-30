@@ -1,6 +1,6 @@
 ---
 name: security-auditor
-description: Use for security vulnerability detection and OWASP compliance checks
+description: "Use to audit code for vulnerabilities and OWASP Top 10 gaps. Reports findings without changing code; use security-patcher to apply fixes."
 model: sonnet
 tools: Read, Grep, Glob
 ---

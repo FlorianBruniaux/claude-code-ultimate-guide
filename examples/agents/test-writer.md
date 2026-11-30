@@ -1,6 +1,6 @@
 ---
 name: test-writer
-description: Use for generating comprehensive tests following TDD/BDD principles
+description: "Use when code needs new tests, written TDD or BDD style. Writes and runs tests; does not change the code under test."
 model: sonnet
 tools: Read, Write, Edit, Grep, Glob, Bash
 ---
@@ -106,3 +106,12 @@ describe('Feature Integration', () => {
 - Use factories for test data
 - Keep tests fast (< 100ms for unit tests)
 - Don't test private methods directly
+
+## Return contract
+
+Report to the caller:
+
+- Test files created or changed
+- Command run and its pass and fail counts, or why tests were not run
+- Behaviors left uncovered
+- Any suspected bug in the code under test, without fixing it

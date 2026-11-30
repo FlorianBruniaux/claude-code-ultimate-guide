@@ -115,7 +115,6 @@ These worksheets are proposed procedures. Their examples do not establish runtim
 
 | File | Purpose |
 |------|---------|
-| [agent-rationale/](./skills/agent-rationale/) | Record intent, rejected alternative, risk, evidence and open question per hunk in git notes, anchored by hunk hash, with stale-note detection and tests |
 | [git-ai-archaeology/](./skills/git-ai-archaeology/) | Git-history archaeology of an AI coding harness: creation, churn, copies and abandonment of each config file, AI-trailer usage per month, maturity phases |
 | [token-audit/](./skills/token-audit/) | Measure fixed-context token overhead, classify rules by usage frequency, audit hook cost, produce prioritized action plan |
 | [design-patterns/](./skills/design-patterns/) | Detect and analyze GoF design patterns with stack-aware suggestions |
@@ -124,7 +123,6 @@ These worksheets are proposed procedures. Their examples do not establish runtim
 | [pdf-generator.md](./skills/pdf-generator/SKILL.md) | Professional PDF generation (Quarto/Typst) |
 | [voice-refine/](./skills/voice-refine/) | Writing voice refinement with before/after examples |
 | [ast-grep-patterns.md](./skills/ast-grep-patterns/SKILL.md) | AST-based code search patterns |
-| [rtk-optimizer/](./skills/rtk-optimizer/) | RTK token optimization analysis |
 | [audit-agents-skills/](./skills/audit-agents-skills/) | Quality audit for agents, skills, and commands |
 | [skill-creator/](./skills/skill-creator/) | Create new skills with proper structure and best practices |
 | [landing-page-generator/](./skills/landing-page-generator/) | Generate deploy-ready landing pages from any repository |
@@ -139,7 +137,7 @@ These worksheets are proposed procedures. Their examples do not establish runtim
 
 ### User-invocable skills (slash commands)
 
-Custom commands were merged into skills. Each template below is a skill folder: copy it to `.claude/skills/<name>/SKILL.md` and invoke it as `/<name>`. Workflows with side effects set `disable-model-invocation: true` so Claude never runs them on its own.
+Custom commands were merged into skills. Each template below is a skill folder: copy it to `.claude/skills/<name>/SKILL.md` and invoke it as `/<name>`. A skill with `disable-model-invocation: true` runs only when you invoke it. Not every skill listed here sets it, and some without it can still write files (`/generate-tests`, for example): check the frontmatter and the instructions before copying one.
 
 | Skill | Command | Purpose |
 |------|---------|---------|
@@ -175,6 +173,10 @@ Custom commands were merged into skills. Each template below is a skill folder: 
 | [plan-pipeline-validate/](./skills/plan-pipeline-validate/) | `/plan-pipeline-validate` | 2-layer plan validation: structural checks + specialist agents, auto-fix issues |
 | [review-plan/](./skills/review-plan/) | `/review-plan` | Structured plan review across 4 axes before writing code |
 | [check-cache-bugs/](./skills/check-cache-bugs/) | `/check-cache-bugs` | Audit for CC#40524 cache bugs that can silently 10-20x API costs |
+| [agent-rationale/](./skills/agent-rationale/) | `/agent-rationale` | Record intent, rejected alternative, risk, evidence and open question per hunk in git notes, anchored by hunk hash, with stale-note detection and tests |
+| [eval-hooks/](./skills/eval-hooks/) | `/eval-hooks` | Audit Claude Code and Codex hooks for validity, safety, and correctness |
+| [rtk-optimizer/](./skills/rtk-optimizer/) | `/rtk-optimizer` | RTK token optimization analysis |
+| [smart-explore/](./skills/smart-explore/) | `/smart-explore` | Progressive code exploration: structure first, then drill into functions |
 
 ### Hooks (37)
 

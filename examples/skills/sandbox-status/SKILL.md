@@ -72,9 +72,14 @@ echo "Configuration (from settings.json):"
 if [ -f .claude/settings.json ]; then
   CONFIG=".claude/settings.json"
 elif [ -f ~/.claude/settings.json ]; then
-  CONFIG="~/.claude/settings.json"
+  CONFIG="$HOME/.claude/settings.json"
 else
   echo "  ⚠️  No settings.json found"
+  CONFIG=""
+fi
+
+if [ -n "$CONFIG" ] && ! jq empty "$CONFIG"; then
+  echo "  ❌ NOT CHECKED: cannot read $CONFIG with jq (jq missing or invalid JSON)"
   CONFIG=""
 fi
 
@@ -82,11 +87,11 @@ if [ -n "$CONFIG" ]; then
   echo "  Source: $CONFIG"
 
   # Auto-allow mode
-  AUTO_ALLOW=$(jq -r '.sandbox.autoAllowBashIfSandboxed // "not set"' "$CONFIG" 2>/dev/null)
+  AUTO_ALLOW=$(jq -r '.sandbox.autoAllowBashIfSandboxed | if . == null then "not set" else . end' "$CONFIG" 2>/dev/null)
   echo "  Auto-allow: $AUTO_ALLOW"
 
   # Escape hatch
-  ESCAPE=$(jq -r '.sandbox.allowUnsandboxedCommands // "not set"' "$CONFIG" 2>/dev/null)
+  ESCAPE=$(jq -r '.sandbox.allowUnsandboxedCommands | if . == null then "not set" else . end' "$CONFIG" 2>/dev/null)
   echo "  dangerouslyDisableSandbox allowed: $ESCAPE"
 
   # Allowed write paths
@@ -98,7 +103,7 @@ if [ -n "$CONFIG" ]; then
   echo "  Denied credential files: ${CRED_FILES:-not set}"
 
   # Strict allowlist switch
-  STRICT=$(jq -r '.sandbox.network.strictAllowlist // "not set (default false)"' "$CONFIG" 2>/dev/null)
+  STRICT=$(jq -r '.sandbox.network.strictAllowlist | if . == null then "not set (default false)" else . end' "$CONFIG" 2>/dev/null)
   echo "  Strict allowlist: $STRICT"
 
   # Allowed domains

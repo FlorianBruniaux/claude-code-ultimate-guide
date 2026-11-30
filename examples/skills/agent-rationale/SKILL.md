@@ -2,6 +2,7 @@
 name: agent-rationale
 description: "Record why each hunk of an agent-written commit looks the way it does (intent, rejected alternative, risk, evidence, open question) in git notes under refs/notes/rationale, anchored by hunk hash, so a reviewer can read it beside the diff and see when a note went stale. Use after committing agent-written code that a human will review. Not for commit messages, PR descriptions or AI attribution metrics."
 effort: low
+disable-model-invocation: true
 ---
 
 # agent-rationale

@@ -24,15 +24,17 @@ If `$ARGUMENTS` contains category names (e.g., "secrets security tests"), only a
 
 Scan for hardcoded credentials, API keys, and sensitive data in code.
 
+**Never print secret values.** Keep the `cut` filters below so that only `file:line` reaches the transcript. If you open a match to confirm it, report the location and the secret type, and never quote the value.
+
 ```bash
 # API keys and tokens in code
 grep -rn --include='*.js' --include='*.ts' --include='*.py' --include='*.go' --include='*.java' --include='*.rb' --include='*.php' --include='*.yaml' --include='*.yml' --include='*.json' --include='*.toml' --include='*.env' --include='*.cfg' --include='*.ini' --include='*.conf' \
   -iE '(api[_-]?key|apikey|secret[_-]?key|password|passwd|token|bearer)\s*[=:]\s*["'\''"][^"'\'']{8,}' \
-  --exclude-dir={node_modules,vendor,.git,dist,build,target,__pycache__,.venv} . 2>/dev/null | head -20
+  --exclude-dir={node_modules,vendor,.git,dist,build,target,__pycache__,.venv} . 2>/dev/null | cut -d: -f1,2 | head -20
 
 # Known provider patterns
 grep -rn -E 'sk-[a-zA-Z0-9]{20,}|ghp_[a-zA-Z0-9]{36}|AKIA[A-Z0-9]{16}|xox[bps]-[a-zA-Z0-9\-]{20,}' \
-  --exclude-dir={node_modules,vendor,.git,dist,build,target} . 2>/dev/null | head -10
+  --exclude-dir={node_modules,vendor,.git,dist,build,target} . 2>/dev/null | cut -d: -f1,2 | head -10
 
 # .env files committed
 find . -name ".env*" -not -name ".env.example" -not -path "*/node_modules/*" -not -path "*/.git/*" -type f 2>/dev/null
@@ -89,19 +91,31 @@ grep -rn -E '(app\.(get|post|put|delete|patch)|router\.(get|post|put|delete))' \
 Audit package health, known CVEs, and freshness.
 
 ```bash
+# Report a missing or silent audit tool instead of returning empty output
+run_audit() {
+  command -v "${1}" >/dev/null 2>&1 || { echo "NOT RUN: ${1} is not installed"; return; }
+  out=$("$@" 2>&1); rc=$?
+  printf '%s\n' "$out" | tail -20
+  echo "'$*' exit status: $rc"
+  [ -n "$out" ] || { echo "NOT RUN: '$*' printed nothing"; return; }
+  # A non-zero status means findings or a broken run: only a printed result tells them apart
+  [ "$rc" -eq 0 ] || printf '%s\n' "$out" | grep -qE '(Found [0-9]+ known vulnerabilit|[0-9]+ vulnerabilit(y|ies) found|affected by [0-9]+ vulnerabilit)' ||
+    echo "NOT RUN: '$*' failed without printing a vulnerability result"
+}
+
 # Node.js audit
-[ -f "package-lock.json" ] && npm audit --json 2>/dev/null | jq '.metadata.vulnerabilities' 2>/dev/null
+[ -f "package-lock.json" ] && { npm audit --json | jq -e '.metadata.vulnerabilities // empty' || echo "NOT RUN: npm audit returned no vulnerability summary"; }
 [ -f "package.json" ] && npx npm-check 2>/dev/null | tail -20
 
 # Python
-[ -f "requirements.txt" ] && pip-audit -r requirements.txt 2>/dev/null | tail -20
-[ -f "pyproject.toml" ] && pip-audit 2>/dev/null | tail -20
+[ -f "requirements.txt" ] && run_audit pip-audit -r requirements.txt
+[ -f "pyproject.toml" ] && run_audit pip-audit
 
 # Rust
-[ -f "Cargo.toml" ] && cargo audit 2>/dev/null | tail -20
+[ -f "Cargo.toml" ] && run_audit cargo audit
 
 # Go
-[ -f "go.mod" ] && govulncheck ./... 2>/dev/null | tail -20
+[ -f "go.mod" ] && run_audit govulncheck ./...
 
 # Lockfile presence
 for lockfile in package-lock.json yarn.lock pnpm-lock.yaml Cargo.lock go.sum poetry.lock; do
@@ -109,6 +123,8 @@ for lockfile in package-lock.json yarn.lock pnpm-lock.yaml Cargo.lock go.sum poe
 done
 [ ! -f "package-lock.json" ] && [ ! -f "yarn.lock" ] && [ ! -f "pnpm-lock.yaml" ] && [ -f "package.json" ] && echo "MISSING: No lockfile for Node.js project"
 ```
+
+**No result is not a clean result.** Count zero CVEs only when an audit printed a vulnerability result that says so. If a tool shows `NOT RUN`, prints an error instead of a result, or no audit command above covers the project (for example `yarn.lock` or `pnpm-lock.yaml` only), mark Dependencies `NOT RUN` with the reason and give it no score.
 
 **Scoring:**
 - 10: Zero CVEs, lockfile present, all dependencies <6 months old
@@ -187,8 +203,20 @@ Check for unused imports, circular dependencies, and type coverage.
 
 ```bash
 # Unused imports (TypeScript/JavaScript)
-[ -f "tsconfig.json" ] && npx tsc --noEmit 2>&1 | grep -c "declared but" 2>/dev/null
-[ -f "tsconfig.json" ] && npx tsc --noEmit 2>&1 | grep "declared but" | head -10
+# (strict mode does not report unused code; the two noUnused flags do)
+if [ -f "tsconfig.json" ]; then
+  out=$(npx --no-install tsc --noEmit --noUnusedLocals --noUnusedParameters 2>&1); rc=$?
+  echo "tsc exit status: $rc"
+  if [ "$rc" -ne 0 ] && ! printf '%s\n' "$out" | grep -q 'error TS'; then
+    echo "NOT RUN: $out"
+  else
+    unused='error TS(6133|6138|6192|6196|6198|6199|6205)'
+    echo "Unused declarations: $(printf '%s\n' "$out" | grep -cE "$unused")"
+    printf '%s\n' "$out" | grep -E "$unused" | head -10
+    echo "Other compiler errors:"
+    printf '%s\n' "$out" | grep 'error TS' | grep -vE "$unused" | head -10
+  fi
+fi
 
 # TypeScript strict mode
 [ -f "tsconfig.json" ] && grep -E '"strict"|"noImplicitAny"|"strictNullChecks"' tsconfig.json 2>/dev/null
@@ -199,6 +227,8 @@ Check for unused imports, circular dependencies, and type coverage.
 # Wildcard imports (code smell)
 grep -rn 'import \*' --include='*.py' --include='*.ts' --include='*.js' --exclude-dir={node_modules,vendor,.git} . 2>/dev/null | head -10
 ```
+
+If `tsc` shows `NOT RUN`, or the other errors show that it could not load the project (configuration errors, no input files), the unused count means nothing: mark Imports `NOT RUN`. A `tsconfig.json` that only holds `references` checks no files; run the command with `-p` on each referenced config.
 
 **Scoring:**
 - 10: Zero unused imports, TypeScript strict mode, no wildcard imports
@@ -258,6 +288,8 @@ Overall = (Secrets * 0.15) + (Security * 0.15) + (Dependencies * 0.15) +
 ```
 
 Round to one decimal place.
+
+A category marked `NOT RUN` has no score. Leave it out, divide the weighted sum by the total weight of the scored categories, and label the overall score as partial, naming the missing categories.
 
 ### Output format
 

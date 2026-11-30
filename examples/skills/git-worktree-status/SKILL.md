@@ -39,20 +39,23 @@ MAIN_REPO=$(dirname "$(git rev-parse --git-common-dir)")
 
 ### Type check status
 
+The log is created as soon as a check starts, so it proves nothing about the result. `/git-worktree` writes a `.exit` file with the exit status when a check finishes: no `.exit` file means no result.
+
 ```bash
 LOG=".worktree-logs/typecheck.log"
+EXIT_FILE=".worktree-logs/typecheck.exit"
 
-if [ -f "$LOG" ]; then
-  if grep -q "error TS" "$LOG"; then
+if [ -f "$EXIT_FILE" ]; then
+  if [ "$(cat "$EXIT_FILE")" = "0" ]; then
+    echo "Type check: PASS"
+  else
     ERROR_COUNT=$(grep -c "error TS" "$LOG")
     echo "Type check: FAIL ($ERROR_COUNT errors)"
-    # Show first 5 errors
-    grep "error TS" "$LOG" | head -5
-  else
-    echo "Type check: PASS"
+    # Show first 5 errors, or the end of the log if the command itself failed
+    if [ "$ERROR_COUNT" -gt 0 ]; then grep "error TS" "$LOG" | head -5; else tail -5 "$LOG"; fi
   fi
-elif pgrep -f "tsc --noEmit" > /dev/null; then
-  echo "Type check: RUNNING..."
+elif [ -f "$LOG" ]; then
+  echo "Type check: RUNNING or interrupted (no exit status yet)"
 else
   echo "Type check: NOT RUN"
 fi
@@ -62,9 +65,10 @@ fi
 
 ```bash
 LOG=".worktree-logs/tests.log"
+EXIT_FILE=".worktree-logs/tests.exit"
 
-if [ -f "$LOG" ]; then
-  if grep -q '"numFailedTests":0' "$LOG"; then
+if [ -f "$EXIT_FILE" ]; then
+  if [ "$(cat "$EXIT_FILE")" = "0" ]; then
     TOTAL=$(grep -o '"numTotalTests":[0-9]*' "$LOG" | cut -d: -f2)
     echo "Tests: PASS ($TOTAL tests)"
   else
@@ -73,8 +77,8 @@ if [ -f "$LOG" ]; then
     # Show failed test names
     grep '"fullName"' "$LOG" | head -5
   fi
-elif pgrep -f "vitest run" > /dev/null; then
-  echo "Tests: RUNNING..."
+elif [ -f "$LOG" ]; then
+  echo "Tests: RUNNING or interrupted (no exit status yet)"
 else
   echo "Tests: NOT RUN"
 fi
@@ -143,11 +147,11 @@ Run these only when the user asks to re-run the checks; a status read never dele
 
 ```bash
 # Clean old logs (useful for re-running checks)
-rm -f .worktree-logs/*.log
+rm -f .worktree-logs/*.log .worktree-logs/*.exit
 
 # Re-run all checks
-npx tsc --noEmit > .worktree-logs/typecheck.log 2>&1 &
-npx vitest run --reporter=json > .worktree-logs/tests.log 2>&1 &
+(npx tsc --noEmit > .worktree-logs/typecheck.log 2>&1; echo $? > .worktree-logs/typecheck.exit) &
+(npx vitest run --reporter=json > .worktree-logs/tests.log 2>&1; echo $? > .worktree-logs/tests.exit) &
 ```
 
 ## Quick reference
@@ -155,7 +159,7 @@ npx vitest run --reporter=json > .worktree-logs/tests.log 2>&1 &
 | Situation | Output |
 |-----------|--------|
 | All checks pass | Green status, ready to work |
-| Checks still running | "RUNNING..." with PID |
+| Checks still running or interrupted | "RUNNING or interrupted" (no `.exit` file yet) |
 | Type errors found | Error count + first 5 errors |
 | Test failures | Failure count + failed test names |
 | No logs found | "NOT RUN" (use `--fast` or logs deleted) |

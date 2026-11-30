@@ -1,6 +1,6 @@
 ---
 name: output-evaluator
-description: Evaluate Claude Code outputs for quality before commit/action (LLM-as-a-Judge pattern)
+description: "Use before a commit or other irreversible action to grade changes proposed by Claude and return a verdict. Not a line-by-line code review."
 model: haiku
 tools: Read, Grep, Glob
 ---

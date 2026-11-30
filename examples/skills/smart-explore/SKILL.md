@@ -1,7 +1,8 @@
 ---
 name: smart-explore
-description: "Progressive code exploration, structure first and drill second, using grep patterns, a tree-sitter signature script, or an MCP server. Use when understanding an unfamiliar module or finding where to add a feature without reading whole files. Not for reading one known function. Illustrative estimate: 10-15k tokens per file down to 200-500."
+description: "Progressive code exploration, structure first and drill second, using grep patterns, a regex signature script, or an MCP server. Use when understanding an unfamiliar module or finding where to add a feature without reading whole files. Not for reading one known function. Illustrative estimate: 10-15k tokens per file down to 200-500."
 effort: low
+disable-model-invocation: true
 ---
 
 # Smart explore: Progressive code exploration
@@ -102,29 +103,17 @@ Never read a file start-to-finish when exploring. Always structure first.
 
 ---
 
-### Approach B: tree-sitter CLI + extract script
+### Approach B: signature extract script
 
-Install tree-sitter CLI and use a lightweight Python script to extract signatures.
-
-**Installation**:
-
-```bash
-# macOS
-brew install tree-sitter
-
-# Verify
-tree-sitter --version
-```
+Use a lightweight Python script to extract signatures with regular expressions. It is not a parser: multi-line signatures may be truncated or missed.
 
 **Extract signatures script**: save as `~/.claude/scripts/extract-signatures.py`:
 
 ```python
 #!/usr/bin/env python3
-"""Extract function/class signatures from source files using tree-sitter CLI."""
+"""Extract function/class signatures from source files with regular expressions."""
 
-import subprocess
 import sys
-import json
 import re
 from pathlib import Path
 
@@ -136,32 +125,19 @@ def extract_signatures(file_path: str) -> list[str]:
     # Detect language from extension
     lang_map = {
         ".rs": "rust", ".py": "python", ".ts": "typescript",
-        ".tsx": "tsx", ".js": "javascript", ".jsx": "jsx",
-        ".go": "go", ".rb": "ruby", ".java": "java",
+        ".tsx": "typescript", ".js": "javascript", ".jsx": "javascript",
+        ".go": "go",
     }
     lang = lang_map.get(path.suffix)
     if not lang:
         return [f"# Unsupported: {path.suffix}"]
-
-    # Use tree-sitter to parse and get JSON AST
-    try:
-        result = subprocess.run(
-            ["tree-sitter", "parse", file_path, "--json"],
-            capture_output=True, text=True, timeout=10
-        )
-        if result.returncode != 0:
-            return [f"# Parse error: {result.stderr[:100]}"]
-    except FileNotFoundError:
-        return ["# tree-sitter not installed: brew install tree-sitter"]
-    except subprocess.TimeoutExpired:
-        return ["# Parse timeout"]
 
     # Read actual source for signature extraction
     source_lines = path.read_text().splitlines()
 
     signatures = []
 
-    # Regex-based signature extraction (faster than full AST for this use case)
+    # Regex-based signature extraction
     patterns = {
         "rust": [
             (r"^(\s*(?:pub\s+)?(?:async\s+)?fn\s+\w+[^{]*?)(?:\{|$)", "fn"),
@@ -467,12 +443,6 @@ These are additive, not competing. A typical 30-minute Claude Code session uses 
 
 ## Troubleshooting
 
-**tree-sitter CLI not found**:
-```bash
-brew install tree-sitter  # macOS
-# or: npm install -g tree-sitter-cli
-```
-
 **Script extracts nothing**:
 - Check file extension is in the supported list
 - Verify the regex patterns match your language's style
@@ -506,4 +476,4 @@ python -m mcp_server_tree_sitter --help
 
 **Last updated**: March 2026
 **Compatible with**: Claude Code 2.0+
-**Depends on**: tree-sitter CLI (Approach B), Python 3.10+ (script)
+**Depends on**: Python 3.10+ (Approach B script)

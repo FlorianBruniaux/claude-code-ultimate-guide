@@ -36,6 +36,7 @@ Create isolated git worktrees for feature development without switching branches
 | Flag | Effect |
 |------|--------|
 | `--fast` | Skip dependency install and baseline tests |
+| `--from <base>` | Create the new branch from `<base>` (default: current `HEAD`) |
 | `--isolated` | Fresh `node_modules` install (no symlink) |
 | `--skip-install` | Skip dependency install, keep baseline tests |
 
@@ -97,7 +98,9 @@ grep -q "^\.worktrees/$" .gitignore || grep -q "^worktrees/$" .gitignore
 project=$(basename "$(git rev-parse --show-toplevel)")
 
 # 2. Create worktree with new branch
-git worktree add .worktrees/$BRANCH_NAME -b $BRANCH_NAME
+BASE="HEAD"   # replace with the --from value when given
+git rev-parse --verify --quiet "$BASE^{commit}" >/dev/null || { echo "Unknown base: $BASE"; exit 1; }
+git worktree add -b "$BRANCH_NAME" ".worktrees/$BRANCH_NAME" "$BASE" || exit 1
 
 # 3. Navigate
 cd .worktrees/$BRANCH_NAME
@@ -109,8 +112,12 @@ cd .worktrees/$BRANCH_NAME
 
 ```bash
 # Symlink node_modules (default, unless --isolated)
-if [ -d "../../node_modules" ] && [ ! "$ISOLATED" = true ]; then
-  ln -s "$(cd ../.. && pwd)/node_modules" node_modules
+# From inside the linked worktree, the parent of the common git dir is the main worktree.
+# Do not count ../ levels: a prefixed branch (.worktrees/feat/auth) is one level deeper.
+MAIN_ROOT=$(dirname "$(git rev-parse --git-common-dir)")
+
+if [ -d "$MAIN_ROOT/node_modules" ] && [ ! "$ISOLATED" = true ]; then
+  ln -s "$MAIN_ROOT/node_modules" node_modules
   echo "Symlinked node_modules from main worktree"
 fi
 
@@ -152,15 +159,18 @@ if [ -f go.mod ]; then go mod download; fi
 # Create log directory
 mkdir -p .worktree-logs   # add .worktree-logs/ to .gitignore too
 
+# Each check writes a .exit file when it finishes: /git-worktree-status reads it
 # Background type check (Node.js)
 if [ -f tsconfig.json ]; then
-  npx tsc --noEmit > .worktree-logs/typecheck.log 2>&1 &
+  rm -f .worktree-logs/typecheck.exit
+  (npx tsc --noEmit > .worktree-logs/typecheck.log 2>&1; echo $? > .worktree-logs/typecheck.exit) &
   echo "Type check running in background (check with /git-worktree-status)"
 fi
 
 # Background test run
 if [ -f package.json ]; then
-  npx vitest run --reporter=json > .worktree-logs/tests.log 2>&1 &
+  rm -f .worktree-logs/tests.exit
+  (npx vitest run --reporter=json > .worktree-logs/tests.log 2>&1; echo $? > .worktree-logs/tests.exit) &
   echo "Tests running in background (check with /git-worktree-status)"
 fi
 ```
@@ -171,7 +181,7 @@ fi
 
 ```
 Worktree ready at <full-path>
-Branch: feat/auth (created from main)
+Branch: feat/auth (created from <base>)
 Dependencies: symlinked from main worktree
 Background checks: type check + tests running
 Check status: /git-worktree-status
@@ -214,7 +224,7 @@ DB Isolation: neonctl branches create --name feat-auth --parent main
 **/.claude/settings.local.json
 ```
 
-**Why:** Claude Code reads `.worktreeinclude` when it creates a worktree itself (`--worktree`, subagent isolation) and copies the matching gitignored files. A plain `git worktree add`, as used above, does not process it, so copy the listed files into the new worktree yourself (for example `cp ../../.env .env`).
+**Why:** Claude Code reads `.worktreeinclude` when it creates a worktree itself (`--worktree`, subagent isolation) and copies the matching gitignored files. A plain `git worktree add`, as used above, does not process it, so copy the listed files into the new worktree yourself (for example, from inside the new worktree: `cp "$(dirname "$(git rev-parse --git-common-dir)")/.env" .env`).
 
 ### When to create database branch
 

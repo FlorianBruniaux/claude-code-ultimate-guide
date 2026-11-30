@@ -44,9 +44,9 @@ Configure your SonarCloud project details:
 
 ```bash
 # Add to project's CLAUDE.md or as environment variables
-SONAR_ORGANIZATION="your-org-name"
-SONAR_PROJECT_KEY="your-org_your-project"
-SONAR_BASE_URL="https://sonarcloud.io/api"
+export SONAR_ORGANIZATION="your-org-name"
+export SONAR_PROJECT_KEY="your-org_your-project"
+export SONAR_BASE_URL="https://sonarcloud.io/api"
 ```
 
 **If not set:** Ask user to provide organization and project key.
@@ -60,13 +60,18 @@ SONAR_BASE_URL="https://sonarcloud.io/api"
 T="${TMPDIR:-/tmp}"
 cat > "$T/fetch_sonar.sh" << 'SCRIPT'
 #!/bin/bash
-curl -s -u "${SONARQUBE_TOKEN}:" \
+: "${SONARQUBE_TOKEN:?is not set or not exported}"
+: "${SONAR_PROJECT_KEY:?is not set or not exported}"
+curl -sS -f -u "${SONARQUBE_TOKEN}:" \
   "https://sonarcloud.io/api/issues/search?componentKeys=${SONAR_PROJECT_KEY}&pullRequest=\$1&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true&ps=500"
 SCRIPT
 
 chmod +x "$T/fetch_sonar.sh"
-"$T/fetch_sonar.sh" "$PR_NUMBER" > "$T/sonar_pr_$PR_NUMBER.json"
+"$T/fetch_sonar.sh" "$PR_NUMBER" > "$T/sonar_pr_$PR_NUMBER.json" \
+  || { echo "NOT RUN: SonarCloud request failed"; exit 1; }
 ```
+
+If the request fails, stop: report the analysis as `NOT RUN` with the error, and produce no issue counts.
 
 **API Parameters:**
 - `componentKeys`: Your project key
@@ -84,7 +89,11 @@ const fs = require('fs');
 const prNumber = process.argv[2];
 const tmp = process.env.TMPDIR || '/tmp';
 const data = JSON.parse(fs.readFileSync(`${tmp}/sonar_pr_${prNumber}.json`, 'utf8'));
-const issues = data.issues || [];
+if (!Array.isArray(data.issues)) {
+  console.error(`NOT RUN: no issues array in the response: ${JSON.stringify(data.errors || data)}`);
+  process.exit(1);
+}
+const issues = data.issues;
 
 // Group by severity
 const bySeverity = issues.reduce((acc, i) => {
@@ -243,7 +252,8 @@ rm -f "$T/fetch_sonar.sh" "$T/sonar_pr_$PR_NUMBER.json" "$T/sonar_analyze.js" "$
 | Token not set | `$SONARQUBE_TOKEN` missing | Ask user to export token |
 | 401 Unauthorized | Invalid or expired token | Request new token from SonarCloud |
 | 404 Not Found | PR doesn't exist in SonarCloud | Verify PR number and project key |
-| Empty response | No issues found | Report clean PR, congratulate team |
+| `"issues": []` in a successful response | No issues returned | Report clean PR, congratulate team |
+| Empty body, error body, or non-zero exit | Analysis did not run | Report `NOT RUN` with the error, never a clean PR |
 | >500 issues | Pagination limit reached | Warn about incomplete data, suggest filtering |
 | Network error | API unreachable | Check internet connection, retry |
 

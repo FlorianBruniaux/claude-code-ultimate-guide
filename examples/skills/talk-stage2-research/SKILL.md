@@ -43,10 +43,10 @@ Three files:
 
 ```bash
 # Commits by month
-git -C {repo_path} log --pretty=format:"%Y-%m" | sort | uniq -c
+git -C {repo_path} log --date=format:'%Y-%m' --pretty=format:'%ad' | sort | uniq -c
 
 # Commits by contributor
-git -C {repo_path} shortlog -sn --no-merges
+git -C {repo_path} shortlog -sn --no-merges HEAD
 
 # First and last date
 git -C {repo_path} log --pretty=format:"%ad" --date=short | tail -1
@@ -59,7 +59,7 @@ git -C {repo_path} log --merges --oneline | wc -l
 git -C {repo_path} tag --sort=version:refname
 
 # Velocity peak (busiest months)
-git -C {repo_path} log --pretty=format:"%Y-%m" | sort | uniq -c | sort -rn | head -5
+git -C {repo_path} log --date=format:'%Y-%m' --pretty=format:'%ad' | sort | uniq -c | sort -rn | head -5
 ```
 
 ## Output formats

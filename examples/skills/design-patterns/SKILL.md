@@ -431,7 +431,7 @@ const CartDisplay = () => {
     "single_responsibility": 9,
     "open_closed": 7,
     "documentation": 6,
-    "overall": 6.8
+    "overall": 6.85
   },
   "details": {
     "correctness": {
