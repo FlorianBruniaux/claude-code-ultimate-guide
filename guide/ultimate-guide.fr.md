@@ -13171,7 +13171,7 @@ npm install @playwright/mcp
 .mcp.json               # Portée projet (racine du projet, partageable via VCS)
 ```
 
-> **Note** : Trois portées existent : `local` (par défaut, privée au projet courant, dans `~/.claude.json`), `project` (partagée via `.mcp.json` à la racine du projet), et `user` (inter-projets, stockée sous une clé `mcpServers` à la racine de `~/.claude.json`, disponible dans tous les projets de la machine). Deux tickets, [anthropics/claude-code#16728](https://github.com/anthropics/claude-code/issues/16728) et [#32939](https://github.com/anthropics/claude-code/issues/32939), ont signalé que cette portée se limitait au chemin d'un seul projet dans Claude Code 2.1.1 et 2.1.72. Tous deux ont été fermés avec `not_planned`. Le comportement vérifié sur 2.1.221 correspond à la portée inter-projets décrite ci-dessus, ce qui suggère une correction dans une version ultérieure. Utilisez `claude mcp add --scope <scope>` pour cibler une portée spécifique.
+> **Note** : Trois portées existent : `local` (par défaut, privée au projet courant, dans `~/.claude.json`), `project` (partagée via `.mcp.json` à la racine du projet), et `user` (inter-projets, stockée sous une clé `mcpServers` à la racine de `~/.claude.json`, disponible dans tous les projets de la machine). Deux tickets, [anthropics/claude-code#16728](https://github.com/anthropics/claude-code/issues/16728) et [#32939](https://github.com/anthropics/claude-code/issues/32939), ont signalé que cette portée se limitait au chemin d'un seul projet dans Claude Code 2.1.1 et 2.1.72. Tous deux ont été fermés avec `not_planned`. Le comportement vérifié sur 2.1.221 correspond à la portée inter-projets décrite ci-dessus, ce qui suggère une correction dans une version ultérieure. Utilisez `claude mcp add --scope <scope>` pour cibler une portée spécifique. **Avertissement (vérifié le 30/11/2026) :** npm marque `@modelcontextprotocol/server-postgres`, utilisé dans l'exemple ci-dessous, comme obsolète : « Archived and unmaintained; no security guarantees » ([servers-archived](https://github.com/modelcontextprotocol/servers-archived)). L'entrée `postgres` illustre uniquement le format de configuration : n'exécutez pas ce paquet sur des données réelles.
 
 ### Exemple de configuration
 
@@ -13459,7 +13459,7 @@ chmod 600 ~/.claude/.env
 echo ".env" >> ~/.claude/.gitignore
 ```
 
-**Configuration MCP avec variables .env** :
+**Configuration MCP avec variables .env** : **Avertissement (vérifié le 30/11/2026) :** npm marque `@modelcontextprotocol/server-postgres`, utilisé dans l'exemple ci-dessous, comme obsolète : « Archived and unmaintained; no security guarantees » ([servers-archived](https://github.com/modelcontextprotocol/servers-archived)). L'entrée `postgres` illustre uniquement le format de configuration : n'exécutez pas ce paquet sur des données réelles.
 
 ```json
 {
@@ -14485,7 +14485,7 @@ Les serveurs MCP peuvent modifier dynamiquement leurs offres d'outils. Un serveu
 
 ### Patterns de configuration sécurisés
 
-**Configuration à privilèges minimaux :**
+**Configuration à privilèges minimaux :** **Avertissement (vérifié le 30/11/2026) :** npm marque `@modelcontextprotocol/server-postgres`, utilisé dans l'exemple ci-dessous, comme obsolète : « Archived and unmaintained; no security guarantees » ([servers-archived](https://github.com/modelcontextprotocol/servers-archived)). L'entrée `postgres` illustre uniquement le format de configuration : n'exécutez pas ce paquet sur des données réelles.
 
 ```json
 {
@@ -18290,11 +18290,11 @@ Lors de l'exploration d'une base de code ou de la compréhension d'un module :
 Ne jamais lire un fichier de bout en bout lors de l'exploration. Structure d'abord, exploration ensuite.
 ```
 
-**Approche B : tree-sitter CLI + script (50 à 150 tokens par fichier)**
+**Approche B : script de signatures à base de regex (50 à 150 tokens par fichier)**
 
 ```bash
-# Installer tree-sitter
-brew install tree-sitter
+# Seul Python 3 est requis. Le script applique des expressions régulières, ce n'est pas un parseur :
+# les signatures sur plusieurs lignes peuvent être tronquées ou manquées.
 
 # Utiliser le script extract-signatures
 # → Modèle : examples/skills/smart-explore/SKILL.md (section Approche B)
@@ -18340,7 +18340,7 @@ code-review-graph build     # première analyse (~10 s pour 500 fichiers)
 |---|---|---|
 | **Ce qu'il économise** | Tokens de sortie de commandes | Tokens de lecture de code |
 | **Quand** | Après l'exécution de git, cargo, npm | Avant la lecture des fichiers source |
-| **Comment** | Regex + filtrage texte | Analyse AST (signatures uniquement) |
+| **Comment** | Regex + filtrage texte | Signatures uniquement : motifs `rg` ou script regex (A, B) ; l'indexation par parseur dépend du serveur MCP (C) |
 | **Économies typiques** | 60 à 90 % sur les sorties CLI (README RTK : « jusqu’à 90% » de la sortie bash, pas de la facture) | 86 à 92 % dans les estimations par tâche ci-dessus (aucune mesure contrôlée citée) ; 10,5% d’économie de tokens de cache dans un test A/B contrôlé de 50 itérations d’un outil tree-sitter comparable (jCodeMunch) |
 | **Configuration** | `rtk init --global` (2 min) | Règle CLAUDE.md (0 min) ou script (5 min) |
 

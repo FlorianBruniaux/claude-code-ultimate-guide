@@ -223,7 +223,7 @@ psql $DATABASE_URL < backups/[latest].sql
 
 ### MCP database safety
 
-If using MCP database servers (Postgres, MySQL, etc.):
+If using MCP database servers (Postgres, MySQL, etc.): **Warning (checked 2026-11-30):** npm marks `@modelcontextprotocol/server-postgres`, used in the example below, as deprecated: "Archived and unmaintained; no security guarantees" ([servers-archived](https://github.com/modelcontextprotocol/servers-archived)). Read the `postgres` entry as an illustration of the configuration format, and do not run that package against real data.
 
 ```json
 {
