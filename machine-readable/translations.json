@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-26",
-  "measured_at_commit": "b70890c81ab1eb67532d115c03204372f072e65e",
+  "checked_at": "2026-11-30",
+  "measured_at_commit": "58628fa49f76db7dfc4cc94d823b8adabd6c9eeb",
   "official_scope": "Maintained by the Claude Code Ultimate Guide project; not official Anthropic documentation.",
   "policy": {
     "canonical_language": "en",
@@ -21,10 +21,10 @@
     "maintainer": "Florian Bruniaux",
     "status": "official",
     "version": "3.46.0",
-    "sha256": "44fcc2d6c84c81a7d712ebe3280c289235a0362847058b13e877c1ef895c3a96",
+    "sha256": "544634f318ca8f013cefa751256af17359a837b43dda561e88503c3dffb27107",
     "source": {
-      "commit": "db259c47e608a310b8f4d41f5e601e6583ffa43a",
-      "sha256": "44fcc2d6c84c81a7d712ebe3280c289235a0362847058b13e877c1ef895c3a96",
+      "commit": "58628fa49f76db7dfc4cc94d823b8adabd6c9eeb",
+      "sha256": "544634f318ca8f013cefa751256af17359a837b43dda561e88503c3dffb27107",
       "commit_evidence": "latest_commit_touching_canonical_guide"
     },
     "coverage": {
@@ -48,7 +48,7 @@
       "status": "official",
       "official": true,
       "version": "3.46.0",
-      "last_checked_at": "2026-11-26",
+      "last_checked_at": "2026-11-30",
       "last_full_refresh_at": "2026-11-25",
       "sync_state": "stale",
       "translated_from": {
@@ -57,8 +57,8 @@
         "sha256": "718b277fcdf0c5714a02d06364709a550a167a499b175d293955812849c27c9f"
       },
       "artifact": {
-        "sha256": "d9394fe7803bc360c982758d31b2158264c8655b21b49c323abc3801464a295d",
-        "last_change_commit": "db259c47e608a310b8f4d41f5e601e6583ffa43a"
+        "sha256": "f9da9cdc41de9218a291ad82eeabe36858cb1a3225e3d62f372999bbc9c33613",
+        "last_change_commit": "58628fa49f76db7dfc4cc94d823b8adabd6c9eeb"
       },
       "coverage": {
         "type": "full_guide",
@@ -68,8 +68,8 @@
       },
       "known_lag": {
         "status": "stale",
-        "canonical_guide_commits": 1,
-        "canonical_repo_commits": 4,
+        "canonical_guide_commits": 2,
+        "canonical_repo_commits": 13,
         "version_delta": "same guide version (3.46.0); canonical source changed; French remains based on its recorded source"
       }
     },
@@ -111,8 +111,8 @@
       },
       "known_lag": {
         "status": "stale",
-        "canonical_guide_commits": 86,
-        "canonical_repo_commits": 665,
+        "canonical_guide_commits": 87,
+        "canonical_repo_commits": 674,
         "version_delta": "3.41.0 to 3.43.0"
       },
       "official": false
@@ -187,8 +187,8 @@
       },
       "known_lag": {
         "status": "stale",
-        "canonical_guide_commits": 170,
-        "canonical_repo_commits": 933,
+        "canonical_guide_commits": 171,
+        "canonical_repo_commits": 942,
         "version_delta": "3.32.2 to 3.43.0"
       },
       "official": false
