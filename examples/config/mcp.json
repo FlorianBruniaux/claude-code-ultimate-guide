@@ -7,27 +7,18 @@
     },
     "context7": {
       "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp"],
+      "args": ["-y", "@upstash/context7-mcp@4.9.1"],
       "description": "Library documentation lookup"
     },
     "sequential": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking@2.2.0"],
       "description": "Structured multi-step reasoning"
     },
     "playwright": {
       "command": "npx",
-      "args": ["-y", "@playwright/mcp"],
+      "args": ["-y", "@playwright/mcp@0.0.86"],
       "description": "Browser automation and testing"
-    },
-    "postgres": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-postgres",
-        "postgresql://user:password@localhost:5432/database"
-      ],
-      "description": "PostgreSQL database queries"
     },
     "grepai": {
       "command": "grepai",

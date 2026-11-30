@@ -29,42 +29,76 @@ Safely remove a single git worktree with branch cleanup, merge verification, and
 
 ## Safety checks
 
+Shell variables do not persist between separate Bash calls. Run the blocks in one call, or set the variables again at the top of each call. An empty or unknown value must never lead to a deletion.
+
+### Resolve the target
+
+```bash
+TARGET="<worktree name or path from the arguments>"
+for DIR in ".worktrees/$TARGET" "worktrees/$TARGET" "$TARGET"; do
+  [ -d "$DIR" ] && break
+done
+WORKTREE_PATH=$(cd "$DIR" 2>/dev/null && pwd -P)
+
+if [ -z "$WORKTREE_PATH" ] || [ "$(git -C "$WORKTREE_PATH" rev-parse --show-toplevel 2>/dev/null)" != "$WORKTREE_PATH" ]; then
+  echo "BLOCKED: '$TARGET' is not a worktree"
+  exit 1
+fi
+
+BRANCH=$(git -C "$WORKTREE_PATH" symbolic-ref --quiet --short HEAD) || {
+  echo "BLOCKED: detached HEAD, removing it can orphan commits. Ask the user how to keep them."
+  exit 1
+}
+```
+
 ### Protected branches
 
 ```bash
 # Never remove worktrees for these branches (configurable)
 PROTECTED_BRANCHES="main master develop staging production"
 
-if echo "$PROTECTED_BRANCHES" | grep -qw "$BRANCH"; then
-  echo "BLOCKED: Cannot remove worktree for protected branch '$BRANCH'"
-  echo "Protected branches: $PROTECTED_BRANCHES"
-  exit 1
-fi
+[ -n "$BRANCH" ] || { echo "BLOCKED: branch name unknown"; exit 1; }
+
+case " $PROTECTED_BRANCHES " in
+  *" $BRANCH "*)
+    echo "BLOCKED: Cannot remove worktree for protected branch '$BRANCH'"
+    echo "Protected branches: $PROTECTED_BRANCHES"
+    exit 1 ;;
+esac
 ```
 
 ### Uncommitted changes
 
 ```bash
-cd "$WORKTREE_PATH"
-if [ -n "$(git status --porcelain)" ]; then
-  echo "WARNING: Worktree has uncommitted changes:"
-  git status --short
+# git -C keeps the shell outside the directory that is about to be removed
+: "${WORKTREE_PATH:?}"
+if [ -n "$(git -C "$WORKTREE_PATH" status --porcelain)" ] && [ "$FORCE" != true ]; then
+  echo "STOP: Worktree has uncommitted changes:"
+  git -C "$WORKTREE_PATH" status --short
   echo ""
   echo "Options:"
   echo "  1. Commit changes first"
   echo "  2. Force remove (--force)"
   echo "  3. Cancel"
-  # Wait for user decision
+  exit 1
 fi
 ```
+
+On this stop, show the options to the user and wait for the answer. Set `FORCE=true` only if the user passed `--force` or chose option 2.
 
 ### Merge status
 
 ```bash
 # Check if branch is merged into main
-MAIN_BRANCH=$(git symbolic-ref refs/remotes/origin/HEAD | sed 's@^refs/remotes/origin/@@')
+MAIN_BRANCH=$(git symbolic-ref --quiet refs/remotes/origin/HEAD | sed 's@^refs/remotes/origin/@@')
+if [ -z "$MAIN_BRANCH" ]; then
+  for CANDIDATE in main master; do
+    git show-ref --verify --quiet "refs/heads/$CANDIDATE" && MAIN_BRANCH=$CANDIDATE && break
+  done
+fi
+[ -n "$MAIN_BRANCH" ] || { echo "BLOCKED: main branch unknown, ask the user for it"; exit 1; }
 
-if git merge-base --is-ancestor "$BRANCH" "$MAIN_BRANCH" 2>/dev/null; then
+if git merge-base --is-ancestor "${BRANCH:?}" "$MAIN_BRANCH" 2>/dev/null; then
   echo "Branch '$BRANCH' is merged into $MAIN_BRANCH. Safe to delete."
   MERGED=true
 else
@@ -76,30 +110,52 @@ fi
 
 ## Removal steps
 
+Set `FORCE`, `KEEP_BRANCH` and `KEEP_REMOTE` to `true` or `false` from the flags.
+
 ```bash
-# 1. Remove the worktree
-git worktree remove "$WORKTREE_PATH"
-# If dirty state and user confirmed force:
-# git worktree remove --force "$WORKTREE_PATH"
-
-# 2. Delete local branch
-if [ "$MERGED" = true ]; then
-  git branch -d "$BRANCH"
+# 1. Remove the worktree (stop here if it fails)
+if [ "$FORCE" = true ]; then
+  git worktree remove --force "${WORKTREE_PATH:?}" || exit 1
 else
-  echo "Delete unmerged branch '$BRANCH'? (requires confirmation)"
-  # On confirmation:
-  git branch -D "$BRANCH"
+  git worktree remove "${WORKTREE_PATH:?}" || exit 1
 fi
 
-# 3. Delete remote branch (with confirmation)
-if git ls-remote --heads origin "$BRANCH" | grep -q "$BRANCH"; then
-  echo "Delete remote branch 'origin/$BRANCH'?"
-  # On confirmation:
-  git push origin --delete "$BRANCH"
+# 2. Delete local branch, only if merged. An unset value deletes nothing.
+if [ "$KEEP_BRANCH" = false ] && [ "$MERGED" = true ]; then
+  git branch -d "${BRANCH:?}"
+else
+  echo "Local branch '$BRANCH' kept"
 fi
 
-# 4. Prune stale references
+# 3. Prune stale references
 git worktree prune
+```
+
+### Delete an unmerged local branch
+
+Skip with `--keep-branch`. **STOP.** If the branch is not merged, show `git log --oneline "$MAIN_BRANCH..$BRANCH"` and ask the user whether to delete it. `--force` does not answer this question. Run the next block only after an explicit yes in the conversation.
+
+```bash
+git branch -D "${BRANCH:?}"
+```
+
+### Delete the remote branch
+
+Skip with `--keep-branch` or `--keep-remote`.
+
+```bash
+if git ls-remote --exit-code --heads origin "refs/heads/${BRANCH:?}" >/dev/null; then
+  git fetch origin "$BRANCH" && git log --oneline "${MAIN_BRANCH:?}..FETCH_HEAD"
+  echo "Remote branch 'origin/$BRANCH' exists"
+else
+  echo "No remote branch found (or origin unreachable): delete nothing"
+fi
+```
+
+**STOP.** If the remote branch exists, show the output above (commits on the remote that are not in the main branch) and ask the user whether to delete it. Run the next block only after an explicit yes in the conversation. A merged local branch is not an approval.
+
+```bash
+git push origin --delete "${BRANCH:?}"
 ```
 
 ## Database branch cleanup
@@ -152,7 +208,7 @@ Last commit: a1b2c3d "WIP: experimental auth flow"
 
 | Flag | Effect |
 |------|--------|
-| `--force` | Skip uncommitted changes warning |
+| `--force` | Skip the uncommitted changes stop (does not approve any branch deletion) |
 | `--keep-branch` | Remove worktree but keep the branch |
 | `--keep-remote` | Don't delete remote branch |
 
@@ -174,7 +230,7 @@ Last commit: a1b2c3d "WIP: experimental auth flow"
 - Always blocked by safety check. Reconfigure protected branches if needed.
 
 **Deleting unmerged branch without checking**
-- Always verify merge status. Unmerged branches require explicit `--force` or `-D`.
+- Always verify merge status. Deleting an unmerged branch requires explicit user approval.
 
 **Forgetting database branch cleanup**
 - Leaves orphaned DB branches consuming resources. Command reminds automatically.

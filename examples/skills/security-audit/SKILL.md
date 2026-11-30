@@ -52,20 +52,22 @@ Record findings, as they contribute to the final score.
 
 ### Phase 2: Project secrets scan
 
-Scan the entire project for exposed secrets and credentials:
+Scan the entire project for exposed secrets and credentials.
+
+**Never print secret values.** Keep the `cut` filters below so that only `file:line` reaches the transcript. If you open a match to confirm it, report the location and the secret type, and never quote the value.
 
 ```bash
 # API keys and tokens
 grep -rn --include="*.js" --include="*.ts" --include="*.py" --include="*.go" --include="*.java" --include="*.rb" --include="*.php" --include="*.yaml" --include="*.yml" --include="*.json" --include="*.toml" --include="*.env" --include="*.cfg" --include="*.ini" --include="*.conf" \
-  -iE '(api[_-]?key|apikey|secret|password|passwd|token|bearer|auth)\s*[=:]\s*["'\''"][^"'\'']{8,}["'\''"]\s' \
-  --exclude-dir={node_modules,vendor,.git,dist,build,target,__pycache__,.venv} . 2>/dev/null | head -30
+  -iE '(api[_-]?key|apikey|secret|password|passwd|token|bearer|auth)\s*[=:]\s*["'\''"][^"'\'']{8,}["'\''"]' \
+  --exclude-dir={node_modules,vendor,.git,dist,build,target,__pycache__,.venv} . 2>/dev/null | cut -d: -f1,2 | head -30
 
 # Known provider key patterns
 grep -rn -E 'sk-[a-zA-Z0-9]{20,}|sk-ant-[a-zA-Z0-9]{20,}|ghp_[a-zA-Z0-9]{36}|AKIA[A-Z0-9]{16}|xox[bps]-[a-zA-Z0-9\-]{20,}' \
-  --exclude-dir={node_modules,vendor,.git,dist,build,target} . 2>/dev/null | head -20
+  --exclude-dir={node_modules,vendor,.git,dist,build,target} . 2>/dev/null | cut -d: -f1,2 | head -20
 
 # Private keys
-grep -rn 'BEGIN.*PRIVATE KEY' --exclude-dir={node_modules,vendor,.git} . 2>/dev/null
+grep -rn 'BEGIN.*PRIVATE KEY' --exclude-dir={node_modules,vendor,.git} . 2>/dev/null | cut -d: -f1,2
 
 # .env files that might be committed
 find . -name ".env*" -not -path "*/node_modules/*" -not -path "*/.git/*" -type f 2>/dev/null
@@ -86,14 +88,17 @@ Before raising a secrets finding, run these verification commands:
 # 1. Verify .env is actually in .gitignore (if yes, local .env is NOT a finding)
 grep -n '\.env' .gitignore 2>/dev/null || echo ".env NOT in .gitignore"
 
-# 2. Verify secrets were actually committed (empty output = no finding)
-git log --all -p -- '*.env' '*.key' '*.pem' '*.secret' 2>/dev/null | grep -E '^\+.*(password|secret|api_key|token)' | head -20
+# 2. Verify secrets were actually committed, in any file type
+#    (lists commits and file names only, never the values)
+git log --all -i -G'(api[_-]?key|secret|password|passwd|token)["'\'']?[[:space:]]*[=:][[:space:]]*["'\'']?[^"'\''[:space:]]{8,}' \
+  --format='commit %h' --name-only
 
-# 3. Check git history for provider-specific patterns
-git log --all -p 2>/dev/null | grep -E '^\+(sk-[a-zA-Z0-9]{20,}|AKIA[A-Z0-9]{16}|ghp_[a-zA-Z0-9]{36})' | head -10
+# 3. Check git history for provider-specific patterns, anywhere on a line
+git log --all -G'sk-[a-zA-Z0-9]{20,}|sk-ant-[a-zA-Z0-9_-]{20,}|AKIA[A-Z0-9]{16}|ghp_[a-zA-Z0-9]{36}' \
+  --format='commit %h' --name-only
 ```
 
-Only report a secret finding if you have **concrete proof from these commands**. A `.env` file present locally is not a finding if it's in `.gitignore`. Never report "secrets may be exposed" based on pattern matching alone.
+Report a committed secret only if you have **concrete proof from these commands**. Check each listed file without quoting the value. These patterns do not cover every secret format, so empty output does not clear a Phase 2 match in a tracked file: inspect that match. If a `git` command fails (not a repository, for example), mark the history check `NOT VERIFIED` and keep the Phase 2 matches. A `.env` file present locally is not a finding if it's in `.gitignore`. Never report "secrets may be exposed" based on pattern matching alone.
 
 **Scoring:**
 - 0 secrets found → +20 points
@@ -142,20 +147,35 @@ grep -rn -E '\$\([^)]+\)|`[^`]+`' --include="*.md" --include="*.yaml" --include=
 Run the appropriate package audit for the project:
 
 ```bash
+# Report a missing, silent, or failing audit tool. Keep stderr: errors must stay visible.
+run_audit() {
+  command -v "${1}" >/dev/null 2>&1 || { echo "NOT RUN: ${1} is not installed"; return; }
+  out=$("$@" 2>&1); rc=$?
+  printf '%s\n' "$out" | tail -20
+  echo "'$*' exit status: $rc"
+  [ -n "$out" ] || { echo "NOT RUN: '$*' printed nothing"; return; }
+  # A non-zero status means findings or a broken run: only a printed result tells them apart
+  [ "$rc" -eq 0 ] || printf '%s\n' "$out" | grep -qE '(Found [0-9]+ known vulnerabilit|[0-9]+ vulnerabilit(y|ies) found|affected by [0-9]+ vulnerabilit)' ||
+    echo "NOT RUN: '$*' failed without printing a vulnerability result"
+}
+
 # Node.js
-[ -f "package-lock.json" ] && npm audit --json 2>/dev/null | jq '{total: .metadata.vulnerabilities.total, critical: .metadata.vulnerabilities.critical, high: .metadata.vulnerabilities.high}' 2>/dev/null
+[ -f "package-lock.json" ] && { npm audit --json | jq -e '.metadata.vulnerabilities // empty' || echo "NOT RUN: npm audit returned no vulnerability summary"; }
 
 # Python
-[ -f "requirements.txt" ] && pip-audit -r requirements.txt 2>/dev/null || [ -f "pyproject.toml" ] && pip-audit 2>/dev/null
+[ -f "requirements.txt" ] && run_audit pip-audit -r requirements.txt
+[ -f "pyproject.toml" ] && run_audit pip-audit
 
 # Rust
-[ -f "Cargo.toml" ] && cargo audit 2>/dev/null
+[ -f "Cargo.toml" ] && run_audit cargo audit
 
 # Go
-[ -f "go.mod" ] && govulncheck ./... 2>/dev/null
+[ -f "go.mod" ] && run_audit govulncheck ./...
 ```
 
 If no package manager detected, note it and skip (no penalty).
+
+**A failed audit is not a clean one.** Count zero vulnerabilities only when an audit printed a result that says so. If a tool shows `NOT RUN`, prints an error instead of a result, or no command above covers a detected package manager (`yarn.lock` or `pnpm-lock.yaml` only, for example), mark Dependencies `NOT RUN` with the reason, award it no points, and report the total as partial, out of 80, with no grade.
 
 **Scoring:**
 - 0 vulnerabilities → +20 points

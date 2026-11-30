@@ -412,7 +412,7 @@ Auto-generated template index with complexity, time, and domain filters.
   Use this template for generating product-focused Slack messages.
 
 - **[smart-explore](skills/smart-explore/SKILL.md)** *intermediate* • 30 min
-  Progressive code exploration, structure first and drill second, using grep patterns, a tree-sitter signature script, or an MCP server. Use when understanding an unfamiliar module or finding where to add a feature without reading whole files. Not for reading one known function. Illustrative estimate: 10-15k tokens per file down to 200-500.
+  Progressive code exploration, structure first and drill second, using grep patterns, a regex signature script, or an MCP server. Use when understanding an unfamiliar module or finding where to add a feature without reading whole files. Not for reading one known function. Illustrative estimate: 10-15k tokens per file down to 200-500.
 
 - **[sonarqube](skills/sonarqube/SKILL.md)** *intermediate* • 30 min
   Analyze SonarCloud quality issues for a specific pull request and produce a report with metrics, top violators, and an action plan. Read-only; makes no code changes.

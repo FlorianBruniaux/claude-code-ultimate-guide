@@ -148,12 +148,14 @@ The landing is an Astro site. `src/pages/changelog/index.astro` reads `VERSION` 
    ```bash
    ./scripts/check-landing-sync.sh
    ```
-2. Quiz questions live as Markdown in the landing (`src/content/questions/`). If quiz YAML files were modified here, port the changed questions there. The sync check compares question counts only, so it does not catch an edited question.
+2. The quiz source of truth is the landing bank, one Markdown file per question in `src/content/questions/`. `quiz/questions/*.yaml` is generated from it: never edit the YAML by hand. Add or edit questions in the landing, then regenerate and check from the guide repo (see `quiz/README.md`). The sync check compares question counts only, so it does not catch an edited question.
+   ```bash
+   (cd quiz && pnpm sync-from-web && pnpm sync-from-web:check)
+   ```
 3. Update `CLAUDE.md` in the landing repo if counts changed
 4. Rebuild the guide reader before pushing the landing:
    ```bash
-   cd ../claude-code-ultimate-guide-landing
-   node scripts/prepare-guide-content.mjs && pnpm build
+   (cd ../claude-code-ultimate-guide-landing && node scripts/prepare-guide-content.mjs && pnpm build)
    ```
 
 **Verification gate:**

@@ -150,6 +150,8 @@ Detects and blocks prompt injection attempts before they reach Claude:
 - Context manipulation: false claims about previous messages
 
 **Configuration**:
+`onFailure: "block"` requires Claude Code 2.1.295 or later: it makes a gate that crashes or times out block the action.
+
 ```json
 {
   "hooks": {
@@ -157,7 +159,8 @@ Detects and blocks prompt injection attempts before they reach Claude:
       "hooks": [{
         "type": "command",
         "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/prompt-injection-detector.sh",
-        "timeout": 5
+        "timeout": 30,
+        "onFailure": "block"
       }]
     }]
   }
@@ -572,7 +575,8 @@ Hooks are configured in `.claude/settings.json`:
         "hooks": [{
           "type": "command",
           "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/dangerous-actions-blocker.sh",
-          "timeout": 5
+          "timeout": 30,
+          "onFailure": "block"
         }]
       }
     ],

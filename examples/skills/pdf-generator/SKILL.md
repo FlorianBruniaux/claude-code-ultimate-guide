@@ -174,8 +174,8 @@ version: 1.0.0
 contributes:
   formats:
     typst:
-      template: typst-template.typ
       template-partials:
+        - typst-template.typ
         - typst-show.typ
 ```
 

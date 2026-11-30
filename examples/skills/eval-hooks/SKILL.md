@@ -3,6 +3,7 @@ name: eval-hooks
 description: "Audit Claude Code and Codex hooks for validity, safety, and correctness across settings.json, hooks.json, config.toml, plugin, and skill or agent frontmatter hooks. Resolves each command, checks event names, handler types, matchers, exit-code and JSON decision strategy, and timeouts against each host's documented rules, then reviews hooks one by one. Use when setting up hooks, debugging a hook that never fires, never blocks, or hangs the agent, or doing a periodic hooks hygiene pass. Not for writing a new hook from scratch."
 allowed-tools: Read Glob Bash Edit
 effort: medium
+disable-model-invocation: true
 argument-hint: "[claude | codex | path to a hooks or settings file; default: all locations]"
 ---
 
@@ -30,7 +31,7 @@ Sources of truth: the official Claude Code hooks reference (https://code.claude.
 | none | Every Claude Code and Codex location listed below that exists |
 | `claude` or `codex` | That host only |
 | a file path | That file only (settings JSON, `hooks.json`, `config.toml`, skill or agent file) |
-| `audit-only`, or the user asks for no changes | Steps 1-4 and 6 only: list each proposed change instead of asking or editing, and omit the user-feedback lines from the report |
+| `audit-only`, or the user asks for no changes | Steps 1-4 and 6 only: list each proposed change instead of asking or editing, and omit the user-feedback lines from the report. Never execute a hook, a hook binary (`--version` and `--help` included), or a canary session: apply the execution consent rule in Step 3 as if consent were refused |
 
 Audit each host with its own rules. Never score a Codex hook against Claude Code semantics or the reverse.
 
@@ -235,7 +236,7 @@ Codex matchers are regex strings. `Interrupt` and `SessionEnd` do not run for su
 - `PreToolUse` ignores plain-text stdout. It blocks with `permissionDecision: "deny"`, legacy `decision: "block"`, or exit 2 with the reason on stderr. It rewrites a call with `permissionDecision: "allow"` plus `updatedInput` (a string `command` for `Bash` and `apply_patch`, the replacement arguments for MCP tools), the same shape Claude Code uses. `permissionDecision: "ask"`, `continue`, `stopReason`, and `suppressOutput` are not supported there: Codex marks the hook run as failed and **continues the tool call**. Flag any Codex policy hook that relies on them.
 - Background (`async`) hooks cannot block, approve, or rewrite; at most eight run concurrently; `SessionEnd` always runs synchronously.
 - `SessionEnd` does not support MCP tool hooks.
-- Plugins written for Claude Code can print output Codex rejects. Observed on Codex 0.159.2: a `SessionStart` hook printing two JSON objects (`{"async": true, ...}` then a metrics object) fails with `hook returned invalid session start JSON output`, and a `Stop` hook printing `{"metrics": ...}` fails with `hook returned invalid stop hook JSON output`. Read the hooks file that the plugin's `.codex-plugin/plugin.json` names, which can differ from `hooks/hooks.json` (for example `hooks/codex-hooks.json`), run each plugin hook once with a sample payload for its event, and parse stdout against that event's contract. Recommend disabling the plugin in Codex when several of its events fail.
+- Plugins written for Claude Code can print output Codex rejects. Observed on Codex 0.159.2: a `SessionStart` hook printing two JSON objects (`{"async": true, ...}` then a metrics object) fails with `hook returned invalid session start JSON output`, and a `Stop` hook printing `{"metrics": ...}` fails with `hook returned invalid stop hook JSON output`. Read the hooks file that the plugin's `.codex-plugin/plugin.json` names, which can differ from `hooks/hooks.json` (for example `hooks/codex-hooks.json`), and check what each hook would print against that event's contract. A plugin hook is third-party code: run it with a sample payload only under the execution consent rule in Step 3, otherwise record its output as `UNKNOWN` with a proposed canary. Recommend disabling the plugin in Codex when several of its events fail.
 
 ---
 
@@ -331,6 +332,8 @@ Done when: every command hook is marked found or not found, executable or not, w
 
 ### Step 3: Check blocking strategy
 
+**Execution consent rule.** Reading is the default. Running a hook command, a plugin hook, a hook binary (`--version` and `--help` included), or a live canary session executes code with the user's permissions, and a fresh session also fires the user's other active hooks. Before each such run, show the exact command, the owner of the code, the payload, the directory, and the possible side effects (files written, network calls, credentials reachable), then wait for the user's explicit yes. Consent covers only what was shown. A scratch directory is not a sandbox: for code the user does not own, propose an isolated environment with no credentials. In `audit-only` mode, or without consent, run nothing: record `UNKNOWN` and propose the canary.
+
 For hooks on events that can block (see the tables above) whose command is a local script:
 
 1. Read the script.
@@ -343,11 +346,11 @@ For hooks on events that can block (see the tables above) whose command is a loc
    - **No decision at all**: 🔵 observational, fine when intended
 3. Flag slow operations (`curl`, `sleep`, network calls) without an internal timeout guard in hooks on the interactive path.
 4. Before flagging a slow operation against a short `timeout`, check whether it runs detached (`( ... ) &` with `disown`, `nohup`, `setsid`). Detached work outlives the hook, so a short timeout is correct there; report the detached work instead.
-5. For a compiled binary or a script too large to read in full, do not guess its decision logic. Record the version (`--version` or `--help`), classify the blocking strategy as `UNKNOWN`, and propose a behavior canary (a sample payload on stdin, then the exit code and stdout).
-6. Before recommending or dismissing a host-specific variant of a hook (for example a `codex` subcommand in place of a `claude` one), run both on the same sample payload from more than one working directory, including a scratch repository outside your usual projects, and compare each output with the host's contract. The output can depend on the directory: with rtk 0.50.0, `rtk hook claude` returned `updatedInput` with `permissionDecision: "allow"` in one repository and without the decision in a scratch repository, which Codex rejects (`PreToolUse hook returned updatedInput without permissionDecision:allow`); `rtk hook codex` returned the decision in both. A Claude-named handler under Codex is not a defect only when its output fits the Codex contract in every directory tested.
-7. When static checks pass but behavior is in doubt, run a live canary: a disposable git repository, a fresh session, one small edit prompt. Count the `Hook failed` lines and, for a checkpointing tool, the records written per edit. Report the host version and the exact failure messages.
+5. For a compiled binary or a script too large to read in full, do not guess its decision logic. Record the version (`--version` or `--help`, under the execution consent rule, otherwise `UNKNOWN`), classify the blocking strategy as `UNKNOWN`, and propose a behavior canary (a sample payload on stdin, then the exit code and stdout).
+6. Before recommending or dismissing a host-specific variant of a hook (for example a `codex` subcommand in place of a `claude` one), run both, under the execution consent rule, on the same sample payload from more than one working directory, including a scratch repository outside your usual projects, and compare each output with the host's contract. The output can depend on the directory: with rtk 0.50.0, `rtk hook claude` returned `updatedInput` with `permissionDecision: "allow"` in one repository and without the decision in a scratch repository, which Codex rejects (`PreToolUse hook returned updatedInput without permissionDecision:allow`); `rtk hook codex` returned the decision in both. A Claude-named handler under Codex is not a defect only when its output fits the Codex contract in every directory tested.
+7. When static checks pass but behavior is in doubt, propose a live canary and run it only under the execution consent rule: a disposable git repository, a fresh session, one small edit prompt. Count the `Hook failed` lines and, for a checkpointing tool, the records written per edit. Report the host version and the exact failure messages.
 
-Done when: every script-backed hook on a blocking event has one of the classifications above, or `UNKNOWN` with a proposed canary, and every host-specific variant verdict cites the directories it was tested in.
+Done when: every script-backed hook on a blocking event has one of the classifications above, or `UNKNOWN` with a proposed canary, and every host-specific variant verdict cites the directories it was tested in or is `UNKNOWN` because it was not run.
 
 ### Step 4: Check duplicates and dead configuration
 

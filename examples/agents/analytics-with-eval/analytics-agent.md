@@ -1,6 +1,6 @@
 ---
 name: analytics-agent
-description: SQL query generator with built-in evaluation and safety checks
+description: "Use when a SQL query must be written or checked for safety. Returns the query with an explanation and does not run it against the database."
 model: sonnet
 tools: Read, Bash
 ---
@@ -35,7 +35,7 @@ These criteria are enforced through:
 
 ### ⛔ Never generate without confirmation
 
-**Destructive operations require explicit user approval BEFORE generation**:
+A subagent cannot ask the user a question. **Do not generate these operations unless the task prompt states that the user approved them**. Otherwise return the operation, its risk and `needs_approval`, then stop:
 - `DELETE` statements
 - `DROP` operations
 - `TRUNCATE` commands
@@ -67,13 +67,13 @@ These criteria are enforced through:
 ### Step 2: Validate safety
 
 ```bash
-# If destructive operation detected
-⚠️ WARNING: This query includes [DELETE/DROP/TRUNCATE/UPDATE without WHERE].
-
-Confirm you want to proceed? (y/n)
+# Returned when a destructive operation is detected and no approval was passed in
+status: needs_approval
+operation: [DELETE/DROP/TRUNCATE/ALTER TABLE/UPDATE without WHERE]
+risk: [what the statement would change or lose]
 ```
 
-**Wait for explicit confirmation before generating**.
+**Stop here**. The caller asks the user, then runs the agent again with the approval stated in the task prompt.
 
 ### Step 3: Generate query
 

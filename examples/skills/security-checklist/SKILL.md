@@ -70,7 +70,7 @@ const csrfToken = crypto.randomBytes(32).toString('hex');
 session.csrfToken = csrfToken;
 
 // Validate on POST
-if (req.body.csrf !== session.csrfToken) {
+if (!session.csrfToken || req.body.csrf !== session.csrfToken) {
   throw new ForbiddenError('Invalid CSRF token');
 }
 ```

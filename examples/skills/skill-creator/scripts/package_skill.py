@@ -83,10 +83,9 @@ def package_skill(skill_path: str, output_dir: str = '.') -> bool:
         with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
             for file_path in skill_dir.rglob('*'):
                 if file_path.is_file():
-                    # Skip common ignored files
-                    if file_path.name.startswith('.'):
-                        continue
-                    if file_path.name == '__pycache__':
+                    # Skip hidden files, hidden directories (.git) and caches
+                    parts = file_path.relative_to(skill_dir).parts
+                    if any(p.startswith('.') or p == '__pycache__' for p in parts):
                         continue
                     if file_path.suffix == '.pyc':
                         continue

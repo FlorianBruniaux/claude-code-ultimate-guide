@@ -257,7 +257,7 @@ Done when: the report lists every scanned file, including skipped ones.
 - **`tools` omitted**: the agent inherits the subagent tool pool. Not a load error; flag it for review when the agent does not need write or shell access.
 - **`model` omitted**: resolution falls through to `CLAUDE_CODE_SUBAGENT_MODEL` or the main conversation's model. Report the effective source.
 - **`allowed-tools` present instead of `tools`**: ignored by Claude Code, so the agent inherits every tool. Flag as a high-priority fix.
-- **`effort` on a Haiku agent**: no effect; suggest removing it.
+- **`effort` on a Haiku agent**: no effect on the legacy Haiku 4.5 only; suggest removing it when the agent is pinned to that model. Haiku 5.5 supports effort, so keep it there. For the `haiku` alias, check which model it resolves to in the user's setup before suggesting anything.
 - **Plugin agent with `hooks`, `mcpServers` or `permissionMode`**: ignored; the user must copy the agent to `.claude/agents/` or `~/.claude/agents/` to use them.
 - **Agent file in a directory created after the session started**: Claude Code does not watch it until restart; report this when a new agent "does not appear".
 - **Codex TOML that uses `prompt`**: not a Codex field; `developer_instructions` is required.

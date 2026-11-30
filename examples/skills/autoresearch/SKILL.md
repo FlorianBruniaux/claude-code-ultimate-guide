@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 Scan codebase quality metrics, propose improvement loops, and run autonomous agent iterations. Inspired by [karpathy/autoresearch](https://github.com/karpathy/autoresearch), adapted from ML research to code quality.
 
-**Concept**: The agent proposes a code change, runs the measurement, keeps the change if the metric improved, reverts via `git reset` if not, and repeats until manually stopped.
+**Concept**: The agent proposes a code change, runs the measurement, keeps the change if the metric improved, reverts it if the metric did not improve or the `check.sh` gate failed, and repeats until manually stopped.
 
 The loop has no built-in end: set an iteration cap in `program.md` or stop it yourself.
 
@@ -88,7 +88,7 @@ Recommended next step (P1, LOW risk):
 
 ## Mode 2: `--scaffold <loop-name>`
 
-Generate the 3 mechanical files for a loop. **Does not generate `program.md`**: write that yourself to encode project-specific constraints.
+Generate the 4 mechanical files for a loop. **Does not generate `program.md`**: write that yourself to encode project-specific constraints.
 
 ### Instructions
 
@@ -101,7 +101,20 @@ Create the following files under `scripts/autoresearch/{loop-name}/`:
 # measure.sh: {loop-name}
 # Returns an integer. Direction: lower = better (unless loop targets coverage/score).
 set -euo pipefail
-grep -r "PATTERN" src/ --include="*.ts" --include="*.tsx" 2>/dev/null | wc -l | tr -d ' '
+# A missing scope must fail: BSD grep with --include can report it as "no match"
+[ -d src/ ] || { echo "ERROR: src/ not found" >&2; exit 2; }
+# grep exits 1 on zero matches (the target, not an error); 2 or more is a real failure
+{ grep -r "PATTERN" src/ --include="*.ts" --include="*.tsx" || [ $? -eq 1 ]; } | wc -l | tr -d ' '
+```
+
+**`check.sh`**: the gate. It must exit 0 before any KEEP, because a lower grep count does not show that the code still works. Replace with your project's type check and test commands:
+
+```bash
+#!/usr/bin/env bash
+# check.sh: {loop-name}
+set -euo pipefail
+npx tsc --noEmit
+npm test
 ```
 
 **`direction.txt`**: improvement direction:
@@ -124,6 +137,7 @@ After creating the files, display:
 Loop scaffolded: scripts/autoresearch/{loop-name}/
 
   measure.sh  : {pattern} in {scope} -> {N} occurrences today
+  check.sh    : type check + tests (must pass before any KEEP)
   direction   : lower (fewer = better)
   files.txt   : src/
 
@@ -132,9 +146,11 @@ Current metric: {N} (target: 0)
 Next steps:
   1. Write program.md -- agent behavior, constraints, what it can/cannot touch
      Reference: scripts/autoresearch/loop-remove-as-any/program.md
-  2. Create a worktree: /worktree feature/autoresearch-{loop-name}
-  3. cd into the worktree
-  4. /autoresearch --run {loop-name}
+  2. Review and commit scripts/autoresearch/{loop-name}/, including program.md
+     (a new worktree does not contain untracked files)
+  3. Create a worktree: /worktree feature/autoresearch-{loop-name}
+  4. cd into the worktree
+  5. /autoresearch --run {loop-name}
 ```
 
 ---
@@ -145,11 +161,22 @@ Execute the autonomous loop. The agent runs indefinitely: stop it manually when 
 
 ### Instructions
 
-**Verify prerequisites:**
+**Verify prerequisites.** If any line fails, stop and report it. Do not clean, stash or commit anything to make it pass.
 
 ```bash
-[ -f "scripts/autoresearch/{loop-name}/measure.sh" ] || { echo "ERROR: measure.sh missing. Run --scaffold first."; exit 1; }
-[ -f "scripts/autoresearch/{loop-name}/program.md" ] || { echo "ERROR: program.md missing. Write it first, this encodes your constraints."; exit 1; }
+LOOP_DIR="scripts/autoresearch/{loop-name}"
+[ -f "$LOOP_DIR/measure.sh" ] || { echo "ERROR: measure.sh missing. Run --scaffold first."; exit 1; }
+[ -f "$LOOP_DIR/program.md" ] || { echo "ERROR: program.md missing. Write it first, this encodes your constraints."; exit 1; }
+[ -f "$LOOP_DIR/check.sh" ] || { echo "ERROR: check.sh missing. Run --scaffold first."; exit 1; }
+[ -s "$LOOP_DIR/files.txt" ] || { echo "ERROR: files.txt missing or empty."; exit 1; }
+
+# The loop reverts files: it only runs in a linked worktree with a clean scope
+[ "$(git rev-parse --git-dir)" != "$(git rev-parse --git-common-dir)" ] || { echo "ERROR: not in a linked worktree."; exit 1; }
+SCOPE_STATUS=$(xargs git status --porcelain -- < "$LOOP_DIR/files.txt") || exit 1
+[ -z "$SCOPE_STATUS" ] || { echo "ERROR: uncommitted changes in scope:"; echo "$SCOPE_STATUS"; exit 1; }
+
+# Baseline: the gate must pass before the first change
+bash "$LOOP_DIR/check.sh" || { echo "ERROR: check.sh fails before any change."; exit 1; }
 ```
 
 **Run the loop:**
@@ -164,13 +191,14 @@ LOOP ITERATION #{N}
 3. Propose ONE targeted change to files in files.txt
 4. Apply the change
 5. Re-measure: bash scripts/autoresearch/{loop-name}/measure.sh
-6. Evaluate:
-   - direction=lower AND new < previous -> KEEP (git add the files in scope, then git commit -m "autoresearch: {description}")
-   - direction=higher AND new > previous -> KEEP (same commit)
-   - otherwise -> REVERT (git checkout -- . and remove any new files the change created)
+6. Evaluate. "Improved" means new < previous (direction=lower) or new > previous (direction=higher). Then run bash scripts/autoresearch/{loop-name}/check.sh
+   - improved AND check.sh exits 0 -> KEEP (git add the files in scope, then git commit -m "autoresearch: {description}")
+   - otherwise -> REVERT (git checkout --pathspec-from-file=scripts/autoresearch/{loop-name}/files.txt, then remove only the new files this change created)
 7. Log to results.tsv: {timestamp}\t{metric}\t{status}\t{description}
 8. Continue to iteration #{N+1}
 ```
+
+Never edit measure.sh, check.sh or files.txt during the loop. If measure.sh exits non-zero, or the change touched a file outside the scope, stop and report.
 
 **Stopping criteria** (from program.md):
 - Metric reaches target (e.g., 0)
@@ -258,10 +286,10 @@ This skill implements the **autoresearch loop** pattern from [karpathy/autoresea
 | Measure `val_bpb` | Measure grep count |
 | 5-minute GPU budget | One atomic change per iteration |
 | Keep if val_bpb improves | Keep if count decreases |
-| `git reset` if not | `git checkout -- .` if not |
+| `git reset` if not | `git checkout` on the `files.txt` paths if not |
 | `program.md` = agent skill | `program.md` = agent skill |
 
-Key insight: a fixed, objective metric + git as rollback mechanism = safe autonomous iteration. The agent never needs human approval per-change because every bad change is automatically reverted.
+Key insight: a fixed, objective metric, a pass/fail gate and git as rollback mechanism allow iteration without per-change approval. A change that misses the metric or fails `check.sh` is reverted. Anything the gate does not cover goes unchecked, so review the commits before merging.
 
 ---
 

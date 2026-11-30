@@ -50,8 +50,8 @@ Reserved folder names: a folder named `synced` (any case) is skipped in the ente
 Codex follows symlinked skill folders. A skill disabled with a `[[skills.config]]` entry (`enabled = false`) in `~/.codex/config.toml` is reported as disabled, not scored as broken.
 
 ```bash
-find .claude/skills .agents/skills -name SKILL.md -not -path '*/.trash/*' 2>/dev/null
-find .claude/commands -name '*.md' ! -name 'README*' 2>/dev/null
+find -L .claude/skills .agents/skills -name SKILL.md -not -path '*/.trash/*' 2>/dev/null
+find -L .claude/commands -name '*.md' ! -name 'README*' 2>/dev/null
 ```
 
 **Done when:** every file in scope is listed with its host, location, and the discovery rule that loads it.
@@ -107,17 +107,19 @@ Fields outside this table, such as `tags`, `category`, `keywords`, `usage`, or `
 
 | Placeholder | Meaning |
 |---|---|
-| `$ARGUMENTS` | Full argument string. When no placeholder receives the arguments, Claude Code appends `ARGUMENTS: <value>` |
-| `$ARGUMENTS[N]` | Argument at 0-based index N |
-| `$N` | Shorthand for `$ARGUMENTS[N]`. Valid without an `arguments:` field |
+| `\$ARGUMENTS` | Full argument string. When no placeholder receives the arguments, Claude Code appends `ARGUMENTS: <value>` |
+| `\$ARGUMENTS[N]` | Argument at 0-based index N |
+| `$N` | Shorthand for `\$ARGUMENTS[N]`. Valid without an `arguments:` field |
 | `$name` | Named argument declared in `arguments:`. Expands to an empty string when the argument is missing |
-| `${CLAUDE_SESSION_ID}` | Current session ID |
-| `${CLAUDE_EFFORT}` | Active effort level |
-| `${CLAUDE_SKILL_DIR}` | Directory containing this `SKILL.md`. Also substituted in `allowed-tools` Bash rules |
-| `${CLAUDE_PROJECT_DIR}` | Project root (v2.1.196 or later). Also substituted in `allowed-tools` Bash rules |
-| `${CLAUDE_PLUGIN_ROOT}`, `${CLAUDE_PLUGIN_DATA}` | Plugin installation and persistent data directories. Plugin skills only |
+| `CLAUDE_SESSION_ID` | Current session ID |
+| `CLAUDE_EFFORT` | Active effort level |
+| `CLAUDE_SKILL_DIR` | Directory containing this `SKILL.md`. Also substituted in `allowed-tools` Bash rules |
+| `CLAUDE_PROJECT_DIR` | Project root (v2.1.196 or later). Also substituted in `allowed-tools` Bash rules |
+| `CLAUDE_PLUGIN_ROOT`, `CLAUDE_PLUGIN_DATA` | Plugin installation and persistent data directories. Plugin skills only |
 
-An indexed placeholder with no matching argument stays in the text unchanged. Escape a literal `$` before a digit, `ARGUMENTS`, or a declared name with a single backslash, as in `\$1.00`. Placeholders such as `${ARGS}` or `%ARGUMENTS%` are passed as literal text. The Codex skills documentation does not describe argument substitution: record Codex behavior for these placeholders as `UNKNOWN` rather than assuming it.
+The `CLAUDE_*` names above are placeholders when written as a dollar sign followed by the name in braces. This file omits that form because the official skills page says a backslash does not stop their substitution.
+
+An indexed placeholder with no matching argument stays in the text unchanged. Escape a literal `$` before a digit, `ARGUMENTS`, or a declared name with a single backslash directly before the dollar sign; a doubled backslash does not escape it. In a skill body, the source for a price of \$1.00 carries that backslash. Placeholders such as `${ARGS}` or `%ARGUMENTS%` are passed as literal text. The Codex skills documentation does not describe argument substitution: record Codex behavior for these placeholders as `UNKNOWN` rather than assuming it.
 
 ### Listing budget
 
@@ -159,7 +161,7 @@ Treat the description and `when_to_use` text as the pointer that decides whether
 
 ### Profile fit review
 
-- **Claude Code native:** `allowed-tools` is a pre-approval, so an unscoped `Bash` entry lets every shell command run without a prompt during that turn, even in an untrusted repository. For a read-only workflow, pre-approve only the commands it runs, such as `Bash(git status *)` or `Bash(${CLAUDE_SKILL_DIR}/scripts/check.sh *)`. Use `disallowed-tools` when an autonomous skill must never call a tool, such as `AskUserQuestion` in a background loop. A native skill with no `allowed-tools` is not penalized: the user's permission settings apply.
+- **Claude Code native:** `allowed-tools` is a pre-approval, so an unscoped `Bash` entry lets every shell command run without a prompt during that turn, even in an untrusted repository. For a read-only workflow, pre-approve only the commands it runs, such as `Bash(git status *)`, or a bundled script path that starts with the `CLAUDE_SKILL_DIR` placeholder. Use `disallowed-tools` when an autonomous skill must never call a tool, such as `AskUserQuestion` in a background loop. A native skill with no `allowed-tools` is not penalized: the user's permission settings apply.
 - **Agent Skills spec:** any field outside the six allowed keys fails the criterion.
 - **Codex:** `name` and `description` present; `agents/openai.yaml`, when present, parses and its `dependencies.tools` entries name available tools.
 - **Portable across hosts:** host-enforcement fields are absent or kept inside `metadata`. Do not recommend adding `allowed-tools` or `effort` to the frontmatter of a portable skill.
@@ -174,7 +176,7 @@ For each ordered step, identify the condition that permits the next step to begi
 
 ### Resource closure review
 
-Resolve local Markdown links relative to the file containing them. Also verify scripts, templates, fixtures, and references declared in prose or code examples when execution depends on them. Bundled scripts should be referenced through `${CLAUDE_SKILL_DIR}` in Claude Code rather than a path that depends on the working directory. A missing required resource is a blocker even when the frontmatter and prose score well.
+Resolve local Markdown links relative to the file containing them. Also verify scripts, templates, fixtures, and references declared in prose or code examples when execution depends on them. Bundled scripts should be referenced through the `CLAUDE_SKILL_DIR` placeholder in Claude Code rather than a path that depends on the working directory. A missing required resource is a blocker even when the frontmatter and prose score well.
 
 ### Instruction economy review
 

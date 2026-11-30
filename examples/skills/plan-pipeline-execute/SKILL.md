@@ -1,14 +1,14 @@
 ---
 name: plan-pipeline-execute
-description: "Execute a validated plan: worktree isolation, TDD scaffolding, level-based parallel agents, quality gate with smoke test, PR creation and merge. Use only after /plan-pipeline-validate has resolved all issues."
+description: "Execute a validated plan: worktree isolation, TDD scaffolding, level-based parallel agents, quality gate with smoke test, PR creation, and merge after user approval. Use only after /plan-pipeline-validate has resolved all issues."
 argument-hint: "[plan-name]"
 effort: high
 disable-model-invocation: true
 ---
 
-# /plan-pipeline-execute: Execution to merged PR
+# /plan-pipeline-execute: Execution to PR and approved merge
 
-Execute the validated plan in an isolated worktree. Spawn per-task agents, verify quality, create and merge the PR. Handles everything through to cleanup.
+Execute the validated plan in an isolated worktree. Spawn per-task agents, verify quality, create the PR, and merge it only after the user approves.
 
 Run `/clear` before this command.
 
@@ -51,12 +51,13 @@ Do not write implementation code in this step.
 Parse the task list from the plan. Group tasks by layer (Layer 1 = foundation, Layer 2 = depends on Layer 1, etc.).
 
 **For each layer:**
-1. Identify all tasks in the layer
+1. Identify all tasks in the layer. Tasks that modify the same file run one after the other, not in parallel
 2. Spawn one agent per task in parallel (Agent tool, `run_in_background: true`)
 3. Each agent receives: its task description, files to modify, acceptance criteria, and relevant ADRs
 4. Monitor all agents by reading the output path reported by the agent via `Read` (TaskOutput was removed in v2.1.277)
-5. Each agent commits on task completion: `git commit -m "feat: {task-description}"`
-6. Wait for all tasks in the layer to complete before starting the next layer
+5. Wait for all tasks in the layer to complete
+6. Agents share one worktree, so one index and one HEAD: they never commit. You commit, one task at a time, naming that task's files: `git add -- {task files}` then `git commit -m "feat: {task-description}" -- {task files}`. Check `git status` for files no agent reported
+7. Only then start the next layer
 
 **Drift detection**: after each layer, diff the actual changes against the plan spec. If implementation deviates significantly from the plan (new files not in plan, plan files not touched), flag and ask how to proceed. Do not silently continue on drift.
 
@@ -73,7 +74,8 @@ First principles:
 - Fix at the correct architectural level, never with component-level hacks.
 - If you discover that the plan is wrong or missing context, stop and report. Do not improvise architecture.
 
-Commit your changes when complete with message: "feat: {task-description}"
+Other agents are working in the same worktree. Do not run git add, commit, stash, checkout, restore or reset.
+When complete, report every file you created, modified or deleted.
 ```
 
 ---
@@ -143,14 +145,26 @@ PR body template:
 {output from integration verification}
 ```
 
-Merge using squash:
+Wait for CI. Creating the PR is not an approval to merge it.
+
 ```bash
-gh pr merge --squash --delete-branch
+gh pr checks "feature/{plan-name}" --watch --fail-fast
+gh pr view "feature/{plan-name}" --json url,headRefOid,reviewDecision,mergeable
+```
+
+If a check fails, or the command reports no checks, show the output and do not merge on your own (checks can take a moment to register: look again before concluding there are none).
+
+**STOP.** Show the user the PR URL, the check results and the review status, then ask whether to merge. Run the next block only after an explicit yes in the conversation, with the `headRefOid` you showed. Without it, end here: leave the PR open and the worktree in place, and skip Steps 7 and 8.
+
+```bash
+gh pr merge "feature/{plan-name}" --squash --delete-branch --match-head-commit "{headRefOid}"
 ```
 
 ---
 
 ## Step 7: Post-Merge metrics
+
+*Only after the merge.*
 
 Switch back to develop/main. Update `docs/plans/metrics/{name}.json` with execution data:
 - Task count and per-layer breakdown
@@ -166,6 +180,8 @@ Commit metrics update.
 ---
 
 ## Step 8: Worktree cleanup
+
+*Only after the merge.*
 
 ```bash
 git worktree remove .worktrees/{plan-name}
@@ -224,6 +240,8 @@ Pre-PR docs...
   ✓ Plan archived to docs/plans/completed/
 
 PR created: #142 "user-authentication: JWT auth with refresh token rotation"
+CI checks: passed
+Merge PR #142? > yes
 PR merged (squash). Branch deleted.
 
 Metrics committed. Worktree cleaned.
@@ -241,5 +259,5 @@ After `/plan-pipeline-validate` confirms all issues are resolved. Never skip val
 /plan-pipeline-eng-review    → architecture locked
 /plan-pipeline-start         → produce implementation plan
 /plan-pipeline-validate      → validate before execution
-/plan-pipeline-execute       → execute to merged PR          ← you are here
+/plan-pipeline-execute       → execute to PR, approved merge ← you are here
 ```

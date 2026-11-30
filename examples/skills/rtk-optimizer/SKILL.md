@@ -1,8 +1,8 @@
 ---
 name: rtk-optimizer
 description: "Wrap high-verbosity shell commands with RTK to reduce token consumption. Use when running git log, git diff, cargo test, pytest, or other verbose CLI output that wastes context window tokens."
-allowed-tools: Bash
 effort: low
+disable-model-invocation: true
 metadata:
   version: 1.0.0
 ---

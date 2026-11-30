@@ -54,7 +54,7 @@ Use the Agent tool to spawn the `anomaly-detector` agent:
 Task: Read cyber-defense-events.json and detect anomalies. Write results to cyber-defense-anomalies.json.
 ```
 
-Wait for completion. If `anomalies_found: 0`, skip to Step 5 (reporter still runs).
+Wait for completion. If `anomalies_found: 0`, still run Step 4: the classifier records `LOW` in `cyber-defense-risk.json`, which Steps 5 and 6 read. Never reuse a risk file left by an earlier run.
 
 ### Step 4: Spawn risk classifier
 
@@ -63,6 +63,8 @@ Use the Agent tool to spawn the `risk-classifier` agent:
 ```
 Task: Read cyber-defense-anomalies.json and classify overall risk. Write result to cyber-defense-risk.json.
 ```
+
+Wait for completion. Confirm `cyber-defense-risk.json` was written in this run. If it was not, report the failure and do not read an older copy.
 
 ### Step 5: Spawn threat reporter
 

@@ -187,6 +187,8 @@ See the header comment of each script for the exact patterns.
 
 The installer copies the scripts but does not register them. Add to `.claude/settings.json`:
 
+`onFailure: "block"` requires Claude Code 2.1.295 or later: it makes a gate that crashes or times out block the action.
+
 ```json
 {
   "hooks": {
@@ -197,7 +199,8 @@ The installer copies the scripts but does not register them. Add to `.claude/set
           {
             "type": "command",
             "command": "bash .claude/hooks/bash/security-gate.sh",
-            "timeout": 5
+            "timeout": 30,
+            "onFailure": "block"
           }
         ]
       },
@@ -207,7 +210,8 @@ The installer copies the scripts but does not register them. Add to `.claude/set
           {
             "type": "command",
             "command": "bash .claude/hooks/bash/security-check.sh",
-            "timeout": 5
+            "timeout": 30,
+            "onFailure": "block"
           }
         ]
       }

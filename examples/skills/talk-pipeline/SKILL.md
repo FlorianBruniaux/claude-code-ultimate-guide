@@ -46,9 +46,9 @@ Ask with AskUserQuestion if not provided:
 1. **Collect context** using AskUserQuestion for required metadata
 2. **Route by mode** (`--rex` vs `--concept`, skip Stage 2 if concept)
 3. **Run Stage 1** (`/talk-stage1-extract`, always first)
-4. **Run Stages 2-4 in parallel** (after Stage 1 confirmed; spawn one subagent per stage with the `Agent` tool, or run them one after another with the `Skill` tool)
-   - REX: extract -> research + concepts + position (in parallel)
-   - Concept: extract -> concepts + position (in parallel, skip research)
+4. **Run Stages 2-4 one after another** (after Stage 1 confirmed): Stage 3 reads the Stage 2 timeline when it exists, and Stage 4 requires the Stage 3 concepts
+   - REX: extract -> research -> concepts -> position
+   - Concept: extract -> concepts -> position (skip research)
 5. **CHECKPOINT**: wait for angle + title choice (Stage 4 output)
 6. **Run Stage 5** (`/talk-stage5-script` with validated choice)
 7. **Run Stage 6** (`/talk-stage6-revision`)
@@ -59,13 +59,15 @@ Ask with AskUserQuestion if not provided:
 ```
          extract (Stage 1)
                |
-    +----------+-----------+
-    v          v           v
-research    concepts   position
-(Stage 2)   (Stage 3)  (Stage 4)
-[--rex only]            [CHECKPOINT]
-    |          |           |
-    +----------+-----------+
+               v
+         research (Stage 2)   [--rex only]
+               |
+               v
+         concepts (Stage 3)
+               |
+               v
+         position (Stage 4)   [CHECKPOINT]
+               |
                v
           script (Stage 5)
                |

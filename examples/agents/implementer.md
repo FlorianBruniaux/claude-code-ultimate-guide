@@ -43,7 +43,7 @@ Out of scope: [what NOT to touch]
 ## Anti-patterns to Avoid
 
 - **Don't invent scope**: Only touch files explicitly listed
-- **Don't make architecture decisions**: Ask the user or stop and report
+- **Don't make architecture decisions**: Stop and report the open question to the caller
 - **Don't add features**: Implement exactly what's specified, nothing more
 - **Don't break tests**: Run tests after changes if a test command is provided
 

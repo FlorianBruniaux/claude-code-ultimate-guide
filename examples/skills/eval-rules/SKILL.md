@@ -111,7 +111,7 @@ Done when: every rule has a classification and a parse status.
 
 ### Step 3: Resolve patterns
 
-For each pattern, resolve it against the project files. Record the match count, up to 10 sample paths, and flag dead patterns, invalid `[` patterns, patterns whose brace expansion exceeds the budget, and rules whose pattern union matches more than 30% of the counted files. This resolver lists tracked and untracked files from git, then also walks a gitignored directory when a pattern's literal prefix points into it, so `.claude/rules/**` is not reported dead in a repository that ignores its rules. It expands braces and treats `**/` as zero or more directories; dotfiles match. The exact matcher Claude Code uses is not documented, so report a borderline result as such. Pass one rule's patterns per run:
+For each pattern, resolve it against the project files. Record the match count, up to 10 sample paths, and flag dead patterns, invalid `[` patterns, patterns whose brace expansion exceeds the budget, and rules whose pattern union matches more than 30% of the counted files. This resolver lists tracked and untracked files from git, then also walks a gitignored directory when a pattern's literal prefix points into it, so `.claude/rules/**` is not reported dead in a repository that ignores its rules. It expands braces and treats `**/` as zero or more directories; dotfiles match. It reads `[...]` as a bracket expression and a backslash as an escape, and marks an unreadable bracket `INVALID`; it does not handle POSIX classes such as `[[:digit:]]`. The exact matcher Claude Code uses is not documented, so report a borderline result as such. Pass one rule's patterns per run:
 
 ```bash
 python3 - "$PROJECT_ROOT" "src/**/*.{ts,tsx}" "prisma/**" <<'EOF'
@@ -123,12 +123,19 @@ def braces(p):
 def regex(p):
     out, i = "", 0
     while i < len(p):
-        if p.startswith("**/", i): out, i = out + "(?:.*/)?", i + 3
+        if p[i] == "\\" and i + 1 < len(p): out, i = out + re.escape(p[i + 1]), i + 2
+        elif p[i] == "[":
+            m = re.compile(r"\[([!^]?)(\]?[^\]]*)\]").match(p, i)
+            if not m: return None  # unreadable bracket: the pattern is invalid
+            body = "".join(c if c == "-" else re.escape(c) for c in m.group(2))
+            out, i = out + "(?!/)[" + ("^" if m.group(1) else "") + body + "]", m.end()
+        elif p.startswith("**/", i): out, i = out + "(?:.*/)?", i + 3
         elif p.startswith("**", i): out, i = out + ".*", i + 2
         elif p[i] == "*": out, i = out + "[^/]*", i + 1
         elif p[i] == "?": out, i = out + "[^/]", i + 1
         else: out, i = out + re.escape(p[i]), i + 1
-    return re.compile(out + r"\Z")
+    try: return re.compile(out + r"\Z")
+    except re.error: return None  # for example a reversed range such as [z-a]
 def walk(top):
     for d, ds, fs in os.walk(os.path.join(root, top)):
         ds[:] = [x for x in ds if x not in {".git", "node_modules"}]
@@ -142,9 +149,10 @@ for p in patterns:
         files |= set(walk(prefix))
 union = set()
 for p in patterns:
-    hits = {f for f in files if any(regex(q).match(f) for q in braces(p))}
+    compiled = [regex(q) for q in braces(p)]
+    hits = {f for f in files if any(r and r.match(f) for r in compiled)}
     union |= hits
-    print(f"{len(hits):6d}  {p}  {sorted(hits)[:3]}")
+    print(f"{len(hits):6d}  {p}  {sorted(hits)[:3]}{'  INVALID' if None in compiled else ''}")
 print(f"union {len(union)} of {base} project files ({100 * len(union) / max(base, 1):.1f}%)")
 EOF
 ```

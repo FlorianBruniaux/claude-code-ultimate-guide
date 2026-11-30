@@ -86,8 +86,10 @@ Only effects with a block body and no dependency array match the pattern. Add a 
 ### Functions with more than five parameters
 
 ```bash
-ast-grep run -p 'function $N($A, $B, $C, $D, $E, $F, $$$R) { $$$ }' -l ts src/
+ast-grep run -p 'function $N($A, $B, $C, $D, $E, $F $$$R) { $$$ }' -l ts src/
 ```
+
+There is no comma before `$$$R`, so exactly six parameters also match. This pattern covers function declarations without a return type annotation.
 
 ### Empty catch blocks
 

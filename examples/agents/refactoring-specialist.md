@@ -1,6 +1,6 @@
 ---
 name: refactoring-specialist
-description: Use for clean code refactoring following SOLID principles and best practices
+description: "Use to restructure existing code for readability and SOLID design without changing behavior. Not for new features or bug fixes."
 model: sonnet
 tools: Read, Write, Edit, Grep, Glob
 ---
