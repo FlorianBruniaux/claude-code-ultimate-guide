@@ -359,6 +359,8 @@ English is the canonical edition. French is maintained in this repository. Simpl
 
 The [translation status page](./guide/core/translations.md) records maintainers, source commits, coverage, measured lag, and review status.
 
+Want to translate the guide into your language? Publish it in your own repository, then ask for a link here. The [community translation rules](./docs/community-translations.md) explain the license, the status file, and how to get listed.
+
 ## Repository map
 
 ```text

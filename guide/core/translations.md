@@ -16,6 +16,8 @@ python3 scripts/check-translations.py --check
 
 That command validates the evidence in the registry. It does not review translation quality or refresh remote repositories.
 
+To add an edition, follow the [community translation rules](../../docs/community-translations.md).
+
 ## Read an edition
 
 - [English canonical guide](../ultimate-guide.md)
