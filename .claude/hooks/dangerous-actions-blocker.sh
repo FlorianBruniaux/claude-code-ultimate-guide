@@ -95,6 +95,53 @@ if [[ "$TOOL_NAME" == "Bash" ]]; then
         exit 2
     fi
 
+    # Block bypasses of the Git hooks (pre-commit, prek, Husky, lefthook).
+    # A failing hook gets fixed, not skipped. Before matching, heredoc bodies
+    # and commit message arguments (-m, --message) are removed, then quote
+    # characters are dropped so a quoted flag is still seen. A commit message
+    # that mentions --no-verify passes. Without python3 the raw command is
+    # checked: more false positives, no silent bypass.
+    HOOK_SCAN=$(printf '%s' "$COMMAND" | python3 -c '
+import re, sys
+s = sys.stdin.read()
+s = re.sub(r"(<<-?[ \t]*([\x27\x22]?)(\w+)\2)([^\n]*\n)(.*?\n)?[ \t]*\3[ \t]*$", r"\1\4", s, flags=re.S | re.M)
+s = re.sub(r"((?:^|\s)(?:-[a-zA-Z]*m|--message))(?:=|\s+)(?:\x27[^\x27]*\x27|\x22(?:[^\x22\\]|\\.)*\x22)", r"\1 ", s)
+s = s.replace("\x27", "").replace("\x22", "").replace("\\\n", " ").replace("\n", " ")
+print("\n".join(re.split(r"[;&|]", s)))
+' 2>/dev/null) || HOOK_SCAN=$(printf '%s' "$COMMAND" | tr '\n;&|' ' \n\n\n')
+    GIT_SEGMENTS=$(printf '%s\n' "$HOOK_SCAN" | grep -E '(^|[[:space:](])git[[:space:]]' || true)
+    if [[ -n "$GIT_SEGMENTS" ]]; then
+        if printf '%s\n' "$GIT_SEGMENTS" | grep -qE '(^|[[:space:]])--no-verify([[:space:]=]|$)'; then
+            echo "BLOCKED: --no-verify skips the Git hooks. Fix the failing hook instead." >&2
+            exit 2
+        fi
+        # -n means --no-verify on commit (it means --dry-run on push).
+        if printf '%s\n' "$GIT_SEGMENTS" | grep -qE 'git[[:space:]](.*[[:space:]])?commit([[:space:]].*)?[[:space:]]-[a-zA-Z]*n[a-zA-Z]*([[:space:]]|$)'; then
+            echo "BLOCKED: git commit -n skips the Git hooks. Fix the failing hook instead." >&2
+            exit 2
+        fi
+        if printf '%s\n' "$GIT_SEGMENTS" | grep -qE '(^|[[:space:]])-c[[:space:]]*core\.hooksPath='; then
+            echo "BLOCKED: overriding core.hooksPath disables the Git hooks" >&2
+            exit 2
+        fi
+        if printf '%s\n' "$GIT_SEGMENTS" | awk '/git[[:space:]](.*[[:space:]])?config[[:space:]]/ && /core\.hooksPath/ && !/--get/ {f = 1} END {exit !f}'; then
+            echo "BLOCKED: changing core.hooksPath disables or redirects the Git hooks" >&2
+            exit 2
+        fi
+        if printf '%s\n' "$GIT_SEGMENTS" | grep -qE '(^|[[:space:]])(SKIP|PREK_SKIP)=[^[:space:]]|(^|[[:space:]])(HUSKY|LEFTHOOK)=0'; then
+            echo "BLOCKED: SKIP, PREK_SKIP, HUSKY=0 or LEFTHOOK=0 skips Git hooks" >&2
+            exit 2
+        fi
+    fi
+    if printf '%s\n' "$HOOK_SCAN" | grep -qE 'export[[:space:]]+(SKIP|PREK_SKIP|HUSKY|LEFTHOOK)='; then
+        echo "BLOCKED: exporting a hook skip variable disables Git hooks" >&2
+        exit 2
+    fi
+    if printf '%s\n' "$HOOK_SCAN" | grep -qE '(prek|pre-commit|lefthook)[[:space:]]+uninstall|(^|[[:space:]])(rm|mv|ln|cp|chmod|tee)[[:space:]].*\.git/hooks|>[[:space:]]*[^[:space:]]*\.git/hooks'; then
+        echo "BLOCKED: removing or replacing .git/hooks disables the Git hooks" >&2
+        exit 2
+    fi
+
     # Block npm publish without confirmation
     if echo "$COMMAND" | grep -qE "npm publish|pnpm publish|yarn publish"; then
         echo "BLOCKED: Package publication requires manual confirmation" >&2
