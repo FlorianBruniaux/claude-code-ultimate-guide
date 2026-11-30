@@ -13009,7 +13009,7 @@ npm install @playwright/mcp
 .mcp.json               # Project-scope (project root, shareable via VCS)
 ```
 
-> **Note**: Three scopes exist: `local` (default, private to you + current project, in `~/.claude.json`), `project` (shared via `.mcp.json` at project root), and `user` (cross-project, stored in a flat top-level `mcpServers` key in `~/.claude.json`, available to every project on the machine). Two tickets, [anthropics/claude-code#16728](https://github.com/anthropics/claude-code/issues/16728) and [#32939](https://github.com/anthropics/claude-code/issues/32939), reported this scope collapsing to a single project's path on Claude Code 2.1.1 and 2.1.72. Both were closed `not_planned`, and the behavior verified on 2.1.221 matches the cross-project description above, so whatever broke it appears fixed in a later release. Use `claude mcp add --scope <scope>` to target a specific scope.
+> **Note**: Three scopes exist: `local` (default, private to you + current project, in `~/.claude.json`), `project` (shared via `.mcp.json` at project root), and `user` (cross-project, stored in a flat top-level `mcpServers` key in `~/.claude.json`, available to every project on the machine). Two tickets, [anthropics/claude-code#16728](https://github.com/anthropics/claude-code/issues/16728) and [#32939](https://github.com/anthropics/claude-code/issues/32939), reported this scope collapsing to a single project's path on Claude Code 2.1.1 and 2.1.72. Both were closed `not_planned`, and the behavior verified on 2.1.221 matches the cross-project description above, so whatever broke it appears fixed in a later release. Use `claude mcp add --scope <scope>` to target a specific scope. **Warning (checked 2026-11-30):** npm marks `@modelcontextprotocol/server-postgres`, used in the example below, as deprecated: "Archived and unmaintained; no security guarantees" ([servers-archived](https://github.com/modelcontextprotocol/servers-archived)). Read the `postgres` entry as an illustration of the configuration format, and do not run that package against real data.
 
 ### Example Configuration
 
@@ -13295,7 +13295,7 @@ chmod 600 ~/.claude/.env
 echo ".env" >> ~/.claude/.gitignore
 ```
 
-**MCP configuration with .env variables**:
+**MCP configuration with .env variables**: **Warning (checked 2026-11-30):** npm marks `@modelcontextprotocol/server-postgres`, used in the example below, as deprecated: "Archived and unmaintained; no security guarantees" ([servers-archived](https://github.com/modelcontextprotocol/servers-archived)). Read the `postgres` entry as an illustration of the configuration format, and do not run that package against real data.
 
 ```json
 {
@@ -14315,7 +14315,7 @@ MCP servers can dynamically change their tool offerings. A server might pass ini
 
 ### Secure Configuration Patterns
 
-**Minimal privilege setup:**
+**Minimal privilege setup:** **Warning (checked 2026-11-30):** npm marks `@modelcontextprotocol/server-postgres`, used in the example below, as deprecated: "Archived and unmaintained; no security guarantees" ([servers-archived](https://github.com/modelcontextprotocol/servers-archived)). Read the `postgres` entry as an illustration of the configuration format, and do not run that package against real data.
 
 ```json
 {
@@ -18083,11 +18083,11 @@ When exploring a codebase or understanding a module:
 Never read a file end-to-end when exploring. Structure first, drill second.
 ```
 
-**Approach B: tree-sitter CLI + script (50-150 tokens per file)**
+**Approach B: regex signature script (50-150 tokens per file)**
 
 ```bash
-# Install tree-sitter
-brew install tree-sitter
+# Needs Python 3 only. The script matches regular expressions and is not a parser:
+# multi-line signatures may be truncated or missed.
 
 # Use the extract-signatures script
 # → Template: examples/skills/smart-explore/SKILL.md (Approach B section)
@@ -18133,7 +18133,7 @@ code-review-graph build     # first-time parse (~10s for 500 files)
 |---|---|---|
 | **What it saves** | Command output tokens | Code reading tokens |
 | **When** | After running git, cargo, npm | Before reading source files |
-| **How** | Regex + text filtering | AST parsing (signatures only) |
+| **How** | Regex + text filtering | Signatures only: `rg` patterns or regex script (A, B); parser-based indexing depends on the MCP server (C) |
 | **Typical savings** | 60-90% on CLI outputs (RTK README: "up to 90%" of bash output, not of the bill) | 86-92% in the per-task estimates above (no controlled measurement cited); 10.5% cache-token savings in a controlled 50-iteration A/B of a comparable tree-sitter tool (jCodeMunch) |
 | **Setup** | `rtk init --global` (2 min) | CLAUDE.md rule (0 min) or script (5 min) |
 

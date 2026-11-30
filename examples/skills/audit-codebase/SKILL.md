@@ -105,7 +105,17 @@ run_audit() {
 
 # Node.js audit
 [ -f "package-lock.json" ] && { npm audit --json | jq -e '.metadata.vulnerabilities // empty' || echo "NOT RUN: npm audit returned no vulnerability summary"; }
-[ -f "package.json" ] && npx npm-check 2>/dev/null | tail -20
+if [ -f "package.json" ]; then
+  out=$(npx --no-install npm-check 2>&1); rc=$?
+  printf '%s\n' "$out" | tail -40
+  echo "npm-check exit status: $rc"
+  # It exits 1 both for findings and for a broken run: look for a printed result
+  if printf '%s\n' "$out" | grep -q 'NPM ERR!'; then
+    echo "NOT RUN: npm-check hit a registry error, the update check is incomplete"
+  elif ! printf '%s\n' "$out" | grep -qE 'Your modules look amazing|npm-check -u'; then
+    echo "NOT RUN: npm-check printed no result"
+  fi
+fi
 
 # Python
 [ -f "requirements.txt" ] && run_audit pip-audit -r requirements.txt
@@ -124,7 +134,7 @@ done
 [ ! -f "package-lock.json" ] && [ ! -f "yarn.lock" ] && [ ! -f "pnpm-lock.yaml" ] && [ -f "package.json" ] && echo "MISSING: No lockfile for Node.js project"
 ```
 
-**No result is not a clean result.** Count zero CVEs only when an audit printed a vulnerability result that says so. If a tool shows `NOT RUN`, prints an error instead of a result, or no audit command above covers the project (for example `yarn.lock` or `pnpm-lock.yaml` only), mark Dependencies `NOT RUN` with the reason and give it no score.
+**No result is not a clean result.** Count zero CVEs only when an audit printed a vulnerability result that says so. If a tool shows `NOT RUN`, prints an error instead of a result, or no audit command above covers the project (for example `yarn.lock` or `pnpm-lock.yaml` only), mark Dependencies `NOT RUN` with the reason and give it no score. `npm-check` is not a CVE audit: if only `npm-check` shows `NOT RUN`, keep the score and report freshness and unused packages as unchecked.
 
 **Scoring:**
 - 10: Zero CVEs, lockfile present, all dependencies <6 months old
@@ -153,8 +163,19 @@ find . -type f -name "*_*" -not -path "*/node_modules/*" -not -path "*/.git/*" 2
 find . -type f -name "*-*" -not -path "*/node_modules/*" -not -path "*/.git/*" 2>/dev/null | head -5
 
 # Circular dependency indicators (for JS/TS projects)
-[ -f "package.json" ] && npx madge --circular --extensions ts,js src/ 2>/dev/null | head -20
+if [ -f "package.json" ]; then
+  out=$(npx --no-install madge --circular --extensions ts,js src/ 2>&1); rc=$?
+  printf '%s\n' "$out" | head -30
+  echo "madge exit status: $rc"
+  # It exits 1 both when it finds cycles and when it fails (no src/, for example)
+  if printf '%s\n' "$out" | grep -qE 'Processed 0 files' ||
+    ! printf '%s\n' "$out" | grep -qE 'No circular dependency found|Found [0-9]+ circular dependenc'; then
+    echo "NOT RUN: madge checked no files or printed no result"
+  fi
+fi
 ```
+
+If `madge` shows `NOT RUN`, report circular dependencies as unchecked, not as absent.
 
 **Scoring:**
 - 10: Clear module boundaries, consistent naming, no circular deps, flat hierarchy
@@ -222,13 +243,24 @@ fi
 [ -f "tsconfig.json" ] && grep -E '"strict"|"noImplicitAny"|"strictNullChecks"' tsconfig.json 2>/dev/null
 
 # Python unused imports
-[ -f "pyproject.toml" ] || [ -f "setup.py" ] && python -m pyflakes . 2>/dev/null | grep "imported but unused" | head -10
+if [ -f "pyproject.toml" ] || [ -f "setup.py" ]; then
+  out=$(python3 -m pyflakes . 2>&1); rc=$?
+  echo "pyflakes exit status: $rc"
+  if [ "$rc" -ne 0 ] && ! printf '%s\n' "$out" | grep -qE '^[^:]+:[0-9]+:'; then
+    echo "NOT RUN: $out"
+  else
+    echo "Unused imports: $(printf '%s\n' "$out" | grep -c 'imported but unused')"
+    printf '%s\n' "$out" | grep 'imported but unused' | head -10
+    echo "Other pyflakes output:"
+    printf '%s\n' "$out" | grep -v 'imported but unused' | head -10
+  fi
+fi
 
 # Wildcard imports (code smell)
 grep -rn 'import \*' --include='*.py' --include='*.ts' --include='*.js' --exclude-dir={node_modules,vendor,.git} . 2>/dev/null | head -10
 ```
 
-If `tsc` shows `NOT RUN`, or the other errors show that it could not load the project (configuration errors, no input files), the unused count means nothing: mark Imports `NOT RUN`. A `tsconfig.json` that only holds `references` checks no files; run the command with `-p` on each referenced config.
+If `tsc` shows `NOT RUN`, or the other errors show that it could not load the project (configuration errors, no input files), the unused count means nothing: mark Imports `NOT RUN`. Do the same for Python code when `pyflakes` shows `NOT RUN`, and report files it could not parse. A `tsconfig.json` that only holds `references` checks no files; run the command with `-p` on each referenced config.
 
 **Scoring:**
 - 10: Zero unused imports, TypeScript strict mode, no wildcard imports
