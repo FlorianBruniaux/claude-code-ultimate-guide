@@ -1,0 +1,61 @@
+CHANGELOG.md
+  s_2cea0b7e0064f4::t_af2b9bcae08eb3 16
+guide/core/hooks-events-reference.md
+  s_2cea0b7e0064f4::t_3361f7e9e325d9 236
+guide/core/settings-reference.md
+  s_2cea0b7e0064f4::t_9448f3b2047475 423
+quiz/questions/06-commands.yaml
+  s_2cea0b7e0064f4::t_1669bd9d570a53 494,498
+whitepapers/CHANGELOG.md
+  s_2cea0b7e0064f4::t_be304fd5b31c88 18-19
+whitepapers/en/00-series-introduction.qmd
+  s_2cea0b7e0064f4::t_d60881e821c71a 82-83
+whitepapers/en/03-security.qmd
+  s_2cea0b7e0064f4::t_54a7e44f1d9768 543
+whitepapers/en/04-architecture.qmd
+  s_2cea0b7e0064f4::t_9ab2d3d0345b20 75
+whitepapers/en/07-reference-guide.qmd
+  s_2cea0b7e0064f4::t_e15f73d30f6276 2075
+whitepapers/fr/00-introduction-serie.qmd
+  s_2cea0b7e0064f4::t_4fa876a2db800e 82-83
+whitepapers/fr/03-securite.qmd
+  s_2cea0b7e0064f4::t_67d408982bbf06 484
+whitepapers/fr/04-architecture.qmd
+  s_2cea0b7e0064f4::t_7136df01d746b5 82
+whitepapers/fr/07-guide-reference.qmd
+  s_2cea0b7e0064f4::t_2702cbff182747 1673-1675,1900-1901
+whitepapers/fr/cheatsheet.qmd
+  s_2cea0b7e0064f4::t_f343a3a5d8dc40 104
+whitepapers/recap-cards/en/m14-plan-validate-execute.qmd
+  s_2cea0b7e0064f4::t_32485da5f23d84 3,8,27,32,40,50,52
+whitepapers/recap-cards/en/t13-context7-sequential.qmd
+  s_2cea0b7e0064f4::t_a66481a581c30b 8,37
+whitepapers/recap-cards/en/t18-modeles-thinking-modes.qmd
+  s_2cea0b7e0064f4::t_a53032f3ebe1c4 35
+whitepapers/recap-cards/fr/m14-plan-validate-execute.qmd
+  s_2cea0b7e0064f4::t_595808321e9649 3,8,27,32,40,50,52
+whitepapers/recap-cards/fr/t13-context7-sequential.qmd
+  s_2cea0b7e0064f4::t_be421809906d9f 8,37
+whitepapers/recap-cards/fr/t16-sandbox-natif-architecture.qmd
+  s_2cea0b7e0064f4::t_b5379d8ec6d77b 80
+whitepapers/recap-cards/fr/t18-modeles-thinking-modes.qmd
+  s_2cea0b7e0064f4::t_c4012f4690e0b8 35
+whitepapers/recap-cards/fr/t21-fast-mode-api.qmd
+  s_2cea0b7e0064f4::t_35977f2e3b0ad0 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "11448f5e6ac73eeb23c3738fe88bf3ae0389265b",
+  "prompts": {},
+  "sessions": {
+    "s_2cea0b7e0064f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ae4b11b-a24a-474d-860c-aeefdb1ac50a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
