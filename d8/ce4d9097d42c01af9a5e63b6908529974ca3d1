@@ -1,0 +1,91 @@
+CHANGELOG.md
+  s_0d944ad56f32cd::t_78a1c9b9d4d962 9-21
+docs/resource-evaluations/README.md
+  s_2cea0b7e0064f4::t_ef6c2a91038059 40,144
+docs/resource-evaluations/grootendorst-visual-guide-agent-harnesses.md
+  s_2cea0b7e0064f4::t_b2c1516dd8fa18 1-47
+guide/core/agent-harness.md
+  s_2cea0b7e0064f4::t_0f4c2e9b74993b 158-170,205-215
+guide/core/claude-code-releases.md
+  s_9aa7f42eda3c0f::t_3fe547a57799e4 98,113
+guide/ecosystem/agent-harness-landscape.md
+  s_2cea0b7e0064f4::t_1df44d151cb949 146-154
+machine-readable/reference.yaml
+  s_2cea0b7e0064f4::t_92027188928769 235-238
+mcp-server/content/reference.yaml
+  s_2cea0b7e0064f4::t_e3965212268955 235-238
+mcp-server/src/lib/chapter-ranges.generated.json
+  s_2cea0b7e0064f4::t_facc6557f4a093 3
+whitepapers/en/03-security.qmd
+  s_117509de0072a7::t_7ff1f141c41503 9,39,617,619,621-626,697-704
+whitepapers/en/05-team.qmd
+  s_0d944ad56f32cd::t_8bc07bc190ce0a 9,603
+whitepapers/fr/03-securite.qmd
+  s_117509de0072a7::t_bc0e74ccfb7f83 9,535,537,539-544,615-622
+whitepapers/fr/05-equipe.qmd
+  s_0d944ad56f32cd::t_48f7b1ba781b32 9,634
+whitepapers/fr/12-agent-engineering.qmd
+  s_117509de0072a7::t_9a736cbd6e1b71 5,7-9,197,199,203,516
+whitepapers/recap-cards/en/c14-agent-harness-map.qmd
+  s_0d944ad56f32cd::t_53e4c176805f68 7,9-10
+whitepapers/recap-cards/en/m14-plan-validate-execute.qmd
+  s_2cea0b7e0064f4::t_a71aa16490f9d6 11
+whitepapers/recap-cards/fr/c14-agent-harness-map.qmd
+  s_0d944ad56f32cd::t_e25dadb9a01401 7-8,10-11
+whitepapers/recap-cards/fr/m14-plan-validate-execute.qmd
+  s_2cea0b7e0064f4::t_14a9a2285648dd 11
+whitepapers/en/12-agent-engineering.qmd
+  s_0e5e8f3ce3d480::t_34851e7e6734c5 5,7-9,141,149,153,378
+whitepapers/en/cheatsheet.qmd
+  s_2cea0b7e0064f4::t_ec54afe6463f40 7-9,124,203,377,379
+whitepapers/fr/cheatsheet.qmd
+  s_2cea0b7e0064f4::t_c90fd8c989b896 7-9,124,380,382
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d8ce4d9097d42c01af9a5e63b6908529974ca3d1",
+  "prompts": {},
+  "sessions": {
+    "s_0d944ad56f32cd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a202f9-620b-7103-a984-b9f50fa933d0",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_0e5e8f3ce3d480": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a1b066f71997f80e2",
+        "model": "unknown"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_117509de0072a7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a230ba-9014-7b02-8e92-82def8ee8857",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_2cea0b7e0064f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ae4b11b-a24a-474d-860c-aeefdb1ac50a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_9aa7f42eda3c0f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d14e4518-7306-4e5d-857e-cfb0cd668905",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
