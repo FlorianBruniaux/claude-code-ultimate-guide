@@ -959,7 +959,7 @@ A: Skills are reusable knowledge modules stored in `.claude/skills/`. Two types:
 A: Monitor context usage via `/status`. At 70%: run `/compact` to summarize and free context. At 90%: use `/clear` for a fresh start. Use Plan Mode early to explore without consuming context. For long projects, use Tasks API (`CLAUDE_CODE_TASK_LIST_ID`) for cross-session persistence.
 
 **Q: Is Claude Code safe for production use?**
-A: With proper hardening, yes. Key steps: never use `bypassPermissions` in production, vet all MCP servers against the threat database (28+ CVEs tracked), use hooks to block dangerous commands, enable audit logging, run `claude doctor` regularly. See `guide/security/security-hardening.md` for the complete checklist.
+A: With proper hardening, yes. Key steps: never use `bypassPermissions` in production, vet all MCP servers against the threat database (303 vulnerability records in version 2.35.0), use hooks to block dangerous commands, enable audit logging, run `claude doctor` regularly. See `guide/security/security-hardening.md` for the complete checklist.
 
 ---
 

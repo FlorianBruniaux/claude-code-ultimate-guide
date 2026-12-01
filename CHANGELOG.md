@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Security
+
+- **Threat database 2.35.0**: synchronized with AgentSec for November 5 to December 1, 2026: 51 advisories, the TrojanPony and Bitdefender campaigns, the GitGuardian disclosure on secrets saved in `.claude/settings.local.json` and the Convex skill report. AgentSec detects none of the new items. The [December 2026 review](guide/security/security-hardening.md#december-2026-review) gives the reader actions. Database record counts quoted in the documentation now match version 2.35.0.
+
 ### Claude Code 2.1.318 to 2.1.333 coverage
 
 - **Models**: the `sonnet` and `opus` aliases are now listed per provider (Bedrock, Mantle, Agent Platform, Foundry); added the Opus 4.5 and Sonnet 4.5 deprecation status; removed Opus 4.8 from the fast mode models.

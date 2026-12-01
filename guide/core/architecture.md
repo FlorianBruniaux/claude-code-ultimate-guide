@@ -375,7 +375,7 @@ Beyond the built-in tools listed in the [tools reference](https://code.claude.co
 - **Context7**: Official library documentation lookup
 - **Sequential**: Structured multi-step reasoning
 - **Playwright**: Browser automation and E2E testing
-- **claude-code-ultimate-guide**: 12 tools: guide search, release tracking, `compare_versions`, security threat lookup (`get_threat`, `list_threats` with 28 CVEs + 655 malicious skills), template search (`search_examples`); install via `npx -y claude-code-ultimate-guide-mcp`
+- **claude-code-ultimate-guide**: 12 tools: guide search, release tracking, `compare_versions`, security threat lookup (`get_threat`, `list_threats` with 303 vulnerability records and 94 malicious skill records in database 2.35.0), template search (`search_examples`); install via `npx -y claude-code-ultimate-guide-mcp`
 
 **Community Plugins**:
 - **ast-grep**: AST-based structural code search (explicit invocation)

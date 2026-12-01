@@ -30,7 +30,7 @@ If you discover a security concern related to this guide (examples: malicious te
 This guide maintains comprehensive security documentation:
 
 - **[Security Hardening Guide](./guide/security/security-hardening.md):** MCP vetting, injection defense, audit workflows
-- **[Threat Database](./examples/commands/resources/threat-db.yaml):** 18 CVEs, 341 malicious skills
+- **[Threat Database](./examples/commands/resources/threat-db.yaml):** 303 vulnerability records and 94 malicious skill records (version 2.35.0)
 - **[Security Hooks](./examples/hooks/):** 30 production hooks (bash + PowerShell)
 - **[Security Commands](./examples/skills/):** `/security-check`, `/security-audit`, `/update-threat-db`
 

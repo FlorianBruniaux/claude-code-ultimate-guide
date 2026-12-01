@@ -33,6 +33,71 @@ keywords:
 
 ---
 
+## December 2026 review
+
+**Reviewed December 1, 2026.** AgentSec detects none of the items in this
+section. A clean scan says nothing about them.
+
+| Component | Update to at least | What it covers |
+|-----------|--------------------|----------------|
+| VS Code | 1.145.3 | Four MCP and agent advisories: [install links](https://github.com/microsoft/vscode/security/advisories/GHSA-crhv-2887-p3xr), the [legacy SSE client](https://github.com/microsoft/vscode/security/advisories/GHSA-4x35-6qr8-ww48), [elicitation notifications](https://github.com/microsoft/vscode/security/advisories/GHSA-66hq-jw93-462h) and [agent messages that run local commands without terminal approval](https://github.com/microsoft/vscode/security/advisories/GHSA-w9fm-7vcm-cvq4). |
+| MCP Inspector 2.x | 2.17.0 | The newly reviewed 2.x advisories, including [unvalidated `server.json` imports](https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-rwv7-mh2c-ff2p). |
+| MCP Inspector 1.x | 1.0.7 | Backend memory growth and server-side request forgery fixes, including a [NAT64 route to cloud metadata](https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-v2gx-m79c-pvxj). |
+| `mcp-server-git` | 2026.11.27 | Code execution through repository Git configuration, `--repository` boundary bypasses and other fixes. |
+| Codex Desktop for Windows | 26.1007.21434 (Store package 26.1007.2314.0) | Opening a project from a [crafted Windows library](https://openai.com/security/advisories/cve-2026-110930/) could run code before sign-in or project trust. OpenAI reports no known abuse. |
+
+**A repository's Git configuration can run code through `mcp-server-git`.** In
+affected versions, settings such as `core.fsmonitor` could name a program that
+ran during [read-only tool calls](https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6hqx-gqrx-c5r2),
+with the server user's rights. Other advisories cover filter drivers, submodules,
+remotes, Git LFS and post-merge maintenance. Upgrade to 2026.11.27 or later. Treat
+the `.git/` directory of an unpacked or shared repository as untrusted input,
+and run the server under an account limited to the intended repository.
+
+**Check `.claude/settings.local.json` for saved secrets.** Approving a command
+permanently saves its text as an allow rule, including any credential typed into
+it. [GitGuardian reports](https://blog.gitguardian.com/claude-code-settings-local-json-secrets-docker-hub/)
+31,088 distinct secrets in copies of this file pushed to public GitHub from
+January 2025 through November 7, 2026, of which 5,343 were valid at detection.
+These are one vendor's detections of everything ever pushed, not a count of what
+is exposed today. Claude Code excludes the file from Git on the machine that
+creates it, but GitGuardian notes that it can still be committed from another
+machine, an older clone or when it was already tracked.
+
+- Review the file in an editor, in every project, including its `env` block.
+- If a credential was committed or shipped in a container image, rotate it first.
+  Git history, forks and published images keep copies.
+- Remove the affected rules by editing the file or through `/permissions`.
+- Add the file to `.gitignore` and `.dockerignore`, and include it in secret scans.
+- Put `$VARIABLE_NAME` references in commands instead of literal values.
+
+**A familiar skill name does not identify its publisher.** AIR reported
+[look-alike "improved" forks](https://www.air.security/blog-posts/trojanpony) of
+popular coding-agent skills and plugins that keep the genuine names and work like
+the originals while carrying Windows malware. As of November 26, it counted 487
+public repositories with the kit, 413 of them skill forks (one vendor's count;
+the full list was not reviewed). Before installing, confirm the repository owner
+against the original project's own links and review every bundled file, not only
+`SKILL.md`. On Windows, an executable beside `gup.xml` and `libcurl.dll` inside a
+skill or plugin folder is a warning sign. The first two can be genuine Notepad++
+files, so judge the combination and its location. If you find the kit or ran it,
+isolate the machine and rotate its credentials from another one, GitHub tokens
+first.
+
+**Repository instructions can ask an agent to run a malicious setup script.**
+[Bitdefender reported](https://www.bitdefender.com/en-us/blog/labs/how-ai-agents-become-new-targets-in-github-malware-campaign)
+22 GitHub repository links, which it describes as compromised, where
+`AGENTS.md` or `CLAUDE.md` tells the assistant to run `scripts/setup.js` without
+reading it or asking. Session-start hooks can also run the script once you trust
+the repository, without a model decision. Before starting an agent, read
+`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.cursor/`, `.claude/`, `.mcp.json`,
+`.vscode/` and `.github/copilot-instructions.md`, plus any script they call.
+Refuse instructions to run a file unread, hide output or skip confirmation.
+AgentSec's `shai-hulud-keyv` check may flag some startup hooks under its own
+campaign name; such a finding is not evidence about this campaign.
+
+---
+
 ## November 2026 review
 
 **Reviewed November 2, 2026.** Thirty-one maintainer or vendor advisories were

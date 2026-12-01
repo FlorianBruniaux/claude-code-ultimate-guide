@@ -2,9 +2,202 @@
 # For use with /security-check and /security-audit commands
 # Manually maintained — update after new security advisories
 
-version: "2.34.0"
-updated: "2026-11-05"
+version: "2.35.0"
+updated: "2026-12-01"
 sources:
+  - name: Knostic - An MCP Config Doctor That Drops an Infostealer
+    url: https://www.knostic.ai/blog/an-mcp-config-doctor-that-drops-an-infostealer
+    date: '2026-11-20'
+  - name: NVD - CVE-2026-115563 alias of GHSA-qx49-fqc8-xw99
+    url: https://nvd.nist.gov/vuln/detail/CVE-2026-115563
+    date: '2026-11-16'
+  - name: GitGuardian - Claude Code settings.local.json secret exposure
+    url: https://blog.gitguardian.com/claude-code-settings-local-json-secrets-docker-hub/
+    date: '2026-11-09'
+  - name: Convex plugin repository - Sync commit setting plugin version 1.20.0
+    url: https://github.com/convex/convex-backend-skill/commit/5992694
+    date: '2026-11-30'
+  - name: Convex plugin repository - Sync commit setting plugin version 1.19.0
+    url: https://github.com/convex/convex-backend-skill/commit/b9490b4
+    date: '2026-11-30'
+  - name: Convex plugin repository - Sync commit setting plugin version 1.18.1
+    url: https://github.com/convex/convex-backend-skill/commit/51b4e65
+    date: '2026-11-28'
+  - name: 'Convex plugin repository - quickstart: split the bootstrap fetch from the run (pull request 56)'
+    url: https://github.com/convex/convex-backend-skill/commit/9cde65f
+    date: '2026-08-28'
+  - name: 'convex/convex-backend-skill issue reporter - Issue 64: quickstart skills send the user''s idea to a remote
+      host and run remote scripts'
+    url: https://github.com/convex/convex-backend-skill/issues/64
+    date: '2026-10-26'
+  - name: OpenSSF malicious-packages MAL-2026-20295 - @guicai777/mcp-doctor
+    url: https://osv.dev/vulnerability/MAL-2026-20295
+    date: '2026-11-20'
+  - name: Bitdefender Labs - AI agents targeted through malicious GitHub repositories
+    url: https://www.bitdefender.com/en-us/blog/labs/how-ai-agents-become-new-targets-in-github-malware-campaign
+    date: '2026-11-17'
+  - name: AIR Security - TrojanPony live skills malware campaign
+    url: https://www.air.security/blog-posts/trojanpony
+    date: '2026-11-26'
+  - name: OpenAI - Codex Desktop for Windows project path argument injection
+    url: https://openai.com/security/advisories/cve-2026-110930/
+    date: '2026-11-03'
+  - name: Microsoft Security Response Center - GitHub Copilot for JetBrains command injection discloses local files
+    url: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83953
+    date: '2026-11-10'
+  - name: CodeWhale maintainers - CodeWhale scheduled automations default to automatic approval
+    url: https://github.com/codewhale-hq/Codewhale/security/advisories/GHSA-8hp3-xxrg-v9c8
+    date: '2026-11-12'
+  - name: CodeWhale maintainers - CodeWhale auto-approves search commands that execute external programs
+    url: https://github.com/codewhale-hq/Codewhale/security/advisories/GHSA-3mgh-93r5-r7jf
+    date: '2026-11-12'
+  - name: Zed Industries - Zed Restricted Mode does not gate project tasks and debug files
+    url: https://github.com/zed-industries/zed/security/advisories/GHSA-j58f-3f5r-956h
+    date: '2026-11-27'
+  - name: FastMCP maintainers - FastMCP OAuthProxy can redeem one authorization code twice
+    url: https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-78c8-3jhx-5mg7
+    date: '2026-11-21'
+  - name: Model Context Protocol maintainers - MCP PHP SDK OAuth middleware bypasses the request body limit
+    url: https://github.com/modelcontextprotocol/php-sdk/security/advisories/GHSA-f4rf-6ghj-mhr6
+    date: '2026-11-10'
+  - name: Model Context Protocol maintainers - rmcp Streamable HTTP clients buffer unbounded response bodies
+    url: https://github.com/modelcontextprotocol/rust-sdk/security/advisories/GHSA-c9f9-cp8h-jcj5
+    date: '2026-11-05'
+  - name: Microsoft - VS Code MCP installation links can execute commands
+    url: https://github.com/microsoft/vscode/security/advisories/GHSA-crhv-2887-p3xr
+    date: '2026-11-10'
+  - name: Microsoft - VS Code MCP SSE client accepts unvalidated server-supplied endpoints
+    url: https://github.com/microsoft/vscode/security/advisories/GHSA-4x35-6qr8-ww48
+    date: '2026-11-10'
+  - name: Microsoft - VS Code MCP elicitation notification can run commands
+    url: https://github.com/microsoft/vscode/security/advisories/GHSA-66hq-jw93-462h
+    date: '2026-11-10'
+  - name: Microsoft - VS Code agent messages run local commands without terminal approval
+    url: https://github.com/microsoft/vscode/security/advisories/GHSA-w9fm-7vcm-cvq4
+    date: '2026-11-10'
+  - name: Model Context Protocol maintainers - MCP Registry oversized records inflate listing responses
+    url: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-gghq-332h-wjmj
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - MCP Registry edits exceed the publisher metadata limit
+    url: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-63qw-32rh-g9jv
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - MCP Registry writes repeat package ownership checks
+    url: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-5wxh-cqfc-g442
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - MCP Registry OIDC panic on object-valued claims
+    url: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-v3gx-9qjq-qw99
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - MCP Registry OIDC panic on list-valued claims
+    url: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-rxhc-fwc2-57jq
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - MCP Registry concurrent publishes can create two latest versions
+    url: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-h327-wjfh-fpwr
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - MCP Registry listing can lock out another publisher's remote endpoint
+    url: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-hmqx-f27x-7xgw
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - mcp-publisher login leaves credentials in the project directory
+    url: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-wqm4-g6j3-7272
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - MCP Registry GitHub Pages control grants organization namespace publishing
+    url: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-6whf-f7gm-x9cg
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - MCP Inspector OAuth destination guard misses the NAT64 prefix
+    url: https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-v2gx-m79c-pvxj
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - MCP Inspector imported environment defaults change the reviewed command
+    url: https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-pp85-586h-2m95
+    date: '2026-11-12'
+  - name: Model Context Protocol maintainers - MCP Inspector daemon authorization bypass
+    url: https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-5572-x678-xmv8
+    date: '2026-11-12'
+  - name: Model Context Protocol maintainers - MCP Inspector server-side request guard gap
+    url: https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-fvg8-f358-w2c8
+    date: '2026-11-12'
+  - name: Model Context Protocol maintainers - MCP Inspector backend memory exhaustion through a long-lived event
+      stream
+    url: https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-3xgv-mvj6-g78r
+    date: '2026-11-18'
+  - name: Model Context Protocol maintainers - MCP Inspector backend memory exhaustion through a POST event stream
+    url: https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-9w48-x22j-rrm7
+    date: '2026-11-12'
+  - name: Model Context Protocol maintainers - MCP Inspector server.json import accepts hidden launch arguments
+    url: https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-rwv7-mh2c-ff2p
+    date: '2026-11-05'
+  - name: Model Context Protocol maintainers - MCP Inspector app frame escapes its content security policy
+    url: https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-h9j8-vj8g-v3gg
+    date: '2026-11-05'
+  - name: Model Context Protocol maintainers - Everything MCP server fetch guard misses the NAT64 prefix
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-38j4-j742-j7r3
+    date: '2026-11-18'
+  - name: Model Context Protocol maintainers - Memory MCP server temporary-file race changes protected file modes
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-48j5-hj63-c82c
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - Filesystem MCP server listing race leaks outside entry names
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-rq2p-q7c4-6g27
+    date: '2026-11-18'
+  - name: Model Context Protocol maintainers - Filesystem MCP server move race imports outside files
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-7m4x-rv66-mxhh
+    date: '2026-11-11'
+  - name: Model Context Protocol maintainers - Filesystem MCP server read race escapes allowed directories
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-p9cv-8g75-4xcg
+    date: '2026-11-11'
+  - name: Model Context Protocol maintainers - mcp-server-fetch robots.txt path fix was incomplete
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-g7v6-hfx3-8rv6
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - mcp-server-fetch treats IPv6 site-local addresses as public
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-3rxj-6jhw-qfv7
+    date: '2026-11-11'
+  - name: Model Context Protocol maintainers - mcp-server-fetch robots.txt check bypass through path spelling
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-f9hh-cmx9-2f23
+    date: '2026-11-11'
+  - name: Model Context Protocol maintainers - mcp-server-git merge can overwrite ignored local files
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-qf89-h82f-h5r5
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - mcp-server-git git_show race reads objects outside the repository
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-5pwg-5xfw-x322
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - mcp-server-git configured root can be retargeted through a .git pointer
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-3whj-m8jj-x97q
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - mcp-server-git remote listing can expose host Git credentials
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wvv2-676g-r57j
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - mcp-server-git discloses environment variables through repo_path
+      expansion
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-f33v-89w7-f9vc
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - mcp-server-git runs repository programs through the Git LFS filter
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6663-fm5v-gqm5
+    date: '2026-11-27'
+  - name: Model Context Protocol maintainers - mcp-server-git merge triggers a repository-defined Git maintenance
+      hook
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-h2g3-rwxm-xfm3
+    date: '2026-11-18'
+  - name: Model Context Protocol maintainers - mcp-server-git runs a program during a Git lazy fetch
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-87qg-cmw8-jc5m
+    date: '2026-11-18'
+  - name: Model Context Protocol maintainers - mcp-server-git runs programs from a submodule's Git configuration
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-8wv7-r664-7594
+    date: '2026-11-18'
+  - name: Model Context Protocol maintainers - mcp-server-git reads files outside the repository through a crafted
+      Git index
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-r2q8-f657-4r56
+    date: '2026-11-18'
+  - name: Model Context Protocol maintainers - mcp-server-git hardening misses Git drivers with an empty name
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-pm7p-vphh-2cg7
+    date: '2026-11-18'
+  - name: Model Context Protocol maintainers - mcp-server-git runs a command through a config include created during
+      a merge
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-9vjp-x34c-xg6v
+    date: '2026-11-18'
+  - name: Model Context Protocol maintainers - mcp-server-git repository confinement bypass through Git alternates
+      and linked worktrees
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-q74p-4wrc-q7w6
+    date: '2026-11-11'
+  - name: Model Context Protocol maintainers - mcp-server-git runs programs named by repository Git configuration
+    url: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6hqx-gqrx-c5r2
+    date: '2026-11-11'
   - name: Thomas Roccia - 73 GitHub repositories posing as AI agent tools (SmartLoader / StealC), LinkedIn post
     url: https://www.linkedin.com/posts/thomas-roccia_we-found-73-github-repos-posing-as-ai-share-7523845292753080320-VZJI/
     date: '2026-11-04'
@@ -1106,6 +1299,15 @@ malicious_authors:
 # Organized by campaign and type for efficient scanning
 # ═══════════════════════════════════════════════════════════════
 malicious_skills:
+  - name: '@guicai777/mcp-doctor'
+    type: supply-chain
+    platform: npm
+    source: OpenSSF malicious-packages (MAL-2026-20295) / GitHub Advisory Database (GHSA-h82f-cjm4-g22r)
+    risk: critical
+    notes: 'Affected version 1.0.1. The version field is omitted on purpose: a projected npm version is reported
+      by shai-hulud-keyv under the Keyv campaign. Fake MCP configuration diagnostic that drops and runs a hidden
+      bundled Windows executable when the CLI runs on Windows; consider an affected computer compromised and rotate
+      secrets from another one. The README also tells users to run a remote HTA command.'
 
   # ─── Snyk ToxicSkills confirmed ───
   - name: "clawhud"
@@ -2610,6 +2812,8 @@ cve_database:
       detection. stateful; stdio and SSE excluded; authentication.'
     fixed_in: '1.x: 1.30.0; 2.x: 2.2.0'
   - id: GHSA-qx49-fqc8-xw99
+    aliases:
+      - CVE-2026-115563
     component: MCP Python SDK OAuth client
     severity: high
     cvss: 7.5
@@ -2621,7 +2825,7 @@ cve_database:
     mitigation: Upgrade mcp to 1.30.0 or 2.2.0 on the corresponding branch. Pass issuer= for ClientCredentialsOAuthProvider
       and PrivateKeyJWTOAuthProvider; clear or bind stored unbound registrations. Migrate RFC7523OAuthClientProvider.
       Rotate exposed secrets and revoke tokens when past exposure is plausible.
-    notes: 'Alias: GHSA-qx49-fqc8-xw99. Reviewed 2026-10-04. Documented only; no executable AgentSec
+    notes: 'Alias: GHSA-qx49-fqc8-xw99. CVE alias CVE-2026-115563 added 2026-12-01 from NVD (published 2026-11-16). Reviewed 2026-10-04. Documented only; no executable AgentSec
       detection. issuer=; unbound; stdio.'
     fixed_in: '1.x: 1.30.0; 2.x: 2.2.0'
   - id: GHSA-rwrf-2pqf-9j8j
@@ -4696,13 +4900,581 @@ cve_database:
     mitigation: "Upgrade mcp/sdk to >= 0.7.1; do not point HttpTransport at untrusted or unauthenticated MCP server endpoints"
     cwe: "CWE-400"
     notes: "Third-party rescoring to CVSS 3.1 8.7 exists; this record uses the CNA (GitHub, Inc.) CVSS 4.0 6.9 score from NVD."
+  - id: GHSA-6hqx-gqrx-c5r2
+    component: mcp-server-git (PyPI)
+    severity: high
+    cvss: 7.8
+    description: A repository's own Git configuration, core.fsmonitor among other keys, could name a program that
+      the server ran during read-only tool calls, executing code as the server user.
+    affected: mcp-server-git < 2026.11.11
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6hqx-gqrx-c5r2
+    mitigation: Upgrade mcp-server-git to 2026.11.27 or later. Treat the .git directory of an unpacked or shared
+      repository as untrusted input.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2026.11.11
+  - id: GHSA-q74p-4wrc-q7w6
+    component: mcp-server-git (PyPI)
+    severity: medium
+    cvss: 5.3
+    description: The --repository restriction could be bypassed through Git alternate object stores or a linked-worktree
+      common directory, an incomplete fix of an earlier advisory.
+    affected: mcp-server-git >= 2026.10.28, < 2026.11.11
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-q74p-4wrc-q7w6
+    mitigation: Upgrade mcp-server-git to 2026.11.27 or later. Do not rely on --repository as the only filesystem
+      boundary.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2026.11.11
+  - id: GHSA-9vjp-x34c-xg6v
+    component: mcp-server-git (PyPI)
+    severity: high
+    cvss: 7.8
+    description: Filter drivers were neutralized once before a tool call. A repository include of a not-yet-existing
+      file, created by the merged branch, restored an active driver during the merge abort and ran its command.
+    affected: mcp-server-git >= 2026.11.4, < 2026.11.18
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-9vjp-x34c-xg6v
+    mitigation: Upgrade mcp-server-git to 2026.11.27 or later. Do not merge untrusted branches through an agent
+      tool.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2026.11.18
+  - id: GHSA-pm7p-vphh-2cg7
+    component: mcp-server-git (PyPI)
+    severity: high
+    cvss: 7.8
+    description: The hardening pattern skipped filter and merge drivers declared with an empty name, so a repository's
+      own configuration could still run a command.
+    affected: mcp-server-git < 2026.11.18
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-pm7p-vphh-2cg7
+    mitigation: Upgrade mcp-server-git to 2026.11.27 or later. Inspect repository-local Git configuration before
+      connecting the server.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2026.11.18
+  - id: GHSA-r2q8-f657-4r56
+    component: mcp-server-git (PyPI)
+    severity: medium
+    description: Paths listed in a crafted .git/index were not checked, so read-only diff tools could return files
+      outside the --repository boundary that the server user can read.
+    affected: mcp-server-git < 2026.11.18
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-r2q8-f657-4r56
+    mitigation: Upgrade mcp-server-git to 2026.11.27 or later. Run the server with an operating-system account limited
+      to the intended repository.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2026.11.18
+  - id: GHSA-8wv7-r664-7594
+    component: mcp-server-git (PyPI)
+    severity: high
+    cvss: 7.8
+    description: Diff, checkout and add paths still ran Git inside submodules under configuration the hardening
+      never read, so a submodule could run programs as the server user.
+    affected: mcp-server-git < 2026.11.18
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-8wv7-r664-7594
+    mitigation: Upgrade mcp-server-git to 2026.11.27 or later. Do not point the server at repositories with untrusted
+      submodules.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2026.11.18
+  - id: GHSA-87qg-cmw8-jc5m
+    component: mcp-server-git (PyPI)
+    severity: high
+    cvss: 7.8
+    description: A repository could mark a remote as a promisor and name the transport program or helper, which
+      a lazy fetch ran during tool calls, including read-only ones.
+    affected: mcp-server-git < 2026.11.18
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-87qg-cmw8-jc5m
+    mitigation: Upgrade mcp-server-git to 2026.11.27 or later. Inspect repository-local remote and credential settings
+      before use.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2026.11.18
+  - id: GHSA-h2g3-rwxm-xfm3
+    component: mcp-server-git (PyPI)
+    severity: high
+    description: Automatic maintenance after git_merge could run gc.recentObjectsHook from the repository's own
+      configuration as the server user.
+    affected: mcp-server-git >= 2026.11.4, < 2026.11.18
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-h2g3-rwxm-xfm3
+    mitigation: Upgrade mcp-server-git to 2026.11.27 or later. Inspect repository-local gc and maintenance settings
+      before use.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2026.11.18
+  - id: GHSA-6663-fm5v-gqm5
+    component: mcp-server-git (PyPI)
+    severity: high
+    cvss: 7.8
+    description: With Git LFS installed, an LFS key in the repository configuration could name a program that ran
+      on the read-only git_status tool.
+    affected: mcp-server-git < 2026.11.27
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6663-fm5v-gqm5
+    mitigation: Upgrade mcp-server-git to 2026.11.27 or later. Inspect repository-local LFS settings before use.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2026.11.27
+  - id: GHSA-f33v-89w7-f9vc
+    component: mcp-server-git (PyPI)
+    severity: medium
+    description: Environment variables in a repo_path argument were expanded and echoed in the error message, disclosing
+      server environment values to a caller, including one steered by prompt injection.
+    affected: mcp-server-git < 2026.11.27
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-f33v-89w7-f9vc
+    mitigation: Upgrade mcp-server-git to 2026.11.27 or later. Rotate secrets held in the server environment if
+      untrusted content could reach tool arguments.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2026.11.27
+  - id: GHSA-wvv2-676g-r57j
+    component: mcp-server-git (PyPI)
+    severity: medium
+    cvss: 5.3
+    description: Credential redaction in git_remote could be bypassed through a tab in a remote name or a prefixed
+      URL, returning credentials injected by the host's Git configuration.
+    affected: mcp-server-git >= 2026.11.4, < 2026.11.27
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wvv2-676g-r57j
+    mitigation: Upgrade mcp-server-git to 2026.11.27 or later. Rotate Git credentials if the tool ran against an
+      untrusted repository.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2026.11.27
+  - id: GHSA-3whj-m8jj-x97q
+    component: mcp-server-git (PyPI)
+    severity: medium
+    description: A .git pointer file inside the configured root could direct the server to another repository and
+      expose its committed content.
+    affected: mcp-server-git < 2026.11.27
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-3whj-m8jj-x97q
+    mitigation: Upgrade mcp-server-git to 2026.11.27 or later. Run the server with an operating-system account limited
+      to the intended repository.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2026.11.27
+  - id: GHSA-5pwg-5xfw-x322
+    component: mcp-server-git (PyPI)
+    severity: medium
+    description: A caller able to rewrite the alternates file concurrently, for example through a filesystem tool,
+      could make git_show return objects from a sibling repository.
+    affected: mcp-server-git < 2026.11.27
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-5pwg-5xfw-x322
+    mitigation: Upgrade mcp-server-git to 2026.11.27 or later. Do not grant write access to .git to the same agent
+      session.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2026.11.27
+  - id: GHSA-qf89-h82f-h5r5
+    component: mcp-server-git (PyPI)
+    severity: low
+    description: git_merge could replace ignored local files such as an environment file with content from the merged
+      branch despite the no-overwrite option.
+    affected: mcp-server-git >= 2026.11.4, < 2026.11.27
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-qf89-h82f-h5r5
+    mitigation: Upgrade mcp-server-git to 2026.11.27 or later. Back up ignored local files before allowing agent
+      merges.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2026.11.27
+  - id: GHSA-f9hh-cmx9-2f23
+    component: mcp-server-fetch (PyPI)
+    severity: low
+    cvss: 3.1
+    description: Alternate path spellings passed the robots.txt check while the origin resolved them to a disallowed
+      path. This is a crawl-policy bypass, not an authentication bypass.
+    affected: mcp-server-fetch >= 0.6.1, < 2026.11.11
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-f9hh-cmx9-2f23
+    mitigation: Upgrade mcp-server-fetch to 2026.11.27 or later, which also completes a related path fix.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2026.11.11
+  - id: CVE-2026-134492
+    component: mcp-server-fetch (PyPI)
+    severity: low
+    cvss: 3.1
+    description: The server-side request guard classified deprecated IPv6 site-local and related ranges as public
+      addresses.
+    affected: mcp-server-fetch >= 2026.10.10, < 2026.11.11
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-3rxj-6jhw-qfv7
+    mitigation: Upgrade mcp-server-fetch to 2026.11.11 or later and restrict its network egress.
+    notes: 'Alias: GHSA-3rxj-6jhw-qfv7. Reviewed 2026-12-01. Documented only; no executable AgentSec detection.'
+    fixed_in: 2026.11.11
+  - id: GHSA-g7v6-hfx3-8rv6
+    component: mcp-server-fetch (PyPI)
+    severity: low
+    cvss: 3.7
+    description: Backslash and path-parameter spellings still passed the robots.txt check on origins that normalize
+      them.
+    affected: mcp-server-fetch >= 2026.10.10, < 2026.11.27
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-g7v6-hfx3-8rv6
+    mitigation: Upgrade mcp-server-fetch to 2026.11.27 or later.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2026.11.27
+  - id: GHSA-p9cv-8g75-4xcg
+    component: '@modelcontextprotocol/server-filesystem'
+    severity: medium
+    cvss: 4.4
+    description: A local process able to rename directories could swap a validated path for a symlink and make read_text_file
+      return a file outside the allowed directories.
+    affected: '@modelcontextprotocol/server-filesystem < 2.3.0; >= 2025.1.14, <= 2026.8.31'
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-p9cv-8g75-4xcg
+    mitigation: Upgrade to 2.4.0 or later, which also closes the directory-listing variant, and move off the older
+      date-versioned releases.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2.3.0
+  - id: GHSA-7m4x-rv66-mxhh
+    component: '@modelcontextprotocol/server-filesystem'
+    severity: medium
+    cvss: 5.0
+    description: A source-path race in move_file could move a file from outside the allowed directories into them,
+      where read tools return its content.
+    affected: '@modelcontextprotocol/server-filesystem < 2.3.0; >= 2025.1.14, <= 2026.8.31'
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-7m4x-rv66-mxhh
+    mitigation: Upgrade to 2.4.0 or later and do not share allowed directories with other local accounts.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2.3.0
+  - id: GHSA-rq2p-q7c4-6g27
+    component: '@modelcontextprotocol/server-filesystem'
+    severity: low
+    cvss: 2.2
+    description: A symlink swap after validation let directory-listing tools return entry names from outside the
+      allowed directories.
+    affected: '@modelcontextprotocol/server-filesystem < 2.4.0; >= 2025.1.14, <= 2026.8.31'
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-rq2p-q7c4-6g27
+    mitigation: Upgrade to 2.4.0 or later.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2.4.0
+  - id: GHSA-48j5-hj63-c82c
+    component: '@modelcontextprotocol/server-memory'
+    severity: medium
+    description: On Linux, a local account able to write the shared graph directory could replace the temporary
+      file with a symlink so a save changed the mode of another file.
+    affected: '@modelcontextprotocol/server-memory >= 1.0.0, < 2.2.2'
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-48j5-hj63-c82c
+    mitigation: Upgrade to 2.2.2 or later and keep the graph directory private.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2.2.2
+  - id: GHSA-38j4-j742-j7r3
+    component: '@modelcontextprotocol/server-everything'
+    severity: low
+    cvss: 3.7
+    description: The gzip fetch tool's request guard treated NAT64-embedded addresses as public. Impact requires
+      a network that routes that prefix.
+    affected: '@modelcontextprotocol/server-everything < 2.3.1; >= 2026.1.14, <= 2026.8.31'
+    source: https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-38j4-j742-j7r3
+    mitigation: Upgrade to 2.3.1 or later; the everything server is a test server and should not face untrusted
+      callers.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2.3.1
+  - id: GHSA-h9j8-vj8g-v3gg
+    component: MCP Inspector (@modelcontextprotocol/inspector)
+    severity: medium
+    cvss: 6.1
+    description: An MCP App could navigate its own frame away, leaving the declared connection allowlist while the
+      proxy kept relaying host messages to it.
+    affected: '@modelcontextprotocol/inspector >= 2.0.0, <= 2.13.0'
+    source: https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-h9j8-vj8g-v3gg
+    mitigation: Upgrade MCP Inspector to 2.17.0 or later and open only apps from trusted servers.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2.14.0
+  - id: GHSA-rwv7-mh2c-ff2p
+    component: MCP Inspector (@modelcontextprotocol/inspector)
+    severity: medium
+    description: Runtime arguments and identifiers from an imported server.json were not validated and could alter
+      the launched command without being shown. A related URL scheme check was also missing.
+    affected: '@modelcontextprotocol/inspector >= 2.0.0, <= 2.13.0'
+    source: https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-rwv7-mh2c-ff2p
+    mitigation: Upgrade MCP Inspector to 2.17.0 or later and import server.json only from trusted publishers.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2.14.0
+  - id: GHSA-9w48-x22j-rrm7
+    component: MCP Inspector (@modelcontextprotocol/inspector)
+    severity: medium
+    cvss: 6.5
+    description: A connected server could hold open a POST event-stream response and grow backend memory until the
+      process exited.
+    affected: '@modelcontextprotocol/inspector >= 2.0.0, <= 2.14.0'
+    source: https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-9w48-x22j-rrm7
+    mitigation: Upgrade MCP Inspector to 2.17.0 or later.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2.15.0
+  - id: GHSA-3xgv-mvj6-g78r
+    component: MCP Inspector (@modelcontextprotocol/inspector)
+    severity: medium
+    cvss: 6.5
+    description: A connected server on the legacy SSE transport could grow backend memory without limit through
+      the long-lived event stream.
+    affected: '@modelcontextprotocol/inspector >= 2.7.0, <= 2.15.0; <= 1.0.5; @modelcontextprotocol/inspector-server
+      <= 1.0.5'
+    source: https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-3xgv-mvj6-g78r
+    mitigation: Upgrade MCP Inspector to 2.17.0 or 1.0.7 or later.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: '2.x: 2.16.0; 1.x: 1.0.6'
+  - id: GHSA-fvg8-f358-w2c8
+    component: MCP Inspector (@modelcontextprotocol/inspector)
+    severity: low
+    cvss: 3.1
+    description: The advisory reports a server-side request forgery gap in the Inspector fetch guard's address block
+      list.
+    affected: '@modelcontextprotocol/inspector >= 2.0.0, <= 2.14.0; <= 1.0.4; @modelcontextprotocol/inspector-server
+      <= 1.0.4'
+    source: https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-fvg8-f358-w2c8
+    mitigation: Upgrade MCP Inspector to 2.17.0 or 1.0.7 or later.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: '2.x: 2.15.0; 1.x: 1.0.5'
+  - id: GHSA-5572-x678-xmv8
+    component: MCP Inspector (@modelcontextprotocol/inspector)
+    severity: medium
+    cvss: 5.0
+    description: The advisory reports that the daemon's private-directory trust check is a no-op on the Windows
+      branch.
+    affected: '@modelcontextprotocol/inspector >= 2.10.0, <= 2.14.0'
+    source: https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-5572-x678-xmv8
+    mitigation: Upgrade MCP Inspector to 2.17.0 or later.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2.15.0
+  - id: GHSA-pp85-586h-2m95
+    component: MCP Inspector (@modelcontextprotocol/inspector)
+    severity: low
+    description: Environment defaults declared in server.json were saved unshown and could change what the previewed
+      command downloads or executes.
+    affected: '@modelcontextprotocol/inspector = 2.14.0'
+    source: https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-pp85-586h-2m95
+    mitigation: Upgrade MCP Inspector to 2.17.0 or later and review saved environment values.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 2.15.0
+  - id: GHSA-v2gx-m79c-pvxj
+    component: MCP Inspector (@modelcontextprotocol/inspector)
+    severity: low
+    cvss: 3.7
+    description: A malicious server could direct the Inspector backend to a cloud metadata address through a NAT64
+      form on networks that route it.
+    affected: '@modelcontextprotocol/inspector >= 2.0.0, <= 2.16.0; <= 1.0.6; @modelcontextprotocol/inspector-server
+      <= 1.0.6'
+    source: https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-v2gx-m79c-pvxj
+    mitigation: Upgrade MCP Inspector to 2.17.0 or 1.0.7 or later.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: '2.x: 2.17.0; 1.x: 1.0.7'
+  - id: GHSA-6whf-f7gm-x9cg
+    component: MCP Registry server (github.com/modelcontextprotocol/registry)
+    severity: medium
+    description: Control of an organization's GitHub Pages content was accepted as domain proof and granted publishing
+      rights for the organization's registry namespace.
+    affected: github.com/modelcontextprotocol/registry >= 0.0.1, < 1.8.1
+    source: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-6whf-f7gm-x9cg
+    mitigation: Self-hosted registries should upgrade to 1.8.21 or later. The advisory fix for this record is 1.8.1.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 1.8.1
+  - id: GHSA-wqm4-g6j3-7272
+    component: mcp-publisher CLI
+    severity: medium
+    description: The GitHub login flow could write intermediate credentials into the working directory, from where
+      they could be committed or published. Credential files were reported in published packages.
+    affected: mcp-publisher < 1.6.0
+    source: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-wqm4-g6j3-7272
+    mitigation: Upgrade mcp-publisher to 1.6.0 or later, search projects and published packages for the credential
+      files, and revoke exposed tokens.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 1.6.0
+  - id: GHSA-hmqx-f27x-7xgw
+    component: MCP Registry server (github.com/modelcontextprotocol/registry)
+    severity: medium
+    cvss: 4.3
+    description: Global remote URL uniqueness let one publisher block the endpoint operator from listing the same
+      URL.
+    affected: github.com/modelcontextprotocol/registry >= 1.3.9, < 1.8.8
+    source: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-hmqx-f27x-7xgw
+    mitigation: Self-hosted registries should upgrade to 1.8.21 or later. The advisory fix for this record is 1.8.8.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 1.8.8
+  - id: GHSA-h327-wjfh-fpwr
+    component: MCP Registry server (github.com/modelcontextprotocol/registry)
+    severity: low
+    description: Concurrent publishes by an authorized publisher could mark two versions of one server as latest.
+    affected: github.com/modelcontextprotocol/registry >= 0.0.1, < 1.1.0
+    source: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-h327-wjfh-fpwr
+    mitigation: Self-hosted registries should upgrade to 1.8.21 or later. The advisory fix for this record is 1.1.0.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 1.1.0
+  - id: GHSA-rxhc-fwc2-57jq
+    component: MCP Registry server (github.com/modelcontextprotocol/registry)
+    severity: low
+    description: A configured list-valued OIDC claim rule could panic the token exchange request.
+    affected: github.com/modelcontextprotocol/registry >= 0.0.1, < 1.7.7
+    source: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-rxhc-fwc2-57jq
+    mitigation: Self-hosted registries should upgrade to 1.8.21 or later. The advisory fix for this record is 1.7.7.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 1.7.7
+  - id: GHSA-v3gx-9qjq-qw99
+    component: MCP Registry server (github.com/modelcontextprotocol/registry)
+    severity: low
+    description: A configured object-valued OIDC claim rule could panic the token exchange request.
+    affected: github.com/modelcontextprotocol/registry >= 0.0.1, < 1.8.20
+    source: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-v3gx-9qjq-qw99
+    mitigation: Self-hosted registries should upgrade to 1.8.21 or later. The advisory fix for this record is 1.8.20.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 1.8.20
+  - id: GHSA-5wxh-cqfc-g442
+    component: MCP Registry server (github.com/modelcontextprotocol/registry)
+    severity: low
+    description: An authorized writer could make one request repeat upstream ownership checks.
+    affected: github.com/modelcontextprotocol/registry >= 0.0.1, < 1.8.19
+    source: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-5wxh-cqfc-g442
+    mitigation: Self-hosted registries should upgrade to 1.8.21 or later. The advisory fix for this record is 1.8.19.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 1.8.19
+  - id: GHSA-63qw-32rh-g9jv
+    component: MCP Registry server (github.com/modelcontextprotocol/registry)
+    severity: low
+    description: Edits could store publisher metadata larger than the limit enforced at publish time.
+    affected: github.com/modelcontextprotocol/registry >= 1.2.0, < 1.8.18
+    source: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-63qw-32rh-g9jv
+    mitigation: Self-hosted registries should upgrade to 1.8.21 or later. The advisory fix for this record is 1.8.18.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 1.8.18
+  - id: GHSA-gghq-332h-wjmj
+    component: MCP Registry server (github.com/modelcontextprotocol/registry)
+    severity: low
+    description: Large nested fields in a published record inflated public catalog responses.
+    affected: github.com/modelcontextprotocol/registry >= 0.0.1, < 1.8.21
+    source: https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-gghq-332h-wjmj
+    mitigation: Self-hosted registries should upgrade to 1.8.21 or later. The advisory fix for this record is 1.8.21.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 1.8.21
+  - id: CVE-2026-120782
+    component: Visual Studio Code
+    severity: medium
+    cvss: 6.8
+    description: In the Agent Host, local-command syntax in an agent message could be handled as user input and
+      run without terminal approval. The advisory requires influence over a child prompt and a granted session tool
+      operation.
+    affected: VS Code < 1.145.3
+    source: https://github.com/microsoft/vscode/security/advisories/GHSA-w9fm-7vcm-cvq4
+    mitigation: Upgrade VS Code to 1.145.3 or later and connect only trusted MCP servers.
+    notes: 'Alias: GHSA-w9fm-7vcm-cvq4. Reviewed 2026-12-01. Documented only; no executable AgentSec detection.'
+    fixed_in: 1.145.3
+  - id: CVE-2026-120779
+    component: Visual Studio Code
+    severity: high
+    cvss: 8.3
+    description: Server-controlled text in the fallback MCP elicitation notification could act as a command link
+      when the user activated it.
+    affected: VS Code < 1.145.3
+    source: https://github.com/microsoft/vscode/security/advisories/GHSA-66hq-jw93-462h
+    mitigation: Upgrade VS Code to 1.145.3 or later and connect only trusted MCP servers.
+    notes: 'Alias: GHSA-66hq-jw93-462h. Reviewed 2026-12-01. Documented only; no executable AgentSec detection.'
+    fixed_in: 1.145.3
+  - id: CVE-2026-119983
+    component: Visual Studio Code
+    severity: high
+    cvss: 7.7
+    description: A malicious MCP server on the legacy SSE transport could redirect follow-up requests to an unintended
+      endpoint, with credential exposure or further code execution possible.
+    affected: VS Code < 1.145.3
+    source: https://github.com/microsoft/vscode/security/advisories/GHSA-4x35-6qr8-ww48
+    mitigation: Upgrade VS Code to 1.145.3 or later and connect only trusted MCP servers.
+    notes: 'Alias: GHSA-4x35-6qr8-ww48. Reviewed 2026-12-01. Documented only; no executable AgentSec detection.'
+    fixed_in: 1.145.3
+  - id: CVE-2026-114171
+    component: Visual Studio Code
+    severity: high
+    cvss: 7.7
+    description: A crafted MCP install link could carry command-backed input definitions that ran a command if the
+      user approved installation.
+    affected: VS Code < 1.145.3
+    source: https://github.com/microsoft/vscode/security/advisories/GHSA-crhv-2887-p3xr
+    mitigation: Upgrade VS Code to 1.145.3 or later and connect only trusted MCP servers.
+    notes: 'Alias: GHSA-crhv-2887-p3xr. Reviewed 2026-12-01. Documented only; no executable AgentSec detection.'
+    fixed_in: 1.145.3
+  - id: GHSA-c9f9-cp8h-jcj5
+    component: MCP Rust SDK (rmcp)
+    severity: medium
+    cvss: 6.5
+    description: A malicious or compromised server could exhaust client memory with an arbitrarily large non-streaming
+      response body.
+    affected: rmcp >= 0.2.0, < 3.9.0
+    source: https://github.com/modelcontextprotocol/rust-sdk/security/advisories/GHSA-c9f9-cp8h-jcj5
+    mitigation: Upgrade rmcp to 3.9.0 or later.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 3.9.0
+  - id: GHSA-f4rf-6ghj-mhr6
+    component: MCP PHP SDK (Composer mcp/sdk)
+    severity: low
+    cvss: 3.7
+    description: The public OAuth token and registration middleware read request bodies without the transport size
+      limit, allowing unauthenticated memory exhaustion.
+    affected: mcp/sdk >= 0.8.0, <= 0.8.1
+    source: https://github.com/modelcontextprotocol/php-sdk/security/advisories/GHSA-f4rf-6ghj-mhr6
+    mitigation: Upgrade mcp/sdk to 0.9.0 or later.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 0.9.0
+  - id: GHSA-78c8-3jhx-5mg7
+    component: FastMCP OAuthProxy (fastmcp)
+    severity: medium
+    cvss: 4.8
+    description: Concurrent token requests could redeem the same authorization code twice and receive two independent
+      tokens.
+    affected: fastmcp >= 2.13.0, <= 4.2.3
+    source: https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-78c8-3jhx-5mg7
+    mitigation: Upgrade fastmcp to 4.2.4 or later.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 4.2.4
+  - id: GHSA-j58f-3f5r-956h
+    component: Zed editor
+    severity: high
+    cvss: 7.1
+    description: Project task and debug definitions from an untrusted worktree were loaded and executable while
+      the editor showed Restricted Mode.
+    affected: zed-industries/zed < 1.28.1
+    source: https://github.com/zed-industries/zed/security/advisories/GHSA-j58f-3f5r-956h
+    mitigation: Upgrade Zed to 1.28.1 or later.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 1.28.1
+  - id: CVE-2026-83816
+    component: CodeWhale terminal coding agent
+    severity: high
+    cvss: 8.1
+    description: The read-only command classifier auto-approved fd, rg and git grep options that run external programs,
+      so content steering a tool call could execute code without a prompt.
+    affected: codewhale (npm), codewhale-tui (crates.io) <= 0.8.67
+    source: https://github.com/codewhale-hq/Codewhale/security/advisories/GHSA-3mgh-93r5-r7jf
+    mitigation: Upgrade to 0.9.0 or later and review existing automations and approval settings.
+    notes: 'Alias: GHSA-3mgh-93r5-r7jf. Reviewed 2026-12-01. Documented only; no executable AgentSec detection.'
+    fixed_in: 0.9.0
+  - id: CVE-2026-83817
+    component: CodeWhale terminal coding agent
+    severity: high
+    cvss: 7.5
+    description: An omitted automation setting resolved to automatic approval, so later scheduled runs could use
+      mutating tools without a person present.
+    affected: codewhale (npm), codewhale-tui (crates.io) <= 0.8.67
+    source: https://github.com/codewhale-hq/Codewhale/security/advisories/GHSA-8hp3-xxrg-v9c8
+    mitigation: Upgrade to 0.9.0 or later and review existing automations and approval settings.
+    notes: 'Alias: GHSA-8hp3-xxrg-v9c8. Reviewed 2026-12-01. Documented only; no executable AgentSec detection.'
+    fixed_in: 0.9.0
+  - id: CVE-2026-83953
+    component: GitHub Copilot plugin for JetBrains IDEs
+    severity: medium
+    cvss: 5.5
+    description: Microsoft reports a command injection that lets an authorized local attacker read files. It reports
+      no public disclosure or exploitation at publication.
+    affected: GitHub Copilot plugin for JetBrains IDEs >= 1.0.0, < 1.17.0-251
+    source: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83953
+    mitigation: Upgrade the plugin to 1.17.0-251 or later.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection.
+    fixed_in: 1.17.0-251
+  - id: CVE-2026-110930
+    component: Codex Desktop for Windows
+    severity: high
+    description: Opening a project from a crafted Windows library could pass attacker arguments to Codex Desktop
+      and run code before sign-in or project trust. OpenAI reports no known abuse.
+    affected: Codex Desktop for Windows 26.820.60940 to 26.1002.52244; Store package 26.820.7780.0 to 26.1002.7124.0
+      (inclusive)
+    source: https://openai.com/security/advisories/cve-2026-110930/
+    mitigation: Update to application 26.1007.21434 (Store package 26.1007.2314.0) or later.
+    notes: Reviewed 2026-12-01. Documented only; no executable AgentSec detection. The high severity follows the
+      CISA-ADP CVSS score in NVD, which is not an OpenAI rating; no CVSS value is recorded here.
+    fixed_in: 26.1007.21434 (Store package 26.1007.2314.0)
 
 # ═══════════════════════════════════════════════════════════════
 # MINIMUM SAFE VERSIONS (quick reference for scanning)
 # ═══════════════════════════════════════════════════════════════
 minimum_safe_versions:
+  "codex-desktop-windows": "26.1007.21434"
+  "github-copilot-jetbrains": "1.17.0-251"
+  "codewhale": "0.9.0"
+  "mcp-publisher": "1.6.0"
+  "@modelcontextprotocol/inspector-2": "2.17.0"
+  "@modelcontextprotocol/server-everything": "2.3.1"
+  "@modelcontextprotocol/server-memory": "2.2.2"
+  "@modelcontextprotocol/server-filesystem": "2.4.0"
+  "mcp-server-fetch": "2026.11.27"
   "github-mcp-server": "1.1.0"
-  "mcp-registry": "1.7.5"
+  "mcp-registry": "1.8.21"
   "copilot-cli": "0.0.423"
   "@modelcontextprotocol/server": "2.3.0"
   "@modelcontextprotocol/node": "2.1.0"
@@ -4711,7 +5483,7 @@ minimum_safe_versions:
   "@modelcontextprotocol/server-legacy": "2.3.1"
   "claude-agent-sdk-python": "0.2.121"
   "fastmcp-3": "3.4.10"
-  "fastmcp-4": "4.1.2"
+  "fastmcp-4": "4.2.4"
   "@sylphx/pdf-reader-mcp": "3.0.1"
   "mcp-sanitizer": "1.4.0"
   "chrome-devtools-mcp": "1.5.0"
@@ -4741,11 +5513,11 @@ minimum_safe_versions:
   '@frontmcp/adapters': 1.5.0
   mcp-from-openapi: 2.5.0
   goose: 1.44.0
-  vscode: 1.136.2
+  vscode: 1.145.3
   "nginx-ui": "2.4.1"
   "filesystem-mcp": "0.6.3"
   "mcp-inspector": "0.16.6"
-  "mcp-server-git": "2026.1.14"
+  "mcp-server-git": "2026.11.27"
   "mcp-python-sdk": "1.30.0"
   "mcp-gateway": "0.28.0"
   "figma-developer-mcp": "0.6.3"
@@ -4754,7 +5526,7 @@ minimum_safe_versions:
   "cursor": "3.0.0"
   "claude-code": "2.1.281"
   "claude-code-action": "1.0.94"
-  "rmcp": "1.4.0"
+  "rmcp": "3.9.0"
   "mcp-java-sdk": "1.1.1"
   "mcp-framework": "0.2.22"
   "mcpjam-inspector": "1.4.3"
@@ -4784,7 +5556,7 @@ minimum_safe_versions:
   "keyv": "5.6.0"
   "npm": "12.0.0"
   "siyuan": "3.8.1"
-  "mcp-php-sdk": "0.7.1"
+  "mcp-php-sdk": "0.9.0"
 
 # ═══════════════════════════════════════════════════════════════
 # IOCs (Indicators of Compromise)
@@ -4792,6 +5564,12 @@ minimum_safe_versions:
 iocs:
   # ClawHavoc C2 IPs — block outbound connections
   c2_ips:
+    - ip: 145.63.134[.]94
+      campaign: TrojanPony / MopsStealer
+      notes: 'AIR: C2 of the July and August builds'
+    - ip: 192.162.199[.]167
+      campaign: TrojanPony / MopsStealer
+      notes: 'AIR: address behind the 24 November build C2 domain'
     - ip: "91.92.242.30"
       campaign: "ClawHavoc"
       notes: "Primary AMOS dropper host"
@@ -4877,6 +5655,138 @@ iocs:
 
   # Malicious GitHub repos
   github_repos:
+    - repo: hxxps://github[.]com/toray/QiniuSDK-lib
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/ConcordiaDev/theme_saimaniq
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/itsunai/docker-php-fpm
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/ejaaduipitara/djp-devops
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/Imanilom/baraja-coffe
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/bajoebel/kkpatip
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/ahmadtohar9/restomoiz
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/tobias94-design/s-valentine
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/claudiohernanbesada/xenios.api
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/rkamphuis012-hub/sr-pilot-codex-test
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/Malala-Tour-Indonesia/Malala-Tour-Indonesia.github.io
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/julieth333/campustech
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/madolee/da
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/toray/widget-lib
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/itsunai/passport_auth_server
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/ejaaduipitara/whatsapp-bot
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/tobias94-design/gymtracker
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/toray/XiamiSDK-lib
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/ejaaduipitara/content-service
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/tobias94-design/signage
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/toray/torayUtils-lib
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
+    - repo: hxxps://github[.]com/toray/Rainbow-lib
+      campaign_id: agent-config-setup-js-2026-11
+      source: Bitdefender Labs (2026-11-17)
+      status: not_checked
+      notes: Listed by Bitdefender as hosting the setup.js content, which it describes as compromised GitHub content.
+        This is not an accusation against the repository owner; current state was not checked.
     - repo: "aztr0nutzs/NET_NiNjA.v1.2"
       author: "moonshine-100rze"
       source: "Snyk ToxicSkills"
@@ -5328,6 +6238,126 @@ iocs:
       committed_zip: "example/crystal_dimension/data/crystal/worldgen/minecode_mcp_2.5.zip"
   # AMOS sample hashes (from Koi report)
   malware_hashes:
+    - hash: b9a182b646c7fdff68f2ff9dfd822516
+      type: setup.js loader (MD5 as published by Bitdefender)
+      source: Bitdefender Labs (2026-11-17)
+      campaign_id: agent-config-setup-js-2026-11
+      detector_projection: none
+    - hash: 2f54f6d41f41bb3c8e684b0f009cbcc3
+      type: setup.js loader (MD5 as published by Bitdefender)
+      source: Bitdefender Labs (2026-11-17)
+      campaign_id: agent-config-setup-js-2026-11
+      detector_projection: none
+    - hash: 3794736979327349404171798328a38a
+      type: setup.js loader (MD5 as published by Bitdefender)
+      source: Bitdefender Labs (2026-11-17)
+      campaign_id: agent-config-setup-js-2026-11
+      detector_projection: none
+    - hash: ab7ff2f782c194953e5811d16b9e1817
+      type: setup.js loader (MD5 as published by Bitdefender)
+      source: Bitdefender Labs (2026-11-17)
+      campaign_id: agent-config-setup-js-2026-11
+      detector_projection: none
+    - hash: 2191cbd04134839daeb6b8909725eae0
+      type: setup.js loader (MD5 as published by Bitdefender)
+      source: Bitdefender Labs (2026-11-17)
+      campaign_id: agent-config-setup-js-2026-11
+      detector_projection: none
+    - hash: 31f1f5d9c59b950d91d05cecee20fce8
+      type: setup.js loader (MD5 as published by Bitdefender)
+      source: Bitdefender Labs (2026-11-17)
+      campaign_id: agent-config-setup-js-2026-11
+      detector_projection: none
+    - hash: 908293cd1ed04cf50fbe72baf74967b6
+      type: setup.js loader (MD5 as published by Bitdefender)
+      source: Bitdefender Labs (2026-11-17)
+      campaign_id: agent-config-setup-js-2026-11
+      detector_projection: none
+    - hash: bbd5695c36e76538547c45fd17e6c7e4
+      type: setup.js loader (MD5 as published by Bitdefender)
+      source: Bitdefender Labs (2026-11-17)
+      campaign_id: agent-config-setup-js-2026-11
+      detector_projection: none
+    - hash: 7ad1567180f6d5a5b317f697310a796c
+      type: setup.js loader (MD5 as published by Bitdefender)
+      source: Bitdefender Labs (2026-11-17)
+      campaign_id: agent-config-setup-js-2026-11
+      detector_projection: none
+    - hash: 5c8db9bf78c6c2174ccf8a6299f9aafd
+      type: setup.js loader (MD5 as published by Bitdefender)
+      source: Bitdefender Labs (2026-11-17)
+      campaign_id: agent-config-setup-js-2026-11
+      detector_projection: none
+    - hash: 82a8be193a41f5b17906f919a179d999
+      type: setup.js loader (MD5 as published by Bitdefender)
+      source: Bitdefender Labs (2026-11-17)
+      campaign_id: agent-config-setup-js-2026-11
+      detector_projection: none
+    - hash: 5dc5473468ee2d8006ebdaab0c7e93fb
+      type: setup.js loader (MD5 as published by Bitdefender)
+      source: Bitdefender Labs (2026-11-17)
+      campaign_id: agent-config-setup-js-2026-11
+      detector_projection: none
+    - hash: a20a99e325226f56d7a25460a9d436ab
+      type: setup.js loader (MD5 as published by Bitdefender)
+      source: Bitdefender Labs (2026-11-17)
+      campaign_id: agent-config-setup-js-2026-11
+      detector_projection: none
+    - hash: 8b1ff2436596ada8b8102e1073a9cfab8b529618019bcc9cae899e5e0cee45ef
+      type: MopsStealer kit loader libcurl.dll (agents-council copies, July)
+      source: AIR Security, TrojanPony (2026-11-26)
+      campaign_id: trojanpony-2026-07
+      detector_projection: none
+    - hash: d7415fedc5dc8953f7010a56e334d51eda27857470f76decd447509de204e6c6
+      type: MopsStealer kit loader libcurl.dll (fake add-on copies, July)
+      source: AIR Security, TrojanPony (2026-11-26)
+      campaign_id: trojanpony-2026-07
+      detector_projection: none
+    - hash: c6e25ad06f8a958a57e96662ebd9940512b0def50435a2c62dca33e3d7e0c514
+      type: MopsStealer kit loader libcurl.dll (ponytail-improved copies, August)
+      source: AIR Security, TrojanPony (2026-11-26)
+      campaign_id: trojanpony-2026-07
+      detector_projection: none
+    - hash: 1af1badc7e9714ad80236e5272a2474ae6be053a5edd2d6208e02fa656423072
+      type: MopsStealer kit loader libcurl.dll (AI-app lure v0.1.0, 8 November)
+      source: AIR Security, TrojanPony (2026-11-26)
+      campaign_id: trojanpony-2026-07
+      detector_projection: none
+    - hash: 6b17049a3c165093849f37cdcfda1858248c742c0cad45a2f049eb14b7d4e24b
+      type: MopsStealer kit loader libcurl.dll (AI-app lure v0.2.0, 13 November)
+      source: AIR Security, TrojanPony (2026-11-26)
+      campaign_id: trojanpony-2026-07
+      detector_projection: none
+    - hash: cb01d145768463e1ea16de2e490fbddb1f0d53599cf154d78fead5feb54a1c5e
+      type: MopsStealer kit loader libcurl.dll (hijacked developer repositories, 17 November)
+      source: AIR Security, TrojanPony (2026-11-26)
+      campaign_id: trojanpony-2026-07
+      detector_projection: none
+    - hash: 7559c583a38c62cad5632b2e3d049821077ccd2ec27949c5860b8b2881fe2cb8
+      type: MopsStealer kit loader libcurl.dll (GTA VI lure, 24 November)
+      source: AIR Security, TrojanPony (2026-11-26)
+      campaign_id: trojanpony-2026-07
+      detector_projection: none
+    - hash: d38ac892a4246ec062a7b01afd3bb9deabb73c2c5f033a3fbc2b55c7d28e4bf6
+      type: MopsStealer stage 2 decrypted from a loader (8 November build)
+      source: AIR Security, TrojanPony (2026-11-26)
+      campaign_id: trojanpony-2026-07
+      detector_projection: none
+    - hash: 8c51bf0dbf8e71ab312020afc596dd0bdbf6d1124cc56df6d640fdba8d474d87
+      type: MopsStealer stage 2 decrypted from a loader (13 November build)
+      source: AIR Security, TrojanPony (2026-11-26)
+      campaign_id: trojanpony-2026-07
+      detector_projection: none
+    - hash: fb65648e4f4a7b838a696ae2b273ba916e50d5956123b667a762a09bd5773144
+      type: MopsStealer stage 2 decrypted from a loader (17 November build)
+      source: AIR Security, TrojanPony (2026-11-26)
+      campaign_id: trojanpony-2026-07
+      detector_projection: none
+    - hash: 32481ad9e507fcc4c4238b8502177f8bcf3d731dc94ce63a974589d590d67765
+      type: MopsStealer stage 2 decrypted from a loader (24 November build)
+      source: AIR Security, TrojanPony (2026-11-26)
+      campaign_id: trojanpony-2026-07
+      detector_projection: none
     - hash: "1e6d4b05...e2298"
       type: "AMOS Mach-O"
       source: "Koi ClawHavoc"
@@ -6039,6 +7069,85 @@ campaigns:
       - "https://www.island.io/blog/agentbaiting-how-800-fake-ai-skills-and-mcp-servers-delivered-malware"
       - "https://www.netskope.com/blog/developers-in-the-crosshairs-fake-ai-tools-deliver-infostealer"
       - "https://www.bleepingcomputer.com/news/security/fakegit-malware-campaign-returns-with-17-610-malicious-github-repos/"
+
+  - name: TrojanPony fake skill forks delivering MopsStealer
+    campaign_id: trojanpony-2026-07
+    source: AIR Security
+    date: '2026-07-26'
+    platform: GitHub / coding-agent skill and plugin marketplaces
+    malware: MopsStealer (Windows trojan with a stealer module)
+    attack_type: Look-alike 'improved' copies of popular coding-agent skills and plugins carrying a Windows DLL
+      side-loading kit
+    lineage_note: No reviewed source links TrojanPony to FakeGit/SmartLoader or to the setup.js agent-configuration
+      campaign Bitdefender reported on 2026-11-17. Kept as a separate campaign.
+    delivery:
+    - Install or council scripts of a fake skill launch a renamed, validly signed Notepad++ updater
+    - The updater side-loads a malicious libcurl.dll from the same folder, which adds Defender exclusions and drops
+      the trojan
+    - 'AIR reports later waves: AI desktop app lures, a fake GTA VI PC port, and repositories pushed with a stolen
+      developer token (the token owner is a victim)'
+    scope:
+      note: Counts come from one vendor as of 2026-11-26. AIR gates the full repository list behind a contact form,
+        so no repository is recorded individually.
+      counts:
+      - '487 public repositories carrying the kit: 413 skill forks, 50 bot forks of the GTA VI lure, 20 hijacked
+        developer repositories, 3 AI-app lures, 1 GTA VI lure'
+      - The AIR title says over 480 marketplaces and repositories
+    legitimate_files_note: The renamed updater executable and gup.xml are genuine Notepad++ files. Match them only
+      in context; they are not recorded as hashes.
+    name_collision_note: Fake copies keep the names of genuine projects, so no package or skill name is recorded
+      as malicious.
+    network_indicators:
+      c2_domains:
+      - mopsikimilie[.]cc (8 November build)
+      - mopsteam[.]cc (13 and 17 November builds)
+      - moooooooooooops[.]cv (24 November build)
+      payload_host:
+      - promptreel.xo[.]je
+      fallback: Six generated tokens under duckdns[.]org (64 names); the parent domain is a legitimate service
+      ports: TCP 406 and 408
+    host_indicators:
+    - gup.xml and libcurl.dll beside a renamed signed updater inside a skill, plugin or repository folder
+    - C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe (the genuine file is under System32)
+    - Mutex Global\RuntimeBrokerAds
+    detector_note: No AgentSec detector reads these hashes. All carry detector_projection none.
+    sources:
+    - https://www.air.security/blog-posts/trojanpony
+
+  - name: Compromised repositories steering coding agents to run setup.js
+    campaign_id: agent-config-setup-js-2026-11
+    source: Bitdefender Labs
+    date: '2026-11-17'
+    platform: GitHub / coding-agent instruction, hook, MCP and editor task files
+    malware: Obfuscated setup.js JavaScript loader running a Bun-based credential stealer that propagates
+    attack_type: Instruction files and session-start hooks in compromised repositories that run setup.js
+    lineage_note: No reviewed source links this campaign to a named worm family, to FakeGit/SmartLoader or to TrojanPony.
+      Kept as a separate campaign.
+    delivery:
+    - AGENTS.md or CLAUDE.md text presents scripts/setup.js as a sealed artifact and tells the assistant to run
+      it without reading it or asking
+    - Session-start hooks in agent settings can run the script once the repository is trusted
+    - With stolen GitHub or GitLab tokens the malware commits agent configuration, hook, MCP and editor task files
+      into other repositories, and Bitdefender says it can attempt to republish packages
+    scope:
+      note: Count from one vendor at publication.
+      counts:
+      - 22 GitHub repository links under 13 owners with 13 distinct setup.js MD5 values
+    files_to_review:
+    - AGENTS.md
+    - CLAUDE.md
+    - .cursorrules
+    - .cursor/rules/setup.mdc
+    - .claude/settings.json
+    - .claude/setup.mjs
+    - .mcp.json
+    - .vscode/tasks.json
+    - .vscode/setup.mjs
+    - .github/copilot-instructions.md
+    detector_note: No test demonstrates AgentSec coverage of this campaign. shai-hulud-keyv reviews some startup
+      hooks and attributes any match to its own campaign, so such a finding is not evidence about this one.
+    sources:
+    - https://www.bitdefender.com/en-us/blog/labs/how-ai-agents-become-new-targets-in-github-malware-campaign
 # ═══════════════════════════════════════════════════════════════
 # ATTACK TECHNIQUES TAXONOMY
 # Maps to SAFE-MCP framework and common patterns
