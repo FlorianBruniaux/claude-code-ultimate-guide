@@ -51,7 +51,7 @@ When the review recorded its reasoning, the finding has a collapsed **Why this w
 
 ## Setup
 
-An **Owner** of the Claude organization turns on Code Review in **Admin settings > Claude Code** ([claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code#code-review)). Reviews run on Anthropic infrastructure, so no workflow files are added to repositories.
+An **Owner** of the Claude organization turns on Code Review in [**Organization settings > Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review). Reviews run on Anthropic infrastructure, so no workflow files are added to repositories.
 
 Required access:
 
@@ -61,12 +61,14 @@ Required access:
 
 Steps:
 
-1. Click the **Allow code review** switch
-2. Connect your GitHub account (select your GitHub Enterprise Server instance first if applicable)
-3. Install the Claude GitHub App on the GitHub organization and choose the repositories it can access. The app's permission set is broader than a review uses because it is shared with other Claude features such as [GitHub Actions](./github-actions.md)
-4. Choose repositories, then click **Continue**
-5. Click **Finish** in the **Code review is set up** dialog. Closing it another way leaves **Allow code review** off
-6. Open a non-draft test PR and check that a **Claude Code Review** check run appears
+1. Turn on the switch under **Review**, then click **Turn on** in the dialog. If your organization already has the Claude GitHub App linked or repositories added, no other dialog follows: add repositories, then go to step 6
+2. If a **Connect GitHub** dialog opens, connect your account (select your GitHub Enterprise Server instance first if applicable)
+3. If your repositories aren't listed, install the Claude GitHub App on the GitHub organization. The app's permission set is broader than a review uses because it is shared with other Claude features such as [GitHub Actions](./github-actions.md)
+4. Choose repositories and click the button that adds them
+5. In **Choose what Claude does on these repositories**, keep **Code review** selected, clear **Steward** unless you also want PR Steward, then click **Turn on**. Closing the dialog another way turns nothing on
+6. Open a non-draft test PR and check that a **Claude Code Review** check run appears. In **Manual** mode, comment `@claude review` first
+
+These steps follow the [official setup page](https://code.claude.com/docs/en/code-review-setup), read on December 1, 2026.
 
 ### Set when reviews run
 
@@ -159,6 +161,20 @@ Use `REVIEW.md` for rules that would clutter `CLAUDE.md` for general sessions (l
 - Claude Approvals can post approving reviews where the policy allows it. With auto-merge or a merge queue and a policy that doesn't require a person, [a change can merge with nobody acting](https://code.claude.com/docs/en/approvals-github-rules#merges-without-human-review). The check blocks a merge only if you make it required.
 - A policy file on the default branch changes which pull requests Code Review reviews automatically, even in observe mode, which is billed. See [advisory rules](https://code.claude.com/docs/en/approvals-policy#advisory).
 
+### PR Steward: what to know before turning it on
+
+While [PR Steward](https://code.claude.com/docs/en/pr-steward) watches a pull request, **it pushes commits and replies to comments without asking first**. The pull request then carries the `claude-pr-steward-watching` label.
+
+- **Start**: where an Owner sets a repository to **On**, it starts when a pull request is opened, reopened or marked ready, and at the next push to an open one it hasn't started on. By default it skips drafts, forks, bot-opened pull requests and authors without write access. An Owner can change the [start setting](https://code.claude.com/docs/en/pr-steward-setup#choose-when-pr-steward-starts-in-each-repository).
+- **Work**: failing checks caused by code the pull request touches, merge conflicts, small review requests, [Code Review](https://code.claude.com/docs/en/code-review) findings marked **Important**, lint and bug findings from other bots, and Approvals check items a commit can fix. After its push, Approvals [can ask for approvals again](https://code.claude.com/docs/en/approvals-policy#earlier-approvals-after-a-new-push).
+- **Stop**: remove the label or comment `@claude stop`. Settings for pull requests you open later are in **Settings > Code** on claude.ai.
+- **Compare**: [auto-fix](https://code.claude.com/docs/en/claude-code-on-the-web#auto-fix-pull-requests) and `/steward` run in your own sessions, act as you and use your usage. PR Steward acts as the Claude GitHub App and bills the organization. Auto-fix fails on a pull request that PR Steward is watching.
+- **Cost**: billed by tokens to usage credits, with **no spend limit of its own until an Owner [sets one](https://code.claude.com/docs/en/pr-steward-setup#set-pr-steward%E2%80%99s-spend-limits)**.
+
+It is in public beta for Team and Enterprise plans, on github.com or a connected GitHub Enterprise Server instance on port 443 (page read on December 1, 2026).
+
+### `/ship` and `/steward` in your session
+
 The [`/ship` and `/steward` commands](https://code.claude.com/docs/en/ship-command) run in your own CLI session (v2.1.330+) and count against your usage. `/ship` can commit all uncommitted changes, push, and open the pull request with no confirmation prompt, then runs `/code-review` and watches the pull request. It looks for secrets by file name only, so check your files first. `/steward` skips the review. Run a watch only where you trust everyone who can merge to the base branch or push to your branch: they can run programs on your computer with your credentials. `CLAUDE_CODE_DISABLE_SHIP=1` turns both off (v2.1.331+). On hosts other than GitHub, such as GitLab, Bitbucket or Azure DevOps, a watch can follow your branch, but the commands do not commit, push or open anything when they start (before v2.1.331, no watch starts there). Third-party providers and Claude apps gateway sessions need v2.1.331+, cloud sessions do not have the commands, and in a public repository `/ship` does not commit your uncommitted changes.
 
 Where the built-in `/ship` is available, Claude Code does not load a custom skill with that name. This includes the [`ship` example skill](../../examples/skills/ship/SKILL.md) in this repository, a pre-deploy checklist: rename it, or turn the built-in commands off.
@@ -173,8 +189,23 @@ Code Review is billed on token usage through usage credits, **separately from yo
 - Treat **$15-25 per review** as dated. The [March 9, 2026 preview announcement](https://claude.com/resources/articles/code-review) gave that average, with reviews of about 20 minutes, and the [support article](https://support.claude.com/en/articles/14233555-set-up-code-review-for-claude-code) (dated October 20, 2026) still repeats both. The [October 15 general availability announcement](https://claude.com/resources/articles/code-review-is-now-generally-available) says most reviews now take 6 to 10 minutes and gives no new price. Measure your own cost with a spend limit in place
 - "After every push" multiplies cost by push count, and it is the starting setting for new repositories
 - Monthly spend limit: **Organization settings > Usage**, for the Claude Code Review service
-- Average cost per review per repository: **Average cost** column of the **Repositories** table in **Admin settings > Claude Code**; analytics figures are estimated at list price and can differ from the invoice
+- Average cost per review per repository: in [**Organization settings > Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review), click **Edit** on a repository row and read **Cost**; analytics figures are estimated at list price and can differ from the invoice
 - Enterprise promotion at GA: eligible Claude Enterprise organizations can claim at least $10,000 in Code Review credits by January 15, 2027; credits expire 30 days after claiming ([terms in the GA announcement](https://claude.com/resources/articles/code-review-is-now-generally-available))
+
+---
+
+### Which budget each route uses
+
+| Route | Billed to |
+|-------|-----------|
+| Code Review, PR Steward, Claude Approvals | The organization's usage credits, separate from plan usage |
+| Local `/code-review` | The session: your plan's usage or API billing |
+| `/ship` and `/steward` | Your own session usage |
+| `/code-review ultra` | Free runs where your plan includes them, then usage credits, which your account or organization must have turned on ([pricing and free runs](https://code.claude.com/docs/en/ultrareview#pricing-and-free-runs)) |
+| [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions) | An API key, or your subscription through an OAuth token, plus GitHub Actions minutes. Cloud provider setups are billed by the provider |
+
+> [!WARNING]
+> Turning off usage credits does not stop the Claude Ship agents: an agent that is on keeps running and billing the organization. [Turn them off](https://code.claude.com/docs/en/claude-ship#turn-off-claude-ship) in this order: Approvals, PR Steward, then Code Review. Approvals comes before Code Review because a policy can start billed reviews even where Code Review is off.
 
 ---
 

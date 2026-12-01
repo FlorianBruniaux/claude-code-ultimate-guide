@@ -599,7 +599,7 @@ An Owner picks a **review level** for the organization, overridable per reposito
 
 ### Setup
 
-1. An Owner of the Claude organization opens **Admin settings > Claude Code** on `claude.ai` and turns on **Allow code review**
+1. An Owner of the Claude organization opens **Organization settings > Claude Ship** on `claude.ai`, turns on the switch under **Review** and confirms the dialogs up to the final **Turn on**
 2. Install the Claude **GitHub App** (requires a GitHub organization owner) and choose repositories
 3. Set **Review runs** per repository:
 

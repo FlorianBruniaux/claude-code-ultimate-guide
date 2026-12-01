@@ -2104,6 +2104,7 @@ deep_dive:
   code_review_setup: "guide/workflows/code-review.md#setup"
   code_review_configuration: "guide/workflows/code-review.md#configure-reviews"   # REVIEW.md
   code_review_pricing: "guide/workflows/code-review.md#pricing"
+  pr_steward: "guide/workflows/code-review.md#pr-steward-what-to-know-before-turning-it-on" # pushes without asking, start and stop, cost without default limit
   code_review_outside_github: "guide/workflows/code-review.md#using-claude-to-review-outside-github" # GitLab routes: /code-review --comment via glab, CI/CD (beta), /steward watch
   code_review_quality_evidence: "guide/workflows/code-review.md#what-published-quality-figures-cover" # what vendor and third-party review figures measure
   code_review_limitations: "guide/workflows/code-review.md#known-limitations"
