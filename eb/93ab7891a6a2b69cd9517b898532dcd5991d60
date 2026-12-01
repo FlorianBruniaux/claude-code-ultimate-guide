@@ -1,0 +1,145 @@
+CHANGELOG.md
+  s_2cea0b7e0064f4::t_94332d5d4cb53b 9-17,25-28,31-32
+README.md
+  s_2cea0b7e0064f4::t_2b180ea85a6a7c 22,427
+docs/resource-evaluations/README.md
+  s_dbfe7431d2415e::t_4e252638305219 70
+docs/resource-evaluations/liu-han-what-does-a-harness-buy.md
+  s_dbfe7431d2415e::t_3ad54f3c4b4a8c 1-27
+examples/README.md
+  s_2cea0b7e0064f4::t_d555886f8b49ff 166
+examples/hooks/README.md
+  s_2cea0b7e0064f4::t_2aee55cc7c8ff8 54,70
+examples/hooks/bash/session-summary.sh
+  s_2cea0b7e0064f4::t_67091223c60cad 202
+examples/skills/eval-hooks/SKILL.md
+  s_2cea0b7e0064f4::t_c4a5074f6f9808 44,52,121,147
+examples/skills/ship/SKILL.md
+  s_2cea0b7e0064f4::t_845e589b444e56 12-14
+guide/README.md
+  s_2cea0b7e0064f4::t_dac7492c5806d2 43-44
+guide/cheatsheet.md
+  s_2cea0b7e0064f4::t_a9e766e28c4a61 36-37,47
+guide/core/architecture.md
+  s_2cea0b7e0064f4::t_f395861170b81d 833
+guide/core/community-patterns.md
+  s_2cea0b7e0064f4::t_e7d8af09e93d5c 77
+guide/core/hooks-events-reference.md
+  s_2cea0b7e0064f4::t_50e072a632fca3 2-3,9,25,66,166,229-237,278-279,378,418-419,482
+guide/core/settings-reference.md
+  s_2cea0b7e0064f4::t_4f19c3c2a28c36 308-318,381,419-424,468,516,518,806,809,857-863,913-914,925-931,1176,1327,1340-1359
+guide/core/tools-reference.md
+  s_2cea0b7e0064f4::t_d48e25aa008627 36,204-221
+guide/ecosystem/mcp-vs-cli.md
+  s_2cea0b7e0064f4::t_e0c7eb8d239e1a 284
+guide/ops/subscription-strategy.md
+  s_2cea0b7e0064f4::t_6958d0426658b8 144
+guide/roles/agent-evaluation.md
+  s_dbfe7431d2415e::t_e4f96ca87f8380 42-43
+guide/security/sandbox-isolation.md
+  s_2cea0b7e0064f4::t_cdb9154bdb8a3c 312
+guide/security/sandbox-native.md
+  s_2cea0b7e0064f4::t_8126f123cde976 426-427,434
+guide/ultimate-guide.fr.md
+  s_2cea0b7e0064f4::t_249b11fc149e4f 1814,1830,1832-1841,1848-1849,1859,2205,2216,2218,2829,2835-2837,7583,9065,10028,10585,10588,13336-13339,13850-13851,14069,14090,14741,24294,24326,24330-24331,24426
+guide/ultimate-guide.md
+  s_2cea0b7e0064f4::t_8dcb879ecd87bd 1776,1792,1794-1803,1810-1811,1821,2166,2177,2179,2774,2781-2783,7441,8910,9864,10419,10422,13173-13176,13681-13682,13900,13921,14566,23779,23807,23811-23812,23899
+guide/workflows/code-review.md
+  s_2cea0b7e0064f4::t_59f1a5064c5bfb 149-164
+llms-full.txt
+  s_2cea0b7e0064f4::t_906423faea768c 120-121,131
+llms.txt
+  s_2cea0b7e0064f4::t_d7dabb705bb7b0 15
+machine-readable/llms.txt
+  s_2cea0b7e0064f4::t_4f72c14bce8d3c 15
+machine-readable/mcp-product.json
+  s_2cea0b7e0064f4::t_2aa69468b34764 15-16,494
+machine-readable/reference.yaml
+  s_2cea0b7e0064f4::t_0116fae0015f4d 57,993,1066-1067,1069,1151,1154,1162,1165,1167-1168,1173-1174,1177,1179,1181,1184,1187,1192-1197,1200,1202-1205,1207-1208,1210,1224,1251,1308-1311,1480,1482-1483,1485,1489,1493-1495,1497,1504,1548,1560,1562-1563,1566,1569,1616,1639,1769,1771,1773-1777,1828,1881,1905,2073,2081-2086,2254,2639,2666,2680,2715,2718-2719,2723
+mcp-server/content/llms.txt
+  s_2cea0b7e0064f4::t_0025d18d778450 15
+mcp-server/content/reference.yaml
+  s_2cea0b7e0064f4::t_b8101172960ab6 57,993,1066-1067,1069,1151,1154,1162,1165,1167-1168,1173-1174,1177,1179,1181,1184,1187,1192-1197,1200,1202-1205,1207-1208,1210,1224,1251,1308-1311,1480,1482-1483,1485,1489,1493-1495,1497,1504,1548,1560,1562-1563,1566,1569,1616,1639,1769,1771,1773-1777,1828,1881,1905,2073,2081-2086,2254,2639,2666,2680,2715,2718-2719,2723
+mcp-server/src/lib/chapter-ranges.generated.json
+  s_2cea0b7e0064f4::t_c4a78f3c3aae38 2-4,18,22-23,27-28,32-33,37-38,42-43,47-48,52-53,57-58,62-63,67-68
+whitepapers/CHANGELOG.md
+  s_2cea0b7e0064f4::t_8b542242f751a3 14-23
+whitepapers/en/00-series-introduction.qmd
+  s_2cea0b7e0064f4::t_4937a39d147050 5,9,67,82-83
+whitepapers/en/01-effective-prompts.qmd
+  s_2cea0b7e0064f4::t_eda31dc43af3f3 5,9,1082
+whitepapers/en/03-security.qmd
+  s_2cea0b7e0064f4::t_203326cc93e5b6 5,9,399-400,427,543
+whitepapers/en/04-architecture.qmd
+  s_2cea0b7e0064f4::t_31a1b0ecf00dbe 5,9,75,77
+whitepapers/en/05-team.qmd
+  s_2cea0b7e0064f4::t_5e279445376fc0 5,9,616
+whitepapers/en/06-privacy.qmd
+  s_2cea0b7e0064f4::t_dc80fdcc1b26a9 5,9,369,371
+whitepapers/en/07-reference-guide.qmd
+  s_2cea0b7e0064f4::t_aa297f9940453d 5,9,1403,1684,1993,2029,2075,2077
+whitepapers/en/cheatsheet.qmd
+  s_2cea0b7e0064f4::t_d0214742ae2fce 5,9,53,103-104
+whitepapers/fr/00-introduction-serie.qmd
+  s_2cea0b7e0064f4::t_65ade695d5ac0e 5,9,69,82-83
+whitepapers/fr/01-prompts-efficaces.qmd
+  s_2cea0b7e0064f4::t_465795d9594e63 5,9,1077
+whitepapers/fr/03-securite.qmd
+  s_2cea0b7e0064f4::t_099276ffd3cdc1 5,9,348-349,376,484
+whitepapers/fr/04-architecture.qmd
+  s_2cea0b7e0064f4::t_5c740ff529f11d 5,9,82,84
+whitepapers/fr/05-equipe.qmd
+  s_2cea0b7e0064f4::t_78d4a264b8fe8e 5,9,647
+whitepapers/fr/06-privacy.qmd
+  s_2cea0b7e0064f4::t_77c0d91363042b 5,9,369,371
+whitepapers/fr/07-guide-reference.qmd
+  s_2cea0b7e0064f4::t_50375f578add53 5,9,1148-1149,1497,1582,1618,1673,1675
+whitepapers/fr/08-agent-teams.qmd
+  s_2cea0b7e0064f4::t_7ada0994d76c28 5,9,390
+whitepapers/fr/cheatsheet.qmd
+  s_2cea0b7e0064f4::t_328cd9504721e4 5,9,53,103
+whitepapers/recap-cards/en/03-permission-modes.qmd
+  s_2cea0b7e0064f4::t_33c7f7a323dfad 7,11,93
+whitepapers/recap-cards/en/m11-hooks-evenements-systeme.qmd
+  s_2cea0b7e0064f4::t_9cba733f66adfe 8,11,20,30
+whitepapers/recap-cards/en/t16-sandbox-natif-architecture.qmd
+  s_2cea0b7e0064f4::t_bcbaaf314b8fde 8,11,80
+whitepapers/recap-cards/en/t18-modeles-thinking-modes.qmd
+  s_2cea0b7e0064f4::t_aaac9c92d00767 10-11,35,37
+whitepapers/recap-cards/en/t21-fast-mode-api.qmd
+  s_2cea0b7e0064f4::t_d9ded60db4cc2a 10-11,27,63
+whitepapers/recap-cards/fr/03-permission-modes.qmd
+  s_2cea0b7e0064f4::t_d0e525fff29024 10-11,93
+whitepapers/recap-cards/fr/m11-hooks-evenements-systeme.qmd
+  s_2cea0b7e0064f4::t_f54acd8d88a2d9 8,11,20,30
+whitepapers/recap-cards/fr/t16-sandbox-natif-architecture.qmd
+  s_2cea0b7e0064f4::t_28e794b919e33d 8,11,80
+whitepapers/recap-cards/fr/t18-modeles-thinking-modes.qmd
+  s_2cea0b7e0064f4::t_49eac39fe05822 8,11,35,37
+whitepapers/recap-cards/fr/t21-fast-mode-api.qmd
+  s_2cea0b7e0064f4::t_40da9b4bcd4efa 8,11,27,63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "eb93ab7891a6a2b69cd9517b898532dcd5991d60",
+  "prompts": {},
+  "sessions": {
+    "s_2cea0b7e0064f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ae4b11b-a24a-474d-860c-aeefdb1ac50a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_dbfe7431d2415e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22c79-e68d-7d10-93d2-c95501c3b384",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
