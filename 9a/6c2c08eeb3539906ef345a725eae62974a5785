@@ -1,0 +1,39 @@
+VERSION
+  s_2cea0b7e0064f4::t_1529aa0fa9bc0c 1
+guide/ultimate-guide.md
+  s_2cea0b7e0064f4::t_ecaae6e7020aba 19,26220
+machine-readable/llms.txt
+  s_2cea0b7e0064f4::t_506634cd71c00f 5
+machine-readable/reference.yaml
+  s_2cea0b7e0064f4::t_8a3345bf53cbdd 6,2911
+mcp-server/content/llms.txt
+  s_2cea0b7e0064f4::t_239a0858328c66 5
+mcp-server/content/reference.yaml
+  s_2cea0b7e0064f4::t_2c24e2a26a48a2 6,2911
+CHANGELOG.md
+  s_2cea0b7e0064f4::t_c4ea2702f90f49 9-10,34
+README.md
+  s_2cea0b7e0064f4::t_cd6da1900492f1 21-22,427
+guide/cheatsheet.md
+  s_2cea0b7e0064f4::t_e3767a8308ee2b 15,728
+llms-full.txt
+  s_2cea0b7e0064f4::t_41efda549f8717 13-14,99,820
+llms.txt
+  s_2cea0b7e0064f4::t_d92be27c1bf5c5 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9a6c2c08eeb3539906ef345a725eae62974a5785",
+  "prompts": {},
+  "sessions": {
+    "s_2cea0b7e0064f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ae4b11b-a24a-474d-860c-aeefdb1ac50a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
