@@ -7875,7 +7875,7 @@ Le plugin écrit les preuves d'évaluation de chaque exécution dans `grading.js
 
 ## 5.3 Modèle de skill
 
-```markdown
+````markdown
 ---
 name: your-skill-name
 description: Expert guidance for [domain] problems
@@ -7938,6 +7938,7 @@ When activated, follow this approach:
 ## Reference Material
 
 See `reference.md` for detailed documentation.
+````
 
 <a id="54-skill-examples"></a>
 
