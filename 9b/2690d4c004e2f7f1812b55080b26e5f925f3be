@@ -1,0 +1,23 @@
+machine-readable/claude-code-releases.yaml
+  s_2cea0b7e0064f4::t_4f911ea1edb84e 26
+machine-readable/mcp-product.json
+  s_2cea0b7e0064f4::t_595894b1c96efb 494
+mcp-server/content/claude-code-releases.yaml
+  s_2cea0b7e0064f4::t_c55f9fde631c5a 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9b2690d4c004e2f7f1812b55080b26e5f925f3be",
+  "prompts": {},
+  "sessions": {
+    "s_2cea0b7e0064f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ae4b11b-a24a-474d-860c-aeefdb1ac50a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
