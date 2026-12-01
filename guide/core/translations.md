@@ -28,12 +28,12 @@ To add an edition, follow the [community translation rules](../../docs/community
 
 ## Verified inventory
 
-The maintained English and French full guides were reviewed on **2026-09-26** at version **3.43.0**. The French refresh reconciled source changes since 3.41.1 and repaired older omissions and code fences. Its recorded source hash matches the English guide at that recorded commit. Later English changes make the French full guide **stale against the current canonical source** as of 2026-10-01. This was a Codex review, not a human editorial sign-off; see the [review record](../../docs/audits/2026-09-26-bilingual-publications.md).
+The French full guide was brought up to date on **2026-12-01** at version **3.46.0**. An agent compared the 38 changed English passages since the previous recorded French refresh with their French counterparts and found no missing fact, table row, link, code block or condition. This review covered that change set, not the whole guide, and it is not a human editorial sign-off. The earlier [review record](../../docs/audits/2026-09-26-bilingual-publications.md) covers the 3.43.0 refresh. English reference pages other than the full guide have no maintained French edition.
 
 | Edition | Version | Maintenance and coverage |
 |---------|---------|--------------------------|
-| English | 3.43.0 | Canonical full guide, maintained by Florian Bruniaux |
-| French | 3.43.0 | Project-maintained full guide; current against its recorded English source |
+| English | 3.46.0 | Canonical full guide, maintained by Florian Bruniaux |
+| French | 3.46.0 | Project-maintained full guide; current against its recorded English source |
 | Simplified Chinese | 3.41.0 | Independent adaptation by JAYcodr; partial and behind its recorded source |
 | Ukrainian | 3.40.0 | Independent adaptation by gerasimsergey; partial, exact source commit unknown |
 | Latin American Spanish | 3.32.2 | Independent adaptation by Richardls; partial and behind its recorded source |

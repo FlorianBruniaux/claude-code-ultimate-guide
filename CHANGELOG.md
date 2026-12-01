@@ -16,7 +16,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Review follow-up**: corrected the `/loop` quiz question, the version conditions on model aliases and MCP skills, the plan pipeline recap card (five phases, merge only after approval), the `ultrathink` and `xhigh` wording, and smaller English and French mismatches.
 - **Code review page**: added the GitLab routes, the scope of published quality figures and the Claude Approvals guidance on GitHub rules, and marked the $15-25 per review average as a preview-era figure.
 - **Prices**: Sonnet 5.5 cached input is $0.10 per Mtok in the market snapshot (pricing page, December 1, 2026). The index now gives MCP package 1.3.8. Added the `/ultrareview` alias paragraph to the English agent teams whitepaper.
-- **Limits**: this pass did not check every changed or removed entry in those releases. The French guide received the table and correction updates, not the additions made to the English reference pages, and stays marked as stale.
+- **Limits**: this pass did not check every changed or removed entry in those releases. The additions made to the English reference pages have no French edition.
+- **French full guide**: recorded as current against the English source on December 1, 2026, after a comparison of the 38 changed passages; the [translation status page](guide/core/translations.md) states the review scope.
 
 ### Documentation
 
