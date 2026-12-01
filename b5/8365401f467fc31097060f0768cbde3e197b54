@@ -1,0 +1,35 @@
+CHANGELOG.md
+  s_2cea0b7e0064f4::t_4b65b7e8823c0a 17-18
+guide/workflows/code-review.md
+  s_2cea0b7e0064f4::t_a7d7fc27328ee3 54,64-71,164-177,192,197-211
+machine-readable/mcp-product.json
+  s_2cea0b7e0064f4::t_873456adde4d64 16,494
+machine-readable/reference.yaml
+  s_2cea0b7e0064f4::t_4d88127b1b7200 2107
+mcp-server/content/reference.yaml
+  s_2cea0b7e0064f4::t_97a35911c0140c 2107
+mcp-server/src/lib/chapter-ranges.generated.json
+  s_2cea0b7e0064f4::t_ab30d3ddb31275 3
+whitepapers/CHANGELOG.md
+  s_2cea0b7e0064f4::t_ef794a55e01f3f 18
+whitepapers/en/05-team.qmd
+  s_2cea0b7e0064f4::t_43dd1a13921016 602
+whitepapers/fr/05-equipe.qmd
+  s_2cea0b7e0064f4::t_ef2752f6b00b7a 633
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b58365401f467fc31097060f0768cbde3e197b54",
+  "prompts": {},
+  "sessions": {
+    "s_2cea0b7e0064f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ae4b11b-a24a-474d-860c-aeefdb1ac50a",
+        "model": "unknown"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
