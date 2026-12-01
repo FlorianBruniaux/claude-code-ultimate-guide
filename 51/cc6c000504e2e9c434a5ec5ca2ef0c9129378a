@@ -1,0 +1,43 @@
+CHANGELOG.md
+  s_dbfe7431d2415e::t_90ad113a4ba8de 9-15
+guide/core/claude-code-releases.md
+  s_dbfe7431d2415e::t_0ed4eca77d864a 20,26-28,121-141,3946-3948,4079
+llms.txt
+  s_2cea0b7e0064f4::t_bc2b6a9924cb07 5
+machine-readable/claude-code-releases.yaml
+  s_2cea0b7e0064f4::t_d11222d786ac11 6-7,18-46,2539-2541,2609
+machine-readable/llms.txt
+  s_2cea0b7e0064f4::t_cb55a0c298eee1 5
+mcp-server/content/claude-code-releases.yaml
+  s_2cea0b7e0064f4::t_9f3edbb4724cd7 6-7,18-46,2539-2541,2609
+mcp-server/content/llms.txt
+  s_2cea0b7e0064f4::t_de9f78cced7f2f 5
+mcp-server/package-lock.json
+  s_2cea0b7e0064f4::t_3f63d84ccc57f1 3,9
+mcp-server/package.json
+  s_2cea0b7e0064f4::t_25baf20fb7eb17 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "51cc6c000504e2e9c434a5ec5ca2ef0c9129378a",
+  "prompts": {},
+  "sessions": {
+    "s_2cea0b7e0064f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ae4b11b-a24a-474d-860c-aeefdb1ac50a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_dbfe7431d2415e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22c79-e68d-7d10-93d2-c95501c3b384",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
