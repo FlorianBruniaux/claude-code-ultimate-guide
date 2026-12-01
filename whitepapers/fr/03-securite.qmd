@@ -481,7 +481,7 @@ Résultat : machines dev utilisent `minimal`, CI utilise `standard`, production 
 
 ### Événement PermissionDenied (v2.1.88)
 
-Se déclenche quand le classificateur auto-mode refuse un tool call. Si le hook retourne `{"hookSpecificOutput":{"hookEventName":"PermissionDenied","retry":true}}`, Claude Code indique au modèle qu'il peut réessayer, sans annuler le refus. Depuis v2.1.331, le modèle ne doit relancer l'appel refusé que si vous l'aviez demandé. `retry: true` est ignoré lorsque le classificateur n'a rendu aucun verdict. Intérêt sécurité : audit continu de toutes les opérations bloquées, sans intervention manuelle. Les refus apparaissent également dans `/permissions` sous l'onglet Recent.
+Se déclenche quand le classificateur auto-mode refuse un tool call. Si le hook retourne `{"hookSpecificOutput":{"hookEventName":"PermissionDenied","retry":true}}`, Claude Code indique au modèle qu'il peut réessayer, sans annuler le refus. Depuis v2.1.331, Claude Code demande au modèle de ne relancer l'appel refusé que si vous l'aviez demandé. `retry: true` est ignoré lorsque le classificateur n'a rendu aucun verdict. Intérêt sécurité : audit continu des refus du classificateur auto, sans intervention manuelle. Les refus apparaissent également dans `/permissions` sous l'onglet Recent.
 
 {{< pagebreak >}}
 

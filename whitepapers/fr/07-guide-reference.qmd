@@ -1670,7 +1670,9 @@ Sonnet 5.5 remplace le modèle historique Sonnet 5 sur l'API directe depuis v2.1
 
 `/model` ouvre le sélecteur. **Entrée** enregistre le défaut ; **s** limite le choix à la session. `claude --model sonnet` s'applique à la session lancée. Les réglages du projet ou de l'organisation peuvent reprendre priorité au lancement suivant.
 
-Les alias dépendent du fournisseur. `opus` sélectionne 5.5. `sonnet` sélectionne 5.5 sur l'API directe, Agent Platform de Google Cloud et Foundry (v2.1.332+), 4.6 sur Claude Platform on AWS, 4.5 sur Bedrock et 5 sur Mantle seul.
+Les alias dépendent du fournisseur. `opus` sélectionne 5.5. `sonnet` sélectionne 5.5 sur l'API directe, Agent Platform de Google Cloud et Foundry (v2.1.332+), 4.6 sur Claude Platform on AWS, 4.5 sur Bedrock et 5 sur Mantle seul. Sur Foundry (`opus`, `sonnet`) et Mantle seul (`sonnet`), ces correspondances exigent la v2.1.332 ou une version suivante.
+
+`haiku` sélectionne 5.5 sur l'API Anthropic depuis v2.1.293, mais reste sur 4.5 sur Claude Platform on AWS, Bedrock, Agent Platform de Google Cloud et Foundry.
 
 [`fable`](https://code.claude.com/docs/en/model-config#work-with-fable) sélectionne 5.2 si disponible. Via la passerelle Claude apps, `fable` choisit Fable 5 ; utilisez `claude-fable-5-2` pour la 5.2. Depuis v2.1.321, `best` choisit le même modèle que `opus`. Utiliser un identifiant complet pour fixer une version.
 
@@ -1895,8 +1897,8 @@ Sept pages du guide principal détaillent des sujets condensés dans ce livre bl
 |------|---------|
 | `guide/core/agent-harness.md` | Agent Harness Engineering : 9 composants, lethal trifecta, CI/CD agentic, digital twin |
 | `guide/core/memory-systems.md` | Guide canonique mémoire : scopes cross-session, partage d'équipe, multi-agent, risques de memory poisoning |
-| `guide/core/hooks-events-reference.md` | Référence complète des 30 événements hooks disponibles |
-| `guide/core/tools-reference.md` | Référence des 40 outils natifs Claude Code |
+| `guide/core/hooks-events-reference.md` | Référence complète des 34 événements hooks disponibles |
+| `guide/core/tools-reference.md` | Référence des outils natifs Claude Code |
 | `guide/ecosystem/team-knowledge-base.md` | Infrastructure de connaissance d'équipe : vault Markdown, connecteurs MCP, RAG |
 | `guide/ecosystem/practitioner-insights.md` | 22 insights terrain issus de 11 épisodes IFTTD |
 | `guide/ecosystem/agentic-tools.md` | Comparatif Codex CLI, Hermes Agent, Aider, Devin, SWE-agent, CrewAI, LangGraph, AutoGen + matrice de décision |

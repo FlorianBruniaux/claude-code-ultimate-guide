@@ -24,7 +24,7 @@ Le [fast mode](https://code.claude.com/docs/en/fast-mode) accélère le même mo
 | Fable 5.2 | $8/$40 | $16/$80 |
 | Opus 5.5 | $4/$20 | $8/$40 |
 
-Opus 5 est en aperçu à $10/$50. Fast mode sur Opus 4.8 est retiré depuis le 30 novembre 2026 : ses requêtes sont rejetées, passer à Opus 5.5 ou lancer `/fast off`. Sonnet et Haiku ne le proposent pas.
+Opus 5 est en aperçu de recherche à $10/$50. Fast mode sur Opus 4.8 est retiré depuis le 30 novembre 2026 : ses requêtes sont rejetées, passer à Opus 5.5 ou lancer `/fast off`. Sonnet et Haiku ne le proposent pas.
 
 ## Activation et facturation
 

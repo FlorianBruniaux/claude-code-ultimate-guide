@@ -15,6 +15,8 @@ Suivi des versions des ebooks, indépendamment de la version du guide.
 
 Sources : documentation officielle et changelog officiel de Claude Code. Le champ `version` du guide reste inchangé.
 
+Correctifs de relecture, même jour : condition de version des alias (WP04, WP07, T18), `ultrathink` (T13), pipeline de plan en 5 phases et merge sur accord explicite (M14, `wp-version` PATCH sur M14 et T13), `PermissionDenied`, Code Mode, skills MCP et formulations FR.
+
 - Corrections modèles (WP04, WP07, fiche T18 FR/EN) : alias `sonnet` et `opus` par fournisseur (v2.1.332), `best` identique à `opus` (v2.1.321), `fable` vers Fable 5 via la passerelle Claude apps. Fiche T21 FR/EN : Fast Mode retiré sur Opus 4.8 le 30 novembre.
 - Corrections de comportement : tâches récurrentes sur 30 jours (WP01, v2.1.330), hook `PermissionDenied` (WP03, v2.1.331), mode du sandbox par défaut (WP03, fiche T16, v2.1.325), sandbox indisponible (WP06, v2.1.328), portée de `/code-review` et `REVIEW.md` en local (WP05, WP07), « cloud scheduled task » (cheatsheet EN, v2.1.332), plan Ultra dans les listes d'accès (WP00, WP07, cheatsheets FR/EN, WP08 FR).
 - Ajouts : Code Mode et skills fournis par MCP (WP00), `PreSkillShellCommand` (WP07, fiche M11, 34 événements), `permissions.denyInsteadOfPrompting` (WP03, fiche des modes de permission).

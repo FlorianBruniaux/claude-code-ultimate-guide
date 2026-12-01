@@ -101,7 +101,7 @@ Demander une délégation   → Claude peut utiliser un agent disponible
 | **LSP Tool** | Navigation vers définitions et références, selon les serveurs configurés |
 | **Mode vocal** | Entrée vocale native, transcription gratuite |
 | **Remote Control** | Contrôler une session locale depuis téléphone/navigateur (Pro/Max/Ultra/Team/Enterprise) |
-| **Tâches planifiées (Cloud/Desktop)** | Cloud : machine éteinte possible ; Desktop : app et machine actives |
+| **Tâches planifiées (Cloud/Desktop)** | Cloud (`/schedule`) : machine éteinte possible ; Desktop : app et machine actives |
 | **Skill Evals** | Tests A/B et calibrage des déclencheurs pour les skills personnalisées |
 | **Output Styles** | `/output-style` : Default, Proactive, Concise, Explanatory, Learning |
 | **Rules Templates** | Templates `.claude/rules/` prêts à l'emploi (arch/qualité/tests/perf) |

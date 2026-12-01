@@ -233,7 +233,7 @@ Requires Claude Code v2.1.332 or later. [`PreToolUse` hooks don't fire for injec
 - The hook runs after the [permission check on injected commands](https://code.claude.com/docs/en/skills#permission-checks-on-injected-commands), including in `bypassPermissions` mode. It can only block: exit 2, `permissionDecision: "deny"`, or top-level `decision: "block"`. `ask`, `defer`, and any `updatedInput` also block. `continue: false` makes the skill invocation fail.
 - For a hook that has to block, use matcher `Bash|PowerShell`, a non-async `command`, `http`, or `mcp_tool` handler, and `onFailure: "block"`. A `prompt` or `agent` hook can't run here and blocks every command it matches.
 - Define it in a settings file or a plugin. A skill's injected commands run without the hooks in its own frontmatter on its first load in a session and on loads inside a subagent; a forked skill's injected commands run without its own frontmatter hooks or its subagent's.
-- Earlier versions run injected commands without calling the hook, and v2.1.331 warns at startup about the unknown event. [`requiredMinimumVersion`](https://code.claude.com/docs/en/settings-reference#requiredminimumversion) enforces a minimum version.
+- Earlier versions run injected commands without calling the hook, and according to the changelog, on v2.1.331 and older a settings file that names the event opens a dialog at start. [`requiredMinimumVersion`](https://code.claude.com/docs/en/settings-reference#requiredminimumversion) enforces a minimum version.
 
 ### PreModelSwitch
 

@@ -420,7 +420,7 @@ Allowlist of environment variable names that HTTP hooks can interpolate into hea
 **Type:** boolean
 **Scope:** managed only
 
-Controls [skills served by MCP servers](https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers) other than claude.ai connectors (v2.1.331+). With a Team or Enterprise `/login`, set `false` to turn them on; set `true` to turn them off.
+Controls [skills served by MCP servers](https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers) other than claude.ai connectors (v2.1.331+ in the documentation, announced in the v2.1.332 changelog). With a Team or Enterprise `/login`, set `false` to turn them on; set `true` to turn them off.
 
 #### `enableAllProjectMcpServers`
 **Type:** boolean

@@ -491,11 +491,11 @@ questions:
     question: You run `/loop 5m check the deploy`. How does Claude Code execute this, and how do you stop it?
     options:
       a: Runs the prompt once, then waits for manual re-trigger. Stop by closing the terminal.
-      b: Executes the prompt every 5 minutes until you press Ctrl+C or send any new message
+      b: Schedules the prompt every 5 minutes in the current session, until you cancel the task or it expires
       c: Creates a background cron job that continues even after Claude Code exits
       d: Runs the prompt in a separate sub-agent session on a 5-minute schedule
     correct: b
-    explanation: "`/loop [interval] [prompt]` runs the given prompt or slash command repeatedly at the specified interval. After each execution, Claude waits the interval and executes again. The default interval when none is provided is 10 minutes. Stopping is simple: press Ctrl+C or send any new message. The loop does not persist beyond the session. Common use cases include monitoring deploys, polling for PR feedback, and checking on background tasks."
+    explanation: "With an interval, `/loop [interval] [prompt]` creates a scheduled task in the current session that repeats the prompt. Without an interval, Claude chooses the delay after each iteration. To stop a fixed-interval task, ask Claude to list and cancel scheduled tasks. `Esc` clears the pending wakeup of a self-paced loop. A recurring task expires after 30 days since v2.1.330. Starting a new conversation stops the previous conversation's tasks, and `--resume` or `--continue` restores unexpired ones."
     doc_reference:
       file: guide/ultimate-guide.md
       section: The /loop Command

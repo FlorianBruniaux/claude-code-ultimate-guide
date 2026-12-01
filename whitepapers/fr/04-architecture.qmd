@@ -79,7 +79,7 @@ L'effort par défaut est celui de Claude Code ; le défaut propre de l'API Claud
 
 `/model` ouvre le sélecteur. **Entrée** enregistre le défaut ; **s** limite le choix à la session. `claude --model sonnet` s'applique à la session lancée. Les réglages du projet ou de l'organisation peuvent reprendre priorité au lancement suivant.
 
-Les alias dépendent du fournisseur. `opus` sélectionne 5.5. `sonnet` sélectionne 5.5 sur l'API directe, Agent Platform de Google Cloud et Foundry (v2.1.332+), 4.6 sur Claude Platform on AWS, 4.5 sur Bedrock et 5 sur Mantle seul.
+Les alias dépendent du fournisseur. `opus` sélectionne 5.5. `sonnet` sélectionne 5.5 sur l'API directe, Agent Platform de Google Cloud et Foundry (v2.1.332+), 4.6 sur Claude Platform on AWS, 4.5 sur Bedrock et 5 sur Mantle seul. Sur Foundry (`opus`, `sonnet`) et Mantle seul (`sonnet`), ces correspondances exigent la v2.1.332 ou une version suivante.
 
 `haiku` sélectionne 5.5 sur l'API Anthropic depuis v2.1.293, mais reste sur 4.5 sur Claude Platform on AWS, Bedrock, Agent Platform de Google Cloud et Foundry. [`fable`](https://code.claude.com/docs/en/model-config#work-with-fable) sélectionne 5.2 si disponible. Via la passerelle Claude apps, `fable` choisit Fable 5 ; utilisez `claude-fable-5-2` pour la 5.2. Depuis v2.1.321, `best` choisit le même modèle que `opus`. Utiliser un identifiant complet pour fixer une version.
 

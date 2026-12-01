@@ -540,7 +540,7 @@ Security benefit: high-sensitivity hooks only run on write operations, reducing 
 
 ### PermissionDenied hook event (v2.1.88)
 
-Fires when the auto-mode classifier denies a tool call. A hook may return `{"hookSpecificOutput":{"hookEventName":"PermissionDenied","retry":true}}`: Claude Code then tells the model it may retry, without reversing the denial. Since v2.1.331, the model is told to make the refused call again only if you asked for that call. `retry: true` is ignored when the classifier produced no verdict. Security benefit: continuous audit trail of all blocked operations without manual intervention. Denied actions also appear in `/permissions` under the Recent tab.
+Fires when the auto-mode classifier denies a tool call. A hook may return `{"hookSpecificOutput":{"hookEventName":"PermissionDenied","retry":true}}`: Claude Code then tells the model it may retry, without reversing the denial. Since v2.1.331, the model is told to make the refused call again only if you asked for that call. `retry: true` is ignored when the classifier produced no verdict. Security benefit: continuous audit trail of auto-mode classifier denials without manual intervention. Denied actions also appear in `/permissions` under the Recent tab.
 
 {{< pagebreak >}}
 

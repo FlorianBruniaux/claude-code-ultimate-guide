@@ -79,8 +79,8 @@ Since late 2025, several agentic capabilities have become available and signific
 | **[Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview)** | v2.1.321+ | Available on eligible accounts. Model IDs may vary by provider |
 | **Nested sub-agents** | v2.1.219 | Agents can delegate to sub-agents up to 3 levels deep by default |
 | **Sonnet 5.5** | v2.1.284 | Current direct-API Sonnet, native 1M context; standard $2/$10 per Mtok. Sonnet 5 is legacy |
-| **Skills from MCP servers (beta)** | v2.1.332 | An MCP server can provide skills, listed as `server:skill`; availability depends on plan, connection and organization settings |
-| **[Code Mode](https://code.claude.com/docs/en/code-mode) (experimental)** | v2.1.323+ | Off by default (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`): Claude writes JavaScript that makes several tool calls in one step; cloud providers need v2.1.331+ |
+| **Skills from MCP servers (beta)** | v2.1.332 | An MCP server can provide skills, listed as `server:skill`; availability depends on plan, model, connection and organization settings |
+| **[Code Mode](https://code.claude.com/docs/en/code-mode) (experimental)** | v2.1.323+ | Off by default (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`): in interactive terminal sessions (per the documentation; the changelog also mentions `claude -p` and the Agent SDK), Claude writes JavaScript that makes several tool calls in one step; cloud providers need v2.1.331+ |
 
 Set nested delegation depth with `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`.
 

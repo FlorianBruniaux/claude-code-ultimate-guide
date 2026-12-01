@@ -1,11 +1,11 @@
 ---
 title: "Plan-Validate-Execute Pipeline"
-subtitle: "The production 3-command workflow: research, validation, execution to a merged PR"
+subtitle: "The production 3-command workflow: research, validation, execution to a reviewed PR"
 card-number: "M14"
 category: "Methodology"
 difficulty: "advanced"
 guide-version: "3.44.1"
-wp-version: "1.0.3"
+wp-version: "1.0.4"
 author: "Florian BRUNIAUX"
 version: "3.44.1"
 date: "2026-11-23"
@@ -24,12 +24,12 @@ Plan-Validate-Execute is a production workflow in three commands that extends na
 ```bash
 /plan-pipeline-start    # PRD + dynamic research team + ADRs
 /plan-pipeline-validate # Structural checks + triggered specialist agents
-/plan-pipeline-execute  # Worktree + TDD + parallel execution + merged PR
+/plan-pipeline-execute  # Worktree + TDD + parallel execution + PR
 ```
 
 Run `/clear` between each command: every command reads its inputs from disk (the plan file, ADRs), nothing needs to stay in context memory.
 
-## /plan-pipeline-start: 4-phase planning
+## /plan-pipeline-start: 5-phase planning
 
 | Phase | Content |
 |-------|---------|
@@ -37,6 +37,7 @@ Run `/clear` between each command: every command reads its inputs from disk (the
 | 2. Technical | Explore agents, ADR creation for new decisions |
 | 3. Scope | Research team selection (tier 0 to 4) |
 | 4. Research | Agents run in parallel, `planning-coordinator` (Opus) synthesizes |
+| 5. Metrics | Records timings, agent counts and cost estimates |
 
 If 3+ confirmed ADRs already cover the decision, phase 2 auto-resolves with no agent.
 
@@ -46,9 +47,9 @@ Layer 1 (structural, instant): plan format, task ordering, ADR consistency. Laye
 
 Every issue must be resolved: auto-resolved from an existing ADR or `PATTERNS.md` entry, or settled by a human, which becomes a rule for next time.
 
-## /plan-pipeline-execute: to a merged PR
+## /plan-pipeline-execute: from PR to approved merge
 
-Isolated worktree, TDD scaffolding, parallel execution of independent tasks (commit per task), quality gate (tests + smoke test), PR and squash merge, worktree cleanup. If the quality gate fails: up to 3 auto-fix attempts by dedicated debug agents, then human notification.
+Isolated worktree, TDD scaffolding, parallel execution of independent tasks (commit per task), quality gate (tests + smoke test), PR, then squash merge and worktree cleanup only after your explicit approval. If the quality gate fails: up to 3 auto-fix attempts by dedicated debug agents, then human notification.
 
 ## ADR learning loop
 

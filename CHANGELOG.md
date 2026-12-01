@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Hooks, settings and tools**: added the `PreSkillShellCommand` event (34 events in total), `permissions.denyInsteadOfPrompting` and other settings and environment variables, Code Mode, MCP-served skills, easel and `claude mcp` / `claude plugin` subcommands.
 - **Corrections**: `sandbox.autoAllowBashIfSandboxed` default, `PermissionDenied` retry behaviour, `subagentStatusLine` removal, `/stickers`, `deniedMcpServers`, `autoInstallIdeExtension` and the `extraKnownMarketplaces` scope.
 - **Publication sources**: updated English and French whitepaper and recap card sources (details in `whitepapers/CHANGELOG.md`). PDFs and EPUBs were not rebuilt.
+- **Review follow-up**: corrected the `/loop` quiz question, the version conditions on model aliases and MCP skills, the plan pipeline recap card (five phases, merge only after approval), the `ultrathink` and `xhigh` wording, and smaller English and French mismatches.
 - **Limits**: this pass did not check every changed or removed entry in those releases. The French guide received the table and correction updates, not the additions made to the English reference pages, and stays marked as stale.
 
 ### Documentation
