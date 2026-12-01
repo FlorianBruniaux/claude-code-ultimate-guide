@@ -4,9 +4,9 @@ subtitle: "L'essentiel au quotidien pour une productivité maximale"
 author: "Florian BRUNIAUX"
 date: "2026-12-01"
 date-format: "MMMM YYYY"
-version: "3.44.1"
-guide-version: "3.44.1"
-wp-version: "1.2.5"
+version: "3.46.0"
+guide-version: "3.46.0"
+wp-version: "1.2.6"
 series: "Claude Code Ultimate Guide"
 format:
   cheatsheet-typst:
@@ -121,7 +121,7 @@ Demander une délégation   → Claude peut utiliser un agent disponible
 
 L’identifiant du mode Bypass est `bypassPermissions`.
 
-**Shift+Tab** pour changer de mode. Depuis v2.1.283, les nouvelles sessions démarrent en mode auto sauf si `permissions.defaultMode` ou `--permission-mode` en décide autrement ; `/auto-mode-setup` guide la configuration.
+**Shift+Tab** pour changer de mode. Depuis v2.1.283, le mode auto est le mode de départ intégré des sessions interactives du terminal et de VS Code ; `permissions.defaultMode` ou `--permission-mode` reste prioritaire, et une session où le mode auto est indisponible démarre en Manual. Depuis v2.1.302, les exécutions `claude -p` et Agent SDK sans mode défini démarrent en Manual. `/auto-mode-setup` guide la configuration.
 
 # Mémoire & configuration (2 niveaux)
 
@@ -377,6 +377,6 @@ Analyse profonde   → utiliser Opus (réflexion activée par défaut)
 
 ---
 
-**Auteur** : Florian BRUNIAUX | [Méthode Aristote](https://methode-aristote.fr) | Écrit avec Claude
+**Auteur** : Florian BRUNIAUX | Chief AI Officer à temps partagé | Écrit avec Claude
 
-*Version 3.44.1 | Octobre 2026*
+*Version 3.46.0 | Décembre 2026*

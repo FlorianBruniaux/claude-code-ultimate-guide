@@ -6,7 +6,7 @@ date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.7.3"
+wp-version: "1.7.4"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -631,7 +631,7 @@ Un Owner choisit un **niveau de review** pour l'organisation, modifiable par dé
 ### Setup
 
 1. Un Owner de l'organisation Claude ouvre **Organization settings > Claude Ship** sur `claude.ai`, active l'interrupteur sous **Review** et confirme les boîtes de dialogue jusqu'au dernier **Turn on**
-2. Installer la **GitHub App** Claude (il faut un owner de l'organisation GitHub) et choisir les dépôts
+2. Dans ces boîtes de dialogue, avant le dernier **Turn on**, connecter GitHub, installer au besoin la **GitHub App** Claude (il faut un owner de l'organisation GitHub) et choisir les dépôts (un accès en écriture à chacun est requis). Si l'application est déjà liée ou des dépôts déjà ajoutés, aucune autre boîte ne suit le premier **Turn on** et Code Review est activé
 3. Régler **Review runs** pour chaque dépôt :
 
 | Option | Comportement |

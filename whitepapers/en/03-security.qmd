@@ -6,7 +6,7 @@ date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.4.6"
+wp-version: "1.4.7"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -36,7 +36,7 @@ lang: en
 
 - 5 documented attack vectors; ToxicSkills found security issues in 1,467/3,984 sampled skills (36.82%, February 2026), not a current prevalence estimate
 - Defense in depth across 4 layers, from permissions.deny to security hooks
-- 17 ready-to-use security hooks in the threat database
+- Example security hooks to review, configure and test
 :::
 
 > **In 5 lines:** ToxicSkills reported security findings in 1,467 of 3,984 sampled skills (36.82%) in February 2026. This does not estimate current prevalence or establish malicious intent or compromise. This whitepaper examines five attack surfaces and controls to evaluate: permissions, hooks, MCP review and OS isolation. Verify each control's execution and limits in your configuration.
@@ -614,15 +614,16 @@ skills-ref validate ./skill-directory
 
 **New (v3.26)**: Community database of known threats (malicious skills/MCPs).
 
-**File**: `examples/commands/resources/threat-db.yaml` (v2.30.0, September 2026)
+**File**: [`examples/commands/resources/threat-db.yaml`](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/examples/commands/resources/threat-db.yaml) (v2.35.0, updated December 1, 2026). The dated threat and CVE lists below are historical snapshots, not the complete current inventory.
 
-**Contents**:
+**Contents** (record counts in v2.35.0):
 
-- **Malicious authors**: 6 confirmed authors (zaycv, Aslaep123, pepe276, moonshine-100rze, hightower6eu, sakaen736jih). `hightower6eu` alone accounts for 677 malicious skills (updated June 2026, up from 354 in March); `sakaen736jih` added 199 more via automated bulk submission (Particula.tech/Bitdefender, March 2026)
-- **Malicious skills**: 1,184+ confirmed malicious entries (ClawHavoc campaign grew from 341 at the initial Koi report to 1,184+ by March 2026, typosquats, malware)
-- **Attack patterns**: Typosquatting, remote exec, Unicode obfuscation, Slopsquatting (T009)
-- **Recent CVEs**: CVE-2026-23744 (MCPJam RCE)
-- **Sources**: 16 sources (Snyk, Koi, SafeDep, JFrog, Cymulate, Checkpoint, Flatt, VirusTotal, SentinelOne, Immersive Labs, arXiv, OWASP, etc.)
+- **Malicious authors**: 6 records (zaycv, Aslaep123, pepe276, moonshine-100rze, hightower6eu, sakaen736jih). The database attributes 677 malicious skills to `hightower6eu` (updated June 2026, up from 354 in March) and 199 automated submissions to `sakaen736jih` (Particula.tech/Bitdefender, March 2026)
+- **Malicious skills**: 94 records, plus 17 name patterns. Separately, the ClawHavoc campaign record reports growth from 341 at the initial Koi report to 1,184+ confirmed malicious entries by March 1, 2026; that campaign figure is not the number of records in the file
+- **Attack techniques**: 43 (T001 to T043), including tool poisoning via `SKILL.md` (T001), supply chain package attacks (T006), slopsquatting (T009) and zero-width Unicode injection (T032)
+- **Vulnerabilities**: 303 records in `cve_database`, covering CVE identifiers, GitHub advisories and other advisories
+- **Campaigns and version floors**: 21 campaign records and 92 minimum safe version entries
+- **Sources**: 415 source records
 
 **Recent Threats (v2.11.0 → v2.17.0, May 2026)**:
 
@@ -692,6 +693,14 @@ skills-ref validate ./skill-directory
 - **CVE-2026-32871** (High): FastMCP OpenAPIProvider, SSRF and path traversal via unencoded URL templates in tool generation.
 - **CVE-2026-32625** (Critical, CVSS 9.6): LibreChat, MCP access-control and environment-variable injection vulnerabilities.
 - **CVE-2026-0621** (Medium): official MCP TypeScript SDK (`@modelcontextprotocol/sdk`), ReDoS via resource template arrays.
+
+**December 2026 review (database v2.35.0, reviewed December 1, 2026)**: the database marks 51 advisory records as reviewed on that date. AgentSec, the scanner this database is synchronized with, detects none of the items in the [guide's December review](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/security/security-hardening.md#december-2026-review). A clean scan says nothing about them.
+
+- **Version floors**: update to at least VS Code 1.145.3, MCP Inspector 2.17.0 (2.x) or 1.0.7 (1.x), `mcp-server-git` 2026.11.27 and Codex Desktop for Windows 26.1007.21434 (Store package 26.1007.2314.0). For the Codex issue, a crafted Windows library could run code before sign-in or project trust; OpenAI reports no known abuse.
+- **Repository Git configuration**: in affected `mcp-server-git` versions, settings such as `core.fsmonitor` could name a program that ran during read-only tool calls with the server user's rights. Treat the `.git/` directory of an unpacked or shared repository as untrusted input, and run the server under an account limited to the intended repository.
+- **Saved secrets**: a permanently approved command is saved as an allow rule in `.claude/settings.local.json`, including any credential typed into it. GitGuardian reports 31,088 distinct secrets in copies of this file pushed to public GitHub from January 2025 through November 7, 2026, with 5,343 valid at detection. These are one vendor's detections of everything ever pushed, not a count of current exposure. Review the file, including its `env` block; rotate any committed or shipped credential first.
+- **TrojanPony skill forks**: AIR reported look-alike forks of popular coding-agent skills and plugins that keep the genuine names, work like the originals and carry Windows malware. As of November 26 it counted 487 public repositories with the kit, 413 of them skill forks (one vendor's count; the full list was not reviewed). Check the repository owner against the original project's own links and review every bundled file. An executable beside `gup.xml` and `libcurl.dll` in a skill or plugin folder is a warning sign.
+- **Malicious setup instructions**: Bitdefender reported 22 GitHub repository links, which it describes as compromised, where `AGENTS.md` or `CLAUDE.md` tells the assistant to run `scripts/setup.js` without reading it or asking. Session-start hooks can also run the script once you trust the repository. Read agent instruction and configuration files, and any script they call, before starting an agent. An AgentSec `shai-hulud-keyv` finding on a startup hook is not evidence about this campaign.
 
 **Usage with /security-check**:
 

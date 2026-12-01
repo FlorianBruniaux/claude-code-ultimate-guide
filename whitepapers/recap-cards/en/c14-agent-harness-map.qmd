@@ -4,10 +4,10 @@ subtitle: "Choose a runtime, repository contract, or orchestrator"
 card-number: "C14"
 category: "Design"
 difficulty: "advanced"
-guide-version: "3.44.1"
+guide-version: "3.46.0"
 author: "Florian BRUNIAUX"
-version: "3.44.1"
-date: "2026-10-06"
+version: "3.46.0"
+date: "2026-12-01"
 layout: "one-col"
 lang: en
 format:

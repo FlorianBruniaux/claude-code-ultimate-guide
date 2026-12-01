@@ -95,7 +95,7 @@ keywords:
 
 ## Product changes outside the CLI changelog (September-October 2026)
 
-These changes affect Claude Code users but do not appear in the CLI changelog. Each was checked on 2026-11-01 against the linked official page.
+These changes affect Claude Code users but do not appear in the CLI changelog. Each was checked on 2026-11-01 against the linked official page, except the week of 2026-09-07 row, checked on 2026-12-01.
 
 | Date | Change | Who it affects | Source |
 |------|--------|----------------|--------|
@@ -110,6 +110,7 @@ These changes affect Claude Code users but do not appear in the CLI changelog. E
 | 2026-09-23 | Cloud sessions (previously Claude Code on the web) generally available | Pro, Max, Ultra, Team and eligible Enterprise seats | [Claude Code on the web](https://claude.com/resources/articles/claude-code-on-the-web) |
 | 2026-09-17 | Projects redesigned around threads and a coordinator, in beta in Claude Code; threads run in the cloud | Pro, Max and Ultra | [Projects redesigned](https://claude.com/resources/articles/projects-redesigned) |
 | 2026-09-14 | The Messages API can compact a conversation on demand, in beta (`compact-2026-09-04` header) | API and Agent SDK builders | [API release notes](https://platform.claude.com/docs/en/release-notes/api) |
+| Week of 2026-09-07 | Any pane in the Claude Code Desktop app, such as the diff or terminal, can be popped out into its own window and docked back | Claude Code Desktop app users | [What's new, week 37](https://code.claude.com/docs/en/whats-new/2026-w37) |
 | Week of 2026-08-31 | Background computer use in the Claude Code Desktop app on macOS, in beta | Pro and Max | [What's new, week 36](https://code.claude.com/docs/en/whats-new/2026-w36) |
 
 The Max 20x plan is now called Ultra and Max 5x is now called Max (pages updated 2026-10-31); see [Subscription plans & limits](../ultimate-guide.md#subscription-plans--limits).

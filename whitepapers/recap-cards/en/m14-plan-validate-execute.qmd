@@ -8,7 +8,7 @@ guide-version: "3.44.1"
 wp-version: "1.0.4"
 author: "Florian BRUNIAUX"
 version: "3.44.1"
-date: "2026-11-23"
+date: "2026-12-01"
 layout: "two-col"
 lang: en
 format:

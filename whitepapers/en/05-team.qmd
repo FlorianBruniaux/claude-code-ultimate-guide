@@ -6,7 +6,7 @@ date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.7.3"
+wp-version: "1.7.4"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -600,7 +600,7 @@ An Owner picks a **review level** for the organization, overridable per reposito
 ### Setup
 
 1. An Owner of the Claude organization opens **Organization settings > Claude Ship** on `claude.ai`, turns on the switch under **Review** and confirms the dialogs up to the final **Turn on**
-2. Install the Claude **GitHub App** (requires a GitHub organization owner) and choose repositories
+2. Inside those dialogs, before the final **Turn on**, connect GitHub, install the Claude **GitHub App** if needed (requires a GitHub organization owner) and choose repositories (write access to each one is required). If the app is already linked or repositories are already added, no other dialog follows the first **Turn on** and Code Review is on
 3. Set **Review runs** per repository:
 
 | Option | Behavior |

@@ -2,11 +2,11 @@
 title: "Software Engineering in the Age of Autonomous Agents"
 subtitle: "Harnesses, agentic CI/CD, and honest productivity measurement"
 author: "Florian BRUNIAUX"
-date: "2026-11-11"
+date: "2026-12-01"
 date-format: "MMMM YYYY"
-version: "3.44.1"
-guide-version: "3.44.1"
-wp-version: "1.5.1"
+version: "3.46.0"
+guide-version: "3.46.0"
+wp-version: "1.5.2"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -138,7 +138,7 @@ AWS Bedrock AgentCore reached general availability in 2026. It provides a manage
 
 GitLab Duo ships several features that matter here. Fix CI/CD Pipeline Flow has been GA since version 18.8 and analyzes pipeline logs up to 150 KiB to propose fixes. The 150 KiB cap is a documented limit: the agent cannot diagnose failures whose root cause lives in artifacts larger than that threshold. Code Review Flow performs automatic MR review with inline suggestions. CI Expert Agent (18.11, beta) answers CI configuration questions in natural language. Convert to GitLab CI/CD migrates Jenkins and CircleCI pipelines. GitLab's own press release claims 89% of CI Expert pipelines validate without YAML adjustments, which should be treated as a practitioner number with no public dataset behind it.
 
-Anthropic Claude Managed Agents provides a managed runtime with cross-session checkpointing, scoped permissions per agent, and session tracing accessible through the Anthropic API. This is the option for teams that want the runtime contract without the cloud-provider coupling.
+Anthropic Claude Managed Agents provides a managed runtime with cross-session checkpointing, scoped permissions per agent, and session tracing accessible through the Anthropic API. It is in [beta](https://platform.claude.com/docs/en/managed-agents/overview) as of December 1, 2026, on the Claude API, Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed), with differences between platforms. It is an option for teams that want an Anthropic-managed runtime contract.
 
 | Platform | Status (May 2026) | Primary capability | Documented limit |
 |----------|-------------------|-------------------|------------------|
@@ -146,11 +146,11 @@ Anthropic Claude Managed Agents provides a managed runtime with cross-session ch
 | AWS Bedrock AgentCore | GA | Managed runtime + Memory + OTel | AWS coupling |
 | GitLab Duo Fix Pipeline | GA (18.8) | CI/CD log analysis + fix | Logs <= 150 KiB |
 | GitLab CI Expert | Beta (18.11) | Natural language CI assistance | Not GA |
-| Anthropic Claude Managed Agents | GA | Runtime, checkpointing, scoped perms | Anthropic API only |
+| Anthropic Claude Managed Agents | Beta (checked Dec 1, 2026) | Runtime, checkpointing, scoped perms | Beta; features differ by platform |
 
 ## Claude Code: Native workflow primitives
 
-Anthropic has shipped its own answer to the managed-orchestration question since v2.1.154 (May 28, 2026), directly inside the CLI most readers of this document already use. Dynamic Workflows (trigger keyword `ultracode`, renamed from `workflow` in v2.1.160) are JavaScript scripts that orchestrate tens to hundreds of subagents in a single session through four primitives: `agent()` launches an isolated subagent with its own context window, `parallel()` runs several thunks concurrently and returns results in input order, `pipeline()` chains sequential steps, and `phase()` groups calls under a label visible in the `/workflows` interface. The orchestrator script itself consumes zero tokens; only each `agent()` call is billed.
+Anthropic has shipped its own answer to the managed-orchestration question since v2.1.154 (May 28, 2026), directly inside the CLI most readers of this document already use. Dynamic Workflows (trigger keyword `ultracode`, renamed from `workflow` in v2.1.160) are JavaScript scripts that orchestrate tens to hundreds of subagents in a single session through four primitives: `agent()` launches an isolated subagent with its own context window, `parallel()` runs several thunks concurrently and returns results in input order, `pipeline()` runs each item of a list through sequential stages, and `phase()` groups calls under a label visible in the `/workflows` interface. The orchestrator script itself consumes zero tokens; only each `agent()` call is billed.
 
 An explicit workflow makes control flow inspectable and can validate outputs against a schema. Recovery also needs durable state, preserved budgets and a strategy for external effects. Schema conformity does not establish correctness; a checkpoint does not guarantee no duplicate effects or restored data.
 
@@ -375,7 +375,7 @@ The pattern across these tools is the same: treat agent identity as first-class,
 
 **Repository**: [github.com/FlorianBruniaux/claude-code-ultimate-guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide)
 
-*Version 3.44.1 | October 2026*
+*Version 3.46.0 | November 2026*
 
 # The series
 

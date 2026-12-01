@@ -143,6 +143,15 @@ Official documentation and canonical repositories remain the source of truth for
 
 These interviews do not upgrade a generated evidence state on their own. They are dated testimony, so current availability, licence, and feature behavior still require a direct official source. The [practitioner video evidence ledger](../core/agent-harness.md#10-practitioner-video-evidence) records the short verbatim, timestamp, and boundary for each source.
 
+### Illustrated anatomy of Pi, OpenCode, Hermes, and OpenClaw
+
+Maarten Grootendorst's [A Visual Guide to Agent Harnesses](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses) (November 30, 2026) is a secondary source that walks through the internal parts of [Pi](https://github.com/earendil-works/pi/tree/381a2d8eb62b9f7e4c710cf66aa516f8a92cb9bd), [OpenCode](https://github.com/anomalyco/opencode/tree/34d8ded0c58dd66808c1d60e081e8c66da12a896), [Hermes](https://github.com/NousResearch/hermes-agent/tree/0e427d788d253630d38a3a51cd76849e73cd6925), and [OpenClaw](https://github.com/openclaw/openclaw/tree/a05ccb5b279d513b3248955fb79265d2dbd55c70). It publishes no performance measurements or benchmarks, so do not use it to rank them. It does not change the evidence states in the tables on this page.
+
+Only two mechanisms were checked against code for this guide. The Pi and OpenCode descriptions, and the rest of the Hermes and OpenClaw descriptions, were not verified.
+
+- [OpenClaw's memory flush](../core/agent-harness.md#memory-flush-before-compaction) exists in the pinned code, with thresholds and skip conditions that determine when it runs.
+- [Hermes' skill review](../core/agent-harness.md#post-turn-skill-review) exists, but its trigger differs from the article, which says the reviewer triggers after a session has called more than 10 tools. In the pinned code, the check runs at the end of a turn, with a default threshold of 10 or more on a counter of loop iterations in the default chat loop.
+
 ## Orchestrators: Products above the runtime
 
 The adjacent map contains 15 control planes. An orchestrator coordinates queues, isolated workspaces, or multiple agent sessions. Use one after a single runtime is no longer the bottleneck. Parallel runs multiply throughput, context drift, and review load at the same time.

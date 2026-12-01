@@ -6,7 +6,7 @@ date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.4.7"
+wp-version: "1.4.8"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -532,15 +532,16 @@ skills-ref validate ./skill-directory
 
 **Nouveau (v3.26)** : Base de données communautaire de menaces connues (skills/MCPs malicieux).
 
-**Fichier** : [base de menaces courante](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/examples/commands/resources/threat-db.yaml) (v2.30.0 à cet audit). Les listes ci-dessous sont des instantanés historiques datés, pas l’inventaire exhaustif courant
+**Fichier** : [base de menaces courante](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/examples/commands/resources/threat-db.yaml) (v2.35.0, mise à jour le 1er décembre 2026). Les listes de menaces et de CVE ci-dessous sont des instantanés historiques datés, pas l’inventaire exhaustif courant.
 
-**Contenu** :
+**Contenu** (nombre d'entrées dans la v2.35.0) :
 
-- **Auteurs malicieux** : 6 auteurs confirmés (zaycv, Aslaep123, pepe276, moonshine-100rze, hightower6eu, sakaen736jih), dont hightower6eu à lui seul avec 677 skills malicieux confirmés par VirusTotal
-- **Skills malicieux** : campagne ClawHavoc passée de 341 à 1 184+ skills confirmés au 1er mars 2026 (typosquats, malware)
-- **Patterns d'attaque** : Typosquatting, remote exec, Unicode obfuscation, Slopsquatting (T009)
-- **CVE récents** : CVE-2026-23744 (MCPJam RCE)
-- **Sources** : 16 sources (Snyk, Koi, SafeDep, JFrog, Cymulate, Checkpoint, Flatt, VirusTotal, SentinelOne, Immersive Labs, arXiv, OWASP, etc.)
+- **Auteurs malicieux** : 6 entrées (zaycv, Aslaep123, pepe276, moonshine-100rze, hightower6eu, sakaen736jih). La base attribue 677 skills malicieux à `hightower6eu` (mise à jour de juin 2026, contre 354 en mars) et 199 soumissions automatisées à `sakaen736jih` (Particula.tech/Bitdefender, mars 2026)
+- **Skills malicieux** : 94 entrées, plus 17 motifs de noms. Séparément, la fiche de la campagne ClawHavoc rapporte un passage de 341 au premier rapport de Koi à plus de 1 184 entrées malveillantes confirmées au 1er mars 2026 ; ce chiffre de campagne n'est pas le nombre d'entrées du fichier
+- **Techniques d'attaque** : 43 (T001 à T043), dont l'empoisonnement d'outils via `SKILL.md` (T001), les attaques de paquets de la chaîne d'approvisionnement (T006), le slopsquatting (T009) et l'injection Unicode à largeur nulle (T032)
+- **Vulnérabilités** : 303 entrées dans `cve_database`, entre identifiants CVE, avis GitHub et autres avis
+- **Campagnes et versions minimales** : 21 fiches de campagne et 92 versions minimales sûres
+- **Sources** : 415 entrées de sources
 
 **Menaces Récentes (v2.11.0 → v2.17.0, mai 2026)** :
 
@@ -610,6 +611,14 @@ skills-ref validate ./skill-directory
 - **CVE-2026-32871** (High) : FastMCP OpenAPIProvider, SSRF et path traversal via des templates d'URL non encodés dans la génération de tools.
 - **CVE-2026-32625** (Critical, CVSS 9.6) : LibreChat, vulnérabilités de contrôle d'accès MCP et d'injection de variables d'environnement.
 - **CVE-2026-0621** (Medium) : SDK TypeScript MCP officiel (`@modelcontextprotocol/sdk`), ReDoS via les tableaux de resource templates.
+
+**Revue de décembre 2026 (base v2.35.0, revue du 1er décembre 2026)** : la base marque 51 avis comme revus à cette date. AgentSec, le scanner avec lequel cette base est synchronisée, ne détecte aucun des éléments de la [revue de décembre du guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/security/security-hardening.md#december-2026-review). Un scan sans résultat ne dit rien à leur sujet.
+
+- **Versions minimales** : passer au moins à VS Code 1.145.3, MCP Inspector 2.17.0 (2.x) ou 1.0.7 (1.x), `mcp-server-git` 2026.11.27 et Codex Desktop pour Windows 26.1007.21434 (paquet Store 26.1007.2314.0). Pour la faille Codex, une bibliothèque Windows piégée pouvait exécuter du code avant la connexion ou l'approbation du projet ; OpenAI ne signale aucune exploitation connue.
+- **Configuration Git d'un dépôt** : dans les versions affectées de `mcp-server-git`, des réglages comme `core.fsmonitor` pouvaient désigner un programme exécuté pendant des appels d'outils en lecture seule, avec les droits de l'utilisateur du serveur. Traiter le répertoire `.git/` d'un dépôt décompressé ou partagé comme une entrée non fiable, et lancer le serveur sous un compte limité au dépôt visé.
+- **Secrets enregistrés** : une commande approuvée de façon permanente est enregistrée comme règle d'autorisation dans `.claude/settings.local.json`, avec tout identifiant qui y a été saisi. GitGuardian rapporte 31 088 secrets distincts dans des copies de ce fichier poussées sur GitHub public de janvier 2025 au 7 novembre 2026, dont 5 343 valides au moment de la détection. Ce sont les détections d'un seul éditeur sur tout ce qui a été poussé, pas un décompte de l'exposition actuelle. Relire le fichier, bloc `env` compris ; révoquer d'abord tout identifiant commité ou embarqué dans une image.
+- **Forks de skills TrojanPony** : AIR a signalé des forks imitant des skills et plugins populaires pour agents de code, qui gardent les noms d'origine, fonctionnent comme les originaux et embarquent un malware Windows. Au 26 novembre, AIR comptait 487 dépôts publics contenant le kit, dont 413 forks de skills (décompte d'un seul éditeur ; la liste complète n'a pas été revue). Vérifier le propriétaire du dépôt à partir des liens du projet d'origine et relire chaque fichier fourni. Un exécutable à côté de `gup.xml` et `libcurl.dll` dans un dossier de skill ou de plugin est un signal d'alerte.
+- **Instructions d'installation malveillantes** : Bitdefender a signalé 22 liens de dépôts GitHub, qu'il décrit comme compromis, où `AGENTS.md` ou `CLAUDE.md` demande à l'assistant d'exécuter `scripts/setup.js` sans le lire ni demander. Des hooks de démarrage de session peuvent aussi lancer le script une fois le dépôt approuvé. Avant de démarrer un agent, lire les fichiers d'instructions et de configuration, ainsi que les scripts qu'ils appellent. Une alerte `shai-hulud-keyv` d'AgentSec sur un hook de démarrage ne prouve rien sur cette campagne.
 
 **Usage avec /security-check** :
 

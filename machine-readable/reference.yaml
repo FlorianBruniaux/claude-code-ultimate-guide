@@ -232,6 +232,10 @@ deep_dive:
   wikiskill_executor_transfer: "guide/core/agent-harness.md#11-harness-optimizers-and-meta-harnesses"
   agent_harness_meta_harness_overload: "guide/core/agent-harness.md#0-four-layers-four-responsibilities"  # research optimizer versus product dispatcher or orchestrator usage
   agent_harness_optimizer_landscape: "guide/ecosystem/agent-harness-landscape.md#harness-optimizers-and-meta-harnesses"
+  agent_harness_memory_flush_before_compaction: "guide/core/agent-harness.md#memory-flush-before-compaction"  # OpenClaw pre-compaction flush, PreCompact hook limits
+  agent_harness_post_turn_skill_review: "guide/core/agent-harness.md#post-turn-skill-review"  # Hermes background skill writes, approval gate off by default
+  agent_harness_anatomy_pi_opencode_hermes_openclaw: "guide/ecosystem/agent-harness-landscape.md#illustrated-anatomy-of-pi-opencode-hermes-and-openclaw"
+  grootendorst_visual_guide_evaluation: "docs/resource-evaluations/grootendorst-visual-guide-agent-harnesses.md"
   agent_harness_evaluation_protocol: "guide/core/agent-harness.md#11-harness-optimizers-and-meta-harnesses"
   agent_harness_smallest_sufficient: "guide/core/agent-harness.md#7-test-distribution-and-component-stacking-anti-patterns"
   agent_harness_frugality_costs: "guide/core/agent-harness.md#price-generated-artifacts-against-cached-context"

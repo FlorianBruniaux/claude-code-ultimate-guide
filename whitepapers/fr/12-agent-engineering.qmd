@@ -2,11 +2,11 @@
 title: "L'Ingénierie Logicielle à l'Ère des Agents Autonomes"
 subtitle: "Harnesses, CI/CD agentic, et la mesure honnête de la productivité"
 author: "Florian BRUNIAUX"
-date: "2026-11-11"
+date: "2026-12-01"
 date-format: "MMMM YYYY"
-version: "3.44.1"
-guide-version: "3.44.1"
-wp-version: "1.5.1"
+version: "3.46.0"
+guide-version: "3.46.0"
+wp-version: "1.5.2"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -194,13 +194,13 @@ Le Code Review Flow fait de la revue automatique sur les MR (merge requests) ave
 | AWS Bedrock AgentCore | GA | Runtime managé + Memory + OTel | Couplage AWS |
 | GitLab Duo Fix Pipeline | GA (18.8) | Analyse + correctif CI/CD | Logs <= 150 KiB |
 | GitLab CI Expert | Beta (18.11) | Assistance config CI en langage naturel | Beta, non GA |
-| Anthropic Claude Managed Agents | GA | Runtime, checkpointing, scoped perms | API Anthropic uniquement |
+| Anthropic Claude Managed Agents | Bêta (vérifié le 1er déc. 2026) | Runtime, checkpointing, scoped perms | Bêta ; fonctions variables selon la plateforme |
 
-Anthropic Claude Managed Agents fournit un runtime managé via l'API Anthropic, avec checkpointing entre sessions et permissions scopées par agent. Le session tracing est natif. C'est l'équivalent fonctionnel de Bedrock AgentCore sans le couplage AWS, mais avec un couplage à l'API Anthropic à la place.
+Anthropic Claude Managed Agents fournit un runtime managé via l'API Anthropic, avec checkpointing entre sessions et permissions scopées par agent. Le session tracing est natif. Au 1er décembre 2026, le service est en [bêta](https://platform.claude.com/docs/en/managed-agents/overview) sur l'API Claude, Claude Platform on AWS et Claude Models on Google Cloud (Anthropic managed), avec des différences selon la plateforme. C'est une option pour les équipes qui veulent un runtime managé par Anthropic.
 
 ## Claude Code : les primitives natives de workflow
 
-Anthropic livre depuis la v2.1.154 (28 mai 2026) sa propre réponse à la question de l'orchestration managée, directement dans le CLI que la majorité des lecteurs de ce document utilisent déjà. Les Dynamic Workflows (mot-clé déclencheur `ultracode`, renommé depuis `workflow` en v2.1.160) sont des scripts JavaScript qui orchestrent des dizaines à des centaines de sous-agents dans une seule session, via quatre primitives : `agent()` pour lancer un sous-agent isolé avec sa propre fenêtre de contexte, `parallel()` pour exécuter plusieurs thunks en concurrence et récupérer les résultats dans l'ordre d'entrée, `pipeline()` pour enchaîner des étapes séquentielles, `phase()` pour regrouper des appels sous un intitulé visible dans l'interface `/workflows`. Le script orchestrateur lui-même ne consomme aucun token, seul chaque appel `agent()` facture.
+Anthropic livre depuis la v2.1.154 (28 mai 2026) sa propre réponse à la question de l'orchestration managée, directement dans le CLI que la majorité des lecteurs de ce document utilisent déjà. Les Dynamic Workflows (mot-clé déclencheur `ultracode`, renommé depuis `workflow` en v2.1.160) sont des scripts JavaScript qui orchestrent des dizaines à des centaines de sous-agents dans une seule session, via quatre primitives : `agent()` pour lancer un sous-agent isolé avec sa propre fenêtre de contexte, `parallel()` pour exécuter plusieurs thunks en concurrence et récupérer les résultats dans l'ordre d'entrée, `pipeline()` pour faire passer chaque élément d'une liste par des étapes séquentielles, `phase()` pour regrouper des appels sous un intitulé visible dans l'interface `/workflows`. Le script orchestrateur lui-même ne consomme aucun token, seul chaque appel `agent()` facture.
 
 Le workflow explicite rend le contrôle de flux inspectable et permet de valider les sorties contre un schéma. Une reprise demande aussi un état durable, un budget conservé et une stratégie pour les effets externes. Une sortie conforme au schéma n’établit pas sa justesse ; un checkpoint ne garantit pas l’absence de duplication ou la restauration des données.
 
@@ -513,7 +513,7 @@ Les sept sections précédentes ont posé le cadre technique et empirique. Cette
 
 **Repository** : [github.com/FlorianBruniaux/claude-code-ultimate-guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide)
 
-*Version 3.44.1 | Octobre 2026*
+*Version 3.46.0 | Novembre 2026*
 
 {{< include fiches/fiche-12-agent-engineering.qmd >}}
 

@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Ebooks and recap cards rebuilt
+
+- **Sources**: the threat database section of whitepaper 03 now describes version 2.35.0 and the December review. Corrected the Managed Agents status and `pipeline()` description in whitepaper 12, the auto-mode start conditions in the cheatsheets and the Code Review setup order in whitepaper 05. Aligned the version fields that failed the publication version check.
+- **Downloads**: re-rendered 26 whitepapers, 116 recap cards, 28 EPUBs and both cheatsheets with Inter and JetBrains Mono embedded.
+
+### Agent harness mechanisms
+
+- **Memory flush and post-turn skill review**: added both patterns to [Agent Harness Engineering](guide/core/agent-harness.md#memory-flush-before-compaction) from pinned OpenClaw and Hermes code (read, not run), with the documented limits of Claude Code's `PreCompact` hook and the risk of Hermes' default ungated skill writes. Cited Maarten Grootendorst's visual guide as a secondary source in the [harness landscape](guide/ecosystem/agent-harness-landscape.md#illustrated-anatomy-of-pi-opencode-hermes-and-openclaw) and recorded the [3/5 evaluation](docs/resource-evaluations/grootendorst-visual-guide-agent-harnesses.md), including where the code differs from the article.
+
+### Weekly docs digests
+
+- **Week 37 digest**: added the Claude Code Desktop pane pop-out to the product changes table in [release history](guide/core/claude-code-releases.md). Checked on 2026-12-01: the [What's new index](https://code.claude.com/docs/en/whats-new) ends at week 37, and the digest URLs for weeks 38 to 49 of 2026 return HTTP 404.
+
 ### Security
 
 - **Threat database 2.35.0**: synchronized with AgentSec for November 5 to December 1, 2026: 51 advisories, the TrojanPony and Bitdefender campaigns, the GitGuardian disclosure on secrets saved in `.claude/settings.local.json` and the Convex skill report. AgentSec detects none of the new items. The [December 2026 review](guide/security/security-hardening.md#december-2026-review) gives the reader actions. Database record counts quoted in the documentation now match version 2.35.0.
