@@ -146,6 +146,22 @@ Add `REVIEW.md` to your **repository root** for review-only rules. Auto-discover
 
 Use `REVIEW.md` for rules that would clutter `CLAUDE.md` for general sessions (linter conventions, skip lists, team-specific patterns).
 
+**Local `/code-review`**: the [v2.1.333 changelog](https://code.claude.com/docs/en/changelog) adds `REVIEW.md` support: local reviews follow the root `REVIEW.md` on the repository's default branch. On December 1, 2026, the [local review](https://code.claude.com/docs/en/code-review-local) and [customization](https://code.claude.com/docs/en/code-review-customize) pages still said the local command doesn't read it, so verify on your version.
+
+---
+
+## Claude Ship, `/ship`, and `/steward`
+
+[Claude Ship](https://code.claude.com/docs/en/claude-ship) groups three agents for GitHub pull requests on Team and Enterprise plans: Code Review, [PR Steward](https://code.claude.com/docs/en/pr-steward) (works on failing checks, conflicts, and review comments; public beta), and [Claude Approvals](https://code.claude.com/docs/en/approvals) (a check that applies your `.claude/approvals.yml` policy and reports who still has to approve; public beta). Each is billed through usage credits. They aren't available with Zero Data Retention, the HIPAA configuration, or customer-managed encryption keys, and Approvals has [more limits](https://code.claude.com/docs/en/approvals#availability).
+
+- PR Steward is designed not to approve or merge. Your settings and GitHub branch rules decide what merges.
+- Claude Approvals can post approving reviews where the policy allows it. With auto-merge or a merge queue and a policy that doesn't require a person, [a change can merge with nobody acting](https://code.claude.com/docs/en/approvals-github-rules#merges-without-human-review). The check blocks a merge only if you make it required.
+- A policy file on the default branch changes which pull requests Code Review reviews automatically, even in observe mode, which is billed. See [advisory rules](https://code.claude.com/docs/en/approvals-policy#advisory).
+
+The [`/ship` and `/steward` commands](https://code.claude.com/docs/en/ship-command) run in your own CLI session (v2.1.330+) and count against your usage. `/ship` can commit all uncommitted changes, push, and open the pull request with no confirmation prompt, then runs `/code-review` and watches the pull request. It looks for secrets by file name only, so check your files first. `/steward` skips the review. Run a watch only where you trust everyone who can merge to the base branch or push to your branch: they can run programs on your computer with your credentials. `CLAUDE_CODE_DISABLE_SHIP=1` turns both off (v2.1.331+). On hosts other than GitHub, such as GitLab, Bitbucket or Azure DevOps, a watch can follow your branch, but the commands do not commit, push or open anything when they start (before v2.1.331, no watch starts there). Third-party providers and Claude apps gateway sessions need v2.1.331+, cloud sessions do not have the commands, and in a public repository `/ship` does not commit your uncommitted changes.
+
+Where the built-in `/ship` is available, Claude Code does not load a custom skill with that name. This includes the [`ship` example skill](../../examples/skills/ship/SKILL.md) in this repository, a pre-deploy checklist: rename it, or turn the built-in commands off.
+
 ---
 
 ## Pricing

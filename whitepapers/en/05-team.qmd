@@ -2,11 +2,11 @@
 title: "Team Deployment"
 subtitle: "From solo to 50 devs: observability, CI/CD, adoption"
 author: "Florian BRUNIAUX"
-date: "2026-11-11"
+date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.7.2"
+wp-version: "1.7.3"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -613,7 +613,7 @@ An Owner picks a **review level** for the organization, overridable per reposito
 
 ### Customization
 
-Create a `REVIEW.md` file at the repository root for review-only rules: focus areas, house conventions, skip lists. Code Review reads it from the base or default branch, never from the PR's own changes.
+Create a `REVIEW.md` file at the repository root for review-only rules: focus areas, house conventions, skip lists. Code Review reads it from the base or default branch, never from the PR's own changes. Since v2.1.333, local `/code-review` also follows the root `REVIEW.md` on the repository's default branch.
 
 ### Pricing
 

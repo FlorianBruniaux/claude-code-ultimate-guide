@@ -309,7 +309,7 @@ sudo dnf install bubblewrap socat      # Fedora
 
 **Two modes**:
 
-1. **Auto-allow mode**: Bash commands auto-approved if sandboxed (recommended for daily dev)
+1. **Auto-allow mode**: Bash commands auto-approved if sandboxed (recommended for daily dev; needs `autoAllowBashIfSandboxed: true`, since the default is now `false`)
 2. **Regular permissions mode**: All commands require approval (for high-security)
 
 ### Configuration example

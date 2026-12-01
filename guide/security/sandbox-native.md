@@ -423,13 +423,15 @@ For advanced use cases (HTTPS inspection, enterprise proxies):
 
 ### Auto-allow mode
 
+Auto-allow applies when `sandbox.autoAllowBashIfSandboxed` is `true`. It now defaults to `false` (the setting reference says v2.1.324, the changelog lists the change under 2.1.325) and sandboxed commands follow the normal permission flow ([setting reference](https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed)).
+
 **Behavior**:
 
 - Bash commands **automatically approved** if they run inside sandbox
 - Commands incompatible with sandbox (e.g., need non-allowed domain) → fall back to regular permission flow
 - Explicit ask/deny rules **always respected**
 
-**⚠️ Important**: Auto-allow mode is **independent** of permission mode (default/auto-accept/plan). Even in "default" mode, sandboxed bash commands run without prompts.
+**⚠️ Important**: Auto-allow mode is **independent** of permission mode (default/auto-accept/plan). With auto-allow on, even in "default" mode, sandboxed bash commands run without prompts.
 
 **When to use**: Daily development, autonomous refactors, CI/CD pipelines
 

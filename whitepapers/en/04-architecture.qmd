@@ -2,11 +2,11 @@
 title: "Architecture Demystified"
 subtitle: "The agent loop, tools, context and execution controls"
 author: "Florian BRUNIAUX"
-date: "2026-11-11"
+date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.6.2"
+wp-version: "1.6.3"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -72,9 +72,9 @@ Default effort is the Claude Code default; the Claude API's own default for Sonn
 
 `/model` opens the picker. **Enter** saves a default; **s** applies it to this session only. `claude --model sonnet` applies to the launched session. Project and managed settings can reapply at the next launch.
 
-Aliases depend on the provider. `opus` maps to 5.5 on most providers, but 4.6 on Foundry. `sonnet` maps to 5.5 on the direct API, 4.6 on Claude Platform on AWS, and 4.5 on Bedrock, Google, and Foundry.
+Aliases depend on the provider. `opus` maps to 5.5. `sonnet` maps to 5.5 on the direct API, Google Cloud's Agent Platform and Foundry (v2.1.332+), 4.6 on Claude Platform on AWS, 4.5 on Bedrock, and 5 on Mantle alone.
 
-`haiku` selects 5.5 on the Anthropic API since v2.1.293, but still resolves to 4.5 on Claude Platform on AWS, Bedrock, Google Cloud's Agent Platform, and Foundry. [`fable`](https://code.claude.com/docs/en/model-config#work-with-fable) selects 5.2 where available. In Claude apps gateway sessions, use `claude-fable-5-2`. `best` selects Fable when available, otherwise Opus. Pin a supported full ID when version identity matters.
+`haiku` selects 5.5 on the Anthropic API since v2.1.293, but still resolves to 4.5 on Claude Platform on AWS, Bedrock, Google Cloud's Agent Platform, and Foundry. [`fable`](https://code.claude.com/docs/en/model-config#work-with-fable) selects 5.2 where available. In Claude apps gateway sessions, `fable` selects Fable 5; use `claude-fable-5-2` for 5.2. Since v2.1.321, `best` selects the same model as `opus`. Pin a supported full ID when version identity matters.
 
 ## Thinking and effort
 

@@ -9,6 +9,9 @@ disable-model-invocation: true
 
 # Ship skill - pre-deploy checklist
 
+> [!WARNING]
+> Claude Code reserves the name `ship`. Where the [built-in `/ship`](https://code.claude.com/docs/en/ship-command) is available, Claude Code does not load this skill, and typing `/ship` runs the built-in command, which can commit and push without a confirmation prompt. Before you install this checklist, rename it (the folder and the `name` field, for example `ship-checklist`), or set `CLAUDE_CODE_DISABLE_SHIP=1` (v2.1.331+) to turn off the built-in `/ship` and `/steward`. See [troubleshooting](https://code.claude.com/docs/en/ship-command-troubleshooting).
+
 Comprehensive pre-deployment verification to ensure release readiness.
 
 ## Purpose

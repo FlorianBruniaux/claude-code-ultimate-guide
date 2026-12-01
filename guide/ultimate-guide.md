@@ -1773,7 +1773,7 @@ This displays: `Model: Sonnet 5.5 | Ctx: 0 | ⎇ main | (+0,-0) | Cost: $0.27 | 
 **Option 2: Custom script**
 
 Create your own script that:
-1. Reads JSON data from stdin (model, context, cost, git info)
+1. Reads JSON data from stdin (model, context, cost)
 2. Outputs a single formatted line to stdout
 3. Supports ANSI colors for styling
 
@@ -1789,23 +1789,26 @@ Create your own script that:
 
 Use `/statusline` command in Claude Code to auto-generate a starter script.
 
-**Available JSON fields (stdin)**:
+**Available JSON fields (stdin)**, main fields only (the [status line documentation](https://code.claude.com/docs/en/statusline#available-data) has the full list, checked December 1, 2026):
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `model` | string | Current model name |
-| `context` | object | `used`, `total`, `percentage` |
-| `cost_usd` | number | Session cost |
-| `git` | object | Branch, staged/unstaged counts |
-| `rate_limits` | object | Claude.ai usage (v2.1.80+) |
+| Field | Description |
+|-------|-------------|
+| `model.id`, `model.display_name` | Current model identifier and display name |
+| `workspace.current_dir`, `workspace.project_dir` | Current and launch directories |
+| `context_window.context_window_size` | Maximum context window size in tokens |
+| `context_window.used_percentage` | Pre-calculated share of the context window used |
+| `cost.total_cost_usd` | Estimated session cost, computed client-side; may differ from your bill |
+| `rate_limits.five_hour.*`, `rate_limits.seven_day.*` | `used_percentage` (0 to 100) and `resets_at` (Unix epoch seconds) |
+
+The input has no staged or unstaged counts, and `worktree.branch` is present only in a worktree session: run `git` from your script for those.
 
 **`rate_limits` object** (v2.1.80+): displays Claude.ai token usage directly in the statusline without opening the dashboard:
 
 ```json
 {
   "rate_limits": {
-    "5h":  { "used_percentage": 42, "resets_at": "2026-03-20T15:30:00Z" },
-    "7d":  { "used_percentage": 18, "resets_at": "2026-03-23T00:00:00Z" }
+    "five_hour": { "used_percentage": 42, "resets_at": 1790000000 },
+    "seven_day": { "used_percentage": 18, "resets_at": 1790500000 }
   }
 }
 ```
@@ -1815,7 +1818,7 @@ Example usage in a statusline script:
 ```bash
 #!/usr/bin/env bash
 input=$(cat)
-pct_5h=$(echo "$input" | jq -r '.rate_limits["5h"].used_percentage // "?"')
+pct_5h=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // "?"')
 echo "RL: ${pct_5h}%"
 ```
 
@@ -2160,7 +2163,7 @@ Claude Code usage can draw from a subscription allowance, usage credits or API b
 
 #### Pricing Model (rates checked November 23, 2026)
 
-Claude Code v2.1.280 and later defaults to **Opus 5.5** on Pro, Max, Team, Enterprise, the Anthropic API, Claude Platform on AWS, Bedrock, and Google Cloud's Agent Platform. Microsoft Foundry retains Sonnet 4.5 as its account default. Organization policy, model settings, and environment overrides can change the result. Check `/model` and the `/status` Status tab for your session.
+Claude Code v2.1.280 and later defaults to **Opus 5.5** on Pro, Max, Team, Enterprise, the Anthropic API, Claude Platform on AWS, Bedrock, and Google Cloud's Agent Platform. Microsoft Foundry defaults to **Sonnet 5.5** from v2.1.332. Organization policy, model settings, and environment overrides can change the result. Check `/model` and the `/status` Status tab for your session.
 
 | Model | Input / MTok | Output / MTok | Cache read / MTok | Context | Default effort in Claude Code |
 |-------|--------------|---------------|-------------------|---------|-------------------------------|
@@ -2171,9 +2174,9 @@ Claude Code v2.1.280 and later defaults to **Opus 5.5** on Pro, Max, Team, Enter
 
 These are standard Anthropic API rates in USD, checked November 23, 2026. Subscription allowances, usage credits, cache writes, batch discounts, data residency, and partner-operated cloud pricing are separate. Sonnet 5.5 (`claude-sonnet-5-5`) replaced Sonnet 5 as the default Sonnet on the Anthropic API in Claude Code v2.1.284 (September 28, 2026) at the same $2/$10; Sonnet 5 is now a legacy model, and the September increase once announced for it did not occur. Haiku 5.5 (`claude-haiku-5-5`) replaced Haiku 4.5 as the default `haiku` on the Anthropic API in Claude Code v2.1.293 (October 7, 2026); a Haiku 5.5 request costs more per token when its prompt exceeds 100K tokens. Default effort values come from the [Claude Code model configuration](https://code.claude.com/docs/en/model-config#adjust-effort-level); the Claude API's own default for Sonnet 5.5 and Fable 5.2 is `high`. [Official model pricing](https://platform.claude.com/docs/en/about-claude/pricing).
 
-Fast mode is available on Fable 5.2 ($16/$80 per MTok) and Opus 5.5 ($8/$40); it is in research preview on Opus 5 and Opus 4.8 ($10/$50). Opus 4.8 fast mode was deprecated on October 30, 2026 and is removed on November 30, 2026, after which the API rejects those requests (switch to Opus 5.5 or run `/fast off`). It is unavailable on Sonnet and Haiku. Anthropic describes up to 2.5 times faster output; this is not a guarantee for every request. Subscription fast mode (Pro, Max, Ultra, Team, Enterprise) uses usage credits only. [Fast mode reference](https://code.claude.com/docs/en/fast-mode).
+Fast mode is available on Fable 5.2 ($16/$80 per MTok) and Opus 5.5 ($8/$40); it is in research preview on Opus 5 ($10/$50). Opus 4.8 fast mode was deprecated on October 30, 2026 and removed on November 30, 2026: the API rejects fast mode requests on Opus 4.8 (switch to Opus 5.5 or run `/fast off`). It is unavailable on Sonnet and Haiku. Anthropic describes up to 2.5 times faster output; this is not a guarantee for every request. Subscription fast mode (Pro, Max, Ultra, Team, Enterprise) uses usage credits only. [Fast mode reference](https://code.claude.com/docs/en/fast-mode).
 
-Fable 5.2 (`claude-fable-5-2`, Claude Code v2.1.321+) is available by explicit selection with `/model fable`, subject to account and organization access. It is not an account-type default. Fable 5.1 ($10/$50, cache read $0.25) and Fable 5 remain selectable by model ID. Previous-generation model prices belong to the [official legacy pricing table](https://platform.claude.com/docs/en/about-claude/pricing), not to the current default rows above.
+Fable 5.2 (`claude-fable-5-2`, Claude Code v2.1.321+) is available by explicit selection with `/model fable`, subject to account and organization access. It is not an account-type default. Fable 5.1 ($10/$50, cache read $0.25) and Fable 5 remain selectable by model ID. Previous-generation model prices belong to the [official legacy pricing table](https://platform.claude.com/docs/en/about-claude/pricing), not to the current default rows above. Dates from the [model deprecations page](https://platform.claude.com/docs/en/about-claude/model-deprecations), checked December 1, 2026: Claude Opus 4.5 was deprecated on November 23, 2026 and retires on January 22, 2027 on the Claude API (recommended replacement: `claude-opus-5-5`). Claude Sonnet 4.5 was retired on November 30, 2026 on the Claude API (replacement: `claude-sonnet-5-5`) and remains deprecated, not retired, on Amazon Bedrock `bedrock-runtime`. The [model configuration page](https://code.claude.com/docs/en/model-config) also gives November 30, 2026 as the Sonnet 4.5 retirement date on Google Cloud's Agent Platform, Microsoft Foundry, Claude Platform on AWS and Claude Models on Google Cloud: replace it wherever your configuration names it. Before v2.1.332, the `sonnet` alias on Agent Platform and Foundry, and the Foundry default model, still resolve to Sonnet 4.5.
 
 #### 200K vs 1M context: Performance, cost & use cases
 
@@ -2768,15 +2771,16 @@ Claude: [Executes the plan]
 
 ### Model aliases
 
-Aliases resolve by provider and can be remapped by configuration. Verified against the [official model configuration](https://code.claude.com/docs/en/model-config) on October 27, 2026:
+Aliases resolve by provider and can be remapped by configuration. Verified against the [official model configuration](https://code.claude.com/docs/en/model-config) on December 1, 2026:
 
 | Provider | `opus` | `sonnet` | `haiku` |
 |----------|--------|----------|---------|
 | Anthropic API | Opus 5.5 | Sonnet 5.5 (since v2.1.284) | Haiku 5.5 (since v2.1.293) |
 | Claude Platform on AWS | Opus 5.5 | Sonnet 4.6 | Haiku 4.5 |
 | Claude Models on Google Cloud (Anthropic managed) | Opus 5.5 | Sonnet 5.5 | Haiku 4.5 |
-| Amazon Bedrock / Google Cloud's Agent Platform | Opus 5.5 | Sonnet 4.5 | Haiku 4.5 |
-| Microsoft Foundry | Opus 4.6 | Sonnet 4.5 | Haiku 4.5 |
+| Amazon Bedrock | Opus 5.5 | Sonnet 4.5 | Haiku 4.5 |
+| Mantle alone | Opus 5.5 | Sonnet 5 | Haiku 4.5 |
+| Google Cloud's Agent Platform / Microsoft Foundry (v2.1.332+) | Opus 5.5 | Sonnet 5.5 | Haiku 4.5 |
 
 | Selection | Meaning |
 |-----------|---------|
@@ -7434,7 +7438,7 @@ Claude Code ships with prompt-based **bundled skills**: you call them like your 
 | `/batch <instruction>` | Skill | Orchestrate large-scale changes across a codebase in parallel. |
 | `/claude-api [migrate\|upgrade\|api-version\|managed-agents-onboard\|managed-agents-secure\|prompt-audit\|cost-optimize\|build-eval\|hillclimb\|preserved-thinking-migration]` | Skill | Load Claude API and Managed Agents reference material for your project's language. |
 | `/claude-in-chrome [task]` | Skill | Have Claude carry out a task in your browser, such as testing a page, filling a form, or reading console logs, through Claude in Chrome. |
-| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | Skill | Review the current diff, or a PR number, branch, or path you pass, for correctness bugs. |
+| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | Skill | Review the current diff, or a PR number, branch, or path you pass, for correctness bugs. Per the v2.1.333 changelog, local reviews follow the root `REVIEW.md` on the default branch. |
 | `/dataviz [request]` | Skill | Design guidance for charts, graphs, and dashboards. |
 | `/debug [description]` | Skill | Enable debug logging for the current session and troubleshoot issues by reading the session debug log. |
 | `/deep-research <question>` | Workflow | Fan out web searches on a question, fetch and cross-check sources, and synthesize a cited report |
@@ -8903,7 +8907,7 @@ Claude Code ships with roughly 100 built-in commands. The full categorized list 
 | `/tui [classic\|fullscreen]` | Set the terminal renderer and relaunch into it with the conversation intact (`default` still works as the old name for `classic`); `fullscreen` is the flicker-free renderer |
 | `/copy [N]` | Copy the Nth-latest response; interactive picker for code blocks or the full response |
 | `/loop [interval] [prompt]` (`/proactive`) | Bundled skill: run a prompt repeatedly while the session stays open |
-| `/code-review [level]` | Bundled skill: Review the diff for correctness bugs and cleanups. `--fix` applies them, `ultra` runs the cloud review |
+| `/code-review [level]` | Bundled skill: Review the diff for correctness bugs (most models report only bugs and CLAUDE.md violations since v2.1.328). `--fix` applies them, `ultra` runs the cloud review |
 | `/simplify [target]` | Bundled skill: four parallel agents review changed code for reuse, simplification, efficiency, and abstraction level, then fix. Does not look for bugs, use `/code-review` |
 | `/batch <instruction>` | Bundled skill: large-scale changes via parallel worktree agents. Needs a git repository or a `WorktreeCreate` hook |
 | `/subtask <task>` | Hand a side task to a forked subagent that reports back here (v2.1.212+) |
@@ -9857,6 +9861,7 @@ Hooks run configured handlers for supported lifecycle events. Handler types incl
 |-------|---------------|------------|----------|
 | `Stop` | Claude finishes responding | Yes | Post-response actions, continue loops |
 | `StopFailure` | Turn ends due to API error (rate limit, auth failure) | No | Alert on quota exhaustion, observability |
+| `PreSkillShellCommand` | Before a skill's or command's injected shell command runs (v2.1.332+; `PreToolUse` doesn't fire for these) | Yes (block only) | Block injected commands ([reference](https://code.claude.com/docs/en/hooks#preskillshellcommand)) |
 | `PreToolUse` | Before a tool call executes | Yes | Security validation, input modification |
 | `PostToolUse` | After a tool completes successfully | No | Formatting, logging |
 | `PostToolUseFailure` | After a tool call fails | No | Error logging, recovery actions |
@@ -10411,9 +10416,10 @@ Key event-specific fields not listed in the common input table:
 | `Setup` | `trigger` (init/maintenance) | `additionalContext` |
 | `UserPromptSubmit` | `prompt` | `decision: "block"`, `reason`, `additionalContext`, `sessionTitle`, `suppressOriginalPrompt` |
 | `UserPromptExpansion` | `expansion_type`, `command_name`, `command_args`, `command_source`, `prompt` | `decision: "block"`, `reason`, `additionalContext` |
+| `PreSkillShellCommand` | `tool_name`, `tool_input.command`, `tool_use_id`, `command_name`, `command_source`, `invoked_by` | Exit 2, `permissionDecision: "deny"`, or `decision: "block"` stops the injected command; it can't approve or change it |
 | `PreToolUse` | `tool_name`, `tool_input`, `tool_use_id` | `hookSpecificOutput.permissionDecision` (allow/deny/ask/defer), `permissionDecisionReason`, `updatedInput`, `additionalContext` |
 | `PermissionRequest` | `tool_name`, `tool_input`, `permission_suggestions` | `hookSpecificOutput.decision.behavior` (allow/deny), `updatedInput`, `updatedPermissions`, `message`, `interrupt` |
-| `PermissionDenied` | `tool_name`, `tool_input`, `tool_use_id`, `reason` | `hookSpecificOutput.retry: true` (tells model it may retry). Only fires in auto mode. |
+| `PermissionDenied` | `tool_name`, `tool_input`, `tool_use_id`, `reason` | `hookSpecificOutput.retry: true` (tells model it may retry; since v2.1.331, to make the refused call again only if you asked for that call). Only fires in auto mode. |
 | `PostToolUse` | `tool_name`, `tool_input`, `tool_response`, `tool_use_id`, `duration_ms` | `decision: "block"`, `reason`, `additionalContext`, `updatedToolOutput`, `updatedMCPToolOutput` |
 | `PostToolUseFailure` | `tool_name`, `tool_input`, `tool_use_id`, `error`, `is_interrupt`, `duration_ms` | `additionalContext` |
 | `PostToolBatch` | `tool_calls` (array with `tool_name`, `tool_input`, `tool_use_id`, `tool_response`) | `decision: "block"`, `reason`, `additionalContext` |
@@ -13164,6 +13170,10 @@ claude mcp add -e DATABASE_URL=postgresql://... -e DEBUG=true postgres -- npx <p
 claude mcp add --help
 ```
 
+Related commands ([MCP reference](https://code.claude.com/docs/en/mcp)): `claude mcp add-json <name> '<json>'` adds a server from a JSON entry, `claude mcp add-from-claude-desktop` imports servers from Claude Desktop (macOS and WSL), and `claude mcp serve` runs Claude Code itself as a stdio MCP server.
+
+**Skills served by MCP servers (public beta)**: a server that implements the [Skills extension](https://modelcontextprotocol.io/extensions/skills/overview) can provide skills next to its tools, named `<server>:<skill>` in the `/` menu. The [documentation](https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers) requires v2.1.331+ (the v2.1.332 changelog announces the feature). Support depends on sign-in, plan, model and surface: not in `claude -p`, cloud sessions, the Agent SDK, or through cloud providers or a custom `ANTHROPIC_BASE_URL`. Team and Enterprise `/login` users need an organization opt-in. Anthropic scans skills from some connectors only, and a server can change its skills at any time, so add only servers you trust. In auto mode, a classifier decides whether the skill loads; the classifier does not read the skill. Deny `Skill(mcp__<server>__*)` to block a server's skills.
+
 > **Source**: CLI syntax adapted from [Shipyard Claude Code Cheat Sheet](https://shipyard.build/blog/claude-code-cheat-sheet/)
 
 ### 8.3.1 MCP Secrets Management
@@ -13668,6 +13678,8 @@ Think of plugins as **distributable packages** that bundle agents, skills, and c
 | `claude plugin disable <name>` | Disable plugin without removing | `claude plugin disable linter` |
 | `claude plugin uninstall <name>` | Remove plugin completely (prompts before deleting persistent data) | `claude plugin uninstall security-audit` |
 | `claude plugin update [name]` | Update plugin to latest version | `claude plugin update security-audit` |
+| `claude plugin list` | List installed plugins with version, scope, and status (`--json`) | `claude plugin list --json` |
+| `claude plugin restore-set-aside <plugin>@<marketplace>` | Restore options and secrets set aside when your organization replaced a same-named marketplace; `--discard` deletes them (v2.1.321+) | `claude plugin restore-set-aside linter@company` |
 | `claude plugin validate <path>` | Validate plugin manifest | `claude plugin validate ./my-plugin` |
 
 > **`${CLAUDE_PLUGIN_DATA}`, persistent plugin storage (v2.1.78+)**: Plugins can store state that survives updates using the `${CLAUDE_PLUGIN_DATA}` env variable. This variable points to a dedicated directory that is preserved when the plugin is updated and only deleted on explicit `/plugin uninstall` (with confirmation prompt). Use it for caches, user preferences, or any data your plugin needs across sessions.
@@ -13885,7 +13897,7 @@ For a language without an official plugin, ship a plugin with an `.lsp.json` at 
 | `version` | Pins users to that version until you change it |
 | `defaultEnabled` | `false` installs the plugin disabled until the user enables it |
 | `dependencies` | Plugins that must be enabled for this one to work |
-| `settings` | Settings applied while enabled; only `agent` and `subagentStatusLine` take effect |
+| `settings` | Plugin settings. `agent` still applies but is deprecated since v2.1.323 and warns at startup; `subagentStatusLine` was removed in v2.1.323 ([changelog](https://code.claude.com/docs/en/changelog)) |
 | `userConfig` | Values Claude Code prompts for when the plugin is enabled, referenced as `${user_config.KEY}` |
 | `commands`, `agents`, `outputStyles`, `workflows` | Replace the default directory scan. `commands` also accepts an object map with `source` or `content` and an `argumentHint` |
 | `skills`, `hooks`, `mcpServers`, `lspServers` | Add to the default files and directories |
@@ -13906,7 +13918,7 @@ claude plugin validate ./my-plugin
 
 ### Claude Mods (v2.1.287+)
 
-A **mod** is a plugin whose JavaScript or TypeScript handlers run inside Claude Code's own process ([official mods overview](https://code.claude.com/docs/en/plugins/mods/overview), checked October 27, 2026). Claude Code calls a handler when an event happens (a tool call, a submitted prompt, a part of the interface being drawn), and the handler can watch the event, change it, or take it over. The official pages call these handlers "hooks" and the `settings.json` kind "settings hooks".
+A **mod** is a plugin whose JavaScript or TypeScript handlers run inside Claude Code's own process ([official mods overview](https://code.claude.com/docs/en/plugins/mods/overview), checked October 27, 2026). Claude Code calls a handler when an event happens (a tool call, a submitted prompt, a part of the interface being drawn), and the handler can watch the event, change it, or take it over. The official pages call these handlers "hooks" and the `settings.json` kind "settings hooks". Some built-in features are mods too, such as [easel, which draws charts](./core/tools-reference.md#charts-the-easel-built-in-mod).
 
 What a mod can do that settings hooks, skills, status lines, and MCP servers cannot:
 
@@ -14551,7 +14563,7 @@ Thinking tokens are billed even when their display is collapsed or redacted. Set
 
 Assistant prefill is unsupported on Opus 4.6. Check the target model's migration guide before reusing prefill-based examples; use system instructions, examples, or supported structured outputs where prefill is unavailable.
 
-For fast mode, use a supported model (Fable 5.2 or Opus 5.5; Opus 5 and Opus 4.8 are in research preview) and the [current API fast-mode instructions](https://platform.claude.com/docs/en/build-with-claude/fast-mode). In Claude Code, `/fast` uses Opus 5.5 by default from v2.1.280. Standard Opus 5.5 costs $4/$20 per MTok and fast mode $8/$40; Fable 5.2 fast mode costs $16/$80 and Opus 5 and 4.8 fast mode $10/$50. Opus 4.8 fast mode was deprecated on October 30, 2026 and is removed on November 30, 2026 (the API then rejects those requests). Availability, provider support, and usage-credit billing are separate from the speed setting.
+For fast mode, use a supported model (Fable 5.2 or Opus 5.5; Opus 5 is in research preview) and the [current API fast-mode instructions](https://platform.claude.com/docs/en/build-with-claude/fast-mode). In Claude Code, `/fast` uses Opus 5.5 by default from v2.1.280. Standard Opus 5.5 costs $4/$20 per MTok and fast mode $8/$40; Fable 5.2 fast mode costs $16/$80 and Opus 5 fast mode $10/$50. Opus 4.8 fast mode was deprecated on October 30, 2026 and removed on November 30, 2026 (the API rejects those requests). Availability, provider support, and usage-credit billing are separate from the speed setting.
 
 ### Example: Using the Trinity
 
@@ -23764,7 +23776,7 @@ Notation: `<arg>` is required, `[arg]` is optional, aliases follow the command i
 |---------|--------|
 | `/model [model]` | Switch model and save it as the default. Left/right arrows adjust effort. Press `s` on a row for session-only |
 | `/effort [level\|auto\|status\|ultracode [on\|off]]` | Set effort: `low`, `medium`, `high`, `xhigh`, `max`, or `auto`; `status` prints it. `max` is session-only; `auto` clears the saved model level. `ultracode` enables dynamic workflows at `xhigh` for the session, and `ultracode on\|off` needs v2.1.284+ |
-| `/fast [on\|off]` | Toggle fast mode (same model, faster output, higher price). Available on Fable 5.2 and Opus 5.5; Opus 4.8 fast mode is removed on November 30, 2026 |
+| `/fast [on\|off]` | Toggle fast mode (same model, faster output, higher price). Available on Fable 5.2 and Opus 5.5, and in research preview on Opus 5 |
 | `/plan [description]` | Enter plan mode, optionally with the task to start on |
 | `/goal [condition\|clear]` | Set a completion condition. Claude works across turns until an evaluator confirms it, with a live overlay showing elapsed time, turns, and tokens (v2.1.139+) |
 | `/advisor [model\|off]` | Enable the advisor tool: a second model consulted for guidance at key moments. Accepts `fable` when available, `opus`, `sonnet`, or a model ID |
@@ -23792,10 +23804,12 @@ Notation: `<arg>` is required, `[arg]` is optional, aliases follow the command i
 | Command | Action |
 |---------|--------|
 | `/diff` | Interactive viewer for uncommitted changes and per-turn diffs |
-| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [target]` | **Bundled skill.** Review the diff for correctness bugs and cleanups. `--fix` applies findings, `--comment` posts them on the GitHub PR or GitLab merge request (GitLab: v2.1.257+), `ultra` runs the cloud review. `--max-findings` caps or lifts the number of findings until you pass `default` (v2.1.288). Runs as a background subagent since v2.1.218 |
+| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [target]` | **Bundled skill.** Review the diff for correctness bugs; since v2.1.328, most models report only bugs and CLAUDE.md violations (use `/simplify` for cleanups). With no target, most models review the whole branch against the default branch (v2.1.329 changelog). Follows the root `REVIEW.md` on the default branch (v2.1.333 changelog). `--fix` applies findings, `--comment` posts them on the GitHub PR or GitLab merge request (GitLab: v2.1.257+), `ultra` runs the cloud review. `--max-findings` caps or lifts the number of findings until you pass `default` (v2.1.288). Runs as a background subagent since v2.1.218 |
 | `/review [level] [--fix] [--comment] [target]` | Alias of `/code-review` since v2.1.223; accepts the same targets, effort levels, and flags |
 | `/ultrareview [PR or branch]` | Deep multi-agent cloud review. Now an alias of `/code-review ultra`. 3 free runs on Pro, Max, and Ultra, then usage credits |
 | `/security-review` | Analyze the branch diff against origin's default branch for injection, auth, and data-exposure risks. Needs an `origin` remote |
+| `/ship [level] [pr] [+bot]` | **Bundled skill** (v2.1.330+). Commits and pushes your work where it can, opens a GitHub pull request if needed, reviews it, then watches it in the session and pushes fixes. It can proceed without a confirmation prompt; read [what it commits and pushes](https://code.claude.com/docs/en/ship-command) first. You merge. `/ship stop` ends the watch. On other code hosts it only watches a branch. Not available in cloud sessions. Where it is available, Claude Code does not load a custom `ship` skill, including the [`ship` example skill](../examples/skills/ship/SKILL.md) unless you rename it |
+| `/steward [pr] [+bot]` | **Bundled skill** (v2.1.330+). Watches your open pull request in the session and pushes fixes, without the initial review. `/steward stop` ends the watch |
 | `/simplify [target]` | **Bundled skill.** Four parallel agents review the changed code for reuse, simplification, efficiency, and altitude, then apply fixes. Since v2.1.154 it no longer hunts correctness bugs, that is `/code-review` |
 | `/verify` | **Bundled skill**, runs only when invoked. Confirm a change works by building the app, running it, and observing the result instead of trusting tests (v2.1.145+) |
 | `/run` | **Bundled skill.** Launch and drive the project's app to see a change working (v2.1.145+) |
@@ -23882,7 +23896,7 @@ Notation: `<arg>` is required, `[arg]` is optional, aliases follow the command i
 | `/privacy-settings` | View and update privacy settings. Pro and Max only |
 | `/passes` | Share a free week of Claude Code. Only visible if your account is eligible |
 | `/mobile` (`/ios`, `/android`) | QR code for the Claude mobile app |
-| `/stickers` | Order Claude Code stickers |
+| `/stickers` | Check Claude Code sticker availability |
 | `/radio` | Open Claude FM lo-fi radio, or print the stream URL. Not on Bedrock, Agent Platform, Foundry, or Claude Platform on AWS |
 
 MCP servers add their own commands as `/mcp__<server>__<prompt>`, discovered from connected servers.

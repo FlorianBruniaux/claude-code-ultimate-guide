@@ -2,11 +2,11 @@
 title: "Prompts That Work"
 subtitle: "A method for precise, verifiable prompts"
 author: "Florian BRUNIAUX"
-date: "2026-11-23"
+date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.3.7"
+wp-version: "1.3.8"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -1079,7 +1079,7 @@ These commands and mechanisms extend the prompting workflows covered earlier.
 
 ## Automation and parallelization
 
-**`/loop` (v2.1.71+)**: schedules a prompt in the current session. An explicit interval is fixed; without one, Claude chooses the delay. Recurring tasks expire after seven days and stop when the session ends. Scheduled prompts can invoke eligible custom skills; built-in commands and skills with `disable-model-invocation: true` are delivered as text.
+**`/loop` (v2.1.71+)**: schedules a prompt in the current session. An explicit interval is fixed; without one, Claude chooses the delay. Since v2.1.330, recurring tasks expire after 30 days (tasks created on earlier versions keep the seven-day limit) and run only while their session does. Scheduled prompts can invoke eligible custom skills; built-in commands and skills with `disable-model-invocation: true` are delivered as text.
 
 ```
 /loop 5m /qa        # Run /qa every 5 minutes

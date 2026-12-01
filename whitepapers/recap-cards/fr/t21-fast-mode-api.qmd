@@ -5,10 +5,10 @@ card-number: "T21"
 category: "Technique"
 difficulty: "intermediate"
 guide-version: "3.44.1"
-wp-version: "1.0.3"
+wp-version: "1.0.4"
 author: "Florian BRUNIAUX"
 version: "3.44.1"
-date: "2026-11-11"
+date: "2026-12-01"
 layout: "two-col"
 lang: fr
 format:
@@ -24,7 +24,7 @@ Le [fast mode](https://code.claude.com/docs/en/fast-mode) accélère le même mo
 | Fable 5.2 | $8/$40 | $16/$80 |
 | Opus 5.5 | $4/$20 | $8/$40 |
 
-Opus 5 et 4.8 sont en aperçu à $10/$50. Fast mode sur Opus 4.8, déprécié depuis le 30 octobre, sera retiré le 30 novembre 2026. Sonnet et Haiku ne le proposent pas.
+Opus 5 est en aperçu à $10/$50. Fast mode sur Opus 4.8 est retiré depuis le 30 novembre 2026 : ses requêtes sont rejetées, passer à Opus 5.5 ou lancer `/fast off`. Sonnet et Haiku ne le proposent pas.
 
 ## Activation et facturation
 
@@ -60,4 +60,4 @@ Opus 4.6 a supprimé le préremplissage assistant. Pour du JSON contraint par un
 
 Les Opus actuels, Sonnet 5.5, Haiku 5.5 et Fable utilisent le thinking adaptatif. Les exemples avec `budget_tokens` fixe concernent d'anciens modèles. Haiku 4.5 (historique) n'a pas de paramètre effort.
 
-Vérifié le 11 novembre 2026. Sources : [Fast mode Claude Code](https://code.claude.com/docs/en/fast-mode), [sorties structurées](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
+Fast mode vérifié le 1er décembre 2026, le reste le 11 novembre. Sources : [Fast mode Claude Code](https://code.claude.com/docs/en/fast-mode), [sorties structurées](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).

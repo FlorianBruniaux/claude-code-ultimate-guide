@@ -2,11 +2,11 @@
 title: "Whitepaper 08 : Agent Teams"
 subtitle: "Coordination multi-agents pour tâches complexes"
 author: "Florian BRUNIAUX"
-date: "2026-11-23"
+date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.7.1"
+wp-version: "1.7.2"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -387,7 +387,7 @@ Pour les équipes qui veulent une review multi-agents sans orchestrer manuelleme
 
 `/ultrareview` lance automatiquement plusieurs agents spécialisés (sécurité, qualité, architecture) sur la branche courante ou une PR GitHub. À utiliser quand la flexibilité des agent teams n'est pas nécessaire.
 
-`/ultrareview` est désormais un alias de `/code-review ultra` : les deux commandes partagent la même implémentation. Ce n'est plus une option gratuite illimitée --- 3 exécutions gratuites sur les plans Pro et Max, puis consommation de crédits d'usage.
+`/ultrareview` est désormais un alias de `/code-review ultra` : les deux commandes partagent la même implémentation. Ce n'est plus une option gratuite illimitée : 3 exécutions gratuites sur les plans Pro, Max et Ultra, puis consommation de crédits d'usage.
 
 ## Cycle de Développement Complet (CRED)
 

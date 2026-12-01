@@ -163,7 +163,7 @@ Custom commands were merged into skills. Each template below is a skill folder: 
 | [refactor/](./skills/refactor/) | `/refactor` | SOLID-based code improvements |
 | [explain/](./skills/explain/) | `/explain` | Code explanations (3 depth levels) |
 | [optimize/](./skills/optimize/) | `/optimize` | Performance analysis and roadmap |
-| [ship/](./skills/ship/) | `/ship` | Pre-deploy checklist |
+| [ship/](./skills/ship/) | `/ship` | Pre-deploy checklist (not loaded where the built-in [`/ship`](https://code.claude.com/docs/en/ship-command) is available: rename it before installing, or [turn the built-in off](https://code.claude.com/docs/en/ship-command-troubleshooting)) |
 | [learn-quiz/](./skills/learn-quiz/) | `/learn-quiz` | Self-testing for learning concepts |
 | [learn-teach/](./skills/learn-teach/) | `/learn-teach` | Step-by-step concept explanations |
 | [learn-alternatives/](./skills/learn-alternatives/) | `/learn-alternatives` | Compare different approaches |

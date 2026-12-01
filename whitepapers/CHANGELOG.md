@@ -11,6 +11,16 @@ Suivi des versions des ebooks, indépendamment de la version du guide.
 
 ---
 
+## [2026-12-01] Claude Code 2.1.318 à 2.1.333
+
+Sources : documentation officielle et changelog officiel de Claude Code. Le champ `version` du guide reste inchangé.
+
+- Corrections modèles (WP04, WP07, fiche T18 FR/EN) : alias `sonnet` et `opus` par fournisseur (v2.1.332), `best` identique à `opus` (v2.1.321), `fable` vers Fable 5 via la passerelle Claude apps. Fiche T21 FR/EN : Fast Mode retiré sur Opus 4.8 le 30 novembre.
+- Corrections de comportement : tâches récurrentes sur 30 jours (WP01, v2.1.330), hook `PermissionDenied` (WP03, v2.1.331), mode du sandbox par défaut (WP03, fiche T16, v2.1.325), sandbox indisponible (WP06, v2.1.328), portée de `/code-review` et `REVIEW.md` en local (WP05, WP07), « cloud scheduled task » (cheatsheet EN, v2.1.332), plan Ultra dans les listes d'accès (WP00, WP07, cheatsheets FR/EN, WP08 FR).
+- Ajouts : Code Mode et skills fournis par MCP (WP00), `PreSkillShellCommand` (WP07, fiche M11, 34 événements), `permissions.denyInsteadOfPrompting` (WP03, fiche des modes de permission).
+- Versions : WP00 FR/EN 1.5.5 à 1.5.6 ; WP01 FR/EN 1.3.7 à 1.3.8 ; WP03 EN 1.4.5 à 1.4.6, FR 1.4.6 à 1.4.7 ; WP04 FR/EN 1.6.2 à 1.6.3 ; WP05 FR/EN 1.7.2 à 1.7.3 ; WP06 FR/EN 1.3.3 à 1.3.4 ; WP07 FR/EN 1.5.2 à 1.5.3 ; WP08 FR 1.7.1 à 1.7.2 ; cheatsheets FR/EN 1.2.4 à 1.2.5.
+- Fiches : T03 EN 1.0.3 à 1.0.4, FR 1.1.4 à 1.1.5 ; M11 et T16 FR/EN 1.0.2 à 1.0.3 ; T18 et T21 FR/EN 1.0.3 à 1.0.4.
+
 ## [2026-11-11] Actualisation des PDF du portfolio
 
 - WP00, WP01, WP04, WP05 et WP07 FR/EN utilisent Fable 5.2 dans les références courantes. WP00 précise le démarrage en mode auto et la commande de revue recommandée.

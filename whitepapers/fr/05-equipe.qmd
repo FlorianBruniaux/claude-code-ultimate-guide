@@ -2,11 +2,11 @@
 title: "Déployer en Équipe"
 subtitle: "De solo à 50 devs : observabilité, CI/CD, adoption"
 author: "Florian BRUNIAUX"
-date: "2026-11-11"
+date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.7.2"
+wp-version: "1.7.3"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -644,7 +644,7 @@ Un Owner choisit un **niveau de review** pour l'organisation, modifiable par dé
 
 ### Personnalisation
 
-Créer un fichier `REVIEW.md` à la racine du dépôt pour les règles propres à la review : domaines à surveiller, conventions maison, listes d'exclusion. Code Review le lit depuis la branche de base ou la branche par défaut, jamais depuis les changements de la PR.
+Créer un fichier `REVIEW.md` à la racine du dépôt pour les règles propres à la review : domaines à surveiller, conventions maison, listes d'exclusion. Code Review le lit depuis la branche de base ou la branche par défaut, jamais depuis les changements de la PR. Depuis v2.1.333, la commande locale `/code-review` suit aussi le `REVIEW.md` racine de la branche par défaut du dépôt.
 
 ### Tarification
 

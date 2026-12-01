@@ -2,11 +2,11 @@
 title: "Claude Code : Le Guide de Référence"
 subtitle: "Synthèse complète + workflows avancés"
 author: "Florian BRUNIAUX"
-date: "2026-11-11"
+date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.5.2"
+wp-version: "1.5.3"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -1145,6 +1145,8 @@ chmod +x .claude/hooks/dangerous-actions-blocker.sh
 
 `exit 0` signifie succès, éventuellement accompagné des champs JSON documentés. `exit 2` bloque lorsque l’événement le permet ; les autres codes non nuls sont des erreurs de hook non bloquantes selon le contrat. `permissionDecision: "continue"` n’est pas valide. Pour PermissionDenied, `retry` appartient à `hookSpecificOutput`.
 
+Depuis v2.1.332, `PreSkillShellCommand` peut refuser les commandes shell intégrées d'un skill ou d'une commande pendant son chargement ; `PreToolUse` ne se déclenche pas pour elles. Les versions antérieures exécutent ces commandes sans appeler le hook.
+
 Inspectez `/hooks`, testez les cas autorisés et refusés avec des données témoins, et vérifiez les événements dans la [référence officielle](https://code.claude.com/docs/en/hooks). Les hooks SessionStart, PreToolUse, PostToolUse, Stop, SubagentStop et les événements de tâches ont des contrats différents.
 
 ## Limiter l’Impact et Arrêter une Exécution
@@ -1492,7 +1494,7 @@ Installez un plugin de code intelligence adapté et le binaire de son serveur de
 
 **But** : Contrôler Claude Code depuis un mobile ou navigateur web, sans être au clavier.
 
-**Accès** : Pro, Max, Team ou Enterprise selon les conditions du compte et de l’organisation.
+**Accès** : Pro, Max, Ultra, Team ou Enterprise selon les conditions du compte et de l’organisation.
 
 ```bash
 # Activer depuis une session active
@@ -1577,7 +1579,7 @@ Ces huit commandes forment le vocabulaire de base de toute session Claude Code. 
 | `/compact` | Compresse le contexte | Planifier à 50%, exécuter dès 70% |
 | `/clear` | Reset la session | Changement de tâche |
 | `/plan` | Mode planification (no changes) | Avant implémentation |
-| `/code-review` (skill intégré ; alias `/review`) | Relire le diff à la recherche de bugs de correction | Avant de livrer |
+| `/code-review` (skill intégré ; alias `/review`) | Signale les bugs et violations de `CLAUDE.md` sur la plupart des modèles (v2.1.328+) ; sur la plupart des modèles, sans cible, relit toute la branche face à la branche par défaut (v2.1.329+) ; suit le `REVIEW.md` racine de la branche par défaut (v2.1.333+) | Avant de livrer |
 | `/rewind` | Restaurer un checkpoint | Erreur de Claude |
 
 ## Commandes Avancées
@@ -1613,7 +1615,7 @@ Les numéros `v2.x` ci-dessous désignent Claude Code ; les numéros `v3.x` dés
 | `/branch [nom]` | Crée une branche de la conversation à ce point et bascule dedans ; l'original reste accessible avec `/resume`. `/fork [prompt]` est une autre commande : elle copie la conversation dans une nouvelle session en arrière-plan | v2.1.77 |
 | `/btw [question]` | Question latérale sur la session en cours, non ajoutée à la conversation | v2.1.71+ |
 | `/voice [hold\|tap\|off]` | Active la dictée vocale (compte Claude.ai requis) | v2.1.71+ |
-| `/remote-control` (`/rc`) | Rend cette session pilotable via Remote Control depuis claude.ai ou l'app Claude (Pro/Max/Team/Enterprise selon compte) | v2.1.51 |
+| `/remote-control` (`/rc`) | Rend cette session pilotable via Remote Control depuis claude.ai ou l'app Claude (Pro/Max/Ultra/Team/Enterprise selon compte) | v2.1.51 |
 | `/mobile` | QR code pour télécharger l'app mobile Claude (alias `/ios`, `/android`) | v2.1.51+ |
 | `/investigate` | Commande personnalisée à installer : Debugging root-cause en 5 phases (Iron Law) | v3.37.x |
 | `/qa` | Commande personnalisée à installer : QA browser diff-aware, détecte régressions visuelles | v3.37.x |
@@ -1668,9 +1670,9 @@ Sonnet 5.5 remplace le modèle historique Sonnet 5 sur l'API directe depuis v2.1
 
 `/model` ouvre le sélecteur. **Entrée** enregistre le défaut ; **s** limite le choix à la session. `claude --model sonnet` s'applique à la session lancée. Les réglages du projet ou de l'organisation peuvent reprendre priorité au lancement suivant.
 
-Les alias dépendent du fournisseur. `opus` sélectionne 5.5 chez la plupart, mais 4.6 sur Foundry. `sonnet` sélectionne 5.5 sur l'API directe, 4.6 sur Claude Platform on AWS, et 4.5 sur Bedrock, Google et Foundry.
+Les alias dépendent du fournisseur. `opus` sélectionne 5.5. `sonnet` sélectionne 5.5 sur l'API directe, Agent Platform de Google Cloud et Foundry (v2.1.332+), 4.6 sur Claude Platform on AWS, 4.5 sur Bedrock et 5 sur Mantle seul.
 
-[`fable`](https://code.claude.com/docs/en/model-config#work-with-fable) sélectionne 5.2 si disponible. Dans une session via la passerelle Claude apps, utilisez `claude-fable-5-2`. `best` choisit Fable si accessible, sinon Opus. Utiliser un identifiant complet pour fixer une version.
+[`fable`](https://code.claude.com/docs/en/model-config#work-with-fable) sélectionne 5.2 si disponible. Via la passerelle Claude apps, `fable` choisit Fable 5 ; utilisez `claude-fable-5-2` pour la 5.2. Depuis v2.1.321, `best` choisit le même modèle que `opus`. Utiliser un identifiant complet pour fixer une version.
 
 ## Thinking et effort
 

@@ -33,7 +33,8 @@ These are selected daily commands. Availability depends on your version, provide
 | `/autocompact [auto\|500k]` | Choose the auto-compaction window or restore the model default |
 | `/output-style [style]` | Select Default, Proactive, Concise, Explanatory, Learning, or a custom style |
 | `/insights` | Usage analytics + optimization report |
-| `/code-review [level]` | Review the diff for correctness bugs, `--fix` applies them, `ultra` runs it in the cloud |
+| `/code-review [level]` | Review the diff for correctness bugs (follows root `REVIEW.md` per the v2.1.333 changelog), `--fix` applies them, `ultra` runs it in the cloud |
+| `/ship` / `/steward` | Open a GitHub PR with a review, or only watch an open one, and push fixes. `/ship` can commit and push without confirmation (v2.1.330+) |
 | `/simplify` | Cleanup-only review of changed code: reuse, simplification, efficiency (applies cleanup fixes; use `/code-review` for correctness bugs) |
 | `/security-review` | Scan the branch diff for injection, auth, and data-exposure risks |
 | `/batch` | Large-scale refactors via 5–30 parallel worktree agents |
@@ -43,7 +44,7 @@ These are selected daily commands. Availability depends on your version, provide
 | `/remote-env` | Configure cloud environment |
 | `/remote-control` (`/rc`) | Connect this local session to web/mobile; Team/Enterprise require owner enablement |
 | `/mobile` | QR code to download the Claude mobile app |
-| `/fast` | Toggle fast mode on Fable 5.2 ($16/$80 per MTok) and Opus 5.5 ($8/$40); Opus 5 and Opus 4.8 ($10/$50) are research preview. Opus 4.8 fast mode is removed on November 30, 2026 (the API then rejects requests). Not on Sonnet or Haiku; usage credits only on subscription plans |
+| `/fast` | Toggle fast mode on Fable 5.2 ($16/$80 per MTok) and Opus 5.5 ($8/$40); Opus 5 ($10/$50) is research preview. Not on Sonnet or Haiku; usage credits only on subscription plans |
 | `/voice [hold\|tap\|off]` | Toggle voice input (hold Space to speak, release to send). Requires a Claude.ai account |
 | `/recap` | One-line summary of the current session on demand (v2.1.108) |
 | `/effort [level\|auto\|status\|ultracode [on\|off]]` | Effort: low/medium/high/xhigh/max (max is session-only) or auto; `status` prints it (v2.1.111) |

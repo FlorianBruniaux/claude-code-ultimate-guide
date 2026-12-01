@@ -2,11 +2,11 @@
 title: "Claude Code Cheatsheet"
 subtitle: "L'essentiel au quotidien pour une productivité maximale"
 author: "Florian BRUNIAUX"
-date: "2026-10-27"
+date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.2.4"
+wp-version: "1.2.5"
 series: "Claude Code Ultimate Guide"
 format:
   cheatsheet-typst:
@@ -50,7 +50,7 @@ which claude && claude --version
 | `/teleport` | Téléporter une session depuis le web |
 | `/tasks` | Suivre les tâches en arrière-plan |
 | `/remote-env` | Configurer un environnement cloud |
-| `/rc` | Démarrer une session de contrôle à distance (Pro/Max/Team/Enterprise) |
+| `/rc` | Démarrer une session de contrôle à distance (Pro/Max/Ultra/Team/Enterprise) |
 | `/mobile` | Récupérer les liens de téléchargement de l'app mobile Claude |
 | `/fast` | Basculer le mode rapide (Opus 5.5 : $8/$40 par MTok ; Fable 5.2 : $16/$80) |
 | `/voice` | Activer la dictée vocale (maintenir ou taper Espace) |
@@ -100,7 +100,7 @@ Demander une délégation   → Claude peut utiliser un agent disponible
 | **Session Forking** | `/branch` crée une branche de conversation ; `/fork` copie vers une session en arrière-plan |
 | **LSP Tool** | Navigation vers définitions et références, selon les serveurs configurés |
 | **Mode vocal** | Entrée vocale native, transcription gratuite |
-| **Remote Control** | Contrôler une session locale depuis téléphone/navigateur (Pro/Max/Team/Enterprise) |
+| **Remote Control** | Contrôler une session locale depuis téléphone/navigateur (Pro/Max/Ultra/Team/Enterprise) |
 | **Tâches planifiées (Cloud/Desktop)** | Cloud : machine éteinte possible ; Desktop : app et machine actives |
 | **Skill Evals** | Tests A/B et calibrage des déclencheurs pour les skills personnalisées |
 | **Output Styles** | `/output-style` : Default, Proactive, Concise, Explanatory, Learning |

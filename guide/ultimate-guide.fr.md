@@ -1811,7 +1811,7 @@ Affiche : `Model: Sonnet 5.5 | Ctx: 0 | ⎇ main | (+0,-0) | Cost: $0.27 | Sessi
 **Option 2 : Script personnalisé**
 
 Créez votre propre script qui :
-1. Lit les données JSON depuis stdin (modèle, contexte, coût, infos git)
+1. Lit les données JSON depuis stdin (modèle, contexte, coût)
 2. Affiche une seule ligne formatée sur stdout
 3. Supporte les couleurs ANSI pour le style
 
@@ -1827,23 +1827,26 @@ Créez votre propre script qui :
 
 Utilisez la commande `/statusline` dans Claude Code pour générer automatiquement un script de départ.
 
-**Champs JSON disponibles (stdin)** :
+**Champs JSON disponibles (stdin)**, champs principaux seulement (la [documentation de la barre de statut](https://code.claude.com/docs/en/statusline#available-data) donne la liste complète, vérifiée le 1er décembre 2026) :
 
-| Champ | Type | Description |
-|-------|------|-------------|
-| `model` | string | Nom du modèle actuel |
-| `context` | object | `used`, `total`, `percentage` |
-| `cost_usd` | number | Coût de la session |
-| `git` | object | Branche, compteurs staged/unstaged |
-| `rate_limits` | object | Utilisation Claude.ai (v2.1.80+) |
+| Champ | Description |
+|-------|-------------|
+| `model.id`, `model.display_name` | Identifiant et nom affiché du modèle actuel |
+| `workspace.current_dir`, `workspace.project_dir` | Répertoire courant et répertoire de lancement |
+| `context_window.context_window_size` | Taille maximale de la fenêtre de contexte en tokens |
+| `context_window.used_percentage` | Part précalculée de la fenêtre de contexte utilisée |
+| `cost.total_cost_usd` | Coût estimé de la session, calculé côté client ; il peut différer de la facture |
+| `rate_limits.five_hour.*`, `rate_limits.seven_day.*` | `used_percentage` (0 à 100) et `resets_at` (secondes epoch Unix) |
+
+L'entrée n'a pas de compteurs staged et unstaged, et `worktree.branch` n'est présent que dans une session en worktree : lancez `git` depuis votre script pour les obtenir.
 
 **Objet `rate_limits`** (v2.1.80+) : affiche l'utilisation des tokens Claude.ai directement dans la barre de statut sans ouvrir le tableau de bord :
 
 ```json
 {
   "rate_limits": {
-    "5h":  { "used_percentage": 42, "resets_at": "2026-03-20T15:30:00Z" },
-    "7d":  { "used_percentage": 18, "resets_at": "2026-03-23T00:00:00Z" }
+    "five_hour": { "used_percentage": 42, "resets_at": 1790000000 },
+    "seven_day": { "used_percentage": 18, "resets_at": 1790500000 }
   }
 }
 ```
@@ -1853,7 +1856,7 @@ Exemple d'utilisation dans un script de barre de statut :
 ```bash
 #!/usr/bin/env bash
 input=$(cat)
-pct_5h=$(echo "$input" | jq -r '.rate_limits["5h"].used_percentage // "?"')
+pct_5h=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // "?"')
 echo "RL: ${pct_5h}%"
 ```
 
@@ -2199,7 +2202,7 @@ L'utilisation de Claude Code peut consommer l'allocation d'un abonnement, des cr
 
 #### Modèle de tarification (tarifs vérifiés le 23 novembre 2026) {#pricing-model-rates-checked-october-27-2026}
 
-Claude Code v2.1.280 et les versions suivantes utilisent **Opus 5.5** par défaut sur Pro, Max, Team, Enterprise, l'API Anthropic, Claude Platform on AWS, Bedrock et Google Cloud's Agent Platform. Microsoft Foundry conserve Sonnet 4.5 comme modèle par défaut du compte. La politique de l'organisation, les paramètres du modèle et les variables d'environnement peuvent modifier ce choix. Consultez `/model` et l'onglet Status de `/status` pour votre session.
+Claude Code v2.1.280 et les versions suivantes utilisent **Opus 5.5** par défaut sur Pro, Max, Team, Enterprise, l'API Anthropic, Claude Platform on AWS, Bedrock et Google Cloud's Agent Platform. Microsoft Foundry utilise **Sonnet 5.5** par défaut depuis v2.1.332. La politique de l'organisation, les paramètres du modèle et les variables d'environnement peuvent modifier ce choix. Consultez `/model` et l'onglet Status de `/status` pour votre session.
 
 | Modèle | Entrée / MTok | Sortie / MTok | Lecture du cache / MTok | Contexte | Effort par défaut dans Claude Code |
 |-------|--------------|---------------|-------------------|---------|-------------------------------|
@@ -2210,9 +2213,9 @@ Claude Code v2.1.280 et les versions suivantes utilisent **Opus 5.5** par défau
 
 Il s'agit des tarifs standard de l'API Anthropic en USD, vérifiés le 23 novembre 2026. Les allocations des abonnements, les crédits d'usage, les écritures du cache, les remises par lot, la résidence des données et les tarifs des clouds partenaires sont distincts. Sonnet 5.5 (`claude-sonnet-5-5`) a remplacé Sonnet 5 comme Sonnet par défaut sur l’API Anthropic dans Claude Code v2.1.284 (28 septembre 2026), aux mêmes tarifs de $2/$10 ; Sonnet 5 est désormais un modèle legacy, et la hausse annoncée pour septembre n’a pas eu lieu. Haiku 5.5 (`claude-haiku-5-5`) a remplacé Haiku 4.5 comme `haiku` par défaut sur l’API Anthropic dans Claude Code v2.1.293 (7 octobre 2026) ; une requête Haiku 5.5 coûte plus cher par token lorsque son prompt dépasse 100K tokens. Les valeurs d'effort par défaut proviennent de la [configuration des modèles de Claude Code](https://code.claude.com/docs/en/model-config#adjust-effort-level) ; la valeur par défaut propre à l'API Claude pour Fable 5.2 et Sonnet 5.5 est `high`. [Tarifs officiels des modèles](https://platform.claude.com/docs/en/about-claude/pricing).
 
-Le mode rapide prend en charge Fable 5.2 ($16/$80 par MTok) et Opus 5.5 ($8/$40) ; il est en préversion de recherche sur Opus 5 et Opus 4.8 ($10/$50). Le mode rapide d'Opus 4.8 est obsolète depuis le 30 octobre 2026 et sera supprimé le 30 novembre 2026 : après cette date, l'API rejette les requêtes envoyées avec Opus 4.8 en mode rapide, donc passez à Opus 5.5 ou exécutez `/fast off`. Il n'est pas disponible sur Sonnet et Haiku. Anthropic décrit une sortie jusqu'à 2.5 fois plus rapide, sans garantie pour chaque requête. Sur les abonnements Pro, Max, Ultra, Team et Enterprise, le mode rapide utilise uniquement des crédits d'usage. [Référence du mode rapide](https://code.claude.com/docs/en/fast-mode).
+Le mode rapide prend en charge Fable 5.2 ($16/$80 par MTok) et Opus 5.5 ($8/$40) ; il est en préversion de recherche sur Opus 5 ($10/$50). Le mode rapide d'Opus 4.8, obsolète depuis le 30 octobre 2026, a été supprimé le 30 novembre 2026 : l'API rejette les requêtes envoyées avec Opus 4.8 en mode rapide, donc passez à Opus 5.5 ou exécutez `/fast off`. Il n'est pas disponible sur Sonnet et Haiku. Anthropic décrit une sortie jusqu'à 2.5 fois plus rapide, sans garantie pour chaque requête. Sur les abonnements Pro, Max, Ultra, Team et Enterprise, le mode rapide utilise uniquement des crédits d'usage. [Référence du mode rapide](https://code.claude.com/docs/en/fast-mode).
 
-Fable 5.2 (`claude-fable-5-2`, Claude Code v2.1.321 et suivantes) est disponible sur sélection explicite avec `/model fable`, sous réserve d'accès du compte et de l'organisation. Ce n'est pas un modèle par défaut associé à un type de compte. Fable 5.1 (10 $/50 $, lecture du cache 0,25 $) et Fable 5 restent sélectionnables par identifiant de modèle. Les tarifs des générations précédentes figurent dans le [tableau officiel des anciens modèles](https://platform.claude.com/docs/en/about-claude/pricing), pas dans les lignes des modèles par défaut ci-dessus.
+Fable 5.2 (`claude-fable-5-2`, Claude Code v2.1.321 et suivantes) est disponible sur sélection explicite avec `/model fable`, sous réserve d'accès du compte et de l'organisation. Ce n'est pas un modèle par défaut associé à un type de compte. Fable 5.1 (10 $/50 $, lecture du cache 0,25 $) et Fable 5 restent sélectionnables par identifiant de modèle. Les tarifs des générations précédentes figurent dans le [tableau officiel des anciens modèles](https://platform.claude.com/docs/en/about-claude/pricing), pas dans les lignes des modèles par défaut ci-dessus. Dates de la [page des dépréciations de modèles](https://platform.claude.com/docs/en/about-claude/model-deprecations), vérifiée le 1er décembre 2026 : Claude Opus 4.5 est déprécié depuis le 23 novembre 2026 et sera retiré le 22 janvier 2027 sur l'API Claude (remplacement recommandé : `claude-opus-5-5`). Claude Sonnet 4.5 a été retiré le 30 novembre 2026 sur l'API Claude (remplacement : `claude-sonnet-5-5`) ; il reste déprécié, mais non retiré, sur Amazon Bedrock `bedrock-runtime`. La [page de configuration des modèles](https://code.claude.com/docs/en/model-config) donne aussi le 30 novembre 2026 comme date de retrait de Sonnet 4.5 sur Agent Platform de Google Cloud, Microsoft Foundry, Claude Platform on AWS et Claude Models on Google Cloud : remplacez-le partout où votre configuration le nomme. Avant la v2.1.332, l'alias `sonnet` sur Agent Platform et Foundry, ainsi que le modèle par défaut de Foundry, désignent encore Sonnet 4.5.
 
 #### Contexte 200K et 1M : performances, coûts et usages {#200k-vs-1m-context-performance-cost--use-cases}
 
@@ -2823,15 +2826,16 @@ Claude: [Executes the plan]
 
 ### Alias de modèles
 
-Les alias dépendent du fournisseur et peuvent être redéfinis dans la configuration. Vérification effectuée le 27 octobre 2026 dans la [documentation officielle des modèles](https://code.claude.com/docs/en/model-config) :
+Les alias dépendent du fournisseur et peuvent être redéfinis dans la configuration. Vérification effectuée le 1er décembre 2026 dans la [documentation officielle des modèles](https://code.claude.com/docs/en/model-config) :
 
 | Fournisseur | `opus` | `sonnet` | `haiku` |
 |-------------|--------|----------|---------|
 | Anthropic API | Opus 5.5 | Sonnet 5.5 (depuis v2.1.284) | Haiku 5.5 (depuis v2.1.293) |
 | Claude Platform on AWS | Opus 5.5 | Sonnet 4.6 | Haiku 4.5 |
-| Amazon Bedrock / Google Cloud's Agent Platform | Opus 5.5 | Sonnet 4.5 | Haiku 4.5 |
+| Amazon Bedrock | Opus 5.5 | Sonnet 4.5 | Haiku 4.5 |
+| Mantle seul | Opus 5.5 | Sonnet 5 | Haiku 4.5 |
+| Google Cloud's Agent Platform / Microsoft Foundry (v2.1.332+) | Opus 5.5 | Sonnet 5.5 | Haiku 4.5 |
 | Claude Models on Google Cloud (Anthropic managed) | Opus 5.5 | Sonnet 5.5 | Haiku 4.5 |
-| Microsoft Foundry | Opus 4.6 | Sonnet 4.5 | Haiku 4.5 |
 
 | Sélection | Signification |
 |-----------|---------------|
@@ -7576,7 +7580,7 @@ Claude Code fournit des **skills embarqués** à base de prompts : on les appell
 | `/batch <instruction>` | Skill | Orchestrer en parallèle des modifications à grande échelle dans une base de code. |
 | `/claude-api [migrate\|upgrade\|api-version\|managed-agents-onboard\|managed-agents-secure\|prompt-audit\|cost-optimize\|build-eval\|hillclimb\|preserved-thinking-migration]` | Skill | Charger la documentation de référence de l'API Claude et des Managed Agents pour le langage de votre projet. |
 | `/claude-in-chrome [task]` | Skill | Faire exécuter une tâche à Claude dans votre navigateur, comme tester une page, remplir un formulaire ou lire les journaux de console, via Claude dans Chrome. |
-| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | Skill | Examiner le diff courant, ou un numéro de PR, une branche ou un chemin passé en argument, pour y trouver des bugs de correction. |
+| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | Skill | Examiner le diff courant, ou un numéro de PR, une branche ou un chemin passé en argument, pour y trouver des bugs de correction. Selon le changelog 2.1.333, la revue locale suit le `REVIEW.md` racine de la branche par défaut. |
 | `/dataviz [request]` | Skill | Conseils de conception pour graphiques et dashboards. |
 | `/debug [description]` | Skill | Activer les journaux de débogage de la session courante et diagnostiquer les problèmes en lisant le journal de débogage de session. |
 | `/deep-research <question>` | Workflow | Répartir des recherches web sur une question, récupérer et recouper les sources, puis rédiger un rapport sourcé |
@@ -9058,7 +9062,7 @@ Claude Code fournit environ 100 commandes intégrées. La liste complète par ca
 | `/tui [classic\|fullscreen]` | Choisir le moteur de rendu du terminal et le relancer en conservant la conversation (`default` reste accepté comme ancien nom de `classic`) ; `fullscreen` est le rendu sans scintillement |
 | `/copy [N]` | Copier la N-ième réponse récente ; sélecteur interactif pour les blocs de code ou la réponse complète |
 | `/loop [interval] [prompt]` (`/proactive`) | Skill embarqué : exécuter un prompt de façon répétée tant que la session reste ouverte |
-| `/code-review [level]` | Skill embarqué : relire le diff pour trouver bugs et améliorations. `--fix` les applique, `ultra` lance la revue cloud |
+| `/code-review [level]` | Skill embarqué : relire le diff pour trouver des bugs (depuis v2.1.328, la plupart des modèles ne signalent que les bugs et violations de CLAUDE.md). `--fix` les applique, `ultra` lance la revue cloud |
 | `/simplify [target]` | Skill embarqué : quatre agents parallèles relisent le code modifié (réutilisation, simplification, efficacité, niveau d'abstraction) puis corrigent. Ne recherche pas les bugs, utiliser `/code-review` |
 | `/batch <instruction>` | Skill embarqué : modifications à grande échelle via des agents worktree parallèles. Nécessite un dépôt git ou un hook `WorktreeCreate` |
 | `/subtask <task>` | Confier une tâche annexe à un sous-agent issu d’un fork qui rend compte ici (v2.1.212+) |
@@ -10021,6 +10025,7 @@ Les hooks sont des scripts qui s'exécutent automatiquement lorsque des événem
 |-------|---------------|------------|----------|
 | `Stop` | Claude termine sa réponse | Oui | Actions post-réponse, boucles de continuation |
 | `StopFailure` | Le tour se termine à cause d'une erreur API (limite de débit, échec d'authentification) | Non | Alerte sur l'épuisement du quota, observabilité |
+| `PreSkillShellCommand` | Avant l'exécution d'une commande shell injectée par un skill ou une commande (v2.1.332+ ; `PreToolUse` ne se déclenche pas pour elles) | Oui (blocage uniquement) | Bloquer des commandes injectées ([référence](https://code.claude.com/docs/en/hooks#preskillshellcommand)) |
 | `PreToolUse` | Avant l'exécution d'un appel d'outil | Oui | Validation de sécurité, modification des entrées |
 | `PostToolUse` | Après qu'un outil s'est exécuté avec succès | Non | Formatage, journalisation |
 | `PostToolUseFailure` | Après l'échec d'un appel d'outil | Non | Journalisation des erreurs, actions de récupération |
@@ -10577,9 +10582,10 @@ Champs spécifiques aux événements non listés dans le tableau d'entrée commu
 | `Setup` | `trigger` (init/maintenance) | `additionalContext` |
 | `UserPromptSubmit` | `prompt` | `decision: "block"`, `reason`, `additionalContext`, `sessionTitle`, `suppressOriginalPrompt` |
 | `UserPromptExpansion` | `expansion_type`, `command_name`, `command_args`, `command_source`, `prompt` | `decision: "block"`, `reason`, `additionalContext` |
+| `PreSkillShellCommand` | `tool_name`, `tool_input.command`, `tool_use_id`, `command_name`, `command_source`, `invoked_by` | Le code de sortie 2, `permissionDecision: "deny"` ou `decision: "block"` empêche l'exécution de la commande injectée ; le hook ne peut ni l'approuver ni la modifier |
 | `PreToolUse` | `tool_name`, `tool_input`, `tool_use_id` | `hookSpecificOutput.permissionDecision` (allow/deny/ask/defer), `permissionDecisionReason`, `updatedInput`, `additionalContext` |
 | `PermissionRequest` | `tool_name`, `tool_input`, `permission_suggestions` | `hookSpecificOutput.decision.behavior` (allow/deny), `updatedInput`, `updatedPermissions`, `message`, `interrupt` |
-| `PermissionDenied` | `tool_name`, `tool_input`, `tool_use_id`, `reason` | `hookSpecificOutput.retry: true` (indique au modèle qu'il peut réessayer). Ne se déclenche qu'en mode automatique. |
+| `PermissionDenied` | `tool_name`, `tool_input`, `tool_use_id`, `reason` | `hookSpecificOutput.retry: true` (indique au modèle qu'il peut réessayer ; depuis v2.1.331, de ne refaire l'appel refusé que si vous avez demandé cet appel). Ne se déclenche qu'en mode automatique. |
 | `PostToolUse` | `tool_name`, `tool_input`, `tool_response`, `tool_use_id`, `duration_ms` | `decision: "block"`, `reason`, `additionalContext`, `updatedToolOutput`, `updatedMCPToolOutput` |
 | `PostToolUseFailure` | `tool_name`, `tool_input`, `tool_use_id`, `error`, `is_interrupt`, `duration_ms` | `additionalContext` |
 | `PostToolBatch` | `tool_calls` (tableau avec `tool_name`, `tool_input`, `tool_use_id`, `tool_response`) | `decision: "block"`, `reason`, `additionalContext` |
@@ -13327,6 +13333,10 @@ claude mcp add -e DATABASE_URL=postgresql://... -e DEBUG=true postgres -- npx <p
 claude mcp add --help
 ```
 
+Commandes associées ([référence MCP](https://code.claude.com/docs/en/mcp)) : `claude mcp add-json <name> '<json>'` ajoute un serveur à partir d'une entrée JSON, `claude mcp add-from-claude-desktop` importe les serveurs de Claude Desktop (macOS et WSL) et `claude mcp serve` expose Claude Code comme serveur MCP stdio.
+
+**Skills fournis par des serveurs MCP (bêta publique)** : un serveur qui implémente l'[extension Skills](https://modelcontextprotocol.io/extensions/skills/overview) peut fournir des skills en plus de ses outils, nommés `<server>:<skill>` dans le menu `/`. La [documentation](https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers) exige la v2.1.331 ou une version suivante (le changelog 2.1.332 annonce la fonction). La disponibilité dépend de la connexion, de l'offre, du modèle et de l'interface : elle est absente avec `claude -p`, les sessions cloud, l'Agent SDK, les fournisseurs cloud et un `ANTHROPIC_BASE_URL` personnalisé. Avec une connexion `/login` Team ou Enterprise, l'organisation doit l'activer. Anthropic n'analyse que les skills de certains connecteurs et un serveur peut modifier ses skills à tout moment : n'ajoutez que des serveurs de confiance. En mode auto, un classificateur décide si le skill est chargé ; il ne lit pas le skill. Refusez `Skill(mcp__<server>__*)` pour bloquer les skills d'un serveur.
+
 > **Source** : syntaxe CLI adaptée depuis [Shipyard Claude Code Cheat Sheet](https://shipyard.build/blog/claude-code-cheat-sheet/)
 
 <a id="831-mcp-secrets-management"></a>
@@ -13837,6 +13847,8 @@ Considérez les plugins comme des **packages distribuables** qui regroupent des 
 | `claude plugin disable <name>` | Désactiver un plugin sans le supprimer | `claude plugin disable linter` |
 | `claude plugin uninstall <name>` | Supprimer complètement un plugin (demande confirmation avant de supprimer les données persistantes) | `claude plugin uninstall security-audit` |
 | `claude plugin update [name]` | Mettre à jour un plugin vers la dernière version | `claude plugin update security-audit` |
+| `claude plugin list` | Lister les plugins installés avec version, portée et état (`--json`) | `claude plugin list --json` |
+| `claude plugin restore-set-aside <plugin>@<marketplace>` | Restaurer les options et secrets mis de côté quand l'organisation a remplacé une marketplace du même nom ; `--discard` les supprime (v2.1.321+) | `claude plugin restore-set-aside linter@company` |
 | `claude plugin validate <path>` | Valider le manifeste d'un plugin | `claude plugin validate ./my-plugin` |
 
 > **`${CLAUDE_PLUGIN_DATA}`, stockage persistant des plugins (v2.1.78+)** : Les plugins peuvent stocker un état qui survit aux mises à jour en utilisant la variable d'environnement `${CLAUDE_PLUGIN_DATA}`. Cette variable pointe vers un répertoire dédié qui est préservé lors des mises à jour du plugin et supprimé uniquement lors d'un `/plugin uninstall` explicite (avec confirmation). Utilisez-le pour les caches, les préférences utilisateur ou toute donnée dont votre plugin a besoin entre les sessions.
@@ -14054,7 +14066,7 @@ Pour un langage sans plugin officiel, livrez un plugin avec un `.lsp.json` à sa
 | `version` | Épingle les utilisateurs à cette version tant que vous ne la changez pas |
 | `defaultEnabled` | `false` installe le plugin désactivé jusqu'à ce que l'utilisateur l'active |
 | `dependencies` | Plugins qui doivent être activés pour que celui-ci fonctionne |
-| `settings` | Réglages appliqués tant que le plugin est activé ; seuls `agent` et `subagentStatusLine` prennent effet |
+| `settings` | Réglages du plugin. `agent` s'applique encore mais est obsolète depuis v2.1.323 et déclenche un avertissement au démarrage ; `subagentStatusLine` a été supprimé en v2.1.323 ([changelog](https://code.claude.com/docs/en/changelog)) |
 | `userConfig` | Valeurs que Claude Code demande à l'activation du plugin, référencées par `${user_config.KEY}` |
 | `commands`, `agents`, `outputStyles`, `workflows` | Remplacent l'analyse des répertoires par défaut. `commands` accepte aussi une map d'objets avec `source` ou `content` et un `argumentHint` |
 | `skills`, `hooks`, `mcpServers`, `lspServers` | S'ajoutent aux fichiers et répertoires par défaut |
@@ -14075,7 +14087,7 @@ claude plugin validate ./my-plugin
 
 ### Mods Claude (v2.1.287+) {#claude-mods-v21287}
 
-Un **mod** est un plugin dont les gestionnaires JavaScript ou TypeScript s'exécutent dans le processus même de Claude Code ([présentation officielle des mods](https://code.claude.com/docs/en/plugins/mods/overview), vérifiée le 27 octobre 2026). Claude Code appelle un gestionnaire lorsqu'un événement se produit (un appel d'outil, un prompt soumis, une partie de l'interface en cours de dessin), et le gestionnaire peut l'observer, le modifier ou le prendre en charge. Les pages officielles appellent ces gestionnaires des "hooks" et ceux de `settings.json` des "settings hooks".
+Un **mod** est un plugin dont les gestionnaires JavaScript ou TypeScript s'exécutent dans le processus même de Claude Code ([présentation officielle des mods](https://code.claude.com/docs/en/plugins/mods/overview), vérifiée le 27 octobre 2026). Claude Code appelle un gestionnaire lorsqu'un événement se produit (un appel d'outil, un prompt soumis, une partie de l'interface en cours de dessin), et le gestionnaire peut l'observer, le modifier ou le prendre en charge. Les pages officielles appellent ces gestionnaires des "hooks" et ceux de `settings.json` des "settings hooks". Certaines fonctions intégrées sont aussi des mods, comme [easel, qui trace des graphiques](./core/tools-reference.md#charts-the-easel-built-in-mod).
 
 Ce qu'un mod peut faire et que les settings hooks, skills, lignes de statut et serveurs MCP ne peuvent pas :
 
@@ -14726,7 +14738,7 @@ Les tokens de thinking sont facturés même lorsque leur affichage est replié o
 
 Le préremplissage assistant n'est pas pris en charge sur Opus 4.6. Consultez le guide de migration du modèle cible avant de réutiliser des exemples fondés sur ce préremplissage ; employez des instructions système, des exemples ou des sorties structurées prises en charge lorsque le préremplissage n'est pas disponible.
 
-Pour le mode rapide, utilisez Fable 5.2, Opus 5.5 ou un Opus compatible et les [instructions actuelles de l'API](https://platform.claude.com/docs/en/build-with-claude/fast-mode). Dans Claude Code, `/fast` utilise Opus 5.5 par défaut depuis v2.1.280. Le tarif standard d'Opus 5.5 est de 4 $/20 $ par MTok, contre 8 $/40 $ en mode rapide. Le mode rapide de Fable 5.2 coûte 16 $/80 $. Celui d'Opus 5 et d'Opus 4.8, en préversion de recherche, coûte 10 $/50 $ ; le mode rapide d'Opus 4.8 est supprimé le 30 novembre 2026 (l'API rejette alors les requêtes). La disponibilité, la prise en charge par les fournisseurs et la facturation en crédits d'usage sont distinctes du réglage de vitesse.
+Pour le mode rapide, utilisez Fable 5.2, Opus 5.5 ou Opus 5 (préversion de recherche) et les [instructions actuelles de l'API](https://platform.claude.com/docs/en/build-with-claude/fast-mode). Dans Claude Code, `/fast` utilise Opus 5.5 par défaut depuis v2.1.280. Le tarif standard d'Opus 5.5 est de 4 $/20 $ par MTok, contre 8 $/40 $ en mode rapide. Le mode rapide de Fable 5.2 coûte 16 $/80 $. Celui d'Opus 5, en préversion de recherche, coûte 10 $/50 $. Le mode rapide d'Opus 4.8, obsolète depuis le 30 octobre 2026, a été supprimé le 30 novembre 2026 (l'API rejette ces requêtes). La disponibilité, la prise en charge par les fournisseurs et la facturation en crédits d'usage sont distinctes du réglage de vitesse.
 
 ### Exemple : Utilisation de la Trinité
 
@@ -24279,7 +24291,7 @@ Notation : `<arg>` est requis, `[arg]` est facultatif ; les alias suivent la com
 |---------|--------|
 | `/model [model]` | Changer de modèle et l'enregistrer par défaut. Les flèches gauche/droite règlent l'effort. `s` limite le choix à la session |
 | `/effort [level\|auto\|status\|ultracode [on\|off]]` | Régler l\'effort : `low`, `medium`, `high`, `xhigh`, `max` ou `auto` ; `status` l\'affiche. `max` reste propre à la session ; `auto` efface le niveau enregistré pour le modèle. `ultracode` active les workflows dynamiques à `xhigh` pour la session, et `ultracode on\|off` exige v2.1.284+ |
-| `/fast [on\|off]` | Activer/désactiver le mode rapide : même modèle, sortie plus rapide, prix supérieur ; disponible sur Fable 5.2 et Opus 5.5 ; le fast mode d'Opus 4.8 est retiré le 30 novembre 2026 |
+| `/fast [on\|off]` | Activer/désactiver le mode rapide : même modèle, sortie plus rapide, prix supérieur ; disponible sur Fable 5.2 et Opus 5.5, et en préversion de recherche sur Opus 5 |
 | `/plan [description]` | Entrer en mode planification, avec éventuellement la tâche de départ |
 | `/goal [condition\|clear]` | Définir une condition de fin. Claude poursuit sur plusieurs tours jusqu'à confirmation par un évaluateur, avec un panneau indiquant temps écoulé, tours et tokens (v2.1.139+) |
 | `/advisor [model\|off]` | Activer l'outil conseiller : un second modèle consulté aux moments clés. Accepte `fable` si disponible, `opus`, `sonnet` ou un identifiant complet |
@@ -24311,10 +24323,12 @@ Notation : `<arg>` est requis, `[arg]` est facultatif ; les alias suivent la com
 | Commande | Action |
 |---------|--------|
 | `/diff` | Afficher interactivement les modifications non commitées et les diffs par tour |
-| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [target]` | **Skill embarqué.** Examiner le diff pour les bugs et simplifications. `--fix` applique les corrections, `--comment` les publie sur la pull request GitHub ou la merge request GitLab (GitLab : v2.1.257+) et `ultra` lance la revue cloud. `--max-findings` plafonne ou lève le nombre de constats jusqu\'à ce que vous passiez `default` (v2.1.288). Sous-agent en arrière-plan depuis v2.1.218 |
+| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [target]` | **Skill embarqué.** Examiner le diff pour les bugs ; depuis v2.1.328, la plupart des modèles ne signalent que les bugs et violations de CLAUDE.md (`/simplify` pour le nettoyage). Sans cible, la plupart des modèles relisent toute la branche par rapport à la branche par défaut (changelog 2.1.329). Suit le `REVIEW.md` racine de la branche par défaut (changelog 2.1.333). `--fix` applique les corrections, `--comment` les publie sur la pull request GitHub ou la merge request GitLab (GitLab : v2.1.257+) et `ultra` lance la revue cloud. `--max-findings` plafonne ou lève le nombre de constats jusqu\'à ce que vous passiez `default` (v2.1.288). Sous-agent en arrière-plan depuis v2.1.218 |
 | `/review [level] [--fix] [--comment] [target]` | Alias de `/code-review` depuis v2.1.223 ; mêmes cibles, niveaux d'effort et options |
 | `/ultrareview [PR or branch]` | Revue approfondie multi-agents dans le cloud. Alias de `/code-review ultra`. Trois exécutions gratuites sur Pro, Max et Ultra, puis crédits d'utilisation |
 | `/security-review` | Examiner le diff de branche contre la branche par défaut d'origin pour les risques d'injection, d'authentification et d'exposition des données. Nécessite un remote `origin` |
+| `/ship [level] [pr] [+bot]` | **Skill embarqué** (v2.1.330+). Commite et pousse votre travail lorsque c'est possible, ouvre au besoin une pull request GitHub, la relit, puis la surveille dans la session et pousse des correctifs. La commande peut continuer sans confirmation : lisez d'abord [ce qu'elle commite et pousse](https://code.claude.com/docs/en/ship-command). Le merge vous revient. `/ship stop` arrête la surveillance. Sur les autres forges, la commande surveille seulement une branche. Elle est absente des sessions cloud. Là où elle est disponible, Claude Code ne charge pas un skill personnalisé nommé `ship`, dont le [skill d'exemple `ship`](../examples/skills/ship/SKILL.md), sauf si vous le renommez |
+| `/steward [pr] [+bot]` | **Skill embarqué** (v2.1.330+). Surveille votre pull request ouverte dans la session et pousse des correctifs, sans revue initiale. `/steward stop` arrête la surveillance |
 | `/simplify [target]` | **Skill embarqué.** Quatre agents parallèles examinent réutilisation, simplification, efficacité et niveau d'abstraction, puis appliquent les corrections. Depuis v2.1.154, les bugs de correction relèvent de `/code-review` |
 | `/verify` | **Skill embarqué**, ne s'exécute que sur invocation. Confirmer une modification en construisant l'application, en la lançant et en observant le résultat, au-delà des tests (v2.1.145+) |
 | `/run` | **Skill embarqué.** Lancer et piloter l'application du projet pour voir fonctionner une modification (v2.1.145+) |
@@ -24409,7 +24423,7 @@ Notation : `<arg>` est requis, `[arg]` est facultatif ; les alias suivent la com
 | `/privacy-settings` | Consulter et modifier les paramètres de confidentialité. Pro et Max uniquement |
 | `/passes` | Partager une semaine gratuite de Claude Code. Visible uniquement pour les comptes éligibles |
 | `/mobile` (`/ios`, `/android`) | Afficher le QR code de l'application mobile Claude |
-| `/stickers` | Commander des autocollants Claude Code |
+| `/stickers` | Vérifier la disponibilité des autocollants Claude Code |
 | `/radio` | Ouvrir la radio lo-fi Claude FM ou afficher l'URL du flux. Indisponible sur Bedrock, Agent Platform, Foundry et Claude Platform on AWS |
 
 Les serveurs MCP ajoutent leurs propres commandes `/mcp__<server>__<prompt>`, découvertes depuis les serveurs connectés.

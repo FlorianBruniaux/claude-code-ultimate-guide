@@ -199,7 +199,7 @@ get_pricing() {
             ;;
         claude-opus-5|claude-opus-4-8|claude-opus-4-7|claude-opus-4-6|claude-opus-4-5)
             # Standard rate, confirmed at platform.claude.com/docs/en/about-claude/pricing.
-            # Opus 5 / 4.8 fast-mode premiums are not included here.
+            # Fast-mode premiums are not included here.
             [[ "$type" == "input" ]] && echo "5.00" || echo "25.00"
             ;;
         claude-sonnet-4-5|claude-sonnet-4-6)

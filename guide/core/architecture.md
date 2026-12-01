@@ -830,7 +830,7 @@ Claude Code includes built-in **native sandboxing** using OS-level primitives fo
 
 **Sandbox Modes**:
 
-- **Auto-allow mode**: Bash commands auto-approved if sandboxed (recommended for daily dev)
+- **Auto-allow mode**: Bash commands auto-approved if sandboxed (recommended for daily dev; needs `autoAllowBashIfSandboxed: true`, since the default is now `false`)
 - **Regular permissions mode**: All commands require explicit approval (high-security)
 
 **Security Trade-offs**:

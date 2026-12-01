@@ -5,10 +5,10 @@ card-number: "M11"
 category: "Méthodologie"
 difficulty: "intermediate"
 guide-version: "3.44.1"
-wp-version: "1.0.2"
+wp-version: "1.0.3"
 author: "Florian BRUNIAUX"
 version: "3.44.1"
-date: "2026-10-27"
+date: "2026-12-01"
 layout: "two-col"
 lang: fr
 format:
@@ -17,7 +17,7 @@ format:
 
 ## Qu'est-ce qu'un hook
 
-Les hooks de type commande s'exécutent sur les événements configurés et reçoivent du JSON sur stdin. Il existe aussi des hooks prompt, agent, HTTP et MCP tool ; leur disponibilité dépend de l'événement. Claude Code compte 33 événements de hook au total ; les tableaux montrent les principaux.
+Les hooks de type commande s'exécutent sur les événements configurés et reçoivent du JSON sur stdin. Il existe aussi des hooks prompt, agent, HTTP et MCP tool ; leur disponibilité dépend de l'événement. Claude Code compte 34 événements de hook au total ; les tableaux montrent les principaux.
 
 ## Événements principaux
 
@@ -27,6 +27,7 @@ Les hooks de type commande s'exécutent sur les événements configurés et reç
 | `SessionEnd` | Fin de session | Non |
 | `UserPromptSubmit` | Avant traitement du prompt | Oui |
 | `PreToolUse` | Avant l'appel d'un outil | Oui |
+| `PreSkillShellCommand` | Shell intégré d'un skill (v2.1.332+) | Oui |
 | `PostToolUse` | Après succès d'un outil | Non |
 | `PreCompact` | Avant compaction | Oui |
 | `Notification` | Notification | Non |

@@ -2,11 +2,11 @@
 title: "Sécurité en Production"
 subtitle: "Permissions, exemples de hooks et renseignement sur les menaces"
 author: "Florian BRUNIAUX"
-date: "2026-10-27"
+date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.4.6"
+wp-version: "1.4.7"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -345,6 +345,8 @@ Le mode auto réduit significativement les interruptions sur traffic normal, mai
 Contextes appropriés : containers isolés sans credentials sensibles, jobs Dispatch en arrière-plan, développement local sur des branches dédiées.
 :::
 
+Pour les sessions sans surveillance, `permissions.denyInsteadOfPrompting: true` (v2.1.319+ ; réglages utilisateur ou gérés, ou `--settings`, pas ceux du dépôt) refuse tout appel qui attendrait une confirmation et laisse le tour continuer. Les règles allow, le mode de permission et le classificateur auto peuvent toujours approuver des appels.
+
 Le hook `PermissionDenied` (v2.1.88) se déclenche sur chaque blocage du classificateur : idéal pour auditer en continu ce que le mode auto refuse. Voir section suivante.
 
 > 📖 Configuration complète (hard\_deny, autoMode.allow/soft\_deny/environment, sentinel \$defaults) : [§1.4 Auto Mode](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md#auto-mode-all-plans-v21114) dans le guide.
@@ -371,7 +373,7 @@ Le hook `PermissionDenied` (v2.1.88) se déclenche sur chaque blocage du classif
 
 - **Filesystem** : Read all (configurable), write workspace only
 - **Network** : SOCKS5 proxy, domain allowlist/denylist
-- **Modes** : Auto-allow (bash auto-approved dans le sandbox) vs Regular permissions (prompts normaux)
+- **Modes** : Auto-allow (bash auto-approved dans le sandbox) vs Regular permissions (prompts normaux, le défaut depuis v2.1.325 ; `sandbox.autoAllowBashIfSandboxed: true` active l'auto-allow)
 - **`allowRead`** (v2.1.77+) : chemins en lecture seule; accorde l'accès lecture sans accorder l'écriture
 - **`sandbox.credentials`** (v2.1.187) : bloque la lecture par les commandes sandboxées des fichiers de credentials (`.aws/credentials`, `.ssh/`) et des variables d'environnement secrètes
 
@@ -479,7 +481,7 @@ Résultat : machines dev utilisent `minimal`, CI utilise `standard`, production 
 
 ### Événement PermissionDenied (v2.1.88)
 
-Se déclenche quand le classificateur auto-mode refuse un tool call. Retourner `{"hookSpecificOutput":{"hookEventName":"PermissionDenied","retry":true}}` pour laisser Claude réessayer avec une approche alternative. Intérêt sécurité : audit continu de toutes les opérations bloquées, sans intervention manuelle. Les refus apparaissent également dans `/permissions` sous l'onglet Recent.
+Se déclenche quand le classificateur auto-mode refuse un tool call. Si le hook retourne `{"hookSpecificOutput":{"hookEventName":"PermissionDenied","retry":true}}`, Claude Code indique au modèle qu'il peut réessayer, sans annuler le refus. Depuis v2.1.331, le modèle ne doit relancer l'appel refusé que si vous l'aviez demandé. `retry: true` est ignoré lorsque le classificateur n'a rendu aucun verdict. Intérêt sécurité : audit continu de toutes les opérations bloquées, sans intervention manuelle. Les refus apparaissent également dans `/permissions` sous l'onglet Recent.
 
 {{< pagebreak >}}
 

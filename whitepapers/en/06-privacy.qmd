@@ -2,11 +2,11 @@
 title: "Privacy & Compliance"
 subtitle: "Your data at Anthropic: understand and control it"
 author: "Florian BRUNIAUX"
-date: "2026-10-06"
+date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.3.3"
+wp-version: "1.3.4"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -366,9 +366,9 @@ The `permissions.deny` system relies on textual pattern matching, not semantic a
 
 **Additional controls**: Combine tool restrictions with OS-level sandboxing and narrowly scoped credentials. Hooks can inspect matching calls, but a filename check alone is not a complete data-loss prevention system. See **#3 Security in Production** (`03-security.qmd`).
 
-## Preventing silent sandbox fallback
+## Preventing sandbox fallback
 
-By default, if sandboxing is unavailable on the platform, Claude Code silently continues in unsandboxed mode. For teams with security or compliance requirements, this silent degradation is unacceptable. The `sandbox.failIfUnavailable` option (v2.1.83+) halts Claude Code rather than allowing an unprotected session to proceed:
+By default, if the sandbox cannot start, Claude Code runs commands unsandboxed. Since v2.1.328, it reports this fallback as follows: the next sandboxed Bash command is refused and says that the sandbox is off for the session. For teams with security or compliance requirements, this degradation is unacceptable. The `sandbox.failIfUnavailable` option (v2.1.83+) halts Claude Code rather than allowing an unprotected session to proceed:
 
 ```json
 // .claude/settings.json

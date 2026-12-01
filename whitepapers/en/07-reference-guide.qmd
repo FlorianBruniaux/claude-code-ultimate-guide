@@ -2,11 +2,11 @@
 title: "Claude Code: The Reference Guide"
 subtitle: "Complete synthesis + advanced workflows"
 author: "Florian BRUNIAUX"
-date: "2026-11-11"
+date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.5.2"
+wp-version: "1.5.3"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -1400,7 +1400,7 @@ Claude (with LSP):
 
 **Purpose**: Control Claude Code from a mobile device or web browser, without being at your keyboard.
 
-**Availability**: Pro, Max, Team and Enterprise, subject to account and organization controls.
+**Availability**: Pro, Max, Ultra, Team and Enterprise, subject to account and organization controls.
 
 ```bash
 # Enable from an active session
@@ -1681,6 +1681,7 @@ The hook system supports additional events across the session lifecycle. Full re
 | `TaskCreated` | When a new task is created | v2.1.84 |
 | `PermissionDenied` | When the auto-mode classifier denies a tool call; request retry via `hookSpecificOutput` with `hookEventName: "PermissionDenied"` and `retry: true` | v2.1.88 |
 | `UserPromptExpansion` | When a slash command expands into a prompt | v2.1.x |
+| `PreSkillShellCommand` | Before a skill or command runs an inline shell command while loading; can block it (`PreToolUse` does not fire there). Older versions run these commands without calling the hook | v2.1.332 |
 | `MessageDisplay` | During streaming of the assistant's response text (10s timeout) | v2.1.x |
 
 **Example: PostCompact to save context:**
@@ -1989,7 +1990,7 @@ These eight commands form the core vocabulary of any Claude Code session. They c
 | `/compact` | Compress context | When earlier context is no longer needed |
 | `/clear` | Reset session | Task switch |
 | `/plan` | Planning mode (no changes) | Before implementation |
-| `/code-review` (bundled skill; alias `/review`) | Review the diff for correctness bugs | Before shipping |
+| `/code-review` (bundled skill; alias `/review`) | Report bugs and `CLAUDE.md` violations on most models (v2.1.328+); on most models, with no target, reviews the whole branch against the default branch (v2.1.329+); follows the default branch's root `REVIEW.md` (v2.1.333+) | Before shipping |
 | `/rewind` | Open checkpoint selection | Claude made an error |
 
 ## Advanced commands
@@ -2025,7 +2026,7 @@ The table combines built-in commands and optional custom skills from several rel
 | `/branch [name]` | Branches the conversation at this point and switches into the branch; the original stays reachable with `/resume`. `/fork [prompt]` is a different command: it copies the conversation into a new background session | v2.1.77 |
 | `/btw [question]` | Side question about the current session that is not added to the conversation | v2.1.71+ |
 | `/voice` | Enable voice input | v2.1.71+ |
-| `/remote-control` (`/rc`) | Makes this session available for Remote Control from claude.ai or the Claude app (Pro/Max/Team/Enterprise) | v2.1.51 |
+| `/remote-control` (`/rc`) | Makes this session available for Remote Control from claude.ai or the Claude app (Pro/Max/Ultra/Team/Enterprise) | v2.1.51 |
 | `/mobile` | QR code to download the Claude mobile app (aliases `/ios`, `/android`) | v2.1.51+ |
 | `/investigate` (custom skill) | Root-cause debugging, 5-phase Iron Law | v3.37.x |
 | `/qa` (custom skill) | Browser QA testing, diff-aware, detects visual regressions | v3.37.x |
@@ -2071,9 +2072,9 @@ Default effort is the Claude Code default. Sonnet 5.5 replaces legacy Sonnet 5 o
 
 `/model` opens the picker. **Enter** saves a default; **s** applies it to this session only. `claude --model sonnet` applies to the launched session. Project and managed settings can reapply at the next launch.
 
-Aliases depend on the provider. `opus` maps to 5.5 on most providers, but 4.6 on Foundry. `sonnet` maps to 5.5 on the direct API, 4.6 on Claude Platform on AWS, and 4.5 on Bedrock, Google, and Foundry.
+Aliases depend on the provider. `opus` maps to 5.5. `sonnet` maps to 5.5 on the direct API, Google Cloud's Agent Platform and Foundry (v2.1.332+), 4.6 on Claude Platform on AWS, 4.5 on Bedrock, and 5 on Mantle alone.
 
-`haiku` selects 5.5 on the Anthropic API since v2.1.293, but still resolves to 4.5 on Claude Platform on AWS, Bedrock, Google Cloud's Agent Platform, and Foundry. [`fable`](https://code.claude.com/docs/en/model-config#work-with-fable) selects 5.2 where available. In Claude apps gateway sessions, use `claude-fable-5-2`. `best` selects Fable when available, otherwise Opus. Pin a supported full ID when version identity matters.
+`haiku` selects 5.5 on the Anthropic API since v2.1.293, but still resolves to 4.5 on Claude Platform on AWS, Bedrock, Google Cloud's Agent Platform, and Foundry. [`fable`](https://code.claude.com/docs/en/model-config#work-with-fable) selects 5.2 where available. In Claude apps gateway sessions, `fable` selects Fable 5; use `claude-fable-5-2` for 5.2. Since v2.1.321, `best` selects the same model as `opus`. Pin a supported full ID when version identity matters.
 
 ## Thinking and effort
 

@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Claude Code 2.1.318 to 2.1.333 coverage
+
+- **Models**: the `sonnet` and `opus` aliases are now listed per provider (Bedrock, Mantle, Agent Platform, Foundry); added the Opus 4.5 and Sonnet 4.5 deprecation status; removed Opus 4.8 from the fast mode models.
+- **Reviewing pull requests**: added Claude Ship (Code Review, PR Steward, Claude Approvals), `/ship`, `/steward` and local `REVIEW.md` support, with availability by plan and code host. Where the docs and the 2.1.333 changelog disagree on local `REVIEW.md`, the text follows the changelog.
+- **Hooks, settings and tools**: added the `PreSkillShellCommand` event (34 events in total), `permissions.denyInsteadOfPrompting` and other settings and environment variables, Code Mode, MCP-served skills, easel and `claude mcp` / `claude plugin` subcommands.
+- **Corrections**: `sandbox.autoAllowBashIfSandboxed` default, `PermissionDenied` retry behaviour, `subagentStatusLine` removal, `/stickers`, `deniedMcpServers`, `autoInstallIdeExtension` and the `extraKnownMarketplaces` scope.
+- **Publication sources**: updated English and French whitepaper and recap card sources (details in `whitepapers/CHANGELOG.md`). PDFs and EPUBs were not rebuilt.
+- **Limits**: this pass did not check every changed or removed entry in those releases. The French guide received the table and correction updates, not the additions made to the English reference pages, and stays marked as stale.
+
 ### Documentation
 
 - **Claude Code Releases**: tracking updated from v2.1.330 to v2.1.333
@@ -13,7 +22,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - v2.1.332: skills from MCP servers (beta), `PreSkillShellCommand` hook event, `sonnet` and `opus` alias changes on cloud providers
   - v2.1.331: Code Mode in terminal sessions on cloud providers, plugin `optionalDependencies`, announced auto-update of managed marketplaces
 
+### Added
+
+- **Harness comparison evidence**: [agent evaluation](guide/roles/agent-evaluation.md#evaluate-the-model-harness-pair) now reports Liu and Han's v2 Opus 5.5 comparison with its limits, with a [source evaluation](docs/resource-evaluations/liu-han-what-does-a-harness-buy.md).
+
 ### Fixed
+
+- **Statusline input fields were wrong in the English and French full guides**: the table listed `context`, `cost_usd` and `git`, and the `rate_limits` example and `jq` filter used `5h` and `7d`. They now follow the [status line documentation](https://code.claude.com/docs/en/statusline#available-data) (checked December 1, 2026): `context_window.*`, `cost.total_cost_usd`, `rate_limits.five_hour` and `seven_day`, with epoch `resets_at`. The documented input has no staged or unstaged counts, and gives a worktree branch only in worktree sessions. The `jq` filter was run on sample JSON only, not in a live status line. No full French refresh was done.
 
 - **French skill template broke out of its code block**: section 5.3 of `guide/ultimate-guide.fr.md` now uses a four-backtick outer fence with its closing fence, as the English guide does, so the nested blocks stay inside the template. This does not refresh the French guide, which stays declared stale: other sections still differ from English, including permission modes, path-scoped rules (`globs:` is still recommended), settings precedence, memory file loading, the dual-instance section and a missing 9.25.5 subsection. That list is not exhaustive.
 - **Codex security hook never checked file edits**: Codex reports file edits as `tool_name: "apply_patch"` with the patch text in `tool_input.command` ([hooks documentation](https://learn.chatgpt.com/docs/hooks) and `openai/codex` source read at commit `bda8fc3`), so the protected-file and outside-project rules in `.codex/hooks/dangerous-actions-blocker.sh`, written for `Edit` and `Write`, did not run. The hook now checks every Add, Update, Delete and Move to path, follows symlinks, compares protected names without case and no longer accepts a sibling directory that shares the project prefix. It blocks a patch it cannot parse (including one with an `Environment ID` line), blocks when `jq` or `python3` fails, writes a reason to stderr in those cases, and blocks shell `apply_patch` heredocs, which Codex applies as file edits but reports as `Bash`. The matcher is unchanged because `Edit` and `Write` are documented aliases for `apply_patch`. `python3` is now required. Verified with synthetic stdin payloads only, not in a live Codex session. Not covered: other ways to write files from the shell, and a hook timeout.

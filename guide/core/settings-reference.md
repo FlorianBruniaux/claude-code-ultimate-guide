@@ -305,6 +305,17 @@ Additional working directories that Claude has access to, beyond the current pro
 
 Default permission mode when opening Claude Code. `auto` and `bypassPermissions` take effect only from user or managed settings (or `--permission-mode`), not from project or local settings. In Remote environments, only `"acceptEdits"` and `"plan"` are honored.
 
+#### `permissions.denyInsteadOfPrompting`
+**Type:** boolean
+**Scope:** user or managed settings, and `--settings`; a repository cannot set it
+**Default:** unset
+
+Deny a tool call that would otherwise wait on a permission prompt, then let the turn continue (v2.1.319+). Allow rules, the permission mode, and auto mode's classifier can still approve a call, and a `PermissionRequest` hook can answer from code. Claude Code also leaves out `AskUserQuestion`, `EnterPlanMode`, and `ExitPlanMode` (agent team teammates keep the two plan tools) and cancels MCP elicitation requests that no `Elicitation` hook answers. The workspace trust dialog and project MCP server approval can still wait. For one `-p` run, use `--permission-prompts none` instead. See the [setting reference](https://code.claude.com/docs/en/settings-reference#permissions-denyinsteadofprompting).
+
+#### `permissions.blockReadsOutsideWorkingDirectories`
+
+Makes `Read`, `Grep`, `Glob`, and `LSP` refuse paths outside the working directories in every permission mode, including `bypassPermissions` (v2.1.257+). Shell commands are not refused the same way; read the [setting reference](https://code.claude.com/docs/en/settings-reference#permissions-blockreadsoutsideworkingdirectories) before relying on it as a boundary.
+
 #### `permissions.disableBypassPermissionsMode`
 **Type:** string
 **Scope:** all
@@ -367,7 +378,7 @@ Rules follow the format `Tool` or `Tool(specifier)`. Evaluation order: deny firs
 **Scope:** all
 **Default:** none
 
-Configure custom commands to run at lifecycle events. See the [hooks documentation](https://code.claude.com/docs/en/hooks) and [§7.1 of the guide](../ultimate-guide.md#71-the-event-system) for the full set of 33 hook events, exit codes, and environment variables.
+Configure custom commands to run at lifecycle events. See the [hooks documentation](https://code.claude.com/docs/en/hooks) and [§7.1 of the guide](../ultimate-guide.md#71-the-event-system) for the full set of 34 hook events, exit codes, and environment variables.
 
 #### `disableAllHooks`
 **Type:** boolean
@@ -404,6 +415,12 @@ Allowlist of environment variable names that HTTP hooks can interpolate into hea
 ---
 
 ### MCP servers
+
+#### `disableDirectMcpSkills`
+**Type:** boolean
+**Scope:** managed only
+
+Controls [skills served by MCP servers](https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers) other than claude.ai connectors (v2.1.331+). With a Team or Enterprise `/login`, set `false` to turn them on; set `true` to turn them off.
 
 #### `enableAllProjectMcpServers`
 **Type:** boolean
@@ -448,7 +465,7 @@ Allowlist of MCP servers users can configure. Each entry matches by `serverName`
 **Scope:** managed only
 **Default:** none
 
-Blocklist of MCP servers that are explicitly blocked. Applies to all scopes including managed servers. Takes precedence over `allowedMcpServers`.
+Blocklist of MCP servers that are explicitly blocked. Applies to all scopes including managed servers. Takes precedence over `allowedMcpServers`. Matching of URL, name, and `claude.ai <name>` entries against connectors changed in v2.1.318 to v2.1.330; check the [managed MCP reference](https://code.claude.com/docs/en/managed-mcp) before relying on an entry.
 
 #### `allowManagedMcpServersOnly`
 **Type:** boolean
@@ -496,9 +513,9 @@ Exit with an error at startup if `sandbox.enabled` is `true` but the sandbox can
 #### `sandbox.autoAllowBashIfSandboxed`
 **Type:** boolean
 **Scope:** all
-**Default:** `true`
+**Default:** `false` (previously `true`; the settings reference dates the change to v2.1.324, and the changelog lists it under 2.1.325)
 
-Auto-approve bash commands when sandboxed. When the sandbox is active, bash commands that would normally require confirmation are automatically approved.
+Run sandboxed Bash commands without a permission prompt when `true`. When `false`, sandboxed commands follow the regular permission flow, so allow rules and the permission mode decide. To keep the earlier behavior, set it to `true` next to `sandbox.enabled`; for managed settings, set it in the highest-ranked managed source. [`deny` rules and content-scoped `ask` rules still apply with auto-allow on](https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed).
 
 #### `sandbox.excludedCommands`
 **Type:** array of strings
@@ -786,10 +803,10 @@ Enable or disable specific plugins by key (format: `plugin-name@marketplace-name
 
 #### `extraKnownMarketplaces`
 **Type:** object
-**Scope:** project
+**Scope:** all (project and local entries apply only after you trust the folder)
 **Default:** none
 
-Add custom plugin marketplaces. Use `source: "settings"` to declare plugins inline without hosting a repository.
+Add custom plugin marketplaces. Use `source: "settings"` to declare plugins inline without hosting a repository. Each entry accepts an `autoUpdate` Boolean. The v2.1.331 changelog announces that in a future release, on or after November 30, 2026, marketplaces declared in managed `extraKnownMarketplaces` will auto-update by default; set `"autoUpdate": false` on an entry to opt it out. The documentation page on auto-update defaults may not reflect this announcement yet. See [auto-update defaults](https://code.claude.com/docs/en/plugins/loading#when-auto-update-runs) and the [changelog](https://code.claude.com/docs/en/changelog).
 
 #### `strictKnownMarketplaces`
 **Type:** array
@@ -836,6 +853,13 @@ Per-plugin MCP server configurations, keyed by `plugin@marketplace`.
 ---
 
 ### Model configuration
+
+#### `maxEffortLevel`
+**Type:** string (`low`, `medium`, `high`, `xhigh`, `max`)
+**Scope:** all; the lowest cap set across scopes applies
+**Default:** unset
+
+Caps the effort level a session can use (v2.1.267+). `max` sets no cap. Per-model caps go in `modelSettings`. [Reference](https://code.claude.com/docs/en/settings-reference#maxeffortlevel).
 
 #### `effortLevel`
 **Type:** string
@@ -886,8 +910,8 @@ Map Anthropic model IDs to provider-specific model IDs (e.g., Bedrock inference 
 | Alias | Description |
 |-------|-------------|
 | `"default"` | Recommended model for your account type |
-| `"sonnet"` | Sonnet 5.5 on the Anthropic API; cloud-provider aliases may resolve to 4.6 or 4.5 |
-| `"opus"` | Opus 5.5 on most providers; Opus 4.6 on Foundry |
+| `"sonnet"` | Sonnet 5.5 on the Anthropic API, and on Agent Platform and Microsoft Foundry (v2.1.332+); other providers can resolve to an older model, see [model configuration](https://code.claude.com/docs/en/model-config) |
+| `"opus"` | Opus 5.5 on most providers, including Microsoft Foundry since v2.1.332 |
 | `"haiku"` | Haiku 5.5 on the Anthropic API (Claude Code v2.1.293+); Haiku 4.5 on cloud providers |
 | `"fable"` | Fable 5.2 (`claude-fable-5-2`, v2.1.321+); Fable 5 through the Claude apps gateway |
 | `"best"` | Same model as `opus` (v2.1.321+; earlier versions used the model `fable` resolves to) |
@@ -897,6 +921,13 @@ Map Anthropic model IDs to provider-specific model IDs (e.g., Bedrock inference 
 ---
 
 ### Display and UX
+
+#### `bashEditDiffEnabled`
+**Type:** boolean
+**Scope:** a `true` counts only from user settings, `--settings`, or managed settings
+**Default:** unset
+
+Records which files changed in a Git repository while a Bash command runs, so the terminal shows their diff and `PostToolUse` Bash hooks receive the list (v2.1.269+). A listed file may have been changed by another process. When unset, Claude Code records changes in auto and `bypassPermissions` modes when it directs Claude to edit files through Bash. [Reference](https://code.claude.com/docs/en/settings-reference#basheditdiffenabled).
 
 #### `statusLine`
 **Type:** object
@@ -1142,7 +1173,7 @@ These settings are stored in `~/.claude.json`, not `settings.json`. Adding them 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | `autoConnectIde` | boolean | `false` | Auto-connect to a running IDE when Claude Code starts from an external terminal |
-| `autoInstallIdeExtension` | boolean | `true` | Auto-install the Claude Code IDE extension when running from a VS Code terminal |
+| `autoInstallIdeExtension` | boolean | `true` | Let `/ide` install the IDE extension when run from an external terminal. Since v2.1.318, starting `claude` no longer installs or updates it |
 | `editorMode` | string | `"normal"` | Key binding mode: `"normal"` or `"vim"`. Written automatically by `/vim` |
 | `showTurnDuration` | boolean | `true` | Show turn duration messages after responses (e.g., "Cooked for 1m 6s") |
 | `terminalProgressBarEnabled` | boolean | `true` | Show terminal progress bar in ConEmu, Ghostty 1.2.0+, and iTerm2 3.6.6+ |
@@ -1293,7 +1324,7 @@ Set in your shell before launching `claude`, or configure under the `env` key in
 | `MAX_THINKING_TOKENS` | Fixed budget on older extended-thinking models. `0` disables thinking where supported, but not on Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable. The fixed-budget compatibility switch applies only to Opus 4.6 and Sonnet 4.6 |
 | `CLAUDE_CODE_MAX_OUTPUT_TOKENS` | Output limit; default and cap depend on the model. Unrecognized gateway IDs default to 32,000. Values above the known model cap are reduced to that cap |
 | `CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS` | Override default file read token limit |
-| `CLAUDE_CODE_MAX_CONTEXT_TOKENS` | Override context window size Claude Code assumes for the active model. Only takes effect when `DISABLE_COMPACT` is also set |
+| `CLAUDE_CODE_MAX_CONTEXT_TOKENS` | Override the context window size Claude Code assumes for the active model. How it applies depends on how Claude Code resolves the model ID ([rules](https://code.claude.com/docs/en/model-config#which-ids-claude_code_max_context_tokens-applies-to)); since v2.1.325 (changelog; the documentation says v2.1.324 for an ID such as `claude-sonnet-latest`) it also sets the window of unrecognized IDs starting with `claude-` |
 | `CLAUDE_CODE_MAX_TURNS` | Cap the number of agentic turns per session. Equivalent to `--max-turns` (the flag takes precedence when both are set) |
 | `CLAUDE_CODE_MAX_RETRIES` | Override the number of retries for failed API requests (default: 10) |
 | `CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY` `⚠️ Not in official list` (checked 2026-10-27) | Maximum read-only tools and subagents executing in parallel (default: 10) |
@@ -1305,6 +1336,26 @@ Set in your shell before launching `claude`, or configure under the `env` key in
 | `CLAUDE_CODE_API_KEY_HELPER_TTL_MS` | Credential refresh interval in ms for `apiKeyHelper` |
 | `MCP_TIMEOUT` | MCP server startup timeout in ms (default: 30000) |
 | `MCP_TOOL_TIMEOUT` | MCP tool execution timeout in ms (default: 100000000) |
+
+### Additional feature variables
+
+Descriptions condensed from the [official variable list](https://code.claude.com/docs/en/env-vars); check it for scope restrictions.
+
+| Variable | Description |
+|----------|-------------|
+| `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE` | `1` starts sessions in experimental [Code Mode](https://code.claude.com/docs/en/code-mode); `0` keeps it off, including from managed settings. Ignored in project settings files |
+| `CLAUDE_CODE_DISABLE_SHIP` | `1` turns off `/ship` and `/steward` (v2.1.331+) |
+| `CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME` | `1` skips a deferred tool call on `-p` resume or continue (v2.1.328+). Ignored in a settings `env` block |
+| `CLAUDE_CODE_DISABLE_FEATURE_FLAGS` | `1` turns off feature-flag fetching (v2.1.319+); features that need it become unavailable. Telemetry stays on unless `DISABLE_TELEMETRY` is also set |
+| `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` | `1` requests uncompressed model responses when a proxy leaves compressed ones unfinished (v2.1.331+). Ignored in project and local settings |
+| `CLAUDE_CODE_FULL_SIGN_IN_LINK` | `1` prints the full login URL (v2.1.330+) |
+| `CLAUDE_CODE_LOOP_KEEPALIVE` | `1` runs one extra iteration of an interactive self-paced `/loop` when its second or later iteration ends with nothing scheduled |
+| `CLAUDE_CODE_OVERLOADED_RETRY_MAX_DELAY_MS` | Backoff ceiling between retries after a `529` overloaded error; default `32000`, range 32000 to 300000 (the variable needs v2.1.296+, values above 64000 need v2.1.323+) |
+| `CLAUDE_CODE_RESUME_HINT_COMMAND` | Wrapper command name printed in the `--resume` hint at exit (v2.1.323+). Ignored in a settings `env` block |
+| `CLAUDE_CODE_GATEWAY_HINT_HEADERS` | Sends the [gateway hint headers](https://code.claude.com/docs/en/llm-gateway-protocol#gateway-hint-headers) used for routing and scheduling decisions (v2.1.273+) |
+| `MCP_SDK_GENERATION` | Pins the MCP client runtime. Since v2.1.323 the v1 client is removed, and `v1` runs the v2 client in a compatibility mode ([changelog](https://code.claude.com/docs/en/changelog)) |
+| `OTEL_LOG_ASSISTANT_RESPONSES` | `1` logs assistant response text on `assistant_response` events; unset falls back to `OTEL_LOG_USER_PROMPTS` ([monitoring](https://code.claude.com/docs/en/monitoring-usage)) |
+| `OTEL_RESOURCE_INCLUDE_HOST` | `1` adds machine name and ID to OpenTelemetry resource attributes (v2.1.326+, [monitoring](https://code.claude.com/docs/en/monitoring-usage)) |
 
 ### Behavior control
 

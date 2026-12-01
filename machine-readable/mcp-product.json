@@ -12,8 +12,8 @@
   },
   "guide": {
     "version": "3.46.0",
-    "line_count": 26206,
-    "index_entries": 2036,
+    "line_count": 26220,
+    "index_entries": 2042,
     "claude_code_releases": 298
   },
   "runtime": {
@@ -491,5 +491,5 @@
       ]
     }
   },
-  "source_digest": "sha256:213329899e778cef82eb22c91bb0c4498c831b54bcc5f42c2192305a527b2a46"
+  "source_digest": "sha256:44ebd5e1e3832314ae046d81850898a147f068aec3fbe5f825b0c3bd2a3e4cec"
 }

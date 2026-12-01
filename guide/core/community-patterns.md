@@ -74,7 +74,7 @@ Quick-reference for Claude Code community patterns, workflow terms, and AI engin
 | Eval harness | Testing framework for systematically measuring agent behavior, output quality, and skill effectiveness against defined criteria. | Methodology | Testing |
 | Event-driven agents | Pattern where external events (Linear tickets, GitHub PRs, Jira webhooks) automatically trigger Claude Code agent workflows. | Workflow | Architecture |
 | Extended thinking | Model feature enabling deeper reasoning via dedicated "thinking tokens" processed before the visible response. Activated with `--thinking`. | Models | Thinking |
-| Fast Mode | Faster serving of supported models: Fable 5.2 ($16/$80 per MTok input/output) and Opus 5.5 ($8/$40, twice its standard rate); Opus 5 and Opus 4.8 are in research preview ($10/$50). Opus 4.8 fast mode is deprecated and removed on November 30, 2026. Not available on Sonnet or Haiku. Toggle with `/fast`. | Claude Code | Modes |
+| Fast Mode | Faster serving of supported models: Fable 5.2 ($16/$80 per MTok input/output) and Opus 5.5 ($8/$40, twice its standard rate); Opus 5 is in research preview ($10/$50). Not available on Sonnet or Haiku. Toggle with `/fast`. | Claude Code | Modes |
 | FIRE framework | Find, Isolate, Remediate, Evaluate: a DevOps/SRE troubleshooting methodology for incident response with Claude Code. See [ops/devops-sre.md](../ops/devops-sre.md). | Methodology | Operations |
 | Fresh context pattern | Deliberately starting a new session when the current one has accumulated irrelevant context or its output quality has degraded. | Workflow | Context |
 | Gas Town | Steve Yegge's multi-agent workspace manager for running multiple coordinated Claude Code instances with a shared task queue. | Ecosystem | Orchestration |

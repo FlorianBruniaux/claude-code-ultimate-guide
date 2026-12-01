@@ -7,8 +7,8 @@ guide-version: "3.44.1"
 difficulty: "beginner"
 author: "Florian BRUNIAUX"
 version: "3.44.1"
-wp-version: "1.1.4"
-date: "2026-10-27"
+wp-version: "1.1.5"
+date: "2026-12-01"
 layout: "two-col"
 lang: fr
 format:
@@ -90,7 +90,7 @@ Les règles de refus de toute portée applicable prennent priorité sur les auto
 
 ## Bonnes pratiques
 
-**CI/CD** : pré-approuver les outils nécessaires et limiter leur disponibilité avec `--tools`. Si le contournement est nécessaire, utiliser un environnement isolé avec identifiants et accès réseau restreints.
+**CI/CD** : pré-approuver les outils nécessaires et limiter leur disponibilité avec `--tools`. Si le contournement est nécessaire, utiliser un environnement isolé avec identifiants et accès réseau restreints. `permissions.denyInsteadOfPrompting` (v2.1.319+, utilisateur ou géré) refuse au lieu d'attendre une confirmation.
 
 **Projets sensibles** : restreindre Bash avec des motifs précis dans `.claude/settings.json`. Committer les valeurs partagées ; imposer par une politique gérée les contraintes que les développeurs ne doivent pas remplacer.
 

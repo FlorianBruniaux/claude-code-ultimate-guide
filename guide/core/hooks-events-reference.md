@@ -1,12 +1,12 @@
 ---
-title: "Claude Code Hooks Events Reference: All 33 Events, Matchers & Schemas"
-description: "Complete reference for all 33 Claude Code hook events: matcher fields, input schemas, decision control, and timeout defaults, with copy-paste JSON examples for each event."
+title: "Claude Code Hooks Events Reference: All 34 Events, Matchers & Schemas"
+description: "Complete reference for all 34 Claude Code hook events: matcher fields, input schemas, decision control, and timeout defaults, with copy-paste JSON examples for each event."
 tags: [reference, hooks]
 ---
 
 # Hooks events reference
 
-Complete reference for all 33 Claude Code hook events: matcher fields, input schemas, decision control, and timeout defaults. Source: official Anthropic documentation ([hooks reference](https://code.claude.com/docs/en/hooks)), checked against Claude Code v2.1.284.
+Complete reference for all 34 Claude Code hook events: matcher fields, input schemas, decision control, and timeout defaults. Source: official Anthropic documentation ([hooks reference](https://code.claude.com/docs/en/hooks)), checked against Claude Code v2.1.284. `PreSkillShellCommand`, added in v2.1.332, was checked on 2026-12-01.
 
 For the audit skill, see `examples/skills/eval-hooks/SKILL.md`.
 
@@ -22,6 +22,7 @@ See also: [Event-Driven Agent Automation](../workflows/event-driven-agents.md) f
 | `Setup` | `--init-only` or `-p --init/--maintenance` | `trigger` | No | 600s |
 | `UserPromptSubmit` | User submits a prompt | none | Yes | **30s** |
 | `UserPromptExpansion` | Slash command expands to prompt | `command_name` | Yes | 600s |
+| `PreSkillShellCommand` | Before a skill's or command's injected shell command runs (v2.1.332+) | `tool_name` (`Bash`, `PowerShell`) | Yes (block only) | 600s |
 | `PreToolUse` | Before tool call executes | `tool_name` | Yes | 600s |
 | `PermissionRequest` | Tool call needs a permission decision | `tool_name` | Not by exit 2; JSON `decision` object only | 600s |
 | `PermissionDenied` | Auto-mode classifier denies a call | `tool_name` | No (retry only) | 600s |
@@ -62,7 +63,7 @@ The `matcher` field filters on a different field depending on the event type.
 
 ### Tool events: matcher filters on `tool_name`
 
-Events: `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `PermissionRequest`, `PermissionDenied`
+Events: `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `PermissionRequest`, `PermissionDenied`, `PreSkillShellCommand` (`Bash` or `PowerShell` only)
 
 Values: `Bash`, `Edit`, `Write`, `Read`, `Glob`, `Grep`, `Agent`, `WebFetch`, `WebSearch`, `AskUserQuestion`, `ExitPlanMode`, and MCP tools as `mcp__<server>__<tool>`.
 
@@ -162,6 +163,7 @@ Exit code 2 is the only exit code that blocks through the code alone. Claude Cod
 | Event | What happens on exit 2 |
 |-------|------------------------|
 | `PreToolUse` | Blocks the tool call; stderr fed to Claude |
+| `PreSkillShellCommand` | Blocks the injected command; the skill loads without its output |
 | `PermissionRequest` | Not honored: the permission flow proceeds unchanged and stderr is discarded. Deny through the JSON `decision` object |
 | `UserPromptSubmit` | Blocks prompt and erases it from context |
 | `UserPromptExpansion` | Blocks the expansion |
@@ -224,6 +226,15 @@ Uses `hookSpecificOutput` for richer control. Precedence when hooks conflict: `d
 
 `defer` only works in `-p` (non-interactive) mode. Process exits with `stop_reason: "tool_deferred"` and the calling process can resume later. `defer` does not work when Claude makes several tool calls at once.
 
+### PreSkillShellCommand
+
+Requires Claude Code v2.1.332 or later. [`PreToolUse` hooks don't fire for injected commands](https://code.claude.com/docs/en/hooks#preskillshellcommand) (the `` !`<command>` `` lines and ` ```! ` blocks a skill or command runs while it loads), so register a script on both events to cover them and ordinary tool calls.
+
+- The hook runs after the [permission check on injected commands](https://code.claude.com/docs/en/skills#permission-checks-on-injected-commands), including in `bypassPermissions` mode. It can only block: exit 2, `permissionDecision: "deny"`, or top-level `decision: "block"`. `ask`, `defer`, and any `updatedInput` also block. `continue: false` makes the skill invocation fail.
+- For a hook that has to block, use matcher `Bash|PowerShell`, a non-async `command`, `http`, or `mcp_tool` handler, and `onFailure: "block"`. A `prompt` or `agent` hook can't run here and blocks every command it matches.
+- Define it in a settings file or a plugin. A skill's injected commands run without the hooks in its own frontmatter on its first load in a session and on loads inside a subagent; a forked skill's injected commands run without its own frontmatter hooks or its subagent's.
+- Earlier versions run injected commands without calling the hook, and v2.1.331 warns at startup about the unknown event. [`requiredMinimumVersion`](https://code.claude.com/docs/en/settings-reference#requiredminimumversion) enforces a minimum version.
+
 ### PreModelSwitch
 
 Exit code 2 or top-level `decision: "block"` cancels the switch. For finer control use `hookSpecificOutput.permissionDecision` with `allow`, `deny`, or `ask` (no `defer`, `updatedInput`, or `additionalContext`).
@@ -263,6 +274,8 @@ Exit code and stderr are ignored. To signal retry:
   }
 }
 ```
+
+`retry: true` doesn't reverse the denial. Since v2.1.331, it tells Claude to make the refused call again only if you asked for that call ([changelog](https://code.claude.com/docs/en/changelog)). Claude Code ignores it when the classifier produced no verdict.
 
 ### PostToolUse
 
@@ -362,6 +375,7 @@ All events receive: `session_id`, `transcript_path`, `cwd`, `hook_event_name`, a
 | `Setup` | `trigger` (`"init"` or `"maintenance"`) |
 | `UserPromptSubmit` | `prompt` |
 | `UserPromptExpansion` | `expansion_type`, `command_name`, `command_args`, `command_source`, `prompt` |
+| `PreSkillShellCommand` | `tool_name`, `tool_input.command`, `tool_use_id`, `command_name`, `command_source`, `invoked_by` |
 | `PreToolUse` | `tool_name`, `tool_input`, `tool_use_id` |
 | `PermissionRequest` | `tool_name`, `tool_input`, `permission_suggestions` |
 | `PermissionDenied` | `tool_name`, `tool_input`, `tool_use_id`, `reason` |
@@ -401,7 +415,8 @@ All events receive: `session_id`, `transcript_path`, `cwd`, `hook_event_name`, a
 | Field | Description |
 |-------|-------------|
 | `type` | `command`, `http`, `mcp_tool`, `prompt`, or `agent` |
-| `if` | Permission rule syntax to narrow the handler. Tool events only (`PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `PermissionRequest`, `PermissionDenied`). On any other event, a hook with `if` set never runs |
+| `if` | Permission rule syntax to narrow the handler. Evaluated only on `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `PermissionRequest`, `PermissionDenied`, and `PreSkillShellCommand`. On any other event, a hook with `if` set never runs |
+| `onFailure` | `"continue"` or `"block"` on `command`, `http`, and `mcp_tool` hooks. `"block"` stops the action when the hook fails or times out; requires v2.1.295+ (v2.1.328+ for `mcp_tool`). [Reference](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails) |
 | `timeout` | Seconds before canceling. Not enforced on a running `async: true` command hook; still enforced with `asyncRewake` |
 | `statusMessage` | Custom spinner message while hook runs |
 | `once` | Run once per session then remove. Honored only in skill frontmatter, ignored in settings files |
@@ -464,7 +479,7 @@ Spawns a subagent that can use Read, Grep, Glob (up to 50 turns), then returns t
 |-------------|-------------------------|
 | `PermissionDenied`, `PostToolBatch`, `PostToolUse`, `PostToolUseFailure`, `PreToolUse`, `Stop`, `SubagentStop`, `TaskCompleted`, `TaskCreated`, `TeammateIdle`, `UserPromptExpansion`, `UserPromptSubmit` | `command`, `http`, `mcp_tool`, `prompt`, `agent` |
 | `PermissionRequest` | `command`, `http`, `mcp_tool`, `prompt` (an `agent` hook is skipped) |
-| `ConfigChange`, `CwdChanged`, `DirectoryAdded`, `Elicitation`, `ElicitationResult`, `FileChanged`, `InstructionsLoaded`, `MessageDisplay`, `Notification`, `PostCompact`, `PostModelSwitch`, `PreCompact`, `PreModelSwitch`, `SessionEnd`, `StopFailure`, `SubagentStart`, `WorktreeCreate`, `WorktreeRemove` | `command`, `http`, `mcp_tool` |
+| `ConfigChange`, `CwdChanged`, `DirectoryAdded`, `Elicitation`, `ElicitationResult`, `FileChanged`, `InstructionsLoaded`, `MessageDisplay`, `Notification`, `PostCompact`, `PostModelSwitch`, `PreCompact`, `PreModelSwitch`, `PreSkillShellCommand`, `SessionEnd`, `StopFailure`, `SubagentStart`, `WorktreeCreate`, `WorktreeRemove` | `command`, `http`, `mcp_tool` |
 | `SessionStart`, `Setup` | `command`, `mcp_tool` |
 
 On `PermissionDenied`, prompt and agent hooks run but their output is discarded.

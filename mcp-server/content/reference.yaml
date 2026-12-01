@@ -54,7 +54,7 @@ deep_dive:
   script_generation: "guide/workflows/iterative-refinement.md#script-generation-workflow"
   anti_anchoring_prompts: "examples/semantic-anchors/anchor-catalog.md#anti-anchoring-techniques"
   session_limits: "guide/core/architecture.md#session-degradation-limits"
-  claudemd_sizing: 5116  # anchor: claudemd-best-practices
+  claudemd_sizing: 5120  # anchor: claudemd-best-practices
   scope_success_rates: "guide/roles/adoption-approaches.md#what-we-do-know-empirical-data"
   # Claude Code Releases
   claude_code_releases: "guide/core/claude-code-releases.md"
@@ -990,7 +990,7 @@ deep_dive:
   config_git_strategy_global: "guide/ultimate-guide.md#git-strategy-for-project-configuration"  # Version control ~/.claude/
   config_backup_strategies: "guide/ultimate-guide.md#backup-strategies"  # Git, cloud sync, cron
   config_multi_machine_sync: "guide/ultimate-guide.md#multi-machine-sync"  # Laptop + desktop workflows
-  config_security_considerations: 5598  # anchor: security-considerations | Configuration security guidance
+  config_security_considerations: 5602  # anchor: security-considerations | Configuration security guidance
   config_disaster_recovery: "guide/ultimate-guide.md#disaster-recovery"  # Restore from backup
   config_community_solutions: "guide/ultimate-guide.md#community-solutions"  # Ratinaud approach + script template
   config_github_issue: "https://github.com/anthropics/claude-code/issues/16204"  # Migration guidance request
@@ -1063,10 +1063,10 @@ deep_dive:
   context_triage: "guide/ultimate-guide.md#context-triage-what-to-keep-vs-evacuate" # was line 1932
   session_vs_memory: "guide/ultimate-guide.md#session-vs-persistent-memory"  # was 1553, drifted
   fresh_context_pattern: "guide/ultimate-guide.md#fresh-context-pattern-ralph-loop" # was line 2044
-  subscription_limits: 2462
-  subscription_token_budgets: 2462  # anchor: subscription-plans--limits
+  subscription_limits: 2465
+  subscription_token_budgets: 2465  # anchor: subscription-plans--limits
   subscription_opus_ratio: "guide/ultimate-guide.md#subscription-plans--limits"
-  subscription_monitoring: 2462  # anchor: subscription-plans--limits
+  subscription_monitoring: 2465  # anchor: subscription-plans--limits
   # Programmatic Billing Change (announced 2026-05-13 for 2026-06-15, then paused; status verified 2026-09-30)
   programmatic_billing_change: "guide/ultimate-guide.md#the-interactiveprogrammatic-billing-split-announced-then-paused"
   programmatic_billing_status: "PAUSED: Agent SDK, claude -p, and third-party app usage still draw from subscription usage limits; monthly credit not available (support.claude.com article 15036540, verified 2026-09-30)"
@@ -1148,10 +1148,10 @@ deep_dive:
   fast_mode_command: "guide/ultimate-guide.md#model-effort-and-permission-modes"  # was bare int 797, inside a code fence (comment/example text happened to share the key's words)
   fast_mode_api: "guide/ultimate-guide.md#api-breaking-changes-opus-46"  # was bare int 797, inside a code fence (comment/example text happened to share the key's words)
   fast_mode_pricing: 2161  # Pricing table
-  fast_mode_behavior: "Up to 2.5x faster output, 2x standard rate. Fable 5.2 fast costs $16/$80 per MTok, Opus 5.5 $8/$40; Opus 5 and 4.8 (research preview) cost $10/$50, and Opus 4.8 fast mode is removed Nov 30, 2026 (API then rejects requests). No Sonnet/Haiku fast mode. Subscription billing uses usage credits."
+  fast_mode_behavior: "Up to 2.5x faster output, 2x standard rate. Fable 5.2 fast costs $16/$80 per MTok, Opus 5.5 $8/$40; Opus 5 (research preview) costs $10/$50. Opus 4.8 fast mode was removed Nov 30, 2026 (API rejects those requests). No Sonnet/Haiku fast mode. Subscription billing uses usage credits."
   # Sonnet 4.6 + 1M Context (Feb 2026) - Added 2026-02-18
   sonnet_5_default: "guide/ultimate-guide.md#pricing-model-rates-checked-november-23-2026"  # was bare int 2352, inside a code fence (comment/example text happened to share the key's words)
-  context_200k_vs_1m: 2178  # Decision guide: 200K vs 1M context window
+  context_200k_vs_1m: 2181  # Decision guide: 200K vs 1M context window
   context_200k_vs_1m_perf: "Opus 4.6: 93% @ 256K, 76% @ 1M (MRCR v2). Sonnet 4.6 scores not yet published."
   context_200k_vs_1m_cost: "Current native 1M models use standard rates beyond 200K. Price separate input/output/cache token counts; no universal session cost."
   context_1m_beta_requirement: "Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 have native 1M context on the direct API, without an old beta header. Older 4.6 variants and cloud providers have separate access rules."
@@ -1159,55 +1159,55 @@ deep_dive:
   debug_command: 47  # Essential Commands table
   debug_purpose: "Systematic troubleshooting and error investigation"
   # Model Selection & Thinking Guide (Section 2.5) - Added 2026-02-21
-  model_selection_guide: 3165  # anchor: 25-model-selection--thinking-guide | canonical table, effort levels, agent patterns
+  model_selection_guide: 3169  # anchor: 25-model-selection--thinking-guide | canonical table, effort levels, agent patterns
   model_selection_anchor: "#25-model-selection--thinking-guide"
   # Configuration Decision Guide (Section 2.7) - Added 2026-02-22
-  configuration_decision_guide: 5999  # anchor: memory-loading-comparison | Section 2.7 (mechanism comparison, decision tree, 56% warning)
+  configuration_decision_guide: 6003  # anchor: memory-loading-comparison | Section 2.7 (mechanism comparison, decision tree, 56% warning)
   configuration_decision_guide_anchor: "#memory-loading-comparison"  # was "#27-configuration-decision-guide"; section 2.7 no longer exists, the mechanism comparison table and the 56% warning both live under Memory Loading Comparison
-  mechanism_comparison_table: 5999  # anchor: memory-loading-comparison | Semantic roles + mechanism comparison tables (was wrongly auto-repaired to L9681, an unrelated Scheduled Tasks comparison table, by the token-overlap heuristic matching "comparison table" generically; corrected by hand and declared to prevent recurrence)
-  fifty_six_percent_warning: 5999  # anchor: memory-loading-comparison | Section 2.7 Configuration Decision Guide
+  mechanism_comparison_table: 6003  # anchor: memory-loading-comparison | Semantic roles + mechanism comparison tables (was wrongly auto-repaired to L9681, an unrelated Scheduled Tasks comparison table, by the token-overlap heuristic matching "comparison table" generically; corrected by hand and declared to prevent recurrence)
+  fifty_six_percent_warning: 6003  # anchor: memory-loading-comparison | Section 2.7 Configuration Decision Guide
   planner_agent: "examples/agents/planner.md"
   implementer_agent: "examples/agents/implementer.md"
   architecture_reviewer_agent: "examples/agents/architecture-reviewer.md"
   # Opus 4.6 Features (Feb 2026) - Added 2026-02-09, line numbers updated 2026-02-21
-  opus_4_6_adaptive_thinking: 14517  # anchor: adaptive-thinking-opus-46-including-opus-48
-  opus_4_6_effort_parameter: 14517  # anchor: adaptive-thinking-opus-46-including-opus-48
+  opus_4_6_adaptive_thinking: 14529  # anchor: adaptive-thinking-opus-46-including-opus-48
+  opus_4_6_effort_parameter: 14529  # anchor: adaptive-thinking-opus-46-including-opus-48
   opus_4_6_pricing: "guide/ultimate-guide.md#pricing-model-rates-checked-november-23-2026"
   opus_4_6_api_breaking_changes: "guide/ultimate-guide.md#api-breaking-changes-opus-46" # was line 14920
-  opus_4_6_assistant_prefill_removed: 14550  # anchor: api-breaking-changes-opus-46
+  opus_4_6_assistant_prefill_removed: 14562  # anchor: api-breaking-changes-opus-46
   # Summarize from Here (v2.1.32+) - Added 2026-02-09
-  summarize_from_here: 1833  # anchor: context-recovery-strategies | Context Recovery Strategies section
+  summarize_from_here: 1836  # anchor: context-recovery-strategies | Context Recovery Strategies section
   # Agent Teams Hook Events (v2.1.32+) - Added 2026-02-09
-  hook_teammate_idle: 9844  # anchor: event-types
+  hook_teammate_idle: 9848  # anchor: event-types
   hook_task_completed: "guide/ultimate-guide.md#event-types"  # was bare int 23701, inside a code fence (comment/example text happened to share the key's words)
   # Agent Memory Field (v2.1.32+) - Added 2026-02-09
-  agent_memory_frontmatter: 6452  # anchor: frontmatter-fields | memory field in agent frontmatter
+  agent_memory_frontmatter: 6456  # anchor: frontmatter-fields | memory field in agent frontmatter
   # Xcode Integration (Feb 2026) - Added 2026-02-09
   xcode_integration: "guide/ultimate-guide.md#xcode-integration-feb-2026" # was line 12556
-  claude_agent_sdk: 15519  # anchor: xcode-integration-feb-2026
+  claude_agent_sdk: 15531  # anchor: xcode-integration-feb-2026
   # Task Management System (v2.1.16+) - Added 2026-01-26
   task_management_system: "guide/ultimate-guide.md#task-management-system" # was line 4808
   task_management_comparison: "guide/ultimate-guide.md#task-management-system" # was line 4808
   tasks_api_overview: "guide/ultimate-guide.md#tasks-api-v2116"  # was bare int 1336, inside a code fence (comment/example text happened to share the key's words)
-  tasks_api_tools: 4415  # anchor: tasks-api-v2116
-  tasks_api_capabilities: 4415  # anchor: tasks-api-v2116
-  tasks_api_configuration: 4415  # anchor: tasks-api-v2116
-  tasks_api_schema: 4415  # anchor: tasks-api-v2116
-  tasks_api_when_to_use: 4415  # anchor: tasks-api-v2116
-  tasks_api_limitations: 4415  # anchor: tasks-api-v2116
+  tasks_api_tools: 4419  # anchor: tasks-api-v2116
+  tasks_api_capabilities: 4419  # anchor: tasks-api-v2116
+  tasks_api_configuration: 4419  # anchor: tasks-api-v2116
+  tasks_api_schema: 4419  # anchor: tasks-api-v2116
+  tasks_api_when_to_use: 4419  # anchor: tasks-api-v2116
+  tasks_api_limitations: 4419  # anchor: tasks-api-v2116
   tasks_api_field_visibility: "TaskList: id/subject/status/owner/blockedBy only. TaskGet: all fields."
   tasks_api_cost_overhead: "Reviewing N task descriptions = 1 + N API calls"
-  tasks_api_workarounds: 4415  # anchor: tasks-api-v2116
+  tasks_api_workarounds: 4419  # anchor: tasks-api-v2116
   todowrite_legacy: "guide/ultimate-guide.md#todowrite-legacy" # was line 4920
-  todowrite_when_to_use: 4510  # anchor: todowrite-legacy
-  todowrite_migration_flag: 4510  # anchor: todowrite-legacy
-  task_best_practices: 4535  # anchor: best-practices | task-system best practices
-  task_hierarchy_design: 4535  # anchor: best-practices | task-system best practices
+  todowrite_when_to_use: 4514  # anchor: todowrite-legacy
+  todowrite_migration_flag: 4514  # anchor: todowrite-legacy
+  task_best_practices: 4539  # anchor: best-practices | task-system best practices
+  task_hierarchy_design: 4539  # anchor: best-practices | task-system best practices
   task_dependency_management: "guide/ultimate-guide.md#task-management-system" # was line 4808
-  task_status_transitions: 4535  # anchor: best-practices | task-system best practices
-  task_metadata_conventions: 4535  # anchor: best-practices | task-system best practices
+  task_status_transitions: 4539  # anchor: best-practices | task-system best practices
+  task_metadata_conventions: 4539  # anchor: best-practices | task-system best practices
   task_complete_workflow: "guide/ultimate-guide.md#complete-workflow" # was line 5030
-  task_sources: 4630  # anchor: sources | Task management sources
+  task_sources: 4634  # anchor: sources | Task management sources
   # Task Management Workflow (guide/workflows/task-management.md)
   workflows_task_management: "guide/workflows/task-management.md"
   task_workflow_overview: "guide/workflows/task-management.md#overview"
@@ -1221,7 +1221,7 @@ deep_dive:
   task_workflow_troubleshooting: "guide/workflows/task-management.md#troubleshooting"
   task_workflow_advanced: "guide/workflows/task-management.md#advanced-custom-task-metadata"
   claude_folder: "guide/ultimate-guide.md#32-the-claude-folder-structure" # was line 5804
-  settings: 4831  # anchor: 3-memory--settings
+  settings: 4835  # anchor: 3-memory--settings
   precedence_rules: "guide/ultimate-guide.md#34-precedence-rules" # was line 6379
   agents: "guide/ultimate-guide.md#4-agents"  # was bare int 3056, inside a code fence (comment/example text happened to share the key's words)
   agent_template: "guide/ultimate-guide.md#43-agent-template" # was line 6932
@@ -1248,7 +1248,7 @@ deep_dive:
   community_skills_iac: "guide/ultimate-guide.md#infrastructure-as-code-skills"  # was 8558, drifted
   # Automatic skill generation (meta-skill)
   claudeception: "https://github.com/blader/Claudeception"
-  claudeception_guide: 8463  # anchor: automatic-skill-generation-claudeception
+  claudeception_guide: 8467  # anchor: automatic-skill-generation-claudeception
   # Skill Lifecycle: Automatic improvement (added 2026-01-24)
   skill_lifecycle: "guide/ultimate-guide.md#5x-skill-lifecycle--retirement"
   claude_reflect_system: "guide/ultimate-guide.md#automatic-skill-improvement-claude-reflect-system" # was line 8863
@@ -1305,10 +1305,10 @@ deep_dive:
   skills_marketplace_status: "Community (Vercel Labs), launched Jan 21, 2026"
   skills_marketplace_changelog: "https://vercel.com/changelog/introducing-skills-the-open-agent-skills-ecosystem"
   # Plugin System & Community Marketplaces (updated 2026-03-06)
-  plugins_system: 13646
-  plugins_commands: 13660
-  plugins_marketplace: 13689  # anchor: marketplace-management
-  plugins_community_marketplaces: 14049  # anchor: community-marketplaces
+  plugins_system: 13656
+  plugins_commands: 13670
+  plugins_marketplace: 13701  # anchor: marketplace-management
+  plugins_community_marketplaces: 14061  # anchor: community-marketplaces
   plugins_featured_community: "guide/ultimate-guide.md#featured-community-plugins" # Vitals + SE-CoVe comparison section
   plugins_recommended: "examples/plugins/"
   plugins_se_cove: "examples/plugins/se-cove.md"
@@ -1477,31 +1477,31 @@ deep_dive:
   hooks: "guide/ultimate-guide.md#7-hooks"  # was bare int 3469, inside a code fence (comment/example text happened to share the key's words)
   hook_templates: "guide/ultimate-guide.md#73-hook-templates" # was line 25386
   security_hooks: "guide/ultimate-guide.md#74-security-hooks" # was line 10794
-  security_gate_hook_line: 10788  # anchor: advanced-pattern-model-as-security-gate
+  security_gate_hook_line: 10794  # anchor: advanced-pattern-model-as-security-gate
   security_gate_hook_source: "https://paddo.dev/blog/claude-code-team-tips/"
-  mcp_servers: 11720  # anchor: 8-mcp-servers
-  serena_indexation: 11877  # anchor: serena-semantic-code-analysis
+  mcp_servers: 11726  # anchor: 8-mcp-servers
+  serena_indexation: 11883  # anchor: serena-semantic-code-analysis
   serena_mcp: "guide/ultimate-guide.md#serena-semantic-code-analysis"  # was bare int 794, inside a code fence (comment/example text happened to share the key's words)
-  doobidoo_memory_mcp: 12610  # anchor: doobidoo-memory-service-semantic-memory
+  doobidoo_memory_mcp: 12616  # anchor: doobidoo-memory-service-semantic-memory
   mcp_memory_stack_patterns: "guide/ultimate-guide.md#mcp-memory-stack-complementarity-patterns" # was line 13011
   mcp_config: "guide/ultimate-guide.md#mcp-configuration-location"  # was bare int 794, inside a code fence (comment/example text happened to share the key's words)
   mcp_security: "guide/ultimate-guide.md#86-mcp-security" # was line 14568
-  cicd: 14643  # anchor: 93-cicd-integration
+  cicd: 14655  # anchor: 93-cicd-integration
   ide_integration: "guide/ultimate-guide.md#94-ide-integration" # was line 15881
   feedback_loops: "guide/ultimate-guide.md#95-tight-feedback-loops" # was line 15966
   batch_operations: "guide/ultimate-guide.md#99-batch-operations-pattern" # was line 16671
-  pitfalls: 16469  # anchor: 911-common-pitfalls--best-practices
-  git_best_practices: 16935
-  cost_optimization: 2152  # anchor: cost-awareness--optimization
+  pitfalls: 16481  # anchor: 911-common-pitfalls--best-practices
+  git_best_practices: 16947
+  cost_optimization: 2155  # anchor: cost-awareness--optimization
   session_teleportation: "guide/ultimate-guide.md#916-session-teleportation" # was line 19161
-  remote_control: 22564  # anchor: 922-remote-control-mobile-access
+  remote_control: 22576  # anchor: 922-remote-control-mobile-access
   multi_instance_workflows: "guide/ultimate-guide.md#917-scaling-patterns-multi-instance-workflows" # was line 19268
   boris_cherny_case_study: "guide/ultimate-guide.md#real-world-case-boris-cherny-interval" # was line 19421
   boris_cherny_team_patterns: "guide/ultimate-guide.md#boris-chernys-3-principles-for-ai-teams" # was line 6779
   # Dual-Instance Planning Pattern (Jon Williams, Feb 2026)
   dual_instance_planning: "guide/ultimate-guide.md#alternative-pattern-dual-instance-planning-vertical-separation" # was line 19474
   dual_instance_workflow: "guide/workflows/dual-instance-planning.md"
-  dual_instance_overview: 19122  # anchor: alternative-pattern-dual-instance-planning-vertical-separation
+  dual_instance_overview: 19134  # anchor: alternative-pattern-dual-instance-planning-vertical-separation
   dual_instance_setup: "guide/workflows/dual-instance-planning.md#setup"
   dual_instance_complete_workflow: "guide/workflows/dual-instance-planning.md#complete-workflow"
   dual_instance_plan_template: "guide/workflows/dual-instance-planning.md#plan-template"
@@ -1545,7 +1545,7 @@ deep_dive:
   team_tips_paddo_source: "Boris Cherny thread (x.com/bcherny/status/2017742741636321619)"
   team_tips_paddo_evaluation: "docs/resource-evaluations/paddo-team-tips-eval.md"
   team_tips_paddo_score: "4/5"
-  anthropic_study_metrics: 19386  # anchor: anthropic-internal-study-august-2025
+  anthropic_study_metrics: 19398  # anchor: anthropic-internal-study-august-2025
   # Contribution Metrics (Jan 2026 - platform feature, not CLI release)
   contribution_metrics: "guide/ultimate-guide.md#contribution-metrics-january-2026" # was line 20045
   contribution_metrics_source: "https://claude.com/blog/contribution-metrics"
@@ -1557,16 +1557,16 @@ deep_dive:
   git_worktree_status_command: "examples/skills/git-worktree-status/SKILL.md"
   git_worktree_remove_command: "examples/skills/git-worktree-remove/SKILL.md"
   git_worktree_clean_command: "examples/skills/git-worktree-clean/SKILL.md"
-  git_worktrees_multi_instance: 17119  # anchor: git-worktrees-for-parallel-development
+  git_worktrees_multi_instance: 17131  # anchor: git-worktrees-for-parallel-development
   advanced_worktree_tooling: "guide/ultimate-guide.md#advanced-tooling-for-worktree-management-optional" # was line 19838
-  worktree_tooling_self_assessment: 19227  # anchor: do-i-need-worktrunk-self-assessment
-  anthropic_internal_study: 19386  # anchor: anthropic-internal-study-august-2025
+  worktree_tooling_self_assessment: 19239  # anchor: do-i-need-worktrunk-self-assessment
+  anthropic_internal_study: 19398  # anchor: anthropic-internal-study-august-2025
   multi_instance_costs: "guide/ultimate-guide.md#cost-benefit-analysis"  # was 19268, drifted
   orchestration_frameworks: "guide/ultimate-guide.md#orchestration-frameworks" # was line 20104
-  headless_pm_framework: 19483  # anchor: headless-pm-open-source
+  headless_pm_framework: 19495  # anchor: headless-pm-open-source
   multi_instance_implementation: "guide/ultimate-guide.md#implementation-guide-progressive-scaling"  # was 19268, drifted
   multi_instance_monitoring: "guide/ultimate-guide.md#monitoring--observability"  # was 19268, drifted
-  multi_instance_decision_matrix: 19712  # anchor: decision-matrix | Multi-instance selection matrix
+  multi_instance_decision_matrix: 19724  # anchor: decision-matrix | Multi-instance selection matrix
   # External orchestration systems
   external_orchestrators:
     gas_town:
@@ -1613,7 +1613,7 @@ deep_dive:
       published: "2026-01-21"
       guide_section: "README.md:338"
   # Section 9.18 - Codebase Design for Agent Productivity
-  codebase_design_agents: 19758
+  codebase_design_agents: 19770
   codebase_design_source: "https://marmelab.com/blog/2026/01/21/agent-experience.html"
   codebase_design_author: "François Zaninotto (Marmelab)"
   codebase_design_llms_txt: "guide/ultimate-guide.md#9184-machine-readable-documentation-architecture"
@@ -1636,7 +1636,7 @@ deep_dive:
   # Section 9.20 - Agent Teams (v2.1.32+ experimental)
   agent_teams: "guide/workflows/agent-teams.md"
   agent_teams_quick_start: "guide/workflows/agent-teams-quick-start.md"  # Practical 8-10 min guide with copy-paste patterns
-  agent_teams_overview: 22069  # anchor: 920-agent-teams-multi-agent-coordination
+  agent_teams_overview: 22081  # anchor: 920-agent-teams-multi-agent-coordination
   agent_teams_architecture: "guide/workflows/agent-teams.md#2-architecture-deep-dive"
   agent_teams_setup: "guide/workflows/agent-teams.md#3-setup--configuration"
   agent_teams_use_cases: "guide/workflows/agent-teams.md#4-production-use-cases"
@@ -1766,15 +1766,15 @@ deep_dive:
   openai_harness_engineering: "docs/resource-evaluations/2026-02-11-openai-harness-engineering.md"  # Score 5/5: OpenAI Codex team, 1M lines, 5 months, 3 engineers, no manual code
   commands_table: "guide/ultimate-guide.md#101-commands-table" # was line 47
   shortcuts_table: 453  # anchor: quick-actions--shortcuts
-  troubleshooting: 24305  # anchor: 104-troubleshooting
+  troubleshooting: 24319  # anchor: 104-troubleshooting
   cheatsheet: "guide/ultimate-guide.md#105-cheatsheet" # was line 25158
-  daily_workflow: 24764  # anchor: 106-daily-workflow--checklists
+  daily_workflow: 24778  # anchor: 106-daily-workflow--checklists
   # AI Ecosystem (Section 11, ~line 10525)
-  ai_ecosystem: 25030  # anchor: 11-ai-ecosystem-complementary-tools
-  ai_ecosystem_complementarity: 25030
-  ai_ecosystem_tool_matrix: 25071  # anchor: 112-tool-matrix
-  ai_ecosystem_workflows: 25206  # anchor: 113-practical-workflows
-  ai_ecosystem_integration: 25334  # anchor: 114-integration-patterns
+  ai_ecosystem: 25044  # anchor: 11-ai-ecosystem-complementary-tools
+  ai_ecosystem_complementarity: 25044
+  ai_ecosystem_tool_matrix: 25085  # anchor: 112-tool-matrix
+  ai_ecosystem_workflows: 25220  # anchor: 113-practical-workflows
+  ai_ecosystem_integration: 25348  # anchor: 114-integration-patterns
   ai_ecosystem_detailed: "guide/ecosystem/ai-ecosystem.md"
   ai_ecosystem_coding_environments: "guide/ecosystem/ai-ecosystem.md#6-ide-ade-and-hybrid-coding-environments"
   ai_ecosystem_goose: "guide/ecosystem/ai-ecosystem.md#111-goose-open-source-alternative-block"
@@ -1825,7 +1825,7 @@ deep_dive:
   cowork_prompts: "https://github.com/FlorianBruniaux/claude-cowork-guide/tree/main/prompts"
   cowork_workflows: "https://github.com/FlorianBruniaux/claude-cowork-guide/tree/main/workflows"
   cowork_section: "guide/ecosystem/ai-ecosystem.md#10-claude-cowork-research-preview"
-  cowork_ultimate_guide: 25388  # anchor: for-non-developers-claude-cowork
+  cowork_ultimate_guide: 25402  # anchor: for-non-developers-claude-cowork
   # Team Knowledge Infrastructure (guide/ecosystem/team-knowledge-base.md) - Added 2026-06-23
   team_knowledge_guide: "guide/ecosystem/team-knowledge-base.md"
   team_knowledge_three_way: "guide/ecosystem/team-knowledge-base.md#the-one-tool-for-three-needs-trap"  # static docs vs live systems vs team workflows
@@ -1878,7 +1878,7 @@ deep_dive:
   # Appendix
   appendix_a_file_locations: "guide/ultimate-guide.md#appendix-a-file-locations-reference" # was line 26179
   appendix_b_faq: "guide/ultimate-guide.md#appendix-b-faq" # was line 26357
-  faq_clawdbot_vs_claudecode: 25888
+  faq_clawdbot_vs_claudecode: 25902
   faq_product_managers: "guide/ultimate-guide.md#can-product-managers-use-claude-code" # was line 26428
   appendix_c_resource_evaluation: "guide/ultimate-guide.md#appendix-c-resource-evaluation-process" # was line 26493
   appendix_d_myths_vs_reality: "guide/ultimate-guide.md#appendix-d-myths-vs-reality" # was line 26536
@@ -1902,7 +1902,7 @@ deep_dive:
   # Onboarding matrix required keys (added for v2.0.0 adaptive architecture)
   rules: "guide/ultimate-guide.md#the-golden-rules"  # was bare int 89, a blank line; drifted 1 line from the real heading
   workflow: "guide/ultimate-guide.md#the-workflow"  # was bare int 58, a blank line; drifted 1 line from the real heading
-  fix: 24305  # anchor: 104-troubleshooting | onboarding matrix repair route
+  fix: 24319  # anchor: 104-troubleshooting | onboarding matrix repair route
   architecture: "guide/core/architecture.md"  # was bare int 1280 into ultimate-guide.md, inside a code fence; the comment ("Architecture internals") and its siblings on this line (production_safety, security_hardening) are all plain paths to the dedicated file
   production_safety: "guide/security/production-safety.md"  # Production safety rules
   security_hardening: "guide/security/security-hardening.md"  # Security best practices
@@ -2070,7 +2070,7 @@ deep_dive:
   learning_path_skills: "guide/learning-path/05-skills.md"                  # current frontmatter, ownership, progressive disclosure, evals, retirement
   learning_path_hooks: "guide/learning-path/06-hooks.md"                    # hook events, blocking vs non-blocking
   learning_path_advanced: "guide/learning-path/07-advanced.md"              # MCP, orchestration, production patterns
-  # ── Hooks Events Reference (guide/core/hooks-events-reference.md) — all 33 events
+  # ── Hooks Events Reference (guide/core/hooks-events-reference.md): all 34 events
   hooks_events_reference: "guide/core/hooks-events-reference.md"
   hooks_events_quick_reference: "guide/core/hooks-events-reference.md#quick-reference"
   hooks_events_matchers: "guide/core/hooks-events-reference.md#matcher-values-by-event"
@@ -2078,6 +2078,12 @@ deep_dive:
   hooks_events_decision_control: "guide/core/hooks-events-reference.md#decision-control-format-per-event"
   hooks_events_gotchas: "guide/core/hooks-events-reference.md#common-gotchas"
   hooks_events_audit_skill: "examples/skills/eval-hooks/SKILL.md"
+  hooks_pre_skill_shell_command: "guide/core/hooks-events-reference.md#preskillshellcommand"
+  code_mode: "guide/core/tools-reference.md#code-mode-experimental"
+  easel_charts_mod: "guide/core/tools-reference.md#charts-the-easel-built-in-mod"
+  env_vars_additional_features: "guide/core/settings-reference.md#additional-feature-variables"
+  permissions_deny_instead_of_prompting: "guide/core/settings-reference.md#permissionsdenyinsteadofprompting"
+  claude_ship: "guide/workflows/code-review.md#claude-ship-ship-and-steward"
   # ── Community Patterns & Vocabulary (guide/core/community-patterns.md)
   community_patterns: "guide/core/community-patterns.md"
   community_patterns_format: "Term | Definition | Category | Subcategory — community-coined patterns and AI engineering vocabulary; standard CS/DevOps terms deliberately excluded"
@@ -2245,7 +2251,7 @@ commands:
   /batch: "decompose a codebase-wide change into 5-30 units, one background subagent per unit in its own worktree, each opens a PR"
   /workflows: "workflow progress view: watch, pause, resume, save runs"
   /loop: "run a prompt repeatedly while the session stays open; no interval = self-paced; alias /proactive"
-  /schedule: "create/update/list/run cloud routines; alias /routines"
+  /schedule: "create/update/list/run cloud scheduled tasks (formerly routines); alias /routines"
   /deep-research: "fan out web searches, cross-check sources, cited report (manual-only since v2.1.218)"
   /autofix-pr: "cloud session watches the branch PR and pushes fixes on CI failure or review comments (needs gh CLI)"
   /remote-env: "choose the default environment for cloud agents"
@@ -2630,7 +2636,7 @@ agent_frontmatter_memory_scopes:
   user: "~/.claude/memory/<agent-name>.md — cross-project"
   project: ".claude/memory/<agent-name>.md — shared with team"
   local: ".claude/memory/<agent-name>.local.md — gitignored"
-agent_frontmatter_guide_line: 6452  # anchor: frontmatter-fields | official fields table in ultimate-guide.md
+agent_frontmatter_guide_line: 6456  # anchor: frontmatter-fields | official fields table in ultimate-guide.md
 
 # Skill frontmatter — all fields (agentskills.io spec + Claude Code extensions)
 # Note: .claude/commands/ was merged into .claude/skills/ in CC 2.1.3 — use disable-model-invocation instead
@@ -2657,7 +2663,7 @@ skill_frontmatter_fields:
   paths: "globs limiting automatic activation to matching files"
   shell: "bash (default) or powershell for inline command blocks"
   hooks: "lifecycle hooks active during this skill's session (same format as settings.json hooks)"
-skill_frontmatter_guide_line: 7476  # Frontmatter table in §5.2
+skill_frontmatter_guide_line: 7480  # Frontmatter table in §5.2
 
 # ════════════════════════════════════════════════════════════════
 # HOOK EVENTS - see deep_dive.hooks
@@ -2671,6 +2677,7 @@ hook_events:
   Stop: "agent stopped naturally"
   StopFailure: "agent stopped with error"
   PreToolUse: "before tool call (exit 2 to block, return JSON to approve/modify)"
+  PreSkillShellCommand: "before a skill or command injected shell command runs (v2.1.332+, can block)"
   PostToolUse: "after tool completes"
   PostToolUseFailure: "after tool fails"
   PostToolBatch: "after a full batch of parallel tool calls resolves, before next model call (can block)"
@@ -2705,15 +2712,15 @@ hook_events:
   # Model
   PreModelSwitch: "before a requested model switch is applied (can block)"
   PostModelSwitch: "after the session model changes"
-  # Total: 33 events (updated 2026-09-29, source: official hooks reference, Claude Code v2.1.284)
+  # Total: 34 events (33 checked 2026-09-29 against Claude Code v2.1.284; PreSkillShellCommand, v2.1.332, added 2026-12-01)
 
 # Hook Execution Model (v2.1.0+)
-hooks_execution_model: 9965  # Section in ultimate-guide.md
-hooks_session_scoped: 10137  # Session-scoped hooks (ephemeral, no settings.json, skills use this)
+hooks_execution_model: 9970  # Section in ultimate-guide.md
+hooks_session_scoped: 10142  # Session-scoped hooks (ephemeral, no settings.json, skills use this)
 hooks_async_support: "v2.1.0+ - add 'async: true' for non-blocking execution; 'asyncRewake: true' for background with exit-2 wakeup"
 hooks_async_use_cases: "logging, notifications, formatting, metrics (no feedback needed)"
 hooks_sync_use_cases: "validation, type checking, security (feedback required)"
-hooks_decision_matrix: 10010  # anchor: decision-matrix | Hook Execution Model
+hooks_decision_matrix: 10015  # anchor: decision-matrix | Hook Execution Model
 hooks_async_limitations: "no exit code feedback for blocking (exit 2 ignored), no real-time systemMessage, no guaranteed execution order. Note: additionalContext IS delivered on the next conversation turn after the background process exits."
 hooks_async_bug_fix: "v2.1.23 - fixed cancellation in headless streaming"
 

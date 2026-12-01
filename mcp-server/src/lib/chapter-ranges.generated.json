@@ -1,7 +1,7 @@
 {
-  "sourceSha256": "544634f318ca8f013cefa751256af17359a837b43dda561e88503c3dffb27107",
-  "referenceSha256": "77299e9ac246a22b4de1aeb271d8736724963bf39840a52c79a850bbfb613045",
-  "lineCount": 26207,
+  "sourceSha256": "8a86ca5b9aed6aebe21f90c8c618d140eb6edcd4e10698505d33aa4f571930f6",
+  "referenceSha256": "82e29f75cbe53ebc8614f1efae965fcdc0e28043f47aeb005721e50e53b3a1cb",
+  "lineCount": 26221,
   "ranges": [
     {
       "from": 1,
@@ -15,57 +15,57 @@
     },
     {
       "from": 1646,
-      "to": 4836,
+      "to": 4840,
       "slug": "02-core-workflow"
     },
     {
-      "from": 4837,
-      "to": 6374,
+      "from": 4841,
+      "to": 6378,
       "slug": "03-memory-files"
     },
     {
-      "from": 6375,
-      "to": 7268,
+      "from": 6379,
+      "to": 7272,
       "slug": "04-agents"
     },
     {
-      "from": 7269,
-      "to": 8877,
+      "from": 7273,
+      "to": 8881,
       "slug": "05-skills"
     },
     {
-      "from": 8878,
-      "to": 9814,
+      "from": 8882,
+      "to": 9818,
       "slug": "06-commands"
     },
     {
-      "from": 9815,
-      "to": 11729,
+      "from": 9819,
+      "to": 11735,
       "slug": "07-hooks"
     },
     {
-      "from": 11730,
-      "to": 14380,
+      "from": 11736,
+      "to": 14392,
       "slug": "08-mcp"
     },
     {
-      "from": 14381,
-      "to": 23692,
+      "from": 14393,
+      "to": 23704,
       "slug": "09-advanced-patterns"
     },
     {
-      "from": 23693,
-      "to": 25043,
+      "from": 23705,
+      "to": 25057,
       "slug": "10-reference"
     },
     {
-      "from": 25044,
-      "to": 25708,
+      "from": 25058,
+      "to": 25722,
       "slug": "11-ai-ecosystem"
     },
     {
-      "from": 25709,
-      "to": 26207,
+      "from": 25723,
+      "to": 26221,
       "slug": "12-appendices"
     }
   ]

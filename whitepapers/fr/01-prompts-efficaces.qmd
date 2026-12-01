@@ -2,11 +2,11 @@
 title: "Prompts qui Marchent"
 subtitle: "Une méthode pour des prompts précis et vérifiables"
 author: "Florian BRUNIAUX"
-date: "2026-11-23"
+date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.3.7"
+wp-version: "1.3.8"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -1074,7 +1074,7 @@ Ces commandes et mécanismes enrichissent directement les workflows de prompting
 
 ## Automatisation et Parallélisation
 
-**`/loop` (v2.1.71+)** : planifie un prompt dans la session courante. Un intervalle explicite est fixe ; sinon Claude choisit le délai. Les tâches récurrentes expirent après sept jours et s’arrêtent avec la session. Les skills personnalisés doivent autoriser l’invocation par le modèle ; les commandes natives et skills avec `disable-model-invocation: true` sont transmis comme texte.
+**`/loop` (v2.1.71+)** : planifie un prompt dans la session courante. Un intervalle explicite est fixe ; sinon Claude choisit le délai. Depuis v2.1.330, les tâches récurrentes expirent après 30 jours (celles créées avec une version antérieure gardent la limite de sept jours) et ne tournent que pendant leur session. Les skills personnalisés doivent autoriser l’invocation par le modèle ; les commandes natives et skills avec `disable-model-invocation: true` sont transmis comme texte.
 
 ```
 /loop 5m /qa        # Lance /qa toutes les 5 minutes

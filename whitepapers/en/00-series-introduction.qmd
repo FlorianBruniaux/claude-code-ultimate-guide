@@ -2,11 +2,11 @@
 title: "Claude Code: From Zero to Productive"
 subtitle: "The fundamentals to get started effectively"
 author: "Florian BRUNIAUX"
-date: "2026-11-11"
+date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.5.5"
+wp-version: "1.5.6"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -64,7 +64,7 @@ Since late 2025, several agentic capabilities have become available and signific
 | **Auto-memories** | v2.1.32 | Automatic cross-session context capture in `~/.claude/projects/` |
 | **Agent Teams** | v2.1.32 | Multi-agents in parallel via the Agent tool `name` and `SendMessage` (`TeamCreate` removed in v2.1.178) |
 | **LSP Tool** | v2.0.74 | Diagnostics after edits and symbol navigation, enabled by an official code intelligence plugin per language |
-| **Remote Control** | v2.1.51 | Control a local session from mobile or browser (Pro/Max/Team/Enterprise) |
+| **Remote Control** | v2.1.51 | Control a local session from mobile or browser (Pro/Max/Ultra/Team/Enterprise) |
 | **MCP Elicitation** | v2.1.76 | MCP servers can request structured data during a task |
 | **1M token context** | v2.1.75 | Native on current Opus, Sonnet, Haiku and Fable; older models have plan/provider restrictions |
 | **`/loop`** | v2.1.71 | Recurring automation at a fixed interval (e.g. `/loop 5m /qa`) |
@@ -79,6 +79,8 @@ Since late 2025, several agentic capabilities have become available and signific
 | **[Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview)** | v2.1.321+ | Available on eligible accounts. Model IDs may vary by provider |
 | **Nested sub-agents** | v2.1.219 | Agents can delegate to sub-agents up to 3 levels deep by default |
 | **Sonnet 5.5** | v2.1.284 | Current direct-API Sonnet, native 1M context; standard $2/$10 per Mtok. Sonnet 5 is legacy |
+| **Skills from MCP servers (beta)** | v2.1.332 | An MCP server can provide skills, listed as `server:skill`; availability depends on plan, connection and organization settings |
+| **[Code Mode](https://code.claude.com/docs/en/code-mode) (experimental)** | v2.1.323+ | Off by default (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`): Claude writes JavaScript that makes several tool calls in one step; cloud providers need v2.1.331+ |
 
 Set nested delegation depth with `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`.
 

@@ -2,11 +2,11 @@
 title: "Claude Code Cheatsheet"
 subtitle: "Daily essentials for maximum productivity"
 author: "Florian BRUNIAUX"
-date: "2026-10-27"
+date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.2.4"
+wp-version: "1.2.5"
 series: "Claude Code Ultimate Guide"
 format:
   cheatsheet-typst:
@@ -50,7 +50,7 @@ which claude && claude --version
 | `/teleport` | Teleport session from web |
 | `/tasks` | Monitor background tasks |
 | `/remote-env` | Configure cloud environment |
-| `/rc` | Start remote control session (Pro/Max/Team/Enterprise) |
+| `/rc` | Start remote control session (Pro/Max/Ultra/Team/Enterprise) |
 | `/mobile` | Get Claude mobile app download links |
 | `/fast` | Toggle fast mode (Opus 5.5: $8/$40 per MTok; Fable 5.2: $16/$80) |
 | `/voice` | Toggle voice dictation (hold or tap Space) |
@@ -100,8 +100,8 @@ Ask for delegation → Claude may use an available agent
 | **Session Forking** | `/branch` branches the conversation; `/fork` copies it to a background session |
 | **LSP Tool** | Definitions and references, according to configured servers |
 | **Voice Mode** | Native voice input, free transcription |
-| **Remote Control** | Control local session from phone/browser (Pro/Max/Team/Enterprise) |
-| **Scheduled Tasks** | Cloud routines can run machine-off; Desktop tasks need the app and machine running |
+| **Remote Control** | Control local session from phone/browser (Pro/Max/Ultra/Team/Enterprise) |
+| **Scheduled Tasks** | Cloud scheduled tasks (`/schedule`) can run machine-off; Desktop tasks need the app and machine running |
 | **Skill Evals** | A/B testing and trigger tuning for custom skills |
 | **Output Styles** | `/output-style`: Default, Proactive, Concise, Explanatory, Learning |
 | **Rules Templates** | Ready-to-use `.claude/rules/` templates (arch/quality/test/perf) |

@@ -41,7 +41,7 @@ When a `ctxharness doctor --format json` report generated during this task is av
 
 ## Claude Code: Key concepts
 
-### Event types (33)
+### Event types (34)
 
 | Event | When it fires | Exit 2 effect |
 |---|---|---|
@@ -49,6 +49,7 @@ When a `ctxharness doctor --format json` report generated during this task is av
 | `Setup` | `--init-only`, or `--init` / `--maintenance` in `-p` mode | Ignored |
 | `UserPromptSubmit` | Prompt submitted, before processing | Blocks and erases the prompt |
 | `UserPromptExpansion` | A typed command expands into a prompt | Blocks the expansion |
+| `PreSkillShellCommand` | Before a skill's or command's injected shell command runs (v2.1.332+) | Blocks the injected command |
 | `PreToolUse` | Before a tool call executes | Blocks the tool call |
 | `PermissionRequest` | A tool call needs a permission decision | **Not honored**: deny through the JSON `decision` object |
 | `PermissionDenied` | Auto mode denies a tool call | Ignored (only `hookSpecificOutput.retry` is read) |
@@ -117,7 +118,7 @@ On `PermissionDenied`, prompt and agent hooks run but their output is discarded.
 | Field | Applies to | Notes |
 |---|---|---|
 | `type` | all | `command`, `http`, `mcp_tool`, `prompt`, `agent` |
-| `if` | all | One permission rule, such as `Bash(git *)`. Evaluated only on `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `PermissionRequest`, `PermissionDenied`; on any other event the hook never runs. Best-effort filter, not an enforcement mechanism |
+| `if` | all | One permission rule, such as `Bash(git *)`. Evaluated only on `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `PermissionRequest`, `PermissionDenied`, `PreSkillShellCommand`; on any other event the hook never runs. Best-effort filter, not an enforcement mechanism |
 | `timeout` | all | Seconds |
 | `statusMessage` | all | Spinner text |
 | `once` | all | Honored only in skill frontmatter; ignored in settings files and agent frontmatter |
@@ -143,6 +144,7 @@ On `PermissionDenied`, prompt and agent hooks run but their output is discarded.
 | Event | Matcher filters |
 |---|---|
 | `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `PermissionRequest`, `PermissionDenied` | tool name (`Bash`, `Edit\|Write`, `mcp__server__.*`) |
+| `PreSkillShellCommand` | tool that runs the injected command (`Bash`, `PowerShell`); a `prompt` or `agent` hook here can't run and blocks each matched command |
 | `SessionStart` | `startup`, `resume`, `clear`, `compact`, `fork` |
 | `Setup` | `init`, `maintenance` |
 | `SessionEnd` | `clear`, `resume`, `logout`, `prompt_input_exit`, `other` |

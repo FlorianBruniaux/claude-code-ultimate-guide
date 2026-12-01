@@ -281,7 +281,7 @@ The debate has largely settled on a three-layer model rather than a binary choic
 - **MCP** handles *connectivity and auth*: external systems that require structured interfaces, OAuth, or enterprise observability
 - **CLI** handles *deterministic local operations*: git, file ops, test runners, anything the model can drive directly from training knowledge
 
-The convergence is now part of the spec: SEP-2640 ("Skills Over MCP") proposes distributing skills as MCP resources, so users install workflows the same way they install tool servers. The two paradigms are being unified rather than forced to compete.
+The convergence is now part of the spec: SEP-2640 ("Skills Over MCP") proposes distributing skills as MCP resources, so users install workflows the same way they install tool servers. The two paradigms are being unified rather than forced to compete. Claude Code supports [skills served by MCP servers](https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers) through the Skills extension, in public beta (v2.1.331+ in the documentation, announced in the v2.1.332 changelog, with surface and account restrictions).
 
 ---
 

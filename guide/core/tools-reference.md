@@ -33,6 +33,7 @@ The tables below cover built-in tools and explicitly marked removed tools. Avail
 |------|-------------|:-------------------:|
 | `Bash` | Run shell commands in your environment | Yes |
 | `PowerShell` | Run PowerShell commands natively (Windows first-class, opt-in elsewhere) | Yes |
+| `REPL` | Runs the JavaScript Claude writes in [Code Mode](#code-mode-experimental); only when Code Mode is on | No |
 | `Monitor` | Run a command in the background and feed each output line back to Claude (v2.1.98+) | Yes |
 
 ### Web
@@ -199,6 +200,24 @@ The orchestrator script itself consumes zero tokens. All token cost comes from `
 Workflow scripts store progress as they run: an interrupted job resumes from the last completed unit rather than starting over. For this to work, the orchestrator must be deterministic: `Date.now()`, `Math.random()`, and Node.js APIs are unavailable inside the orchestrator. Pass timestamps and seeds via the `args` global.
 
 For the full primitive reference, behavioral guarantees, and common patterns (adversarial verification, loop-until-dry, judge panels), see [Dynamic Workflows](../workflows/dynamic-workflows.md).
+
+### Code Mode (experimental)
+
+In [Code Mode](https://code.claude.com/docs/en/code-mode), Claude writes JavaScript that makes several tool calls in one step, and Claude Code runs it in your session through the `REPL` tool. It is experimental, off by default, and may change or be removed.
+
+```bash
+CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude
+```
+
+- Requirements: v2.1.323+ (v2.1.331+ with a cloud provider), Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.2, an interactive terminal session, and the native build. It doesn't work in the VS Code panel, the Desktop app, cloud sessions, through a gateway, or for organizations using HIPAA configuration or zero data retention. The [requirements list](https://code.claude.com/docs/en/code-mode#requirements) has the other conditions.
+- A Code Mode session can only be resumed with Code Mode on. A subagent with a `tools` list needs `REPL` in it to use Code Mode.
+- `deny` and `ask` rules and `PreToolUse` hooks apply to the calls inside the code under each tool's usual name. In auto mode, the classifier reviews each piece of code, not each call, and doesn't see values computed at run time. To inspect the code itself, match `REPL` in a `PreToolUse` hook and read `tool_input.code`.
+- Check [hook failure behavior](https://code.claude.com/docs/en/code-mode#tool-call-refused-by-a-hook) before relying on hooks. Since v2.1.329, a `PreToolUse` hook that errors no longer refuses a script's call: set `"onFailure": "block"` on a command, HTTP, or MCP tool hook that must refuse. Since v2.1.328, `UserPromptSubmit` hooks don't run on script output. The [changelog](https://code.claude.com/docs/en/changelog) records that v2.1.333 made Code Mode available with OpenTelemetry tracing on; on December 1, 2026, the Code Mode page still said to keep tracing off.
+- To block it for an organization, set the variable to `0` in managed `env`; see [cloud provider caveats](https://code.claude.com/docs/en/code-mode#block-code-mode-for-your-organization).
+
+### Charts: the easel built-in mod
+
+`cc-plugin-easel` is a built-in mod that gives Claude a chart-drawing tool and draws a chart under MCP results in a supported time-series format, such as a Prometheus range query result. The [requirements](https://code.claude.com/docs/en/plugins/mods/overview) include a claude.ai subscription, v2.1.321+ (v2.1.326+ on Team and Enterprise) according to the documentation, while the changelog announces the mod in v2.1.330, and macOS or Linux outside WSL. Disable it in `/plugin`, or turn off only **Auto charts** in `/config`.
 
 ---
 

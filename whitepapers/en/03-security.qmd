@@ -2,11 +2,11 @@
 title: "Production Security"
 subtitle: "Permissions, hook examples and threat intelligence"
 author: "Florian BRUNIAUX"
-date: "2026-10-27"
+date: "2026-12-01"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.4.5"
+wp-version: "1.4.6"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -396,6 +396,8 @@ Auto mode significantly reduces interruptions on normal traffic but does not hol
 Appropriate contexts: isolated containers without sensitive credentials, background Dispatch jobs, local development on dedicated branches.
 :::
 
+For unattended sessions, `permissions.denyInsteadOfPrompting: true` (v2.1.319+; user or managed settings, or `--settings`, not repository settings) denies any call that would wait on a permission prompt and lets the turn continue. Allow rules, the permission mode and the auto-mode classifier can still approve calls.
+
 The `PermissionDenied` hook (v2.1.88) fires on every classifier block: ideal for continuous auditing of what auto mode rejects. See next section.
 
 > 📖 Full configuration (hard\_deny, autoMode.allow/soft\_deny/environment, \$defaults sentinel): [§1.4 Auto Mode](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md#auto-mode-all-plans-v21114) in the guide.
@@ -422,7 +424,7 @@ The `PermissionDenied` hook (v2.1.88) fires on every classifier block: ideal for
 
 - **Filesystem**: Read access and writes follow configured restrictions; writable scope can include the working directory, temporary directory and added directories
 - **Network**: SOCKS5 proxy, domain allowlist/denylist
-- **Modes**: Auto-allow (bash auto-approved within the sandbox) vs Regular permissions (normal prompts apply)
+- **Modes**: Auto-allow (bash auto-approved within the sandbox) vs Regular permissions (normal prompts apply, the default since v2.1.325; set `sandbox.autoAllowBashIfSandboxed: true` for auto-allow)
 - **`allowRead`** (v2.1.77+): read-only paths, grants read access without granting write access
 - **`sandbox.credentials`** (v2.1.187): blocks sandboxed commands from reading credential files (`.aws/credentials`, `.ssh/`) and secret environment variables
 
@@ -538,7 +540,7 @@ Security benefit: high-sensitivity hooks only run on write operations, reducing 
 
 ### PermissionDenied hook event (v2.1.88)
 
-Fires for supported denied tool calls. A command hook may return `{"hookSpecificOutput":{"hookEventName":"PermissionDenied","retry":true}}` to request the documented retry behavior; it does not override a policy denial by itself. Security benefit: continuous audit trail of all blocked operations without manual intervention. Denied actions also appear in `/permissions` under the Recent tab.
+Fires when the auto-mode classifier denies a tool call. A hook may return `{"hookSpecificOutput":{"hookEventName":"PermissionDenied","retry":true}}`: Claude Code then tells the model it may retry, without reversing the denial. Since v2.1.331, the model is told to make the refused call again only if you asked for that call. `retry: true` is ignored when the classifier produced no verdict. Security benefit: continuous audit trail of all blocked operations without manual intervention. Denied actions also appear in `/permissions` under the Recent tab.
 
 {{< pagebreak >}}
 

@@ -51,7 +51,7 @@ Hooks are scripts that execute automatically on Claude Code events. They enable 
 
 ## Hook events
 
-33 events in 9 groups. Events marked **[B]** can block, through exit 2 or a JSON decision. `PermissionRequest` ignores exit 2 and blocks only through its `decision` object.
+34 events in 9 groups. Events marked **[B]** can block, through exit 2 or a JSON decision. `PermissionRequest` ignores exit 2 and blocks only through its `decision` object.
 
 **Lifecycle**
 
@@ -67,6 +67,7 @@ Hooks are scripts that execute automatically on Claude Code events. They enable 
 |-------|------|-------------------|
 | `Stop` **[B]** | Claude finishes responding | Post-response quality gates, continue loops |
 | `StopFailure` | Turn ends due to API error | Alert on rate limits, observability |
+| `PreSkillShellCommand` **[B]** | Before a skill's or command's injected shell command runs (v2.1.332+) | Block commands that `PreToolUse` never sees |
 | `PreToolUse` **[B]** | Before a tool executes | Validation, blocking dangerous operations |
 | `PostToolUse` | After a tool succeeds | Formatting, logging, cleanup |
 | `PostToolUseFailure` | After a tool fails | Error logging, recovery actions |
