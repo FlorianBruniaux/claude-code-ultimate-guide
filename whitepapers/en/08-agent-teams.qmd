@@ -6,7 +6,7 @@ date: "2026-11-23"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.7.2"
+wp-version: "1.7.3"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -363,6 +363,8 @@ For teams who want multi-agent review without manually orchestrating agent teams
 | `/ultrareview` | None | Limited | Standard PR review, daily code review |
 
 `/ultrareview` automatically launches multiple specialized agents (security, quality, architecture) on the current branch or a GitHub PR. Use it when agent teams flexibility is not required.
+
+`/ultrareview` is now an alias of `/code-review ultra`: both commands share the same implementation. It is not an unlimited free option: Pro, Max and Ultra plans get 3 free runs, then reviews use usage credits.
 
 ## Full development lifecycle (CRED)
 

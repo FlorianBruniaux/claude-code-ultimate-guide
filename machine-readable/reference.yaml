@@ -2104,6 +2104,8 @@ deep_dive:
   code_review_setup: "guide/workflows/code-review.md#setup"
   code_review_configuration: "guide/workflows/code-review.md#configure-reviews"   # REVIEW.md
   code_review_pricing: "guide/workflows/code-review.md#pricing"
+  code_review_outside_github: "guide/workflows/code-review.md#using-claude-to-review-outside-github" # GitLab routes: /code-review --comment via glab, CI/CD (beta), /steward watch
+  code_review_quality_evidence: "guide/workflows/code-review.md#what-published-quality-figures-cover" # what vendor and third-party review figures measure
   code_review_limitations: "guide/workflows/code-review.md#known-limitations"
   code_review_availability: "Teams and Enterprise only; not on Free/Pro, not for ZDR organizations"
   # ── GitHub Actions workflows (guide/workflows/github-actions.md) — anthropics/claude-code-action
@@ -2744,14 +2746,13 @@ ecosystem:
     unique: ["architecture docs", "TDD/SDD methodologies", "334-question quiz", "YAML index", "MCP server"]
   mcp_server:
     npm: "claude-code-ultimate-guide-mcp"
-    public_version: "1.2.10"
-    candidate_version: "1.3.0"
-    public_contract_checked: "2026-08-31"
-    install: "npx -y claude-code-ultimate-guide-mcp@1.2.10"
+    public_version: "1.3.8"
+    public_version_checked: "2026-12-01"  # npm registry version only
+    install: "npx -y claude-code-ultimate-guide-mcp@1.3.8"
     guide_section: "guide/ecosystem/claude-code-guide-mcp.md"
     readme: "mcp-server/README.md"
     tools:
-      - "search_guide(query, limit?) — search 1755 indexed entries in the 1.3.0 candidate"
+      - "search_guide(query, limit?): search 1755 indexed entries (count recorded for the 1.3.0 candidate)"
       - "read_section(path, offset?, limit?) — read any guide file paginated"
       - "list_topics() — browse 25 topic categories"
       - "get_example(name) — fetch production templates"

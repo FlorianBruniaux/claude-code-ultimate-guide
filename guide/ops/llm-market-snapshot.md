@@ -65,7 +65,7 @@ USD per 1 million tokens, standard tier, read on 2026-09-30 unless stated otherw
 |---|---:|---:|---:|---|---|
 | Anthropic Claude Fable 5.1 | $10.00 | $0.25 | $50.00 | Batch -50%; cache read 0.025x input; 5-minute cache write $12.50 | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
 | Anthropic Claude Opus 5.5 | $4.00 | $0.20 | $20.00 | Batch -50%; US-only inference 1.1x; fast mode $8 / $40 | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
-| Anthropic Claude Sonnet 5.5 | $2.00 | $0.20 | $10.00 | Batch -50%; 5-minute cache write $2.50 | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
+| Anthropic Claude Sonnet 5.5 | $2.00 | $0.10 | $10.00 | Batch -50%; 5-minute cache write $2.50. Cached input read on 2026-12-01; the 2026-09-30 reading was $0.20, and cost figures on this page that predate this row use it | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
 | OpenAI GPT-6 Astra | $10.00 | $1.00 | $50.00 | Batch and Flex -50%; Fast 2x; cache write $12.50 | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6-astra) |
 | OpenAI GPT-6 Sol and GPT-6.1 Sol | $2.00 | $0.20 | $10.00 | Cache write 1.25x input; above 272K input tokens, input and cache 2x, output 1.5x | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6-sol), [OpenAI pricing](https://developers.openai.com/api/docs/pricing) |
 | OpenAI GPT-6 Luna | $0.10 | $0.01 | $0.50 | Same modifiers as Sol | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6-luna) |

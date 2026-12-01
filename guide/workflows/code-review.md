@@ -154,6 +154,7 @@ Use `REVIEW.md` for rules that would clutter `CLAUDE.md` for general sessions (l
 
 [Claude Ship](https://code.claude.com/docs/en/claude-ship) groups three agents for GitHub pull requests on Team and Enterprise plans: Code Review, [PR Steward](https://code.claude.com/docs/en/pr-steward) (works on failing checks, conflicts, and review comments; public beta), and [Claude Approvals](https://code.claude.com/docs/en/approvals) (a check that applies your `.claude/approvals.yml` policy and reports who still has to approve; public beta). Each is billed through usage credits. They aren't available with Zero Data Retention, the HIPAA configuration, or customer-managed encryption keys, and Approvals has [more limits](https://code.claude.com/docs/en/approvals#availability).
 
+- With Approvals required in GitHub, its [guidance on GitHub rules](https://code.claude.com/docs/en/approvals-github-rules#required-reviews-and-codeowners) is to require no more than one approval in GitHub and ask for more people in `seats`. GitHub can count Claude's approving review as one approval. The same page lists `seats: 0`, and `seats: 1` that the author can fill, among the cases to check for merges without another person.
 - PR Steward is designed not to approve or merge. Your settings and GitHub branch rules decide what merges.
 - Claude Approvals can post approving reviews where the policy allows it. With auto-merge or a merge queue and a policy that doesn't require a person, [a change can merge with nobody acting](https://code.claude.com/docs/en/approvals-github-rules#merges-without-human-review). The check blocks a merge only if you make it required.
 - A policy file on the default branch changes which pull requests Code Review reviews automatically, even in observe mode, which is billed. See [advisory rules](https://code.claude.com/docs/en/approvals-policy#advisory).
@@ -168,7 +169,8 @@ Where the built-in `/ship` is available, Claude Code does not load a custom skil
 
 Code Review is billed on token usage through usage credits, **separately from your plan's included usage**, and billed to the organization rather than to the developer who opened or requested the review. Costs appear on the Anthropic bill even when the organization uses Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry for other Claude Code features ([costs and usage](https://code.claude.com/docs/en/code-review-costs)).
 
-- No flat per-review price: cost scales with the review level, change size, surrounding-code complexity, and the number of candidate issues to verify. The [support article](https://support.claude.com/en/articles/14233555-set-up-code-review-for-claude-code) gives an average of **$15-25 per review**
+- No flat per-review price: cost scales with the review level, change size, surrounding-code complexity, and the number of candidate issues to verify
+- Treat **$15-25 per review** as dated. The [March 9, 2026 preview announcement](https://claude.com/resources/articles/code-review) gave that average, with reviews of about 20 minutes, and the [support article](https://support.claude.com/en/articles/14233555-set-up-code-review-for-claude-code) (dated October 20, 2026) still repeats both. The [October 15 general availability announcement](https://claude.com/resources/articles/code-review-is-now-generally-available) says most reviews now take 6 to 10 minutes and gives no new price. Measure your own cost with a spend limit in place
 - "After every push" multiplies cost by push count, and it is the starting setting for new repositories
 - Monthly spend limit: **Organization settings > Usage**, for the Claude Code Review service
 - Average cost per review per repository: **Average cost** column of the **Repositories** table in **Admin settings > Claude Code**; analytics figures are estimated at list price and can differ from the invoice
@@ -188,6 +190,31 @@ For manual code review workflows (CLI, no Team/Enterprise required):
 
 ---
 
+## Using Claude to review outside GitHub
+
+The managed service and the Claude Ship agents work on GitHub only. On GitLab, these routes exist:
+
+| Route | What it does | Limits |
+|-------|--------------|--------|
+| [`/code-review --comment`](https://code.claude.com/docs/en/code-review-local#post-findings-to-a-gitlab-merge-request) (v2.1.257+) | Posts the findings on a merge request as a single note, through the `glab` CLI | Runs in a developer's session. On a self-managed instance, pass the URL or the `!123` form. Without `glab`, findings stay in the terminal |
+| [Claude Code in GitLab CI/CD](https://code.claude.com/docs/en/gitlab-ci-cd) | Runs Claude Code in your own pipeline | Beta, maintained by GitLab. You manage credentials, tool permissions, timeouts and cost |
+| [`/steward` or `/ship` watch](https://code.claude.com/docs/en/ship-command) (v2.1.331+) | Watches your branch for up to seven days | Doesn't commit, push or open anything when it starts. Over HTTPS, it can read the GitLab API with the sign-in git keeps for the remote, without asking first |
+
+GitLab sells its own review features, which this page doesn't assess.
+
+---
+
+## What published quality figures cover
+
+| Figure | Who measured it | What it doesn't tell you |
+|--------|-----------------|--------------------------|
+| Under 1% of findings marked incorrect; substantive review comments on 54% of PRs, up from 16% ([announcement](https://claude.com/resources/articles/code-review), March 9, 2026) | Anthropic, on its own pull requests, during the preview | No sample size. It is the vendor measuring its product |
+| A tool listed as "Claude": F1 51.9, recall 46.0, fifth in the top-five table, March 21 to April 20, 2026 ([CodeReviewBench preprint](https://arxiv.org/html/2611.26942), v1) | Authors mostly at Martian, which funded the work and maintains the benchmark; two others are at Greptile and Augment, whose tools are evaluated | The paper doesn't say which Claude product or version it measured. The window predates general availability, and the data is open-source pull requests only |
+
+We found no independent measurement identified as the generally available service. This search was not exhaustive. Before relying on any figure, compare reviewers on the same sample of your own pull requests and record useful findings, false findings, missed defects and cost.
+
+---
+
 ## A review informs the acceptance policy
 
 A posted review is evidence to qualify, not permission to merge. Confirm the reviewed revision, actual execution and covered scope, then apply the repository's required checks and authorized decision process. Preserve unresolved findings and disagreements when summarizing. The [multi-provider workflow](./multi-provider-code-review.md#blocking-merge-the-ci-gate) covers these boundaries and a local control exercise; it does not establish the managed service's runtime behavior.
@@ -196,7 +223,9 @@ A posted review is evidence to qualify, not permission to merge. Confirm the rev
 
 - Team and Enterprise only, no Free/Pro access
 - Not available with Zero Data Retention, the HIPAA configuration (not covered by Anthropic's BAA), or customer-managed encryption keys
-- GitHub only for the managed service (GitLab supported via CI/CD integration, not this feature)
+- GitHub only for the managed service (see [reviewing outside GitHub](#using-claude-to-review-outside-github))
+- The **Claude Code Review** check run doesn't conclude as a failure, so by itself it doesn't block a merge
+- Instructions that depend on `REVIEW.md` apply fully only when it is read from a [protected default branch](https://code.claude.com/docs/en/code-review-customize#which-branch-review-md-is-read-from)
 - Reviews do not run in self-hosted environments and do not build or execute your code
 - Automatic reviews skip drafts and PRs from forks; request those with a comment command
 - Anthropic internal stats from the preview: ~7.5 issues found per PR >1000 lines, <1% false positive rate (self-reported, not independently verified)
