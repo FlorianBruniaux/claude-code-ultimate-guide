@@ -23,7 +23,7 @@ releases:
       - "Large set of new mod APIs: session loading, file and store compare-and-set, model streaming, HTTP streaming and new render sites"
       - "Fixed many hangs, high CPU and memory growth issues, including `claude -p` losing the end of piped output on macOS and Linux"
     breaking:
-      - "Compaction no longer re-attaches uploaded files, downloads or saved tool results. `--allowedTools` and `--tools` stop the launch on some lists given as several values. SDK sessions end background work once the host is gone (`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` opts out)."
+      - "Compaction no longer re-attaches uploaded files, downloads or saved tool results. `--allowedTools` and `--tools` stop the launch on some lists given as several values. SDK sessions end background work once the host is gone and no subagent runs (`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` opts out)."
 
   - version: "2.1.332"
     date: "2026-11-24"
