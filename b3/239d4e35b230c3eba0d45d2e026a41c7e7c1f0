@@ -1,0 +1,25 @@
+CHANGELOG.md
+  s_2cea0b7e0064f4::t_d82edbec7c93cd 19-20
+guide/core/translations.md
+  s_2cea0b7e0064f4::t_9335d8eb6e8610 31,35-36
+machine-readable/translations.json
+  s_2cea0b7e0064f4::t_cbee87a41f0709 4,52-53,56-57,70-72,115,191
+mcp-server/content/translations.json
+  s_2cea0b7e0064f4::t_9a0c12c3d47096 4,52-53,56-57,70-72,115,191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b3239d4e35b230c3eba0d45d2e026a41c7e7c1f0",
+  "prompts": {},
+  "sessions": {
+    "s_2cea0b7e0064f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ae4b11b-a24a-474d-860c-aeefdb1ac50a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
