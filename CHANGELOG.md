@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.47.0] - 2026-12-01
+
 ### Ebooks and recap cards rebuilt
 
 - **Sources**: the threat database section of whitepaper 03 now describes version 2.35.0 and the December review. Corrected the Managed Agents status and `pipeline()` description in whitepaper 12, the auto-mode start conditions in the cheatsheets and the Code Review setup order in whitepaper 05. Aligned the version fields that failed the publication version check.
@@ -29,7 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Reviewing pull requests**: added Claude Ship (Code Review, PR Steward, Claude Approvals), `/ship`, `/steward` and local `REVIEW.md` support, with availability by plan and code host. Where the docs and the 2.1.333 changelog disagree on local `REVIEW.md`, the text follows the changelog.
 - **Hooks, settings and tools**: added the `PreSkillShellCommand` event (34 events in total), `permissions.denyInsteadOfPrompting` and other settings and environment variables, Code Mode, MCP-served skills, easel and `claude mcp` / `claude plugin` subcommands.
 - **Corrections**: `sandbox.autoAllowBashIfSandboxed` default, `PermissionDenied` retry behaviour, `subagentStatusLine` removal, `/stickers`, `deniedMcpServers`, `autoInstallIdeExtension` and the `extraKnownMarketplaces` scope.
-- **Publication sources**: updated English and French whitepaper and recap card sources (details in `whitepapers/CHANGELOG.md`). PDFs and EPUBs were not rebuilt.
+- **Publication sources**: updated English and French whitepaper and recap card sources (details in `whitepapers/CHANGELOG.md`). The rebuild is described above.
 - **Review follow-up**: corrected the `/loop` quiz question, the version conditions on model aliases and MCP skills, the plan pipeline recap card (five phases, merge only after approval), the `ultrathink` and `xhigh` wording, and smaller English and French mismatches.
 - **PR Steward**: documented that it pushes and replies without asking, when it starts, how to stop it, how it differs from auto-fix and `/steward`, and that it has no spend limit of its own until an Owner sets one.
 - **Code Review setup and billing**: replaced the outdated **Allow code review** path with the **Organization settings > Claude Ship** steps in the code review page and whitepaper 05 (EN and FR), added which budget each review route uses, and the order for turning off Claude Ship, since turning off usage credits does not stop an agent that is on.

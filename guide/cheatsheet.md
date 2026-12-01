@@ -12,7 +12,7 @@ tags: [cheatsheet, reference]
 
 **Written with**: Claude (Anthropic)
 
-**Version**: 3.46.0 | **Last Updated**: Nov 23, 2026
+**Version**: 3.47.0 | **Last Updated**: Dec 1, 2026
 
 ---
 
@@ -725,4 +725,4 @@ Speed: `rg` (~20ms) → Serena (~100ms) → ast-grep (~200ms) → grepai (~500ms
 
 **Author**: Florian BRUNIAUX | Fractional Chief AI Officer | Written with Claude
 
-*Last updated: Nov 23, 2026 | Version 3.46.0*
+*Last updated: Dec 1, 2026 | Version 3.47.0*

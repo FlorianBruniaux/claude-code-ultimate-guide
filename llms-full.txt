@@ -10,8 +10,8 @@
 
 - Title: Claude Code Ultimate Guide
 - Author: Florian Bruniaux (Fractional Chief AI Officer)
-- Version: 3.46.0
-- Last Updated: November 23, 2026
+- Version: 3.47.0
+- Last Updated: December 1, 2026
 - License: CC BY-SA 4.0
 - Repository: https://github.com/FlorianBruniaux/claude-code-ultimate-guide
 - Landing: https://cc.bruniaux.com
@@ -96,7 +96,7 @@ tags: [cheatsheet, reference]
 
 **Written with**: Claude (Anthropic)
 
-**Version**: 3.46.0 | **Last Updated**: Nov 23, 2026
+**Version**: 3.47.0 | **Last Updated**: Dec 1, 2026
 
 ---
 
@@ -817,7 +817,7 @@ Speed: `rg` (~20ms) → Serena (~100ms) → ast-grep (~200ms) → grepai (~500ms
 
 **Author**: Florian BRUNIAUX | Fractional Chief AI Officer | Written with Claude
 
-*Last updated: Nov 23, 2026 | Version 3.46.0*
+*Last updated: Dec 1, 2026 | Version 3.47.0*
 
 
 ---
