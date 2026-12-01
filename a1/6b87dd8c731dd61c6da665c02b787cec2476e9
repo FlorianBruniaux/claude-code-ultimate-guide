@@ -1,0 +1,35 @@
+CHANGELOG.md
+  s_2cea0b7e0064f4::t_b69ff562eab902 17-18
+guide/ops/llm-market-snapshot.md
+  s_2cea0b7e0064f4::t_e4d1ef54f31a7f 68
+guide/workflows/code-review.md
+  s_2cea0b7e0064f4::t_5eb804c48d0c87 157,172-173,193-217,226-228
+machine-readable/mcp-product.json
+  s_2cea0b7e0064f4::t_52707778b510ee 16,494
+machine-readable/reference.yaml
+  s_2cea0b7e0064f4::t_e1ca6f6e09fc31 2107-2108,2749-2751,2755
+mcp-server/content/reference.yaml
+  s_2cea0b7e0064f4::t_02718e141e29a7 2107-2108,2749-2751,2755
+mcp-server/src/lib/chapter-ranges.generated.json
+  s_2cea0b7e0064f4::t_07e10548dbd0dd 3
+whitepapers/CHANGELOG.md
+  s_2cea0b7e0064f4::t_91e109dc7b80bc 18
+whitepapers/en/08-agent-teams.qmd
+  s_2cea0b7e0064f4::t_28fe4e02ed6133 9,367-368
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a16b87dd8c731dd61c6da665c02b787cec2476e9",
+  "prompts": {},
+  "sessions": {
+    "s_2cea0b7e0064f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ae4b11b-a24a-474d-860c-aeefdb1ac50a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
