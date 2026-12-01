@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Documentation
+
+- **Claude Code Releases**: tracking updated from v2.1.330 to v2.1.333
+  - v2.1.333: local `/code-review` follows the root `REVIEW.md`; compaction no longer re-attaches uploaded files or saved tool results; new mod APIs
+  - v2.1.332: skills from MCP servers (beta), `PreSkillShellCommand` hook event, `sonnet` and `opus` alias changes on cloud providers
+  - v2.1.331: Code Mode in terminal sessions on cloud providers, plugin `optionalDependencies`, announced auto-update of managed marketplaces
+
 ### Fixed
 
 - **French skill template broke out of its code block**: section 5.3 of `guide/ultimate-guide.fr.md` now uses a four-backtick outer fence with its closing fence, as the English guide does, so the nested blocks stay inside the template. This does not refresh the French guide, which stays declared stale: other sections still differ from English, including permission modes, path-scoped rules (`globs:` is still recommended), settings precedence, memory file loading, the dual-instance section and a missing 9.25.5 subsection. That list is not exhaustive.

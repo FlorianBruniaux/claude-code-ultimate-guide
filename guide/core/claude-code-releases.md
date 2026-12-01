@@ -17,12 +17,15 @@ keywords:
 > **Release dates**: UTC publication dates from the [official npm package metadata](https://registry.npmjs.org/@anthropic-ai%2Fclaude-code). Only versions with upstream changelog entries are included.
 > **Machine-readable**: [claude-code-releases.yaml](../../machine-readable/claude-code-releases.yaml)
 
-**Latest**: v2.1.330 | **Updated**: 2026-11-21
+**Latest**: v2.1.333 | **Updated**: 2026-12-01
 
 ---
 
 ## Quick jump
 
+- [v2.1.333](#v21333-2026-11-30): ⭐ `REVIEW.md` in `/code-review`, stopping single workflow agents, new mod APIs and compaction change
+- [v2.1.332](#v21332-2026-11-24): ⭐ skills from MCP servers (beta), `PreSkillShellCommand` hook and model alias changes on cloud providers
+- [v2.1.331](#v21331-2026-11-23): Code Mode on cloud providers, plugin `optionalDependencies` and announced marketplace auto-update
 - [v2.1.330](#v21330-2026-11-20): ⭐ Enterprise Admin Console sign-in, easel chart mod, 30-day scheduled tasks and stricter `rm` prompts
 - [v2.1.329](#v21329-2026-11-19): hook source in the trust dialog, scheduled tasks in `/tasks`, Code Mode hook-error change and branch-wide `/code-review`
 - [v2.1.328](#v21328-2026-11-18): ⭐ auto mode for Opus 4.6 and Sonnet 4.6 on third-party providers, blocking `mcp_tool` hooks and managed hook changes
@@ -114,6 +117,27 @@ The Max 20x plan is now called Ultra and Max 5x is now called Max (pages updated
 ---
 
 ## 2.1.x series (January-August 2026)
+
+### v2.1.333 (2026-11-30)
+
+- ⭐ Local `/code-review` follows the root `REVIEW.md` on the repository's default branch. Claude can stop one running agent of a workflow while the others continue, and `/plugin` gains a Built-in tab for built-in plugins.
+- Mods get many new APIs, including `$.session.load`, compare-and-set on files and `$.store`, `$.model.stream`, `$.http.stream` and new render sites.
+- Compaction no longer re-attaches uploaded files, downloads or saved tool results; Claude reads them again when needed. `--allowedTools` and `--tools` stop the launch on some lists given as several values, so put the list in one value. SDK sessions end background commands, monitors and wakeups once the host is gone and no subagent runs (`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` opts out). Mods that match `/compact` output on door `command` break, because it now arrives on door `compaction`.
+- Fixes cover many hangs, high CPU use and memory growth. On macOS and Linux, `claude -p` no longer loses the end of piped output when the reader lags. An `asyncRewake` hook that keeps exiting with code 2 stops waking Claude after 8 wakes in a row (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` changes the cap).
+
+### v2.1.332 (2026-11-24)
+
+- ⭐ Skills from MCP servers (beta) appear as `server:skill` in the `/` menu. The new `PreSkillShellCommand` hook event can refuse a skill or command's inline shell commands as it loads. On 2.1.331 and older, a settings file naming this event opens a dialog at start.
+- On Google Cloud's Agent Platform and Microsoft Foundry, the `sonnet` alias becomes Sonnet 5.5. Foundry's `opus` alias becomes Opus 5.5 and its default model Sonnet 5.5: deploy `claude-sonnet-5-5` or set `ANTHROPIC_DEFAULT_SONNET_MODEL`. On Bedrock Mantle, `sonnet` means Sonnet 5, and an account without it gets an error. On Amazon Bedrock, `sonnet` stays Sonnet 4.5.
+- Terminal and VS Code sessions moved to Sonnet 5 or 5.5 on Bedrock Mantle, Agent Platform and Foundry start in auto mode if no mode is set (`disableAutoMode: "disable"` prevents it). Desktop Code tab sessions default to the OpenTelemetry `service.name` `claude-code-desktop`. On Macs with computer use on, `computer-use` is a reserved skill name.
+- `claude auth login` exits 1 when a claude.ai login cannot be saved. Fixes cover freezes and memory growth from endless hook output, flooding MCP servers and permission rules with several wildcards.
+
+### v2.1.331 (2026-11-23)
+
+- Code Mode works in terminal sessions on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS. Plugin manifests accept `optionalDependencies`, `claude doctor` reports API connectivity, and `claude_code.llm_request` spans carry `gen_ai.*` attributes.
+- Anthropic announced that a future release, on or after November 30, 2026, will auto-update marketplaces in managed `extraKnownMarketplaces` by default. Set `"autoUpdate": false` on an entry to opt it out.
+- A `PermissionDenied` hook's `retry: true` tells Claude to repeat the refused call only if you asked for that call. On Windows, check registry managed settings before upgrading: an `HKLM` policy outranks `managed-settings.json`, and a broken value can stop startup.
+- Fixes cover MCP tool calls hanging up to 30 minutes on some malformed replies, compaction losing part of a summary that quoted certain XML tags, and a rewind deleting files after a failed restore.
 
 ### v2.1.330 (2026-11-20)
 
@@ -3919,6 +3943,9 @@ The Max 20x plan is now called Ultra and Max 5x is now called Max (pages updated
 
 | Version | Change |
 |---------|--------|
+| v2.1.333 | Compaction no longer re-attaches uploaded files, downloads or saved tool results. `--allowedTools` and `--tools` stop the launch on some multi-value lists. |
+| v2.1.332 | `sonnet` resolves to Sonnet 5.5 on Agent Platform and Foundry, Sonnet 5 on Bedrock Mantle and stays Sonnet 4.5 on Amazon Bedrock. Foundry defaults to Sonnet 5.5. Desktop Code tab OpenTelemetry `service.name` is `claude-code-desktop`. |
+| v2.1.331 | A `PermissionDenied` hook's `retry: true` tells Claude to retry only if you asked for the call. Auto-update of managed marketplaces by default is announced for a future release. |
 | v2.1.330 | More `rm` commands aimed at the root, home, a top-level folder or the working folder ask or are refused. `deniedMcpServers` name entries hide only the named claude.ai connector; deny the exact URL to block every connector there. |
 | v2.1.329 | In Code Mode, a `PreToolUse` hook that errors no longer refuses a script's tool call (`"onFailure": "block"` restores refusal). Most scheduled tasks saved by earlier versions need scheduling again in new signed-in sessions. |
 | v2.1.328 | Managed `PostToolUse` hooks skip calls refused before they ran, Code Mode skips `UserPromptSubmit` hooks on script output, and a `PermissionRequest` rewrite to a sandbox-excluded command runs outside the sandbox. |
@@ -4049,6 +4076,7 @@ The Max 20x plan is now called Ultra and Max 5x is now called Max (pages updated
 
 | Version | Key Features |
 |---------|--------------|
+| **v2.1.332** | Skills from MCP servers (beta) and the `PreSkillShellCommand` hook event |
 | **v2.1.330** | Sign-in to Enterprise Admin Console organizations, the built-in easel chart mod, and scheduled tasks and `/loop` running up to 30 days |
 | **v2.1.323** | Experimental opt-in Code Mode calls tools from JavaScript, and plugins can require a Claude Code version range. |
 | **v2.1.321** | Claude Fable 5.2 becomes the default Fable model with 1M context ($8/$40 per Mtok); MCP OAuth secret-redirect and sandbox-bypass security fixes |

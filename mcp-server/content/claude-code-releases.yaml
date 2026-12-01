@@ -3,8 +3,8 @@
 # Purpose: Track Claude Code product releases for documentation sync
 # Maintained: Manual updates when new releases are announced
 
-latest: "2.1.330"
-updated: "2026-11-21"
+latest: "2.1.333"
+updated: "2026-12-01"
 
 # ════════════════════════════════════════════════════════════════
 # RELEASES (newest first, condensed highlights only)
@@ -14,6 +14,35 @@ releases:
   # ─────────────────────────────────────────────────────────────
   # 2.1.x Series (January-August 2026)
   # ─────────────────────────────────────────────────────────────
+
+  - version: "2.1.333"
+    date: "2026-11-30"
+    highlights:
+      - "⭐ Local `/code-review` follows the root REVIEW.md on the repository's default branch"
+      - "Claude can stop one running agent of a workflow while the others continue, and `/plugin` gains a Built-in tab"
+      - "Large set of new mod APIs: session loading, file and store compare-and-set, model streaming, HTTP streaming and new render sites"
+      - "Fixed many hangs, high CPU and memory growth issues, including `claude -p` losing the end of piped output on macOS and Linux"
+    breaking:
+      - "Compaction no longer re-attaches uploaded files, downloads or saved tool results. `--allowedTools` and `--tools` stop the launch on some lists given as several values. SDK sessions end background work once the host is gone (`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` opts out)."
+
+  - version: "2.1.332"
+    date: "2026-11-24"
+    highlights:
+      - "⭐ Skills from MCP servers (beta), shown as `server:skill` in the `/` menu"
+      - "New `PreSkillShellCommand` hook event can refuse a skill or command's inline shell commands (2.1.331 and older open a dialog at start on a settings file naming it)"
+      - "Fixed several freezes and runaway memory cases with endless hook output, flooding MCP servers and complex permission wildcards"
+      - "Fixed CLAUDE.md and rules files being sent twice, in most cases, after moving into a worktree"
+    breaking:
+      - "The `sonnet` alias becomes Sonnet 5.5 on Google Cloud's Agent Platform and Microsoft Foundry (Foundry's `opus` becomes Opus 5.5 and its default model Sonnet 5.5, which needs a deployment or a pin); on Bedrock Mantle it means Sonnet 5; on Amazon Bedrock it stays Sonnet 4.5. Desktop Code tab OpenTelemetry `service.name` becomes `claude-code-desktop`, and `computer-use` is reserved as a skill name on Macs with computer use on."
+
+  - version: "2.1.331"
+    date: "2026-11-23"
+    highlights:
+      - "Code Mode works in terminal sessions on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS"
+      - "Plugin manifests accept `optionalDependencies`, and `claude doctor` reports API connectivity"
+      - "Fixed MCP tool calls hanging up to 30 minutes on some malformed replies, and compaction losing part of summaries that quoted certain XML tags"
+    breaking:
+      - "Announced: on or after November 30, 2026, a future release auto-updates marketplaces in managed `extraKnownMarketplaces` by default (`\"autoUpdate\": false` opts one out). A `PermissionDenied` hook's `retry: true` now tells Claude to retry only if you asked for the call. On Windows, check registry managed settings before upgrading."
 
   - version: "2.1.330"
     date: "2026-11-20"
@@ -2507,6 +2536,9 @@ breaking_summary:
     - "Opus 4 and Opus 4.1 removed from Claude Code first-party API — auto-migrated to Opus 4.6 (v2.1.68)"
     - "Opus 4.7 removed from fast mode; `/fast` applies to Opus 5 and Opus 4.8 only (v2.1.219)"
   behavior:
+    - "Compaction no longer re-attaches uploaded files, downloads or saved tool results; `--allowedTools` and `--tools` stop the launch on some multi-value lists. (v2.1.333)"
+    - "`sonnet` resolves to Sonnet 5.5 on Google Cloud's Agent Platform and Foundry, Sonnet 5 on Bedrock Mantle and stays Sonnet 4.5 on Amazon Bedrock; Foundry defaults to Sonnet 5.5. Desktop Code tab OpenTelemetry `service.name` is `claude-code-desktop`. (v2.1.332)"
+    - "A `PermissionDenied` hook's `retry: true` tells Claude to retry only if you asked for the call; managed marketplaces are announced to auto-update by default in a future release. (v2.1.331)"
     - "More `rm` commands aimed at the root, home, a top-level folder or the working folder ask or are refused; `deniedMcpServers` name entries hide only the named claude.ai connector (deny its exact URL to block all). (v2.1.330)"
     - "In Code Mode, a `PreToolUse` hook that errors no longer refuses a script's tool call (`\"onFailure\": \"block\"` restores refusal); most scheduled tasks saved by earlier versions need scheduling again in new signed-in sessions. (v2.1.329)"
     - "Managed `PostToolUse` hooks skip calls refused before they ran, Code Mode skips `UserPromptSubmit` hooks on script output, and a `PermissionRequest` rewrite to a sandbox-excluded command runs outside the sandbox. (v2.1.328)"
@@ -2574,6 +2606,7 @@ breaking_summary:
 # MILESTONE FEATURES (quick reference)
 # ════════════════════════════════════════════════════════════════
 milestones:
+  "2.1.332": "Skills from MCP servers (beta) and the `PreSkillShellCommand` hook event"
   "2.1.330": "Sign-in to Enterprise Admin Console organizations, the built-in easel chart mod, and scheduled tasks and `/loop` running up to 30 days"
   "2.1.323": "Experimental opt-in Code Mode calls tools from JavaScript, and plugins can require a Claude Code version range"
   "2.1.321": "Claude Fable 5.2 becomes the default Fable model with 1M context ($8/$40 per Mtok); MCP OAuth secret-redirect and sandbox-bypass security fixes"
