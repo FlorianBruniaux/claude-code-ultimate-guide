@@ -16,7 +16,7 @@ tags: [guide, reference, workflows, agents, hooks, mcp, security]
 
 **Dernière mise à jour** : 6 octobre 2026 (rafraîchissement complet) ; 24 octobre 2026 (corrections ciblées du cache et des harnais)
 
-**Version** : 3.46.0
+**Version** : 3.47.0
 
 ---
 
@@ -10585,7 +10585,7 @@ Champs spécifiques aux événements non listés dans le tableau d'entrée commu
 | `PreSkillShellCommand` | `tool_name`, `tool_input.command`, `tool_use_id`, `command_name`, `command_source`, `invoked_by` | Le code de sortie 2, `permissionDecision: "deny"` ou `decision: "block"` empêche l'exécution de la commande injectée ; le hook ne peut ni l'approuver ni la modifier |
 | `PreToolUse` | `tool_name`, `tool_input`, `tool_use_id` | `hookSpecificOutput.permissionDecision` (allow/deny/ask/defer), `permissionDecisionReason`, `updatedInput`, `additionalContext` |
 | `PermissionRequest` | `tool_name`, `tool_input`, `permission_suggestions` | `hookSpecificOutput.decision.behavior` (allow/deny), `updatedInput`, `updatedPermissions`, `message`, `interrupt` |
-| `PermissionDenied` | `tool_name`, `tool_input`, `tool_use_id`, `reason` | `hookSpecificOutput.retry: true` (indique au modèle qu'il peut réessayer ; depuis v2.1.331, de ne refaire l'appel refusé que si vous avez demandé cet appel). Ne se déclenche qu'en mode automatique. |
+| `PermissionDenied` | `tool_name`, `tool_input`, `tool_use_id`, `reason` | `hookSpecificOutput.retry: true` (indique au modèle qu'il peut réessayer ; depuis v2.1.331, lui demande de ne refaire l'appel refusé que si vous avez demandé cet appel). Ne se déclenche qu'en mode automatique. |
 | `PostToolUse` | `tool_name`, `tool_input`, `tool_response`, `tool_use_id`, `duration_ms` | `decision: "block"`, `reason`, `additionalContext`, `updatedToolOutput`, `updatedMCPToolOutput` |
 | `PostToolUseFailure` | `tool_name`, `tool_input`, `tool_use_id`, `error`, `is_interrupt`, `duration_ms` | `additionalContext` |
 | `PostToolBatch` | `tool_calls` (tableau avec `tool_name`, `tool_input`, `tool_use_id`, `tool_response`) | `decision: "block"`, `reason`, `additionalContext` |
@@ -26782,4 +26782,4 @@ Nous l'évaluerons et l'ajouterons à cette section s'il répond aux critères d
 
 **Contributions** : Issues et PRs bienvenus.
 
-**Dernière mise à jour** : 6 octobre 2026 (rafraîchissement complet) ; 24 octobre 2026 (corrections ciblées du cache et des harnais) | **Version** : 3.46.0
+**Dernière mise à jour** : 6 octobre 2026 (rafraîchissement complet) ; 24 octobre 2026 (corrections ciblées du cache et des harnais) | **Version** : 3.47.0
