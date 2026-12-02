@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package": {
     "name": "claude-code-ultimate-guide",
-    "version": "1.3.8",
+    "version": "1.3.9",
     "registry_name": "claude-code-ultimate-guide-mcp",
     "mcp_registry_name": "io.github.FlorianBruniaux/claude-code-guide",
     "node_engine": ">=18.14.1",
@@ -491,5 +491,5 @@
       ]
     }
   },
-  "source_digest": "sha256:1a52f75728dd026a10e05f39f9079a2b56062670df50e5ff1f5db710e2ea724e"
+  "source_digest": "sha256:0021908e93402218ab9a0340733b71764e476b2b5896ca150993ab381e280b94"
 }
