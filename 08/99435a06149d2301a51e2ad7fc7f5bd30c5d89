@@ -1,0 +1,23 @@
+machine-readable/mcp-product.json
+  s_2cea0b7e0064f4::t_f7e54f7b697ca1 14,494
+mcp-server/README.md
+  s_2cea0b7e0064f4::t_1afb17dd886a24 78
+mcp-server/src/lib/chapter-ranges.generated.json
+  s_2cea0b7e0064f4::t_2d2fa51e252e4d 2-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0899435a06149d2301a51e2ad7fc7f5bd30c5d89",
+  "prompts": {},
+  "sessions": {
+    "s_2cea0b7e0064f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ae4b11b-a24a-474d-860c-aeefdb1ac50a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
