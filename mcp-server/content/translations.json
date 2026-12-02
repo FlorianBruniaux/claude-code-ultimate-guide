@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-01",
-  "measured_at_commit": "a16b87dd8c731dd61c6da665c02b787cec2476e9",
+  "checked_at": "2026-12-02",
+  "measured_at_commit": "8567138ad981bc7b1145103269c0917d7a8723e0",
   "official_scope": "Maintained by the Claude Code Ultimate Guide project; not official Anthropic documentation.",
   "policy": {
     "canonical_language": "en",
@@ -20,11 +20,11 @@
     "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md",
     "maintainer": "Florian Bruniaux",
     "status": "official",
-    "version": "3.46.0",
-    "sha256": "8a86ca5b9aed6aebe21f90c8c618d140eb6edcd4e10698505d33aa4f571930f6",
+    "version": "3.47.0",
+    "sha256": "5253d21020bf76dddf86329ba5ff1971fb66dd3b919f4c4775840732e3dc5954",
     "source": {
-      "commit": "eb93ab7891a6a2b69cd9517b898532dcd5991d60",
-      "sha256": "8a86ca5b9aed6aebe21f90c8c618d140eb6edcd4e10698505d33aa4f571930f6",
+      "commit": "9a6c2c08eeb3539906ef345a725eae62974a5785",
+      "sha256": "5253d21020bf76dddf86329ba5ff1971fb66dd3b919f4c4775840732e3dc5954",
       "commit_evidence": "latest_commit_touching_canonical_guide"
     },
     "coverage": {
@@ -47,17 +47,17 @@
       "maintainer": "Florian Bruniaux",
       "status": "official",
       "official": true,
-      "version": "3.46.0",
-      "last_checked_at": "2026-12-01",
-      "last_full_refresh_at": "2026-12-01",
+      "version": "3.47.0",
+      "last_checked_at": "2026-12-02",
+      "last_full_refresh_at": "2026-12-02",
       "sync_state": "current",
       "translated_from": {
-        "version": "3.46.0",
-        "commit": "a16b87dd8c731dd61c6da665c02b787cec2476e9",
-        "sha256": "8a86ca5b9aed6aebe21f90c8c618d140eb6edcd4e10698505d33aa4f571930f6"
+        "version": "3.47.0",
+        "commit": "8567138ad981bc7b1145103269c0917d7a8723e0",
+        "sha256": "5253d21020bf76dddf86329ba5ff1971fb66dd3b919f4c4775840732e3dc5954"
       },
       "artifact": {
-        "sha256": "d4cb7fc8698ed6bde2ea5d7f4549f962c1c5fa2caac0026c9dfc5822a30e2a95",
+        "sha256": "677ac7b9782a1d8f8debbcc1ed537b938998bd3b1946670872fa658cd39e8984",
         "last_change_commit": "eb93ab7891a6a2b69cd9517b898532dcd5991d60"
       },
       "coverage": {
@@ -111,8 +111,8 @@
       },
       "known_lag": {
         "status": "stale",
-        "canonical_guide_commits": 88,
-        "canonical_repo_commits": 690,
+        "canonical_guide_commits": 89,
+        "canonical_repo_commits": 697,
         "version_delta": "3.41.0 to 3.43.0"
       },
       "official": false
@@ -187,8 +187,8 @@
       },
       "known_lag": {
         "status": "stale",
-        "canonical_guide_commits": 172,
-        "canonical_repo_commits": 958,
+        "canonical_guide_commits": 173,
+        "canonical_repo_commits": 965,
         "version_delta": "3.32.2 to 3.43.0"
       },
       "official": false
