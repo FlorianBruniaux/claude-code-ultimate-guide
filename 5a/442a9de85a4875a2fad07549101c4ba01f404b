@@ -1,0 +1,35 @@
+CHANGELOG.md
+  s_2cea0b7e0064f4::t_09d4f569a8e835 641
+README.md
+  s_2cea0b7e0064f4::t_8cf1427f3781ff 264-265,276
+guide/ultimate-guide.md
+  s_2cea0b7e0064f4::t_c1a1cf7656087e 12885-12886,12897
+machine-readable/mcp-product.json
+  s_2cea0b7e0064f4::t_409cb4d8294243 5,494
+mcp-server/README.md
+  s_2cea0b7e0064f4::t_6b2346783fc786 15,26,35,48,64,78,143,163
+mcp-server/package-lock.json
+  s_2cea0b7e0064f4::t_d9b462cb3ab0b1 3,9
+mcp-server/package.json
+  s_2cea0b7e0064f4::t_4f55a9479c51b4 3
+mcp-server/server.json
+  s_2cea0b7e0064f4::t_bbd7ff371fc99e 10,15
+guide/ultimate-guide.fr.md
+  s_2cea0b7e0064f4::t_4fae53522440ff 13049-13050,13061
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5a442a9de85a4875a2fad07549101c4ba01f404b",
+  "prompts": {},
+  "sessions": {
+    "s_2cea0b7e0064f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ae4b11b-a24a-474d-860c-aeefdb1ac50a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
