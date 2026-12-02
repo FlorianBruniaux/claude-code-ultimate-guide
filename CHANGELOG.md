@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Companion projects
+
+- Add Deterministic Playbook Runner to the guide's companion resources and feature its existing canonical project entry on the landing homepage, project catalog and ecosystem links. Keep its experimental macOS/local-file scope explicit.
+
 ## [3.47.0] - 2026-12-01
 
 ### Ebooks and recap cards rebuilt

@@ -206,6 +206,7 @@ Use the [MCP or CLI decision guide](./guide/ecosystem/mcp-vs-cli.md) and the [tr
 |---|---|---|
 | Permissions and prompt injection | [Security Hardening](./guide/security/security-hardening.md) | [Permissions Audit](./tools/permissions-audit-prompt.md) |
 | Isolation of untrusted execution | [Sandbox Isolation](./guide/security/sandbox-isolation.md) | [Native Sandbox](./guide/security/sandbox-native.md) |
+| Approved local file playbooks | [Deterministic Playbook Runner](https://github.com/FlorianBruniaux/deterministic-playbook-runner) | Experimental macOS runner with confined workers, broker-controlled operations and authenticated receipts |
 | Production changes and rollback | [Production Safety](./guide/security/production-safety.md) | [Production Reliability](./guide/workflows/production-reliability.md) |
 | Sensitive data and retention | [Data Privacy](./guide/security/data-privacy.md) | [Enterprise Governance](./guide/security/enterprise-governance.md) |
 | Active testing of authorized applications | [Agentic Pentesting](./guide/security/agentic-pentesting.md) | [DarkMoon and Strix Evaluation](./docs/resource-evaluations/darkmoon-strix-agentic-pentesting.md) |

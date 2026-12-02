@@ -193,6 +193,14 @@ For knowledge workers using Claude Cowork (agentic desktop):
 
 ---
 
+## Companion projects
+
+[Deterministic Playbook Runner](https://github.com/FlorianBruniaux/deterministic-playbook-runner) executes reviewed local file playbooks with a confined worker, controlled operations and verified receipts. It is an experimental macOS tool, not an automatic translator of arbitrary prose.
+
+Browse the [author's project catalog](https://cc.bruniaux.com/projects/) for the other companion tools.
+
+---
+
 ## Recommended reading order
 
 1. **New users**: Start with Quick Start section in `ultimate-guide.md`
