@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "snapshot_at": "2026-11-23T08:04:31Z",
+  "snapshot_at": "2026-12-02T14:26:24Z",
   "package": {
     "name": "claude-code-ultimate-guide-mcp",
-    "npm_version": "1.3.8"
+    "npm_version": "1.3.9"
   },
   "server_info": {
     "name": "claude-code-ultimate-guide",
-    "version": "1.3.8"
+    "version": "1.3.9"
   },
   "capabilities": {
     "tools": [
