@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked_at": "2026-12-02",
-  "measured_at_commit": "1d9702e0f3c093de97586beb14a8df7c251789c9",
+  "measured_at_commit": "ffddb74a26692cffe2d940d9ef175e329cc8d5af",
   "official_scope": "Maintained by the Claude Code Ultimate Guide project; not official Anthropic documentation.",
   "policy": {
     "canonical_language": "en",
@@ -23,7 +23,7 @@
     "version": "3.47.0",
     "sha256": "f3a5e915968cf0510516885e0aa1830599228933e94bad78b58f66d91c4f56a7",
     "source": {
-      "commit": "1d9702e0f3c093de97586beb14a8df7c251789c9",
+      "commit": "5a442a9de85a4875a2fad07549101c4ba01f404b",
       "sha256": "f3a5e915968cf0510516885e0aa1830599228933e94bad78b58f66d91c4f56a7",
       "commit_evidence": "latest_commit_touching_canonical_guide"
     },
@@ -53,7 +53,7 @@
       "sync_state": "current",
       "translated_from": {
         "version": "3.47.0",
-        "commit": "1d9702e0f3c093de97586beb14a8df7c251789c9",
+        "commit": "ffddb74a26692cffe2d940d9ef175e329cc8d5af",
         "sha256": "f3a5e915968cf0510516885e0aa1830599228933e94bad78b58f66d91c4f56a7"
       },
       "artifact": {
@@ -112,7 +112,7 @@
       "known_lag": {
         "status": "stale",
         "canonical_guide_commits": 90,
-        "canonical_repo_commits": 700,
+        "canonical_repo_commits": 702,
         "version_delta": "3.41.0 to 3.43.0"
       },
       "official": false
@@ -188,7 +188,7 @@
       "known_lag": {
         "status": "stale",
         "canonical_guide_commits": 174,
-        "canonical_repo_commits": 968,
+        "canonical_repo_commits": 970,
         "version_delta": "3.32.2 to 3.43.0"
       },
       "official": false
