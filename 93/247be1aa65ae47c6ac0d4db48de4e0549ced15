@@ -1,0 +1,23 @@
+CHANGELOG.md
+  s_550058a94af771::t_7a4224de45a527 17
+README.md
+  s_550058a94af771::t_441c5bf62724dc 22,429
+examples/agents/analytics-with-eval/hooks/post-response-metrics.sh
+  s_550058a94af771::t_83ddc73597f999 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "93247be1aa65ae47c6ac0d4db48de4e0549ced15",
+  "prompts": {},
+  "sessions": {
+    "s_550058a94af771": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a255f8-3ac3-7692-a1c3-4f73c55ce53f",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
