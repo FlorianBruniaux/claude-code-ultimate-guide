@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### DevFest Toulouse: qualification and team workflows
 
+- Refresh the README update date and clarify that the analytics collector records lexical warnings without measuring query execution.
 - Add attributed Botify, Clever Cloud, OpenAirlines and GroupBees cases, presentation-variation evaluation checks, and MCP visibility versus server-authorization boundaries. Keep operator claims separate from audited outcomes and update the corresponding English/French full-guide passages.
 - Correct the TDD test-protection claim and remove generated-SQL execution from the evaluation example. Keep the analytics template collection-only and label lexical warnings as distinct from database access control.
 - Replace unsupported design-to-code headline gains with an acceptance contract and add keyboard, focus and state-feedback checks. Add the contract-first workflow and a local deterministic teaching example, with simulated checks distinguished from real provider integration.

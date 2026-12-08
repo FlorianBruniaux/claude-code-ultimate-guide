@@ -1,7 +1,7 @@
 #!/bin/bash
 # SubagentStop hook for analytics-agent metrics collection
-# Runs when the analytics-agent subagent finishes and logs quality, safety and
-# performance metrics for the SQL it produced.
+# Records generated SQL and lexical warning results when analytics-agent finishes.
+# Correctness and performance require a separate evaluator. No SQL is executed.
 #
 # Input: the hook JSON arrives on stdin. SubagentStop provides `agent_type` and
 # `last_assistant_message` (the subagent's final response text).
