@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Glossary accuracy and discovery
+
+- Correct permission modes and configuration keys, hook handlers, agent boundaries, compaction, command behavior, structured outputs, batch processing, caching and research claims. Keep glossary definitions and the community reference aligned.
+- Add sourced definitions for Agent SDK, AGENTS.md, Code Mode, dynamic workflows, Ultracode, evaluation cases and judges, MCP roles, execution controls and contract-first development. Refresh machine-readable discovery and synchronize the landing glossary, aliases and generated pages.
+
 ### Companion projects
 
 - Add Deterministic Playbook Runner to the guide's companion resources and feature its existing canonical project entry on the landing homepage, project catalog and ecosystem links. Keep its experimental macOS/local-file scope explicit.
