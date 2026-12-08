@@ -11,7 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Add attributed Botify, Clever Cloud, OpenAirlines and GroupBees cases, presentation-variation evaluation checks, and MCP visibility versus server-authorization boundaries. Keep operator claims separate from audited outcomes and update the corresponding English/French full-guide passages.
 - Correct the TDD test-protection claim and remove generated-SQL execution from the evaluation example. Keep the analytics template collection-only and label lexical warnings as distinct from database access control.
 - Replace unsupported design-to-code headline gains with an acceptance contract and add keyboard, focus and state-feedback checks. Add the contract-first workflow and a local deterministic teaching example, with simulated checks distinguished from real provider integration.
-- Refresh discovery indexes and MCP mirrors. The translation registry remains a record of committed provenance until these working-tree changes are committed and the registry refresh can bind to that commit.
+- Refresh discovery indexes and MCP mirrors. Record committed canonical provenance and the observed French artifact bytes, preserving its earlier source baseline and explicit stale status after the partial bilingual update.
 - Record the December 8 coverage follow-up: 48 analyses, distinguishing 47 YouTube-caption transcripts from the local speech-recognition transcript for Highway to DMX. Preserve the scope of the initial 47-analysis review.
 
 ### Companion projects
