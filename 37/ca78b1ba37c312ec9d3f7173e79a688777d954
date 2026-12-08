@@ -1,0 +1,27 @@
+CHANGELOG.md
+  s_550058a94af771::t_6c2165f92e83c5 9-13
+guide/core/community-patterns.md
+  s_550058a94af771::t_f5e3a1f4cbf63f 21-28,31,34-36,38,40,42-43,45-46,51,54-55,58,62,65,68,70-72,74,76,78,82-84,86-88,90,92-94,96,101-102,108,111-112,118,121-124,132-133,135-136,139-140
+guide/core/glossary.md
+  s_550058a94af771::t_755ab0d9467fda 16-23,28-31,36,38,46,54,64-67,76,78,82-86,90-98,108-111,118-134,138-146,156-159,172-175,214,218-226,246,262,268-271,278,288-291,294,314,320-327,334,348-351,358-365,378
+machine-readable/reference.yaml
+  s_550058a94af771::t_cb00fc9e6b67af 125-142,3300,3312
+mcp-server/content/reference.yaml
+  s_550058a94af771::t_61b8df4838155b 125-142,3300,3312
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "37ca78b1ba37c312ec9d3f7173e79a688777d954",
+  "prompts": {},
+  "sessions": {
+    "s_550058a94af771": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a255f8-3ac3-7692-a1c3-4f73c55ce53f",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
