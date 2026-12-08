@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Glossary accuracy and discovery
+
+- Refresh the MCP product manifest after adding 17 glossary index entries, keeping its runtime contract aligned with the bundled reference.
+- Correct permission modes and configuration keys, hook handlers, agent boundaries, compaction, command behavior, structured outputs, batch processing, caching and research claims. Keep glossary definitions and the community reference aligned.
+- Add sourced definitions for Agent SDK, AGENTS.md, Code Mode, dynamic workflows, Ultracode, evaluation cases and judges, MCP roles, execution controls and contract-first development. Refresh machine-readable discovery and synchronize the landing glossary, aliases and generated pages.
+
 ### DevFest Toulouse: qualification and team workflows
 
 - Add attributed Botify, Clever Cloud, OpenAirlines and GroupBees cases, presentation-variation evaluation checks, and MCP visibility versus server-authorization boundaries. Keep operator claims separate from audited outcomes and update the corresponding English/French full-guide passages.
