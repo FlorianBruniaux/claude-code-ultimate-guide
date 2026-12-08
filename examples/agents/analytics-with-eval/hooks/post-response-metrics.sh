@@ -72,11 +72,11 @@ ERROR="null"
 LOG_ENTRY=$(jq -cn \
   --arg timestamp "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
   --arg query "$QUERY" \
-  --arg exec_time "$EXEC_TIME" \
+  --argjson exec_time "$EXEC_TIME" \
   --arg safety "$SAFETY" \
   --arg safety_reason "$SAFETY_REASON" \
-  --arg row_count "$ROW_COUNT" \
-  --arg error "$ERROR" \
+  --argjson row_count "$ROW_COUNT" \
+  --argjson error "$ERROR" \
   '{timestamp: $timestamp, query: $query, exec_time: $exec_time, safety: $safety, safety_reason: $safety_reason, row_count: $row_count, error: $error}')
 
 # Append to log file

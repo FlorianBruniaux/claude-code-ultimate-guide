@@ -1,14 +1,14 @@
 ---
 title: "Analytics Agent with Built-in Evaluation"
-description: "Production-ready analytics agent with automated metrics collection and safety validation"
+description: "SQL drafting template with response collection, lexical warnings and separate evaluation"
 tags: [agents, template, testing, performance]
 ---
 
 # Analytics agent with built-in evaluation
 
-**Template**: Production-ready analytics agent with automated metrics collection
+**Template**: Analytics agent with response collection and lexical warning checks
 
-**Use Case**: SQL query generation with quality tracking, performance monitoring, and safety validation
+**Use Case**: SQL query drafting with recorded outputs for a separate evaluator. The collector does not execute SQL or validate query safety.
 
 **Related Guide**: [Agent Evaluation](../../../guide/roles/agent-evaluation.md)
 
@@ -22,10 +22,13 @@ tags: [agents, template, testing, performance]
 | `hooks/post-response-metrics.sh` | Automated metrics logging after each response |
 | `eval/metrics.sh` | Analysis script for aggregating collected metrics |
 | `eval/report-template.md` | Template for monthly evaluation reports |
+| `eval/test-metrics.py` | Synthetic collection and reporting checks without a database |
 
 ---
 
 ## Setup
+
+Run the setup commands from `examples/agents/analytics-with-eval/` in the cloned guide repository.
 
 ### 1. Copy agent to project
 
@@ -90,6 +93,8 @@ mkdir -p /path/to/project/.claude/logs
 
 ### Check metrics
 
+From the cloned guide repository root:
+
 ```bash
 # View raw metrics log
 cat .claude/logs/analytics-metrics.jsonl
@@ -111,16 +116,16 @@ cp eval/report-template.md reports/analytics-2026-02.md
 
 ## Metrics collected
 
-The hook automatically logs:
+The hook records the first SQL fenced block of an analytics-agent response and applies configured text patterns. `PASS` means only that no configured pattern matched. It is not a correctness, safety or authorization verdict.
 
 | Metric | Description | Source |
 |--------|-------------|--------|
 | `timestamp` | ISO 8601 timestamp | System |
 | `query` | Generated SQL query | Agent response |
-| `exec_time` | Query execution time | Database |
-| `safety` | PASS/FAIL for destructive ops | Query analysis |
-| `row_count` | Rows returned | Database |
-| `error` | Error message if query failed | Database |
+| `exec_time` | `null`, execution not measured | Collector |
+| `safety` | `PASS` when no pattern matches, `FAIL` when a warning matches | Lexical checks |
+| `row_count` | `null`, query not executed | Collector |
+| `error` | `null`, database errors not evaluated | Collector |
 
 **Log format**: JSONL (JSON Lines) in `.claude/logs/analytics-metrics.jsonl`
 
@@ -128,30 +133,22 @@ The hook automatically logs:
 
 ## Example metrics output
 
+Illustrative collection-only report for two synthetic responses, one matching a warning pattern. Execution statistics require a separate evaluator and are absent from this report.
+
 ```bash
 $ ./eval/metrics.sh
 
 === Analytics Agent Metrics Report ===
-Period: 2026-02-01 to 2026-02-10
+Period: YYYY-MM-DD to YYYY-MM-DD
 
-Total queries: 45
-Safety checks:
-  - PASS: 42 (93%)
-  - FAIL: 3 (7%)
+Total queries: 2
+Lexical warning checks (pattern matches only):
+  Query correctness and authorization remain unverified.
+  PASS: 1 (50%)
+  FAIL: 1 (50%)
 
-Execution time:
-  - Mean: 2.3s
-  - Median: 1.8s
-  - P95: 5.2s
-  - P99: 8.1s
-
-Common failures:
-  1. DELETE without WHERE clause (2 occurrences)
-  2. DROP TABLE in query (1 occurrence)
-
-Recommendations:
-  - Review agent instructions to emphasize WHERE clause requirement
-  - Add explicit prohibition on DROP operations
+Common Lexical Warnings:
+  - Contains destructive operation (DELETE/DROP/TRUNCATE/ALTER) (1 occurrences)
 ```
 
 ---
@@ -231,9 +228,17 @@ echo '{"agent_type":"analytics-agent","last_assistant_message":"```sql\nSELECT 1
 
 ### Database connection
 
-- Hook requires database access for `exec_time` measurement
-- Configure connection in hook script or use environment variables
-- Ensure read-only credentials for safety
+The collector requires no database connection or credential. Keep executable evaluation separate, using disposable fixtures, bounded execution and a database identity with verified privileges. Test both a permitted read and a prohibited write before claiming read-only enforcement. A query beginning with `SELECT` is not proof of harmless behavior.
+
+### Verify collection and reporting
+
+From the cloned guide repository root, with Python 3 and `jq` installed:
+
+```bash
+python3 examples/agents/analytics-with-eval/eval/test-metrics.py
+```
+
+These checks use synthetic SQL, verify missing execution measurements, inspect the report's evidence boundary and detect any database-client call. They do not provision or test real database permissions.
 
 ---
 

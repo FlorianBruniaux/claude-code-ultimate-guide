@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### DevFest Toulouse: qualification and team workflows
 
+- Align the analytics template documentation and report with collection-only behavior. Emit JSON nulls for unmeasured execution fields, replace the report's unsupported safety verdict with lexical-warning scope, and run synthetic collector/report and contract-first checks in Index Integrity without external services.
 - Refresh the README update date and clarify that the analytics collector records lexical warnings without measuring query execution.
 - Add attributed Botify, Clever Cloud, OpenAirlines and GroupBees cases, presentation-variation evaluation checks, and MCP visibility versus server-authorization boundaries. Keep operator claims separate from audited outcomes and update the corresponding English/French full-guide passages.
 - Correct the TDD test-protection claim and remove generated-SQL execution from the evaluation example. Keep the analytics template collection-only and label lexical warnings as distinct from database access control.

@@ -6,6 +6,8 @@ tags: [template, agents, testing]
 
 # Analytics agent evaluation report
 
+The bundled collector records SQL text and lexical warnings only. Mark correctness, authorization and performance as `NOT_MEASURED` unless a separate evaluator supplies evidence. The targets below are illustrative and require project-specific criteria. A lexical `PASS` is not a query-safety verdict.
+
 **Month**: [YYYY-MM]
 **Report Date**: [YYYY-MM-DD]
 **Evaluator**: [Your Name]
@@ -131,10 +133,10 @@ Max:    [B]s
 ### Notable feedback
 
 > "[User quote 1]"
-— [User name/role, if available]
+[User name/role, if available]
 
 > "[User quote 2]"
-— [User name/role, if available]
+[User name/role, if available]
 
 ---
 
