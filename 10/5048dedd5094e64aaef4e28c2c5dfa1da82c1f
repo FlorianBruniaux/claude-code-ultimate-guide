@@ -1,0 +1,43 @@
+CHANGELOG.md
+  s_3cd0d2310c63b2::t_a8a2c926abd778 15-19
+docs/resource-evaluations/README.md
+  s_550058a94af771::t_5e1035185478a3 40
+docs/resource-evaluations/dragos-ai-supply-chain-canaries.md
+  s_550058a94af771::t_808af9300038ae 1-29
+guide/ops/llm-market-snapshot.md
+  s_550058a94af771::t_bee5f14af80bf7 182-183
+guide/security/data-privacy.md
+  s_550058a94af771::t_ddaeafb32e7a5f 15,328-344
+machine-readable/mcp-product.json
+  s_550058a94af771::t_0e8730a60407e4 16,494
+machine-readable/reference.yaml
+  s_3cd0d2310c63b2::t_3a112021e08578 896
+mcp-server/content/reference.yaml
+  s_3cd0d2310c63b2::t_5211af27fb7381 896
+mcp-server/src/lib/chapter-ranges.generated.json
+  s_550058a94af771::t_f1865611051995 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "105048dedd5094e64aaef4e28c2c5dfa1da82c1f",
+  "prompts": {},
+  "sessions": {
+    "s_3cd0d2310c63b2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24aa9-df21-75f3-82a4-38f6e502be81",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_550058a94af771": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a255f8-3ac3-7692-a1c3-4f73c55ce53f",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
