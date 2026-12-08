@@ -147,6 +147,7 @@ Hands-on guides for effective development patterns:
 | File | Description |
 |------|-------------|
 | [workflows/tdd-with-claude.md](./workflows/tdd-with-claude.md) | Test-Driven Development with Claude |
+| [workflows/contract-first-agent-development.md](./workflows/contract-first-agent-development.md) | Deterministic generation, simulated API scenarios and separate provider checks |
 | [workflows/spec-first.md](./workflows/spec-first.md) | Spec-First Development (SDD) |
 | [workflows/plan-driven.md](./workflows/plan-driven.md) | Using /plan mode effectively |
 | [workflows/iterative-refinement.md](./workflows/iterative-refinement.md) | Iterative improvement loops |

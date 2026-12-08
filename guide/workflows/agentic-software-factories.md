@@ -51,6 +51,18 @@ Two consequences for anyone building a factory:
 
 ---
 
+## Operator accounts: three different factory shapes
+
+The DevFest Toulouse 2026 accounts describe different choices, rather than a required progression toward more cloud automation:
+
+| Operator | Work and qualification described | What was retained, abandoned or still planned |
+|---|---|---|
+| [Botify, 16:00](https://www.youtube.com/watch?v=uVtN2tqgsJI&t=960s) | Local coding agents, first review, dependency maintenance and diagnostic workflows | Developers stopped using the first cloud issue-to-PR interface after adopting local agents and worktrees. Other contributors still used it. Marty identifies first review as his most valuable agent investment. |
+| [Clever Cloud, 31:50](https://www.youtube.com/watch?v=7_6qo7-_U0A&t=1910s) | Specifications, tests protected from the implementing agent, integration and deterministic failure simulation | The account describes a broad Rust migration. Per-commit checks and release pentests have different cadences. Commit proportions do not establish productivity or defect rates. |
+| [OpenAirlines, 10:00](https://www.youtube.com/watch?v=5AeOcSAxei8&t=600s) | A delivered DSL-to-SQL translator, equivalence checks and a controlled migration | The translator is presented as deployed. A more autonomous factory remains a direction to build and qualify. The speed estimate compares one case with the team's initial estimate. |
+
+These are operator testimonies, not audited implementations or a comparison of commercial closed platforms. Treat the levels below as capabilities and costs to select by task, not a maturity ladder everyone must climb. Measure whether the chosen interface is used, which work is accepted and what maintenance it creates. See the [source evaluation](../../docs/resource-evaluations/devfest-toulouse-2026.md) for coverage and attribution limits.
+
 ## Table of contents
 
 1. [The spectrum: six levels, six costs](#1-the-spectrum-six-levels-six-costs)

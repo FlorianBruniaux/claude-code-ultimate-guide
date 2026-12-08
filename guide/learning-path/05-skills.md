@@ -345,6 +345,8 @@ Choose acceptance thresholds from the risk and failure cost of the specific skil
 
 ---
 
+For a field example of that distinction, [GroupBees at DevFest Toulouse](../ultimate-guide.md#field-case-distribution-without-behavioral-evaluation) describes distribution and structural validation while behavioral evaluations remain planned. Its demonstration changes several context inputs, so use the controlled baseline above rather than attributing every difference to the skill.
+
 ## Skill lifecycle
 
 1. **Scope**: choose personal, project/team, tool/vendor, or marketplace/global ownership.

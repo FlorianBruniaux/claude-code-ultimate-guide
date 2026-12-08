@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Guide-v3.47.0-brightgreen?style=flat-square" alt="Guide version 3.47.0" /></a>
-  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Updated-Dec_1,_2026_·_v3.47.0-brightgreen?style=flat-square" alt="Updated Dec 1, 2026, guide version 3.47.0" /></a>
+  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Updated-Dec_7,_2026_·_v3.47.0-brightgreen?style=flat-square" alt="Updated Dec 7, 2026, guide version 3.47.0" /></a>
   <a href="https://creativecommons.org/licenses/by-sa/4.0/"><img src="https://img.shields.io/badge/Guide-CC_BY--SA_4.0-blue?style=flat-square" alt="Guide license: CC BY-SA 4.0" /></a>
   <a href="https://cc.bruniaux.com/mcp/"><img src="https://img.shields.io/badge/MCP-npx_ready-blueviolet?style=flat-square" alt="MCP server available through npx" /></a>
   <a href="https://deepwiki.com/FlorianBruniaux/claude-code-ultimate-guide"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki" /></a>
@@ -171,6 +171,7 @@ Context quality affects every tool call and decision. Start with project instruc
 | Goal | Workflow |
 |---|---|
 | Implement with tests first | [TDD with Claude](./guide/workflows/tdd-with-claude.md) |
+| Generate clients and test without a live backend | [Contract-first agent development](./guide/workflows/contract-first-agent-development.md) |
 | Define behavior before implementation | [Spec-First Development](./guide/workflows/spec-first.md) |
 | Separate planning from execution | [Plan-Driven Development](./guide/workflows/plan-driven.md) |
 | Compare independent candidates | [Best-of-N](./guide/workflows/best-of-n.md) |
@@ -425,4 +426,4 @@ Watch [GitHub Releases](https://github.com/FlorianBruniaux/claude-code-ultimate-
 
 ---
 
-*Version 3.47.0 | Updated daily · Dec 1, 2026*
+*Version 3.47.0 | Updated daily · Dec 7, 2026*

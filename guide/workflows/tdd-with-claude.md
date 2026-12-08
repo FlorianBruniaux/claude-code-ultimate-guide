@@ -306,7 +306,7 @@ Refactor legacyFunction until they pass. If a test looks wrong,
 stop and report it instead of editing it.
 ```
 
-A `PreToolUse` hook that denies `Edit` and `Write` on the characterization directory turns that instruction into a guarantee. Source: Addy Osmani, [Brownfield Agentic Engineering](https://addyo.substack.com/p/brownfield-agentic-engineering) (September 2026); for zones and migration completeness in legacy codebases, see [Legacy Codebase Modernization](../ultimate-guide.md#921-legacy-codebase-modernization).
+A `PreToolUse` hook matching `Edit|Write` can reject those native file-tool calls. It does not cover writes made through Bash, another tool or an external process. Protect the evaluator's files with permissions or isolation that cover the actual execution paths, or keep acceptance tests in a separate evaluator the implementing agent cannot change. Test both a native edit and a shell write, as well as an allowed change, before claiming the boundary works. The [hooks reference](https://code.claude.com/docs/en/hooks#matcher-patterns) defines tool matching; the [Bash sandbox](../security/sandbox-native.md) has a separate scope. Source: Addy Osmani, [Brownfield Agentic Engineering](https://addyo.substack.com/p/brownfield-agentic-engineering) (September 2026); for zones and migration completeness in legacy codebases, see [Legacy Codebase Modernization](../ultimate-guide.md#921-legacy-codebase-modernization).
 
 #### Find a seam before you write the first test
 
@@ -411,6 +411,10 @@ export function sendOverdueReminders(invoices: Invoice[]) {
    - Change the comparison to whole days (`inv.dueDate.toISOString().slice(0, 10) < today.toISOString().slice(0, 10)`), the "fix" an agent might make: the first test must go red. If it stays green, it pins nothing. Compare in UTC, as here; local-time date getters make the result depend on the machine's time zone.
 
 ---
+
+### Contract-generated clients and simulated services
+
+For an API change, version the contract, generate a client with an existing tool, and exercise errors, latency and optional fields with shared mocks. Then verify authentication and behavior with the real service before calling the integration complete. The [contract-first workflow](./contract-first-agent-development.md) separates deterministic generation, simulated tests and provider verification, with a runnable local teaching example.
 
 ## Example session
 

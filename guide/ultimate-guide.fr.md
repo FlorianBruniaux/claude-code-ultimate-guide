@@ -7772,6 +7772,10 @@ Avant de publier ou de committer un skill, parcourir cette liste de vérificatio
 
 Ces neuf critères établissent seulement la préparation structurelle et éditoriale. Avant une utilisation en production ou un partage, testez le déclenchement et la qualité des sorties sur des prompts représentatifs, dans de nouvelles sessions, avec une référence sans skill. Consignez le modèle, la version de Claude Code, les prompts, assertions, nombres d'exécutions et de réussites, coût en tokens et variabilité observée.
 
+### Cas de terrain : distribuer sans encore évaluer le comportement
+
+Au [DevFest Toulouse, à 38:45](https://www.youtube.com/watch?v=RQsfTMRm_M8&t=2325s), GroupBees précise que ses évaluations comportementales des skills ne sont pas encore intégrées. Pollen distribue et versionne les conventions par projet sans résoudre les dépendances entre skills. La démonstration avec et sans skills change aussi d'autres sources de contexte et les hooks : elle n'isole pas l'effet des seuls skills. Ce retour documente la distribution et la gouvernance, sans prouver qu'un validateur structurel améliore le code généré. [Évaluation de la source](../docs/resource-evaluations/devfest-toulouse-2026.md).
+
 <a id="5x-skill-lifecycle--retirement"></a>
 
 ## 5.X Cycle de vie et retrait des skills
@@ -14535,6 +14539,17 @@ Les serveurs MCP peuvent modifier dynamiquement leurs offres d'outils. Un serveu
 - N'ont pas de code source disponible (distribution binaire uniquement)
 - N'ont pas été mis à jour depuis 6+ mois avec des issues de sécurité ouvertes
 - Demandent un accès réseau pour des fonctionnalités uniquement locales
+
+### Visibilité des outils et autorisation côté serveur
+
+```text
+Identité -> jeton destiné à ce serveur -> liste adaptée au rôle
+                                      -> autorisation à chaque appel
+```
+
+Filtrer la liste réduit le contexte inutile et les appels voués au refus. Ce filtrage n'autorise ni n'interdit à lui seul une opération. Le serveur doit aussi contrôler un appel direct selon les droits effectifs de la personne et la ressource demandée. Testez un outil masqué appelé directement, un accès entre comptes et un identifiant expiré ou révoqué selon la politique de révocation du serveur. La [démonstration MCP du DevFest, à 27:01](https://www.youtube.com/watch?v=fVKHVwjy6vE&t=1621s), montre des réessais après refus, pas une absence d'autorisation.
+
+La [spécification d'autorisation HTTP de MCP](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) définit la validation des jetons et de leur audience, avec plusieurs mécanismes d'enregistrement des clients. Le Dynamic Client Registration n'est pas la seule voie. Ce flux HTTP se distingue des identifiants utilisés en stdio. Ces responsabilités du serveur et du transport sont distinctes d'une permission d'outil Claude Code.
 
 ### Audit des serveurs installés
 

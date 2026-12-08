@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### DevFest Toulouse: qualification and team workflows
+
+- Add attributed Botify, Clever Cloud, OpenAirlines and GroupBees cases, presentation-variation evaluation checks, and MCP visibility versus server-authorization boundaries. Keep operator claims separate from audited outcomes and update the corresponding English/French full-guide passages.
+- Correct the TDD test-protection claim and remove generated-SQL execution from the evaluation example. Keep the analytics template collection-only and label lexical warnings as distinct from database access control.
+- Replace unsupported design-to-code headline gains with an acceptance contract and add keyboard, focus and state-feedback checks. Add the contract-first workflow and a local deterministic teaching example, with simulated checks distinguished from real provider integration.
+- Refresh discovery indexes and MCP mirrors. The translation registry remains a record of committed provenance until these working-tree changes are committed and the registry refresh can bind to that commit.
+- Record the December 8 coverage follow-up: 48 analyses, distinguishing 47 YouTube-caption transcripts from the local speech-recognition transcript for Highway to DMX. Preserve the scope of the initial 47-analysis review.
+
 ### Companion projects
 
 - Add Deterministic Playbook Runner to the guide's companion resources and feature its existing canonical project entry on the landing homepage, project catalog and ecosystem links. Keep its experimental macOS/local-file scope explicit.

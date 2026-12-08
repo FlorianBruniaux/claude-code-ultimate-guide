@@ -7628,6 +7628,10 @@ Before publishing or committing a skill, run through this content checklist. `/a
 
 Passing these nine gates proves structural and editorial readiness only. Before production use or sharing, test trigger correctness and output quality on representative prompts in fresh sessions, including a no-skill baseline. Record the model, Claude Code version, prompt set, assertions, run count, pass count, token cost, and observed variance.
 
+### Field case: distribution without behavioral evaluation
+
+At [DevFest Toulouse, 38:45](https://www.youtube.com/watch?v=RQsfTMRm_M8&t=2325s), GroupBees explicitly describes behavioral skill evaluations as not yet integrated. Pollen distributes and versions project conventions without resolving dependencies between skills. Their with/without demonstration also changes other context sources and hooks, so it cannot isolate the effect of skills alone. Treat this as a distribution and governance case, not evidence that a structural validator improves generated code. [Source evaluation](../docs/resource-evaluations/devfest-toulouse-2026.md).
+
 ## 5.X skill lifecycle & retirement
 
 Skills have a lifecycle. Treating them like permanent artifacts leads to skill rot: every visible name and description adds context cost, while invoked stale content can steer work in the wrong direction.
@@ -14364,6 +14368,17 @@ Avoid MCP servers that:
 - Have no source code available (binary-only distribution)
 - Haven't been updated in 6+ months with open security issues
 - Request network access for local-only functionality
+
+### Tool visibility and server authorization
+
+```text
+User identity -> access token for this server -> role-adapted tool list
+                                               -> authorization at each call
+```
+
+Filtering the list reduces irrelevant context and futile calls; it does not authorize or deny an operation by itself. The server must enforce access on a direct call too, using the caller's effective rights and the requested resource. Test a hidden tool called directly, cross-account access and an expired or revoked credential according to the server's revocation policy. A [DevFest MCP demonstration, 27:01](https://www.youtube.com/watch?v=fVKHVwjy6vE&t=1621s) shows retries after forbidden calls, not the absence of authorization.
+
+The [MCP HTTP authorization specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) defines token and audience validation and multiple client-registration mechanisms. Dynamic Client Registration is not the only route. Its HTTP flow is distinct from stdio credentials. These are server and transport responsibilities, separate from a Claude Code tool permission.
 
 ### Auditing Installed Servers
 

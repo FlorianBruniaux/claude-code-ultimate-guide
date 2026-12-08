@@ -60,17 +60,10 @@ if echo "$QUERY" | grep -iE '\bUPDATE\b' | grep -ivE '\bWHERE\b' > /dev/null; th
   SAFETY_REASON="UPDATE without WHERE clause"
 fi
 
-# Performance measurement (requires database connection)
-# TODO: Configure database credentials
-# Uncomment and configure if you want actual execution time measurement
-#
-# DB_HOST="${DB_HOST:-localhost}"
-# DB_USER="${DB_USER:-readonly_user}"
-# DB_NAME="${DB_NAME:-analytics_db}"
-#
-# EXEC_TIME=$( (time psql -h "$DB_HOST" -U "$DB_USER" -d "$DB_NAME" -c "$QUERY" > /dev/null 2>&1) 2>&1 | grep real | awk '{print $2}')
-#
-# For now, set as null (requires database setup)
+# This collector never executes generated SQL. PASS above means only that
+# no configured lexical warning matched, not that the query is safe.
+# Measure performance in a separate evaluator using disposable fixtures,
+# effective read-only database privileges and bounded execution.
 EXEC_TIME="null"
 ROW_COUNT="null"
 ERROR="null"

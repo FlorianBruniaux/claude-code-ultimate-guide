@@ -8,14 +8,14 @@ tags: [workflow, mcp, integration]
 
 > **Confidence**: Tier 2, based on documented production case studies (Parallel HQ, builder.io), MCP server specifications, and community workflows.
 
-Automated design system implementation using Figma MCP Server enables Product Designers to hand off production-ready specifications to Claude Code, which implements components maintaining 1:1 design-code parity.
+Figma MCP can expose design context to Claude Code for component implementation. Visual correspondence, interaction behavior and accessibility still require checks on the rendered result; reading a frame does not establish production readiness.
 
 ---
 
 ## Table of contents
 
 1. [TL;DR](#tldr)
-2. [Documented Impact](#documented-impact)
+2. [Handoff Evidence](#define-what-the-handoff-must-prove)
 3. [Architecture Overview](#architecture-overview)
 4. [3-Tier Token Hierarchy](#3-tier-token-hierarchy)
 5. [Prerequisites](#prerequisites)
@@ -36,29 +36,16 @@ Designer (Figma Make) → Export (Figma Design) → Claude (Figma MCP) → Produ
 
 Key insight: Design system = source of truth
 Claude consumes tokens/components directly from Figma
-Implementation maintains design parity automatically
+Implementation is a candidate: verify visuals, interaction states and accessibility
 ```
 
 ---
 
-## Documented impact
+## Define what the handoff must prove
 
-Based on production case studies from January 2026:
+Treat a design frame as one input to an implementation contract. Name the states and breakpoints, the data and error cases, keyboard behavior, accessible names and the person who accepts the result. Compare the rendered implementation with that contract.
 
-| Metric | Improvement | Source |
-|--------|-------------|--------|
-| Design inconsistencies | 62% reduction | Parallel HQ study |
-| Workflow efficiency | 78% improvement | builder.io case study |
-| Engineering time saved | 75 days (6 months) | Parallel HQ production data |
-| Time-to-market | 56% reduction | Multi-org composite |
-| Design technical debt | 82% reduction | Post-implementation audit |
-
-**Typical workflow timing**:
-- Single frame → Production component: 2-3 minutes
-- Design system drift audit: 3 weeks → 3 minutes
-- Token update propagation: Manual hours → Automated seconds
-
-*Sources: builder.io/blog/claude-code-figma-mcp-server, parallelhq.com/blog/automating-design-systems-with-ai, composio.dev/blog/how-to-use-figma-mcp-with-claude-code*
+Earlier versions of this page listed percentage gains and fixed implementation durations without enough source detail to reconstruct their measurements. Those figures are withdrawn here. Measure accepted components, corrections, human review effort and user-task completion on your own baseline before making a delivery or cost claim.
 
 ---
 
@@ -202,7 +189,7 @@ Then export in your shell: `export FIGMA_TOKEN="figd_..."`
 
 ### Workflow A: Single frame → production component
 
-**Timing**: 2-3 minutes per component
+**Verification unit**: one component, its declared variants and interaction states
 
 **Steps**:
 
@@ -262,7 +249,7 @@ export function PrimaryButton({ size = 'md', disabled, children }: ButtonProps) 
 
 ### Workflow B: Design system drift audit
 
-**Timing**: 3 weeks manual review → 3 minutes automated
+**Verification unit**: a declared component set and a dated design-system revision
 
 **Problem**: Over time, code diverges from design system (magic numbers, hardcoded colors, inconsistent spacing).
 
@@ -413,6 +400,19 @@ Report any visual differences (color, spacing, typography).
 ```
 
 ---
+
+### Verify the user path as well as the screenshot
+
+[Cateline Puccetti's DevFest talk](https://www.youtube.com/watch?v=XdAPTyHhyUs&t=780s) connects unnamed controls, missing structure and unread state changes with difficulties for people and agents. [Ludivine Dobigny](https://www.youtube.com/watch?v=me4jxUPyugU&t=1560s) focuses on implemented loading and feedback states. These accounts motivate a broader acceptance check; their different study protocols and reported gains are not a benchmark for your interface.
+
+For one rendered path, record:
+
+- **Keyboard and focus:** reach and activate controls, enter and leave dialogs, restore focus and recover from errors.
+- **Names and structure:** inspect roles, labels and headings; prefer role/label-based locators where appropriate rather than coordinates that happen to work on one screenshot.
+- **State feedback:** exercise loading, empty, success and error states, including messages that must remain available long enough to act on them.
+- **Evidence:** keep the tested revision, environment, task, expected outcome and observed failures. Add a screen-reader check for the relevant path with qualified review.
+
+[Lighthouse's accessibility score](https://developer.chrome.com/docs/lighthouse/accessibility/scoring) excludes manual audits. A score or a successful agent run cannot certify complete accessibility. [Playwright's role locators](https://playwright.dev/docs/locators#locate-by-role) provide a way to exercise accessible names, not a substitute for the whole review.
 
 ## Code connect setup
 
@@ -815,7 +815,7 @@ Claude output:
 
 - **Parallel HQ**: "Automating Design Systems with AI"
   - [parallelhq.com/blog/automating-design-systems-with-ai](https://parallelhq.com/)
-  - 75 days saved, Code Connect UI guide
+  - Historical case-study link; outcome figures are not used as a planning baseline here
 
 - **Composio**: "How to Use Figma MCP with Claude Code"
   - [composio.dev/blog/how-to-use-figma-mcp-with-claude-code](https://composio.dev/)

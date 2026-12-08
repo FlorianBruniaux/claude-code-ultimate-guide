@@ -48,6 +48,8 @@ Guide version 3.47.0, tracking Claude Code up to v2.1.333 (December 2026).
 - Harness improvement: recoverable local quality requirements, semantic ownership, MLD observations before memory promotion, isolated curation candidates and versioned publication, worker requalification and four clocks. Selectively adapted from lopopolo/harness-engineering, an anthology rather than a runtime; no local gains measured.
 - Operator testimony: Hugo Lassiège on factory maintenance, observability and human trade-offs (Agentic Crafters, November 24, 2026). Automatic transcript attribution, not inspected implementation or measured review effectiveness. See guide/core/agent-harness.md#operator-account-from-agentic-crafters.
 
+- DevFest Toulouse field cases: Botify, Clever Cloud, OpenAirlines and GroupBees operator accounts; test boundaries, MCP call authorization, presentation-variation evaluations and rendered accessibility checks. Source: docs/resource-evaluations/devfest-toulouse-2026.md. Contract-first workflow and local teaching demo distinguish simulation from provider integration.
+
 ## Machine-readable entry points
 
 - machine-readable/reference.yaml: full index with file paths, anchors and line numbers into the guide
