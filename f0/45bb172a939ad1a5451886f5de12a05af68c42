@@ -1,0 +1,79 @@
+CHANGELOG.md
+  s_5a68353313cad3::t_7f1732869ee04e 9-16
+README.md
+  s_521a7d6287e26e::t_f0c86e44473f25 22,174,429
+docs/resource-evaluations/README.md
+  s_521a7d6287e26e::t_a8971f2c06eea4 40,145
+docs/resource-evaluations/devfest-toulouse-2026.md
+  s_9aa7f42eda3c0f::t_b29c6ccde72b89 1-41
+examples/agents/analytics-with-eval/hooks/post-response-metrics.sh
+  s_521a7d6287e26e::t_fa3dc6736dea0c 63-66
+examples/workflows/contract-first-demo.py
+  s_521a7d6287e26e::t_5e954c4593460c 1-98
+guide/README.md
+  s_521a7d6287e26e::t_7522c806bd9ead 150
+guide/learning-path/05-skills.md
+  s_521a7d6287e26e::t_99a74ac6da0fff 348-349
+guide/roles/agent-evaluation.md
+  s_521a7d6287e26e::t_bd791de696b37a 122-135,398,423-425,429-436,439-442,446,450-451
+guide/ultimate-guide.fr.md
+  s_521a7d6287e26e::t_198e4c32fe852b 7775-7778,14543-14553
+guide/ultimate-guide.md
+  s_521a7d6287e26e::t_1725de784523a9 7631-7634,14372-14382
+guide/workflows/README.md
+  s_521a7d6287e26e::t_a0adb71cb501ec 56-61
+guide/workflows/agentic-software-factories.md
+  s_521a7d6287e26e::t_46510674681df2 54-65
+guide/workflows/contract-first-agent-development.md
+  s_521a7d6287e26e::t_e5b7e548bea7c8 1-65
+guide/workflows/design-to-code.md
+  s_521a7d6287e26e::t_f7bdc8b7cf71a6 11,18,39,44,46,48,192,252,404-416,818
+guide/workflows/tdd-with-claude.md
+  s_521a7d6287e26e::t_8627f5327e7684 309,415-418
+llms-full.txt
+  s_521a7d6287e26e::t_ac755aa6a34cb3 9-12
+llms.txt
+  s_521a7d6287e26e::t_deadeb5866b116 51-52
+machine-readable/README.md
+  s_521a7d6287e26e::t_dcbc4a7dea6726 27-30
+machine-readable/llms.txt
+  s_521a7d6287e26e::t_701eebe132252e 51-52
+machine-readable/reference.yaml
+  s_521a7d6287e26e::t_defa2f06a01853 7,15-23,1186-1187,1190,1194,1200,1264,1321-1324,1483-1484,1493,1495-1496,1498,1502,1506-1507,1510,1517,1561,1573,1575-1576,1579,1582,1629,1652,1782,1784,1786-1790,1841,1894,1918,2735-2736,2740,4051
+mcp-server/content/llms.txt
+  s_521a7d6287e26e::t_dab21ad0f8c2ab 51-52
+mcp-server/content/reference.yaml
+  s_521a7d6287e26e::t_a998f9c795862c 7,15-23,1186-1187,1190,1194,1200,1264,1321-1324,1483-1484,1493,1495-1496,1498,1502,1506-1507,1510,1517,1561,1573,1575-1576,1579,1582,1629,1652,1782,1784,1786-1790,1841,1894,1918,2735-2736,2740,4051
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f045bb172a939ad1a5451886f5de12a05af68c42",
+  "prompts": {},
+  "sessions": {
+    "s_521a7d6287e26e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2502f-851b-7272-bda1-4a5c61fdcbe7",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_5a68353313cad3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a254b5-6a27-7d93-aed7-2b8c2fb1b0a4",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_9aa7f42eda3c0f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d14e4518-7306-4e5d-857e-cfb0cd668905",
+        "model": "unknown"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
