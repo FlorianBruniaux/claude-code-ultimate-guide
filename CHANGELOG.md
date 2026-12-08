@@ -12,6 +12,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Correct permission modes and configuration keys, hook handlers, agent boundaries, compaction, command behavior, structured outputs, batch processing, caching and research claims. Keep glossary definitions and the community reference aligned.
 - Add sourced definitions for Agent SDK, AGENTS.md, Code Mode, dynamic workflows, Ultracode, evaluation cases and judges, MCP roles, execution controls and contract-first development. Refresh machine-readable discovery and synchronize the landing glossary, aliases and generated pages.
 
+### Inference privacy and canary monitoring
+
+- Index the canary-monitoring subsection in the machine-readable reference and MCP mirror, and refresh the derived MCP metadata and landing search entries.
+- Add [inference intermediaries and canary monitoring](guide/security/data-privacy.md#inference-intermediaries-and-canary-monitoring) after reversible tokenization, with a synthetic procedure, scanner false positives, ZDR scope, and attribution limits. Link it from the market snapshot and record the challenged [Dragos evaluation](docs/resource-evaluations/dragos-ai-supply-chain-canaries.md) (3/5 to 4/5). Documentation review only; no live canary experiment or provider breach independently reproduced.
+
 ### DevFest Toulouse: qualification and team workflows
 
 - Refresh the README update date and clarify that the analytics collector records lexical warnings without measuring query execution.

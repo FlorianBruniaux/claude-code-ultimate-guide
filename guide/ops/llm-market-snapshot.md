@@ -179,6 +179,8 @@ This table compares bills for the same token count. It does not compare work don
 | OpenRouter | In-region EU routing on Business and Enterprise plans; zero-data-retention routing on every plan ([OpenRouter pricing](https://openrouter.ai/pricing)) |
 | xAI, Fireworks | Regional premiums: xAI +10% on the US endpoint, Fireworks 1.5x on newly launched US-only models |
 
+Policy availability does not establish the actual handling of a particular request. For gateways and resellers, review the upstream route, fallback destinations, and scope of retention controls. The [inference intermediaries and canary monitoring checklist](../security/data-privacy.md#inference-intermediaries-and-canary-monitoring) explains how to investigate later access without treating a canary alert as proof of a provider breach.
+
 Using an LLM API under the GDPR involves a data processing agreement, a legal basis, and control of subprocessors and international transfers. Choosing an EU region, where a provider offers one, narrows the transfer question but does not replace the rest.
 
 ---

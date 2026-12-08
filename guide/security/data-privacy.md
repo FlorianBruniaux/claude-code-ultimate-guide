@@ -12,7 +12,7 @@ keywords:
 
 # Claude Code data privacy: What the official docs don't cover
 
-The Anthropic privacy page documents retention tiers (Consumer 5 years, ZDR 0 days, etc.). That's useful background, but it doesn't cover the risks that are specific to Claude Code as a local CLI tool. This guide focuses on those: the six data exposure vectors that exist because Claude Code runs with filesystem access, spawns subprocesses, and calls MCP servers, and how to block each one.
+The Anthropic privacy page documents retention tiers (Consumer 5 years, ZDR 0 days, etc.). That's useful background, but it doesn't cover every exposure created by a CLI with filesystem access, subprocesses, MCP servers, and optional inference gateways. This guide covers those data paths, controls that reduce exposure, and checks for later use of submitted data.
 
 > **Quick reference**: Anthropic retention tiers are summarized in the table below. Full official policy at [claude.ai/settings/data-privacy-controls](https://claude.ai/settings/data-privacy-controls).
 
@@ -324,6 +324,23 @@ A privacy gateway can replace recognized values with placeholders before a model
 Coverage depends on the detector, input format, and integration path. A filter that masks a credential assignment in plain text may miss the same value inside a JSON object. Error handling also matters: returning the original payload after a sanitization exception exposes that payload to the next consumer. A fail-closed launch hook does not establish that every later tool result fails closed.
 
 The [DarkMoon case study and Strix comparison](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/security/agentic-pentesting.md) explain these boundaries. Treat reversible tokenization as a reduction in exposure. To assess a particular run, inspect the actual outbound model requests with synthetic canary values, including tool outputs, retries, and error paths. Tokenization logs alone do not establish what crossed the provider boundary.
+
+### Inference intermediaries and canary monitoring
+
+Check who handles a request after it leaves the client. A gateway, inference host, or subprocessor may process the same sensitive context. Anthropic documents [routing Claude Code through third-party gateways](https://code.claude.com/docs/en/llm-gateway), but does not endorse or audit those products. Review the actual route, logging settings, fallback destinations, and applicable retention commitments before sending confidential data.
+
+In [Dragos's November 19, 2026 investigation](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens), HD Moore reports approximately two million instrumented prompts, three compromised providers, reseller access to prompts, and later access to data submitted with ZDR settings. The affected providers are unnamed and the complete dataset is not published. Its example route ending at Anthropic does not establish a breach at Anthropic or a market-wide leakage rate.
+
+ZDR specifies data handling under the applicable service policy; it does not prevent an intruder from reading a live request. Check each service's scope and exceptions. For example, [OpenRouter's ZDR documentation](https://openrouter.ai/docs/guides/features/zdr) distinguishes provider routing from enabled plugins and tools, and documents a separate choice about allowing Safety Retention endpoints. A ZDR setting alone does not establish the policy for every recipient.
+
+The following is a proposed synthetic check, not an experiment reproduced for this guide. It complements the outbound inspection in [reversible tokenization](#reversible-tokenization-at-the-model-boundary): that check observes what leaves, while canary monitoring observes later interaction with the bait.
+
+1. Use an isolated test with synthetic context and a unique URL/DNS canary or purpose-built canary credential for each submitted request. Keep the token-to-request mapping private. Never seed a normal production credential or grant the bait access to real data.
+2. Record the submission time, requested model, gateway, reported upstream provider, privacy settings, and expected tool activity. Separate known route details from unknown intermediaries. With confidential workloads, treat the canary monitoring service as another recipient to assess.
+3. Trigger a separate control token deliberately to verify alert delivery. During the test, record expected agent browsing, previews, and scanner activity. Avoid fetching the seeded token yourself, which would contaminate the observation.
+4. Correlate later alerts with the request record. Preserve timestamps and connection details in restricted incident records. Investigate unexpected access before attributing it to a provider or attacker.
+
+A URL fetch can come from an agent or preview service. Even credential validation can be automated: [Thinkst documents Semgrep Secrets triggering Slack Canarytokens](https://help.canary.tools/hc/en-gb/articles/36368612692637-Alert-Annotation-Semgrep-Secrets). Resource enumeration or persistence attempts provide stronger evidence of misuse, but attribution still requires corroboration. An alert establishes interaction with the bait, not the exact leak point. No alert does not establish that the prompt was never copied or retained.
 
 ### For teams
 

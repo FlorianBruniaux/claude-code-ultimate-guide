@@ -893,6 +893,7 @@ deep_dive:
   agentic_pentesting_lab_protocol: "guide/security/agentic-pentesting.md#evaluate-on-the-same-laboratory"
   agentic_pentesting_evaluation: "docs/resource-evaluations/darkmoon-strix-agentic-pentesting.md"
   data_privacy_reversible_tokenization: "guide/security/data-privacy.md#reversible-tokenization-at-the-model-boundary"
+  data_privacy_canary_monitoring: "guide/security/data-privacy.md#inference-intermediaries-and-canary-monitoring"
   # Data Privacy & Retention (guide/security/data-privacy.md) - Added 2026-06-10
   data_privacy_guide: "guide/security/data-privacy.md"
   data_privacy_retention_summary: "guide/security/data-privacy.md#tldr---retention-summary"
