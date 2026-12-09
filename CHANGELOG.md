@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Database branch workflow
+
+- Drop `--skip-seed` from the two `prisma migrate reset` steps in `examples/workflows/database-branch-setup.md`. Prisma 7 removed the flag and stops with `unknown or unexpected option: --skip-seed`; a comment says where Prisma 6 users still need it.
+
 ### Glossary accuracy and discovery
 
 - Refresh the MCP product manifest after adding 17 glossary index entries, keeping its runtime contract aligned with the bundled reference.

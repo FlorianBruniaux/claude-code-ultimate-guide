@@ -188,7 +188,8 @@ npx prisma migrate dev --name step2_migrate_existing_users
 npx prisma migrate dev --name step3_add_constraints
 
 # 5. Test entire migration sequence
-pnpm prisma migrate reset --skip-seed
+# Prisma 7 removed --skip-seed. On Prisma 6, add it back to skip your seed script.
+pnpm prisma migrate reset
 pnpm prisma migrate deploy
 pnpm test
 
@@ -325,7 +326,8 @@ npx prisma migrate dev --name step2_migrate_data
 npx prisma migrate dev --name step3_drop_old_columns
 
 # 3. Test entire migration sequence
-pnpm prisma migrate reset --skip-seed
+# Prisma 7 removed --skip-seed. On Prisma 6, add it back to skip your seed script.
+pnpm prisma migrate reset
 pnpm prisma migrate deploy
 
 # 4. If successful, merge PR
