@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-08",
-  "measured_at_commit": "f045bb172a939ad1a5451886f5de12a05af68c42",
+  "checked_at": "2026-12-09",
+  "measured_at_commit": "8221af7f02a0ecf31fe30dbb8699bb18d66d9f18",
   "official_scope": "Maintained by the Claude Code Ultimate Guide project; not official Anthropic documentation.",
   "policy": {
     "canonical_language": "en",
@@ -21,10 +21,10 @@
     "maintainer": "Florian Bruniaux",
     "status": "official",
     "version": "3.47.0",
-    "sha256": "ec1c841fe9d41e7f2464fb6d0ac691b4ccd5f7cc87560d83cf4f50b017baffd5",
+    "sha256": "bf563b23f96dfcd405b249569986cb9bef6dcbdd9387d4377355372da14c7a57",
     "source": {
-      "commit": "f045bb172a939ad1a5451886f5de12a05af68c42",
-      "sha256": "ec1c841fe9d41e7f2464fb6d0ac691b4ccd5f7cc87560d83cf4f50b017baffd5",
+      "commit": "8221af7f02a0ecf31fe30dbb8699bb18d66d9f18",
+      "sha256": "bf563b23f96dfcd405b249569986cb9bef6dcbdd9387d4377355372da14c7a57",
       "commit_evidence": "latest_commit_touching_canonical_guide"
     },
     "coverage": {
@@ -48,7 +48,7 @@
       "status": "official",
       "official": true,
       "version": "3.47.0",
-      "last_checked_at": "2026-12-08",
+      "last_checked_at": "2026-12-09",
       "last_full_refresh_at": "2026-12-02",
       "sync_state": "stale",
       "translated_from": {
@@ -68,8 +68,8 @@
       },
       "known_lag": {
         "status": "stale",
-        "canonical_guide_commits": 1,
-        "canonical_repo_commits": 4,
+        "canonical_guide_commits": 2,
+        "canonical_repo_commits": 13,
         "version_delta": "same guide version (3.47.0); canonical source changed; partial DevFest additions reconciled; full refresh not asserted"
       }
     },
@@ -111,8 +111,8 @@
       },
       "known_lag": {
         "status": "stale",
-        "canonical_guide_commits": 91,
-        "canonical_repo_commits": 706,
+        "canonical_guide_commits": 92,
+        "canonical_repo_commits": 715,
         "version_delta": "3.41.0 to 3.43.0"
       },
       "official": false
@@ -187,8 +187,8 @@
       },
       "known_lag": {
         "status": "stale",
-        "canonical_guide_commits": 175,
-        "canonical_repo_commits": 974,
+        "canonical_guide_commits": 176,
+        "canonical_repo_commits": 983,
         "version_delta": "3.32.2 to 3.43.0"
       },
       "official": false
