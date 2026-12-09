@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### MCP translation metadata
+
+- Synchronize the bundled translation registry with the canonical December 9 provenance record after the Claude Code 2.1.340 update. Preserve the French edition's declared stale status.
+
 ### Claude Code releases
 
 - **Claude Code Releases**: tracking updated from v2.1.333 to v2.1.340 in [release history](guide/core/claude-code-releases.md), the YAML registry and its MCP mirror. Dates come from npm publication metadata; 2.1.338 has no upstream changelog entry and is skipped.
