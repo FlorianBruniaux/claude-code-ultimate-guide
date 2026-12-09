@@ -1,0 +1,19 @@
+machine-readable/translations.json
+  s_0750c1ab3136b2::t_1aa068c3c6fb70 3-4,24,26-27,51,71-72,114-115,190-191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1b2326edbcb311eb20ccf027831e1cbbd2f10fe9",
+  "prompts": {},
+  "sessions": {
+    "s_0750c1ab3136b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3f581c1b-187c-45ec-8c5a-b7f78d3e4ff2",
+        "model": "unknown"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
