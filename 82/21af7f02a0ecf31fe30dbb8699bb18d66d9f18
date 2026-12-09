@@ -1,0 +1,49 @@
+CHANGELOG.md
+  s_97076970a7999d::t_233cb3d3f697aa 9-19,673
+README.md
+  s_97076970a7999d::t_7bc494ee42d94d 22,265-266,277,429
+guide/core/claude-code-releases.md
+  s_97076970a7999d::t_b81dea42c4d320 20,26-31,128-168,3994-3999,4133-4134
+guide/ultimate-guide.fr.md
+  s_97076970a7999d::t_95c890f521db5d 13053-13054,13065
+guide/ultimate-guide.md
+  s_97076970a7999d::t_f79a97cad15700 12889-12890,12901
+llms.txt
+  s_97076970a7999d::t_942ad40e17ba20 5
+machine-readable/claude-code-releases.yaml
+  s_97076970a7999d::t_a5c9d1398563ca 6-7,18-75,2597-2602,2673-2674
+machine-readable/llms.txt
+  s_97076970a7999d::t_8a323f0f5dc20d 5
+machine-readable/mcp-product.json
+  s_97076970a7999d::t_c8ef2a3d1fb75a 5,17,494
+mcp-server/README.md
+  s_97076970a7999d::t_eac25c75a75b9f 15,26,35,48,64,78,143,163
+mcp-server/content/claude-code-releases.yaml
+  s_97076970a7999d::t_59bdfad0d75cd3 6-7,18-75,2597-2602,2673-2674
+mcp-server/content/llms.txt
+  s_97076970a7999d::t_41445a3b376d2d 5
+mcp-server/package-lock.json
+  s_97076970a7999d::t_979d7358e86b57 3,9
+mcp-server/package.json
+  s_97076970a7999d::t_26b48abaf2e8a2 3
+mcp-server/server.json
+  s_97076970a7999d::t_befc5af128fc1e 10,15
+mcp-server/src/lib/chapter-ranges.generated.json
+  s_97076970a7999d::t_ce27891271b5c5 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8221af7f02a0ecf31fe30dbb8699bb18d66d9f18",
+  "prompts": {},
+  "sessions": {
+    "s_97076970a7999d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02f5aa2f-6d8d-4cd3-89a1-00bc187e2d38",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
