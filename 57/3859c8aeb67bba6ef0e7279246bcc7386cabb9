@@ -1,0 +1,19 @@
+machine-readable/translations.json
+  s_97076970a7999d::t_c7c5e369fb3bac 60-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "573859c8aeb67bba6ef0e7279246bcc7386cabb9",
+  "prompts": {},
+  "sessions": {
+    "s_97076970a7999d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02f5aa2f-6d8d-4cd3-89a1-00bc187e2d38",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
