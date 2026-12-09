@@ -57,8 +57,8 @@
         "sha256": "f3a5e915968cf0510516885e0aa1830599228933e94bad78b58f66d91c4f56a7"
       },
       "artifact": {
-        "sha256": "52d3a04a7e436011bb65fbca352bf002c96899222fd18f01ca3ac8c8365e0ea4",
-        "last_change_commit": "f045bb172a939ad1a5451886f5de12a05af68c42"
+        "sha256": "976c6095e1486dbdf1acf30ec6292ed722323374197142e809c8b98b5ad96b7b",
+        "last_change_commit": "8221af7f02a0ecf31fe30dbb8699bb18d66d9f18"
       },
       "coverage": {
         "type": "full_guide",
