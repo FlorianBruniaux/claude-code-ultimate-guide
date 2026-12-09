@@ -21,6 +21,7 @@ tags: [security, sandbox, devops, guide]
 | **Native CC sandbox** | Process (Seatbelt/bubblewrap) | Local | Lightweight daily dev, trusted code |
 | **Fly.io Sprites** | Firecracker microVM | Cloud | API-driven agent workflows |
 | **E2B** | Firecracker microVM | Cloud | Multi-framework AI apps |
+| **airgap (MCP)** | Cloud microVM (GMI AgentBox / E2B) | Cloud (+ local Docker trial) | Pre-execution prompt-injection scanning, manifest audits, secret scrubbing, and untrusted PR verification |
 | **Vercel Sandboxes** | Firecracker microVM | Cloud | Next.js / Vercel ecosystem |
 | **Cloudflare Sandbox SDK** | Container | Cloud | Workers-based serverless |
 | **agentOS** (Rivet) | V8 isolate + WASM sandbox, no hypervisor | In-process, no cloud account | Node-embedded agents, no provider dependency |
@@ -464,6 +465,19 @@ Open-source sandbox platform for AI agents and LLM applications.
 - **Integrations**: LangChain, LangGraph, LlamaIndex, Vercel/Next.js, Ollama
 - **Deployment**: Cloud-hosted, BYOC (AWS/GCP/Azure), self-hosted on-premises/VPC
 - **Pricing**: Free tier ($100 credits, 1h max), Pro from $150/month (24h max)
+
+### airgap (MCP server + cloud microVMs)
+
+> **Source**: [useairgap.dev](https://www.useairgap.dev) · [github.com/dhruvil-codes/airgap](https://github.com/dhruvil-codes/airgap)
+
+Open-source (MIT / Apache-2.0) Rust MCP server that routes Claude Code, Cursor, VS Code, and Factory Droid installs, builds, tests, and GitHub PR checks into disposable cloud microVMs instead of running them on the host laptop.
+
+- **Isolation**: Single-use remote Linux microVMs on GMI Cloud AgentBox v2 or Firecracker-backed E2B (`AIRGAP_SANDBOX_BACKEND=e2b`), plus a `$0` local Docker trial mode (shares host kernel)
+- **Pre-execution gates**: Local prompt-injection heuristics (`airgap_scan_injection`, optional LLM classifier) and dependency manifest auditing (`airgap_audit_supply` for `package.json`, `requirements.txt`, `Cargo.toml`, with `allow_install_scripts: false` by default on `airgap_verify_pr`)
+- **Secret protection**: Local regex + Shannon entropy redaction (`airgap_redact_secrets`) on returned logs, plus optional canary honeytokens (`~/.airgap/canary.env`)
+- **Setup**: `npx -y airgap-mcp setup --yes` (registers MCP config and routing rules)
+- **Pricing**: `$0` open-source software and local scanners; compute billed directly by GMI Cloud AgentBox (from `$0.0861/hr`, `$0.17/hr` default Medium) or E2B (`$100` free Hobby credit)
+- **Caveats**: Not physically air-gapped — cloud sandboxes have outbound internet for package managers and uploaded files leave your machine; pair with client permission rules that gate host shell tools
 
 ### Native Claude Code sandbox mode
 
