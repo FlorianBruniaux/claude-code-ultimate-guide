@@ -17,12 +17,18 @@ keywords:
 > **Release dates**: UTC publication dates from the [official npm package metadata](https://registry.npmjs.org/@anthropic-ai%2Fclaude-code). Only versions with upstream changelog entries are included.
 > **Machine-readable**: [claude-code-releases.yaml](../../machine-readable/claude-code-releases.yaml)
 
-**Latest**: v2.1.333 | **Updated**: 2026-12-01
+**Latest**: v2.1.340 | **Updated**: 2026-12-09
 
 ---
 
 ## Quick jump
 
+- [v2.1.340](#v21340-2026-12-08): `lockedEffortLevel`, background computer use on macOS, `mv` prompts in accept edits mode and a 64 KB frontmatter limit
+- [v2.1.339](#v21339-2026-12-07): ⭐ account-change prompt with `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`, Haiku 5.5 on cloud providers and ahead-of-time binaries
+- [v2.1.337](#v21337-2026-12-04): `/plugin install` from a git address, skills in the background and `claude -p` exiting 1 on unchecked actions
+- [v2.1.336](#v21336-2026-12-03): Enterprise Admin Console hooks and base URLs, faster Glob and status line percentages against the auto-compact window
+- [v2.1.335](#v21335-2026-12-02): ⭐ `claude mcp add --web`, `Interrupt` hook event and click-to-view files in fullscreen
+- [v2.1.334](#v21334-2026-12-01): folder-level REVIEW.md, `/model` search and auto-compact near 400K on 1M models
 - [v2.1.333](#v21333-2026-11-30): ⭐ `REVIEW.md` in `/code-review`, stopping single workflow agents, new mod APIs and compaction change
 - [v2.1.332](#v21332-2026-11-24): ⭐ skills from MCP servers (beta), `PreSkillShellCommand` hook and model alias changes on cloud providers
 - [v2.1.331](#v21331-2026-11-23): Code Mode on cloud providers, plugin `optionalDependencies` and announced marketplace auto-update
@@ -118,6 +124,47 @@ The Max 20x plan is now called Ultra and Max 5x is now called Max (pages updated
 ---
 
 ## 2.1.x series (January-August 2026)
+
+### v2.1.340 (2026-12-08)
+
+- The `lockedEffortLevel` managed setting lets admins lock the effort level for their organization. `/login` offers Google sign-in to organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console, instead of personal gcloud credentials. Gateways gain `managed.require_loaded_settings` and sign-in audit events.
+- Computer use on macOS 15 or later works in the background so you can keep using your Mac; "How Claude uses the apps you allow" in `/config` switches back. Auto mode blocks browser and simulator actions from MCP servers, such as Playwright clicks, when its safety check flags them, even if a rule allows them.
+- Accept edits mode asks before every `mv`; headless, background and scheduled runs in that mode need an allow rule such as `Bash(mv *)`. Skills, commands and agents from a project or plugin no longer load when their frontmatter is over 64 KB (`/status` names the file). On Windows, Bash commands treat backslashes as Git Bash does, so check commands with two backslashes in a row. A Team or Enterprise session usually stops when its login expires instead of continuing on a saved Console sign-in. Self-hosted runner sessions use the cloud provider and sign-in command in `managed-settings.json` (breaking).
+- Fixes cover messages missing from a conversation resumed after a kill mid-response, hangs when git doesn't respond, auto mode refusing actions a hook had changed, MCP tools staying unavailable after a slow remote reply, and plugins turned off by an update (regression in 2.1.339).
+
+### v2.1.339 (2026-12-07)
+
+- ⭐ The terminal asks before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy. The dialog gains a "don't ask again" choice, and `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` turns it off ([anthropics/claude-code#113656](https://github.com/anthropics/claude-code/issues/113656); the issue reporter saw the dialog from 2.1.333).
+- Haiku 5.5 appears in `/model` on Bedrock, Vertex and Foundry. Code Mode gains Remote Control, `/background` and `/fork`. Sessions that connect to Anthropic directly or through a gateway warn that auto mode's built-in safety check is ending, and what will change for hooks that edit tool input.
+- Binaries for every platform are compiled ahead of time: they ignore `BUN_INSPECT` and most `BUN_OPTIONS` flags and need a stack limit of at least 540 KB on Linux and macOS. On Linux, Claude Code may fail to start with `vm.overcommit_memory=2`, some `ulimit -d` values under 7 GB, or as x64 under Rosetta with its cache on. Remote Control asks in the terminal before it turns on by default; to get it back where it is now off, remove `disableRemoteControl: true`. Numeric environment variables read `64k` as 64000 and ignore durations such as `60s`. Permission prompts and questions wait while you have an unsent message. Self-hosted runners get breaking changes for `--trust-workspace false` and read-only Kubernetes config.
+- Fixes cover worktrees removed although work had just been saved in them, Edit rewriting every line ending in files that mix CRLF and LF, the first message after a pause or resume being sent and counted twice, and `/btw` after a break paying for the whole conversation again.
+
+### v2.1.337 (2026-12-04)
+
+- `/plugin install` accepts a git address (`git@`, `https://` or `owner/repo`) in the terminal and makes the plugin usable right away. A running skill gets "Run in background" in Desktop, cloud and Remote Control sessions, except on third-party providers; `background: false` in its frontmatter keeps it in the conversation.
+- Most warnings, errors and notices in the conversation start with a ∷ mark. Hooks receive `built_in` in MCP server details, set by Claude Desktop on its own servers. Mods gain scrollable panes, unbound chords, a spinner for `Progress` and picture cards.
+- `claude -p` and SDK runs end with `is_error: true` and exit 1 when auto mode could not check an action; `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` opts out. ← and `/background` refuse a session that uses `CLAUDE_CODE_OAUTH_TOKEN` from your shell when your saved login belongs to another organization. `allowedMcpServers` no longer blocks Claude Code's own Artifacts server.
+- Fixes cover launches stopping when `--allowedTools` or `--tools` held an old tool name or a bare `*` (regression in 2.1.333), `/code-review` skipping some REVIEW.md rules, and many cases of later messages being blocked because an earlier one was flagged.
+
+### v2.1.336 (2026-12-03)
+
+- Organizations managed in Anthropic's Enterprise Admin Console can apply hooks and a status line, set a base URL for Amazon Bedrock, Mantle, Agent Platform and Foundry connections, and sign in to a Bedrock proxy through their identity provider with `/login`. The new `allowedAdminConsoleOrgUUIDs` managed setting applies such an organization's settings while still allowing API keys and tokens.
+- `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` lengthens the default time limit of background shell commands in Agent SDK and cloud sessions. Glob searches only the folder a pattern names, such as `src/**/*.ts`. WebFetch gives up after 30 seconds without data (`CLAUDE_CODE_WEBFETCH_SILENCE_MS` changes it, 0 turns it off). Auto mode reviews more Bash and PowerShell commands.
+- The status line's `used_percentage` and `remaining_percentage` count against the auto-compact window, like `/context`; for the full window, use `total_input_tokens / context_window_size`. Managed hooks, managed MCP servers and credential helpers no longer get an `ANTHROPIC_BASE_URL` that an Enterprise Admin Console organization sets.
+- Fixes cover a freeze when an edit changed thousands of lines, worktree exits hanging up to 10 minutes on slow git, and subagents and `/clear` waiting 30 seconds where `git status` is very slow.
+
+### v2.1.335 (2026-12-02)
+
+- ⭐ `claude mcp add --web` adds a remote MCP server as a claude.ai connector from the terminal, on paid plans. A new `Interrupt` hook event fires when a turn is interrupted and says whether a person, another session or the system stopped it.
+- In fullscreen, outside VS Code, in a git repository and a window at least 110 columns wide, clicking a file path shows the file beside the chat. Tab completes the arguments of `/model`, `/effort`, `/mcp`, `/advisor`, `/tui` and `/color`. `/claude-api harness-audit` finds agent harness code written for older models and proposes fixes as a diff. `/desktop` and `claude --desktop` arrive on Linux desktops, and `/access` lists your verification programs.
+- In Enterprise Admin Console organizations, local MCP servers stop when "Allow local MCP servers" is off unless an admin's allowlist names them. `ssh.bitbucket.org` is treated as Bitbucket Cloud: update self-hosted runners whose `--git-ssh-rewrite` lists only those hosts before users' CLIs update. Computer use approvals end after 2 hours without computer use and always 24 hours after approval.
+- Fixes cover `~/.claude.json` being replaced with defaults after a drive I/O error or timeout, `/import` destroying a CLAUDE.md not saved as UTF-8, and `forceLoginOrgUUID` refusing its own organization when written in capitals.
+
+### v2.1.334 (2026-12-01)
+
+- `/code-review` also follows REVIEW.md files in folders above a committed change. `/model` gets a search box when it lists more than 25 models, and `/config` an Auto-compact window row. `modelPricing` and gateway `pricing.overrides` gain cache-write and long-prompt keys.
+- Auto-compact's per-model auto setting moves to near 400K on most current 1M models, `-p` and SDK runs included; this is rolling out, on now with third-party providers or telemetry off (see `/autocompact`). Grep applies fewer ignore files in some sessions. When a tool can't use a managed `PostToolUse` hook's rewrite, Claude gets an error that says so.
+- Fixes cover requests failing with thinking turned off on models that don't accept it, sessions stuck behind gateways that rewrite API errors (`CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE=1` turns the retry off), Code Mode subagents stalling again in 2.1.333, and worktrees starting from the wrong branch.
 
 ### v2.1.333 (2026-11-30)
 
@@ -3944,6 +3991,12 @@ The Max 20x plan is now called Ultra and Max 5x is now called Max (pages updated
 
 | Version | Change |
 |---------|--------|
+| v2.1.340 | Accept edits mode asks before every `mv` (unattended runs need `Bash(mv *)`). Project and plugin skills, commands and agents with frontmatter over 64 KB no longer load. Windows Bash commands treat backslashes as Git Bash does. |
+| v2.1.339 | Ahead-of-time binaries ignore `BUN_INSPECT` and most `BUN_OPTIONS` and need a 540 KB stack limit. Remote Control asks before turning on by default. Numeric env vars read `64k` as 64000 and ignore durations such as `60s`. |
+| v2.1.337 | `claude -p` and SDK runs exit 1 with `is_error: true` when auto mode could not check an action (`CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` opts out). |
+| v2.1.336 | Status line `used_percentage` and `remaining_percentage` count against the auto-compact window, like `/context`. |
+| v2.1.335 | Enterprise Admin Console organizations stop local MCP servers when "Allow local MCP servers" is off. `ssh.bitbucket.org` is treated as Bitbucket Cloud. |
+| v2.1.334 | Auto-compact's per-model auto setting moves to near 400K on most current 1M models, `-p` and SDK runs included (rolling out). |
 | v2.1.333 | Compaction no longer re-attaches uploaded files, downloads or saved tool results. `--allowedTools` and `--tools` stop the launch on some multi-value lists. |
 | v2.1.332 | `sonnet` resolves to Sonnet 5.5 on Agent Platform and Foundry, Sonnet 5 on Bedrock Mantle and stays Sonnet 4.5 on Amazon Bedrock. Foundry defaults to Sonnet 5.5. Desktop Code tab OpenTelemetry `service.name` is `claude-code-desktop`. |
 | v2.1.331 | A `PermissionDenied` hook's `retry: true` tells Claude to retry only if you asked for the call. Auto-update of managed marketplaces by default is announced for a future release. |
@@ -4077,6 +4130,8 @@ The Max 20x plan is now called Ultra and Max 5x is now called Max (pages updated
 
 | Version | Key Features |
 |---------|--------------|
+| **v2.1.339** | Prompt before a conversation continues on another account or organization (`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` turns it off), Haiku 5.5 on Bedrock, Vertex and Foundry, ahead-of-time compiled binaries |
+| **v2.1.335** | `claude mcp add --web` for claude.ai connectors, the `Interrupt` hook event and click-to-view files in fullscreen |
 | **v2.1.332** | Skills from MCP servers (beta) and the `PreSkillShellCommand` hook event |
 | **v2.1.330** | Sign-in to Enterprise Admin Console organizations, the built-in easel chart mod, and scheduled tasks and `/loop` running up to 30 days |
 | **v2.1.323** | Experimental opt-in Code Mode calls tools from JavaScript, and plugins can require a Claude Code version range. |
