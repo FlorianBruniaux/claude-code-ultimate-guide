@@ -306,6 +306,13 @@
           "source_path": "guide/core/claude-code-releases.md"
         },
         {
+          "id": "claude-2026-year-in-review",
+          "title": "Claude in 2026",
+          "description": "Review the year's models, Claude Code milestones, and incidents.",
+          "site_path": "/guide/claude-2026-year-in-review/",
+          "source_path": "guide/core/claude-2026-year-in-review.md"
+        },
+        {
           "id": "rss",
           "title": "RSS Feed",
           "description": "Subscribe to published updates.",

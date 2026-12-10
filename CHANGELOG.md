@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Claude in 2026: year in review
+
+- Add [Claude in 2026: year in review](guide/core/claude-2026-year-in-review.md), a dated review checked against primary sources on 2026-12-10. It covers:
+  - model releases from Opus 4.6 to Fable 5.2, including the June 12 to July 1 export-control suspension of Fable 5, and eight model retirements;
+  - Claude Code milestones from v2.1.32 to v2.1.341, with the release cadence tracked by this guide and the April 23 quality postmortem;
+  - Code Review, Claude Ship, Claude Tag, cloud sessions and the MCP 2026-07-28 specification;
+  - plan and limit changes;
+  - security incidents and policy: the npm source-map leak, FakeGit, the tampered Cursor-marketplace extension, the "Yes Mode" auto mode injection, Fable retention and the December 8 cryptanalysis rule;
+  - Anthropic research measurements and the November signals for early 2027;
+  - a setup checklist, and the claims from the source report that failed verification.
+- Index the page in the machine-readable reference and its MCP mirror, `navigation.json` (Updates group), the README navigation block and `guide/README.md`. Regenerate the MCP product manifest and chapter ranges.
+
 ### MCP translation metadata
 
 - Synchronize the bundled translation registry with the canonical December 9 provenance record after the Claude Code 2.1.340 update. Preserve the French edition's declared stale status.
