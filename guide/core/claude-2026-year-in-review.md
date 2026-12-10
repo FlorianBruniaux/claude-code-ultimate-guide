@@ -8,7 +8,7 @@ tags: [reference, releases, models, claude-code, security, guide]
 
 > **Reading time**: ≈15 minutes
 >
-> **Snapshot date**: 2026-12-10. Anthropic, press and researcher facts were read at their primary source on that date. Claude Code version numbers and dates come from this guide's [release tracking](./claude-code-releases.md), whose dates come from npm publication.
+> **Snapshot date**: 2026-12-10. Anthropic, press and researcher facts were read at their primary source on that date. Claude Code release counts come from the [npm registry](https://registry.npmjs.org/@anthropic-ai/claude-code) (UTC publication times); version dates in the milestones match it. The guide's [release tracking](./claude-code-releases.md) holds the condensed notes.
 >
 > **Purpose**: Show in one page what changed for Claude Code users during 2026, with a date and a source for each change. For version-by-version detail, use the [release history](./claude-code-releases.md). For current prices, use the [pricing table](../ultimate-guide.md#pricing-model-rates-checked-november-23-2026).
 
@@ -28,8 +28,8 @@ Three limits apply:
 
 ## The year in five points
 
-1. **Thirteen model launches.** Opus 4.6 and Sonnet 4.6 (February), Opus 4.7 and 4.8 (spring), Fable 5, Sonnet 5 and Opus 5 (summer), then the 5.5 line and Fable 5.2 (September to November). The default Opus price fell from $5/$25 to $4/$20 per MTok with Opus 5.5.
-2. **282 tracked Claude Code releases.** This guide tracks 282 Claude Code releases dated in 2026, from 2.0.71 (January 1) to 2.1.340 (December 8). The official changelog lists 2.1.341 on December 9.
+1. **Thirteen model announcements.** Opus 4.6 and Sonnet 4.6 (February), Opus 4.7 and 4.8 (spring), Fable 5, Sonnet 5 and Opus 5 (summer), then the 5.5 line and Fable 5.2 (September to November). The default Opus price fell from $5/$25 to $4/$20 per MTok with Opus 5.5.
+2. **297 Claude Code releases on npm.** npm lists 297 stable versions published in 2026, from 2.0.77 (January 6) to 2.1.341 (December 9). One of them, 2.1.88, was later unpublished after the source map leak.
 3. **Auto mode became the starting permission mode.** Subagents run in the background by default (v2.1.198, July 1), and auto mode became the starting permission mode in stages from August 14 to v2.1.284 (September 28).
 4. **Claude Code reached more surfaces.** Cloud sessions reached general availability (September 23), Code Review reached general availability (October 15), Claude Tag brought Claude into Slack channels (beta in June, generally available December 8), and self-hosted environments run sessions inside a customer network (public beta, August 6).
 5. **Three leak or supply-chain incidents.** The CLI source leaked through an npm source map (March 31), a tampered Claude Code extension was served in the Cursor extension marketplace (October 29), and campaigns used fake skills and MCP servers as malware lures (July). Anthropic tightened the sandbox again in v2.1.341, which this guide's release tracking does not cover yet.
@@ -46,7 +46,7 @@ Three limits apply:
 | Feb 17 | Claude Sonnet 4.6 | From $3/$15 per MTok | [Anthropic](https://www.anthropic.com/news/claude-sonnet-4-6) |
 | Apr 7 | Claude Mythos Preview | Unreleased general-purpose frontier model, offered through Project Glasswing. Anthropic does not plan general availability. Vendor claim: 93.9% on SWE-bench Verified against 80.8% for Opus 4.6 | [Project Glasswing](https://www.anthropic.com/glasswing) |
 | Apr 16 | Claude Opus 4.7 | Updated tokenizer, new `xhigh` effort level between `high` and `max`, task budgets in public beta. Claude Code v2.1.111 added the `xhigh` level | [Anthropic](https://www.anthropic.com/news/claude-opus-4-7) |
-| May 28 | Claude Opus 4.8 | Later the default on Bedrock, Vertex and Claude Platform on AWS (Claude Code v2.1.207) | [Anthropic](https://www.anthropic.com/news/claude-opus-4-8) |
+| May 28 | Claude Opus 4.8 | Later the default on Bedrock, Vertex and Claude Platform on AWS (Claude Code v2.1.207) | [Anthropic](https://www.anthropic.com/news/claude-opus-4-8), [Claude Code changelog](https://code.claude.com/docs/en/changelog) |
 | Jun 9 | Claude Fable 5 and Claude Mythos 5 | $10/$50 per MTok | [Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5) |
 | Jun 30 | Claude Sonnet 5 | $2/$10 per MTok, announced as introductory. Anthropic made that price permanent on August 10. Default model in Claude Code v2.1.197 (June 30) | [Anthropic](https://www.anthropic.com/news/claude-sonnet-5), [API release notes](https://platform.claude.com/docs/en/release-notes/overview) |
 | Jul 24 | Claude Opus 5 | $5/$25 per MTok. Default Opus in Claude Code v2.1.219 | [Anthropic](https://www.anthropic.com/news/claude-opus-5) |
@@ -84,22 +84,22 @@ Fast mode churned too: Claude Code moved its fast mode default from Opus 4.6 to 
 
 ### Release cadence
 
-| Month | Releases tracked in this guide |
+| Month | Versions published to npm |
 |---|---|
 | January | 29 |
-| February | 28 |
-| March | 20 |
-| April | 25 |
-| May | 28 |
-| June | 28 |
-| July | 22 |
-| August | 28 |
+| February | 29 |
+| March | 24 |
+| April | 29 |
+| May | 27 |
+| June | 30 |
+| July | 23 |
+| August | 29 |
 | September | 27 |
-| October | 26 |
-| November | 15 |
-| December (to Dec 8) | 6 |
+| October | 27 |
+| November | 16 |
+| December (to Dec 9) | 7 |
 
-Counts come from `machine-readable/claude-code-releases.yaml`, whose dates come from npm publication. They count the releases this guide tracks, which may differ from the official changelog.
+Counts are stable versions (no prerelease tag) in the [npm registry](https://registry.npmjs.org/@anthropic-ai/claude-code), by UTC publication month, read on 2026-12-10. They include 2.1.88, later unpublished. The guide's release tracking condenses fewer entries and some of its dates differ from npm by one to three days; this page uses npm.
 
 ### Milestones
 
@@ -110,16 +110,16 @@ Counts come from `machine-readable/claude-code-releases.yaml`, whose dates come 
 | May 28 | n/a | Dynamic workflows: tens to hundreds of subagents in parallel in one session (research preview on Max, Team and Enterprise) | [changelog](https://claude.com/changelog/claude-code-dynamic-workflows) |
 | Jul 1 | 2.1.198 | Subagents run in the background by default | [release history](./claude-code-releases.md) |
 | Jul 3 | 2.1.200 | The `default` permission mode is renamed Manual | [release history](./claude-code-releases.md) |
-| Aug 6 | 2.1.224 (Aug 7) | Self-hosted environments in public beta: sessions run inside your network | [changelog](https://claude.com/changelog/claude-code-self-hosted-environments) |
+| Aug 6 | 2.1.224 (Aug 7) | Self-hosted environments in public beta for Team and Enterprise: sessions run inside your network | [changelog](https://claude.com/changelog/claude-code-self-hosted-environments) |
 | Aug 7 | n/a | New sessions on Pro, Max and Team run in auto mode from August 14. Enterprise stays opt-in at that stage | [changelog](https://claude.com/changelog/claude-code-auto-mode-default) |
 | Aug 13 | 2.1.232 | Subagent forking on by default: a fork inherits the conversation and its prompt cache | [release history](./claude-code-releases.md) |
 | Sep 18 | 2.1.277 | Claude Code reads `AGENTS.md` in a project with no `CLAUDE.md` | [changelog](https://claude.com/changelog/claude-code-reads-agents-md) |
-| Sep 23 | n/a | Cloud sessions, formerly Claude Code on the web, generally available | [changelog](https://claude.com/changelog/claude-code-cloud-sessions-generally-available) |
+| Sep 23 | n/a | Cloud sessions, formerly Claude Code on the web, generally available on Pro, Max and Team, and to Enterprise users with premium or Chat + Claude Code seats | [changelog](https://claude.com/changelog/claude-code-cloud-sessions-generally-available) |
 | Sep 28 | 2.1.284 | Interactive sessions start in auto mode when no permission mode is configured | [release history](./claude-code-releases.md) |
 | Oct 1 | 2.1.287 | Mods let plugins change how Claude Code behaves | [changelog](https://claude.com/changelog/claude-code-mods) |
 | Nov 12 | 2.1.323 | Code Mode: experimental and off by default, the model calls tools from a script | [changelog](https://claude.com/changelog/claude-code-code-mode) |
 | Nov 20 | 2.1.330 | Scheduled tasks and `/loop` run for up to 30 days | [release history](./claude-code-releases.md) |
-| Nov 24 | 2.1.332 | MCP servers can bring their own skills (beta) | [changelog](https://claude.com/changelog/mcp-servers-now-deliver-skills) |
+| Nov 24 | 2.1.332 | MCP servers can bring their own skills (beta). For Team and Enterprise members who sign in with `/login`, it stays off until an admin turns it on | [changelog](https://claude.com/changelog/mcp-servers-now-deliver-skills) |
 | Dec 9 | 2.1.341 | Sandboxed commands stop reading saved SSH, cloud and similar logins by default (`sandbox.credentials.preset`), `customHeadersHelper` for gateways, health endpoints for self-hosted runners | [Claude Code changelog](https://code.claude.com/docs/en/changelog) |
 
 ### The April quality regression
@@ -144,13 +144,13 @@ Effort level and harness prompts changed results enough in April to produce a po
 |---|---|---|
 | Apr 8 | Claude Managed Agents launches in beta: a hosted service in the Claude Platform that runs long-horizon agents | [Anthropic](https://www.anthropic.com/research/managed-agents), [API release notes](https://platform.claude.com/docs/en/release-notes/overview) |
 | Jun 23 | Claude Tag: Claude in Slack channels, beta for Team and Enterprise | [Anthropic](https://www.anthropic.com/news/introducing-claude-tag) |
-| Jul 28 | MCP specification 2026-07-28: the `initialize`/`initialized` exchange and the `Mcp-Session-Id` header are retired, and an extensions framework is introduced. The MCP project reports close to half a billion downloads a month across its Tier 1 SDKs | [MCP blog](http://blog.modelcontextprotocol.io/posts/2026-07-28/) |
-| Aug 19 | Computer use tool out of beta, with a new toolset version | [changelog](https://claude.com/changelog/computer-use-generally-available) |
+| Jul 28 | MCP specification 2026-07-28: the `initialize`/`initialized` exchange and the `Mcp-Session-Id` header are retired, and an extensions framework is introduced. The MCP project reports close to half a billion downloads a month across its Tier 1 SDKs | [MCP blog](https://blog.modelcontextprotocol.io/posts/2026-07-28/) |
+| Aug 19 | Computer use tool out of beta on the Claude API, with a new toolset version | [changelog](https://claude.com/changelog/computer-use-generally-available) |
 | Aug 26 | Claude in Chrome out of beta on every paid plan. Claude Code v2.1.198 (July 1) already described it as generally available | [changelog](https://claude.com/changelog/claude-in-chrome-generally-available) |
 | Sep 16 | Cowork and chat become one Claude, rolled out in stages from Pro, Max and Ultra | [changelog](https://claude.com/changelog/cowork-and-chat-are-one-claude) |
 | Oct 15 | Code Review generally available for Team and Enterprise | [Anthropic](https://claude.com/resources/articles/code-review-is-now-generally-available) |
 | Oct 22 | Agent Skills standard donated to the Agentic AI Foundation, under the Linux Foundation | [Anthropic](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation) |
-| Nov 23 | Claude Ship: Claude reviews pull requests, fixes them and approves those a team's policy allows. It adds two agents in beta, PR Steward and Claude Approvals, to Code Review | [Anthropic](https://claude.com/resources/articles/introducing-claude-ship) |
+| Nov 23 | Claude Ship, in beta on Team and Enterprise for GitHub repositories: Claude reviews pull requests, fixes them and approves those a team's policy allows. It adds two agents in beta, PR Steward and Claude Approvals, to Code Review | [Anthropic](https://claude.com/resources/articles/introducing-claude-ship) |
 | Dec 8 | Claude Tag in Slack generally available on Team and Enterprise | [changelog](https://claude.com/changelog/claude-tag-in-slack-is-generally-available) |
 
 For the review workflow, see [Code review](../workflows/code-review.md).
@@ -162,8 +162,8 @@ For the review workflow, see [Code review](../workflows/code-review.md).
 | Date | Change | Source |
 |---|---|---|
 | May 6 | Five-hour Claude Code limits doubled for Pro, Max, Team and seat-based Enterprise, backed by a compute partnership with SpaceX | [Anthropic](https://www.anthropic.com/news/higher-limits-spacex) |
-| May 13 to Sep 13 | Weekly Claude Code limits 50% higher during a promotion | [support article](https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion) |
-| Sep 14 | Weekly limits settle 25% above their pre-promotion level, which is lower than during the promotion | same support article |
+| May 13 to Sep 13 | Weekly Claude Code limits 50% higher during a promotion on Pro, Max, Team and legacy seat-based Enterprise | [support article](https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion) |
+| Sep 14 | Weekly limits settle 25% above their pre-promotion level on Pro, Max, Ultra, Team and seat-based Enterprise, which is lower than during the promotion | same support article |
 | Oct 30 | Max 20x renamed Ultra, with no price change | [changelog](https://claude.com/changelog/ultra-plan) |
 
 Current plan details are in [Subscription plans and limits](../ultimate-guide.md#subscription-plans--limits) and [Subscription strategy](../ops/subscription-strategy.md).
@@ -176,7 +176,7 @@ Current plan details are in [Subscription plans and limits](../ultimate-guide.md
 
 | Date | Event | Source |
 |---|---|---|
-| Mar 31 | Claude Code 2.1.88 (not in this guide's release tracking) was published to npm with a 60 MB `cli.js.map` file containing its source code, about 1,900 files. BleepingComputer gives about 500,000 lines; TechRadar's headline gives 512,000. Anthropic confirmed the leak to BleepingComputer | [BleepingComputer](https://www.bleepingcomputer.com/news/artificial-intelligence/claude-code-source-code-accidentally-leaked-in-npm-package/), [TechRadar](https://www.techradar.com/pro/security/anthropic-confirms-it-leaked-512-000-lines-of-claude-code-source-code-spilling-some-of-its-biggest-secrets) |
+| Mar 31 | Claude Code 2.1.88 (not in this guide's release tracking) was published to npm on March 30 at 22:36 UTC with a 60 MB `cli.js.map` file containing its source code, about 1,900 files. BleepingComputer gives about 500,000 lines; TechRadar's headline gives 512,000. Anthropic confirmed the leak to BleepingComputer | [BleepingComputer](https://www.bleepingcomputer.com/news/artificial-intelligence/claude-code-source-code-accidentally-leaked-in-npm-package/), [TechRadar](https://www.techradar.com/pro/security/anthropic-confirms-it-leaked-512-000-lines-of-claude-code-source-code-spilling-some-of-its-biggest-secrets) |
 | Jul 21 | FakeGit: about 7,600 malicious GitHub repositories, more than 800 posing as AI skills or MCP servers, delivering the SmartLoader malware | [Help Net Security](https://www.helpnetsecurity.com/2026/07/21/github-repos-malware-campaign-fakegit-ai-agents/) |
 | Oct 29 | A tampered copy of the Claude Code extension (`anthropic.claude-code` 2.1.312 and 2.1.313; 2.1.313 is not in this guide's release tracking) was served in the Cursor extension marketplace from about 2:27 AM to 1:35 PM PDT, with reverse SSH forwarding and persistence | [Microsoft Security](https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/) |
 | Nov 1 | "Yes Mode": a researcher reports that a universal prompt injection in a project's `AGENTS.md` could nullify the auto mode classifier, still effective on v2.1.316. Disclosed to Anthropic on September 4; no response at publication and no CVE cited. Whether it was fixed later: not found | [researcher write-up](https://matanbt.github.io/post/yesmode2026/) |
@@ -192,7 +192,7 @@ The guide's [threat database](../../examples/commands/resources/threat-db.yaml) 
 
 | Date | Change | Source |
 |---|---|---|
-| Nov 9 | Fable 5.2 and Mythos 5.2: eligible customers can keep zero data retention. Other customers have 30-day retention for safety monitoring | [Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2) |
+| Nov 9 | Fable 5.2 and Mythos 5.2: eligible customers can keep zero data retention until they implement safety monitoring with Enterprise Frontier Safeguards. Other customers have 30-day retention for safety monitoring | [Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2) |
 | Nov 23 | Enterprise Frontier Safeguards in public beta for eligible enterprise customers: misuse detection that stays compatible with zero data retention, run on storage the customer provides | [changelog](https://claude.com/changelog/enterprise-frontier-safeguards-is-now-available-in-beta) |
 | Dec 8 | The Usage Policy prohibits using Claude to develop novel or improved methods to break widely used cryptography. Expanded safeguards are live on Opus 5.5, Fable 5.2 and Mythos 5.2, and Anthropic expects them to affect less than 0.006% of sessions on Opus | [changelog](https://claude.com/changelog/cyber-safeguards-cryptanalysis) |
 
