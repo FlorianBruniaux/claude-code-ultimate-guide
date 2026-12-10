@@ -1,0 +1,27 @@
+CHANGELOG.md
+  s_e452f80fff7057::t_575b8c83d1bfbc 30
+guide/core/claude-2026-year-in-review.md
+  s_e452f80fff7057::t_a3d1f26b1f65a4 3,9,109,111,113,123-124,191-207,250-320,328,331,354
+machine-readable/mcp-product.json
+  s_e452f80fff7057::t_822e8b6a8b7bac 16,494
+machine-readable/reference.yaml
+  s_e452f80fff7057::t_715592c0d81eb7 73-77
+mcp-server/content/reference.yaml
+  s_e452f80fff7057::t_f280069b084966 73-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d5f53e04ca8c9c20789da03de8e4e81e6364c3c1",
+  "prompts": {},
+  "sessions": {
+    "s_e452f80fff7057": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9ee3f611-9401-4432-82dc-ff68a01a5f00",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
