@@ -1,0 +1,43 @@
+CHANGELOG.md
+  s_9707ac8bb72e42::t_61d791221e0791 9-20
+README.md
+  s_e452f80fff7057::t_42500d08019b0d 43
+guide/README.md
+  s_e452f80fff7057::t_339c2ac6b28ca5 49
+guide/core/claude-2026-year-in-review.md
+  s_e452f80fff7057::t_a288ee70b8a330 1-258
+machine-readable/mcp-product.json
+  s_e452f80fff7057::t_5d4f06ed64c14a 16,494
+machine-readable/navigation.json
+  s_e452f80fff7057::t_4b8a417d6069ad 308-314
+machine-readable/reference.yaml
+  s_e452f80fff7057::t_48a78dfc42575e 71-75,3262-3282
+mcp-server/content/reference.yaml
+  s_e452f80fff7057::t_a2279c1425caab 71-75,3262-3282
+mcp-server/src/lib/chapter-ranges.generated.json
+  s_e452f80fff7057::t_993cad3d37fffb 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d050eb97e316f4bbf7021239d88910572439ff0a",
+  "prompts": {},
+  "sessions": {
+    "s_9707ac8bb72e42": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e88df0a6-9acf-4df1-be46-f9a5193d4563",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_e452f80fff7057": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9ee3f611-9401-4432-82dc-ff68a01a5f00",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
