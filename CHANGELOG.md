@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Anthropic research measurements and the November signals for early 2027;
   - a setup checklist, and the claims from the source report that failed verification.
 - Index the page in the machine-readable reference and its MCP mirror, `navigation.json` (Updates group), the README navigation block and `guide/README.md`. Regenerate the MCP product manifest and chapter ranges.
+- Point the `navigation.json` entry and the README navigation block to the landing's styled page at https://cc.bruniaux.com/claude-2026/, which presents the same verified data with a month-by-month model timeline, a release cadence chart and a "New" marker in the Resources menu.
 
 ### MCP translation metadata
 
