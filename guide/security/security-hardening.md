@@ -1460,7 +1460,7 @@ These properties come from the documentation. This guide has not run a scan to c
 - Use the [Security Gate Hook](../../examples/hooks/bash/security-gate.sh) to block listed patterns at write time
 - Use the Claude Security plugin for a deeper scan of a repository or a branch diff, then review each patch in its own pull request
 
-Security professionals who need more than defensive review should check Anthropic's [Cyber Verification Program](https://www.anthropic.com/news/cyber-verification-program) first: as of October 6, 2026, it states that generally available models block most cyber work, and that Red Team Access is open to organizations only.
+Security professionals who need more than defensive review should check Anthropic's [Cyber Verification Program](https://www.anthropic.com/news/cyber-verification-program) first: as of October 6, 2026, it states that generally available models block most cyber work, and that Red Team Access is open to organizations only. Since the November 18 update, Red Team and Specialized Access are on Enterprise and API plans only, while the [support article](https://support.claude.com/en/articles/14604842-cyber-verification-program) lists Defense Access on paid plans from Pro upward. From December 15, 2026, Defense Access also requires phishing-resistant MFA and no longer allows static or long-lived API keys.
 
 ---
 

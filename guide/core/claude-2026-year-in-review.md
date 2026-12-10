@@ -192,9 +192,11 @@ The guide's [threat database](../../examples/commands/resources/threat-db.yaml) 
 
 | Date | Change | Source |
 |---|---|---|
+| Oct 6 | The Cyber Verification Program expands to three tiers: Defense, Red Team and Specialized Access. Project Glasswing members move to Specialized Access. Generally available models keep cyber safeguards that block most cyber work, and enrollment requires data retention, except for organizations that already have zero data retention on Fable or Mythos models. Updated November 18: Red Team and Specialized Access are on Enterprise and API plans only | [Anthropic](https://www.anthropic.com/news/cyber-verification-program) |
 | Nov 9 | Fable 5.2 and Mythos 5.2: eligible customers can keep zero data retention until they implement safety monitoring with Enterprise Frontier Safeguards. Other customers have 30-day retention for safety monitoring | [Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2) |
 | Nov 23 | Enterprise Frontier Safeguards in public beta for eligible enterprise customers: misuse detection that stays compatible with zero data retention, run on storage the customer provides | [changelog](https://claude.com/changelog/enterprise-frontier-safeguards-is-now-available-in-beta) |
 | Dec 8 | The Usage Policy prohibits using Claude to develop novel or improved methods to break widely used cryptography. Expanded safeguards are live on Opus 5.5, Fable 5.2 and Mythos 5.2, and Anthropic expects them to affect less than 0.006% of sessions on Opus | [changelog](https://claude.com/changelog/cyber-safeguards-cryptanalysis) |
+| Dec 15 | Announced: Cyber Verification Defense Access also requires phishing-resistant MFA and no longer allows static or long-lived API keys | [support article](https://support.claude.com/en/articles/14604842-cyber-verification-program) |
 
 For retention settings and data flows, see [Data privacy](../security/data-privacy.md).
 
