@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Local inference: agent host and inference server
+
+- Add a caption-backed review of IndyDevDan's December 7 Mac Studio demonstration to the [local-vs-cloud inference guide](guide/ecosystem/local-vs-cloud-inference.md). Keep the reported ten-agent capacity, slowdown and projected payback separate from measured task success and tail latency.
+- Add a proposed smaller Mac agent host plus LAN-connected CUDA/vLLM server comparison, with model-quality gates, KV-cache and offload budgets, cold/warm caches, p95 TTFT, accepted-task throughput and actual displaced API spend. No hardware benchmark or ROI advantage is claimed.
+- Record the source assessment in [resource evaluations](docs/resource-evaluations/indydevdan-mac-studio-local-inference.md).
+
 ### Claude in 2026: year in review
 
 - Add [Claude in 2026: year in review](guide/core/claude-2026-year-in-review.md), a dated review checked against primary sources on 2026-12-10. It covers:
