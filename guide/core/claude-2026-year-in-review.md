@@ -1,12 +1,12 @@
 ---
 title: "Claude in 2026: Year in Review"
-description: "Dated, source-checked review of what Anthropic shipped around Claude and Claude Code in 2026: model releases and retirements, Claude Code versions and features, plans and limits, platform and MCP changes, security incidents, research, and the signals for early 2027"
+description: "Dated, source-checked review of what Anthropic shipped around Claude and Claude Code in 2026: model releases and retirements, Claude Code versions and features, plans and limits, platform and MCP changes, security incidents and advisories, API and SDK changes, the open-source ecosystem, research, and the signals for early 2027"
 tags: [reference, releases, models, claude-code, security, guide]
 ---
 
 # Claude in 2026: year in review
 
-> **Reading time**: ≈15 minutes
+> **Reading time**: ≈20 minutes
 >
 > **Snapshot date**: 2026-12-10. Anthropic, press and researcher facts were read at their primary source on that date. Claude Code release counts come from the [npm registry](https://registry.npmjs.org/@anthropic-ai/claude-code) (UTC publication times); version dates in the milestones match it. The guide's [release tracking](./claude-code-releases.md) holds the condensed notes.
 >
@@ -106,8 +106,11 @@ Counts are stable versions (no prerelease tag) in the [npm registry](https://reg
 | Date | Version | Change | Source |
 |---|---|---|---|
 | Feb 5 | 2.1.32 | Opus 4.6, agent teams preview, automatic memory | [release history](./claude-code-releases.md) |
+| Feb 19 | 2.1.49 | `--worktree` (`-w`) starts Claude in an isolated git worktree, and subagents accept `isolation: "worktree"` | [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) |
 | Mar 25 | n/a | Anthropic publishes the auto mode design: a fast single-token filter, then chain-of-thought review only for flagged transcripts | [Anthropic](https://www.anthropic.com/research/claude-code-auto-mode) |
+| May 11 | 2.1.139 | `/goal` sets a completion condition and Claude keeps working across turns until it is met. Agent view (research preview) lists every session, running, blocked or done, with `claude agents` | [changelog: /goal](https://claude.com/changelog/claude-code-goal-command), [changelog: agent view](https://claude.com/changelog/claude-code-agent-view) |
 | May 28 | n/a | Dynamic workflows: tens to hundreds of subagents in parallel in one session (research preview on Max, Team and Enterprise) | [changelog](https://claude.com/changelog/claude-code-dynamic-workflows) |
+| Jun 18 | n/a | Claude Code can turn its work into shareable artifacts, live web pages that update as the work moves on (beta, Team and Enterprise) | [changelog](https://claude.com/changelog/claude-code-artifacts-beta) |
 | Jul 1 | 2.1.198 | Subagents run in the background by default | [release history](./claude-code-releases.md) |
 | Jul 3 | 2.1.200 | The `default` permission mode is renamed Manual | [release history](./claude-code-releases.md) |
 | Aug 6 | 2.1.224 (Aug 7) | Self-hosted environments in public beta for Team and Enterprise: sessions run inside your network | [changelog](https://claude.com/changelog/claude-code-self-hosted-environments) |
@@ -117,6 +120,8 @@ Counts are stable versions (no prerelease tag) in the [npm registry](https://reg
 | Sep 23 | n/a | Cloud sessions, formerly Claude Code on the web, generally available on Pro, Max and Team, and to Enterprise users with premium or Chat + Claude Code seats | [changelog](https://claude.com/changelog/claude-code-cloud-sessions-generally-available) |
 | Sep 28 | 2.1.284 | Interactive sessions start in auto mode when no permission mode is configured | [release history](./claude-code-releases.md) |
 | Oct 1 | 2.1.287 | Mods let plugins change how Claude Code behaves | [changelog](https://claude.com/changelog/claude-code-mods) |
+| Oct 30 | 2.1.314 | `permissions.blockWritesOutsideWorkingDirectories`: Write, Edit and NotebookEdit refuse paths outside the working directories in every permission mode. Shell commands, MCP tools and hooks are not covered | [changelog](https://claude.com/changelog/claude-code-block-outside-edits) |
+| Nov 6 | 2.1.319 | `permissions.denyInsteadOfPrompting`: a tool call that would wait on a permission prompt is denied and the turn continues. Only user or managed settings can set it, and it also removes Claude's question and plan tools | [changelog](https://claude.com/changelog/claude-code-deny-instead-of-prompting) |
 | Nov 12 | 2.1.323 | Code Mode: experimental and off by default, the model calls tools from a script | [changelog](https://claude.com/changelog/claude-code-code-mode) |
 | Nov 20 | 2.1.330 | Scheduled tasks and `/loop` run for up to 30 days | [release history](./claude-code-releases.md) |
 | Nov 24 | 2.1.332 | MCP servers can bring their own skills (beta). For Team and Enterprise members who sign in with `/login`, it stays off until an admin turns it on | [changelog](https://claude.com/changelog/mcp-servers-now-deliver-skills) |
@@ -183,6 +188,23 @@ Current plan details are in [Subscription plans and limits](../ultimate-guide.md
 
 The guide's [threat database](../../examples/commands/resources/threat-db.yaml) tracks Claude Code CVEs and supply-chain campaigns; it does not list "Yes Mode" yet. For defenses, see [Security hardening](../security/security-hardening.md).
 
+### Claude Code security advisories
+
+The [Claude Code repository](https://github.com/anthropics/claude-code/security/advisories) published 23 security advisories in 2026, read through the GitHub API on December 10: 17 high, 4 medium and 2 low. Four of them concern Claude Desktop. The latest is dated October 26. The high-severity ones below share three themes: the workspace trust dialog, the sandbox boundary, and writes outside the workspace.
+
+| Published | Advisory | Issue | Fixed in |
+|---|---|---|---|
+| Feb 6 | GHSA-ff64-7w26-62rf (CVE-2026-25725) | Sandbox escape through configuration injection in `settings.json` | 2.1.2 |
+| Mar 18 | GHSA-mmgp-wc2j-qcv7 (CVE-2026-33068) | Workspace trust dialog bypass through a repository-controlled settings file | 2.1.53 |
+| Apr 20 | GHSA-vp62-r36r-9xqp (CVE-2026-39861) | Sandbox escape through symlink following, writing outside the workspace | 2.1.64 |
+| Apr 24 | GHSA-q5hj-mxqh-vv77 (CVE-2026-40068) | Trust dialog bypass through git worktree spoofing, leading to code execution | 2.1.84 |
+| Jun 25 | GHSA-7835-87q9-rgvv (CVE-2026-55607) | Sandbox escape through git worktree path confusion | 2.1.163 |
+| Oct 5 | GHSA-5j29-h97v-84ch (CVE-2026-103435) | File write through symlink following at write time (TOCTOU) | 2.1.129 |
+| Oct 9 | GHSA-pq7j-f95f-qfcv (CVE-2026-86063) | Plugin commit SHA pin bypass, installing attacker-controlled code | 2.1.179 |
+| Oct 26 | GHSA-5xjx-9qx6-jcrv (CVE-2026-88968) | TOCTOU race in the Edit tool, writing outside the workspace | 2.1.251 |
+
+Publication trails the fix: 2.1.179 reached npm on June 16, and its advisory was published on October 9. A machine that updates only after reading advisories runs a vulnerable version for months.
+
 ### Two habits these incidents argue for
 
 - Install the Claude Code extension and CLI only from Anthropic's own distribution channels, and pin versions in shared environments.
@@ -225,6 +247,77 @@ Business figure, vendor claim: on February 12 Anthropic reported a Claude Code r
 
 ---
 
+## 8. API and SDKs
+
+| Date | Change | Source |
+|---|---|---|
+| Apr 7 | The Messages API on Amazon Bedrock in research preview, at `/anthropic/v1/messages`, with the same request shape as the first-party API | [API release notes](https://platform.claude.com/docs/en/release-notes/overview) |
+| May 4 | Workload Identity Federation: workloads authenticate with short-lived OIDC tokens from their own identity provider instead of long-lived API keys | [API release notes](https://platform.claude.com/docs/en/release-notes/overview) |
+| May 11 | Claude Platform on AWS generally available | [changelog](https://claude.com/changelog/claude-platform-on-aws) |
+| Jun 26 | Sonnet and Haiku rate limits now match Opus at every tier, and the usage tiers become Start, Build and Scale | [changelog](https://claude.com/changelog/api-rate-limits-raised) |
+| Aug 19 | Files API and Skills API out of beta | [changelog](https://claude.com/changelog/files-and-skills-apis-out-of-beta) |
+| Aug 20 | Python SDK 1.0: the HTTP layer moves from `httpx` to `httpx2`, Python 3.10 or later is required, and the legacy Text Completions API and the `temperature`, `top_p` and `top_k` parameters on Messages methods are removed | [API release notes](https://platform.claude.com/docs/en/release-notes/overview) |
+| Oct 21 | API version 2026-10-21, with new SDK majors that send it by default: Python 2.0.0, TypeScript 1.0.0, C# 13.0.0, Go 2.0.0, Java 3.0.0, PHP 1.0.0, Ruby 2.0.0 and `ant` CLI 2.0.0. The new SDK and CLI versions are licensed under Apache 2.0 instead of MIT | [API release notes](https://platform.claude.com/docs/en/release-notes/overview), [migration guide](https://platform.claude.com/docs/en/api/migration-2026-10-21) |
+| Oct 22 | Claude Models on Google Cloud generally available | [changelog](https://claude.com/changelog/claude-models-on-google-cloud) |
+| Nov 10 | Ramp limits: after a sharp jump in traffic, a request can return a 429 `rate_limit_error` with `ramp_limit_exceeded`, even under the rate limits | [changelog](https://claude.com/changelog/claude-api-adds-ramp-limits) |
+| Dec 1 | Claude Managed Agents for Amazon Bedrock in beta | [changelog](https://claude.com/changelog/claude-managed-agents-on-amazon-bedrock) |
+
+An SDK upgrade can now change the API version a script sends. Read the [migration guide](https://platform.claude.com/docs/en/api/migration-2026-10-21) before moving a pinned SDK to a new major.
+
+---
+
+## 9. The open-source ecosystem
+
+Community projects around Claude Code grew faster than any release note. Stars were read through the GitHub API on December 10 and are rounded. Stars can be bought or inflated, so the usage column adds npm downloads for the 30 days to December 8, Homebrew installs on request over 30 days, or plugin installs, when the package clearly belongs to the repository. "n/m" means no matching package was measured.
+
+| Project | What it does | Stars | Created | Usage |
+|---|---|---|---|---|
+| [Superpowers](https://github.com/obra/superpowers) | Skills framework and development methodology. "Anthropic verified" in [Claude's plugin directory](https://claude.com/plugins/superpowers) | 336k | Oct 2025 | 1,009,371 plugin installs |
+| [ECC](https://github.com/affaan-m/ECC) | Harness of skills, memory and security rules | 321k | Jan 2026 | 68,935 npm |
+| [Orca](https://github.com/stablyai/orca) | Runs a fleet of coding agents on your own subscription | 172k | Mar 2026 | n/m |
+| [cc-switch](https://github.com/farion1231/cc-switch) | Desktop assistant to switch providers and settings | 160k | Aug 2025 | n/m |
+| [Graphify](https://github.com/Graphify-Labs/graphify) | Turns a codebase into a queryable knowledge graph | 159k | Apr 2026 | n/m |
+| [gstack](https://github.com/garrytan/gstack) | Review, QA and a destructive-command guard for agent-written code | 143k | Mar 2026 | n/m |
+| [Caveman](https://github.com/JuliusBrussee/caveman) | Skill and local proxy for shorter answers and smaller tool output | 126k | Apr 2026 | 87,842 npm |
+| [claude-mem](https://github.com/thedotmack/claude-mem) | Persistent context across sessions | 122k | Aug 2025 | 699,659 npm |
+| [Paperclip](https://github.com/paperclipai/paperclip) | Manages teams of agents | 121k | Mar 2026 | 281,754 npm |
+| [OmniRoute](https://github.com/cheaper-inference/OmniRoute) | One OpenAI-compatible endpoint across many providers | 93k | Feb 2026 | 299,501 npm |
+| [RTK](https://github.com/rtk-ai/rtk) | CLI proxy that filters command output before the model reads it | 89k | Jan 2026 | 26,298 Homebrew |
+| [ruflo](https://github.com/ruvnet/ruflo) (formerly claude-flow) | Multi-agent swarm orchestration | 84k | Jun 2025 | 286,411 npm |
+| [Headroom](https://github.com/headroomlabs-ai/headroom) | Compresses tool outputs, logs and files before they reach the model | 82k | Jan 2026 | 128,241 npm |
+| [CodeGraph](https://github.com/colbymchenry/codegraph) | Pre-indexed code graph that syncs on code changes | 80k | Jan 2026 | 840,905 npm |
+| [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | Curated list of resources | 60k | Apr 2025 | n/m |
+| [claude-code-router](https://github.com/musistudio/claude-code-router) | Routes agent requests across models | 39k | Feb 2025 | 181,945 npm |
+| [SuperClaude](https://github.com/SuperClaude-Org/SuperClaude_Framework) | Commands, personas and methodologies on top of Claude Code | 24k | Jun 2025 | n/m |
+| [ccusage](https://github.com/ccusage/ccusage) | Token and cost reports from local logs | 20k | May 2025 | 1,032,127 npm |
+| [Claude Squad](https://github.com/smtg-ai/claude-squad) | Several terminal agents in separate sessions and worktrees | 9k | Mar 2025 | n/m |
+| [ICM](https://github.com/rtk-ai/icm) | Permanent memory for agents, a single binary with MCP | 0.7k | Feb 2026 | n/m |
+
+This is a selection, not a census. Eleven of the twenty were created in 2026. By usage the order changes: ccusage, CodeGraph and claude-mem lead npm downloads, and RTK leads Homebrew installs. For scale, `@anthropic-ai/claude-code` itself had 68,988,487 npm downloads over the same 30 days ([npm downloads API](https://api.npmjs.org/downloads/point/2026-11-09:2026-12-08/@anthropic-ai/claude-code)).
+
+### Came first in the community, shipped later by Anthropic
+
+The dates below show order only. No Anthropic page credits these projects, so they do not prove influence.
+
+| Idea | Community project | Native feature |
+|---|---|---|
+| Parallel agents in isolated worktrees | Claude Squad (repository March 2025) | `--worktree` and `isolation: "worktree"`, 2.1.49 (February 19) |
+| Memory across sessions | claude-mem (August 2025) | Auto-memory managed with `/memory`, 2.1.59 (npm, February 25 UTC) |
+| Cost reports by model | ccusage (May 2025) | Per-model and cache-hit breakdown in `/cost` for subscribers, 2.1.92 (April 4) |
+| Curated plugin collections | Superpowers (October 2025), awesome-claude-code (April 2025) | [Claude Marketplace](https://claude.com/changelog/claude-marketplace), more than 2,000 connectors and plugins (September 23) |
+| Less tool output in context | RTK and Headroom (January 2026) | [Code Mode](https://claude.com/changelog/claude-code-code-mode), 2.1.323 (November 12): a different mechanism, the model writes a script that calls tools |
+| Terse answers | Caveman (April 2026) | Not shipped. Anthropic's own verbosity prompt line was reverted on April 20 (see [the April quality regression](#the-april-quality-regression)) |
+
+Version dates come from the [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md); their publication times come from npm.
+
+### Community tools carry their own advisories
+
+Several of these projects published GitHub security advisories, read on December 10: [ruflo](https://github.com/ruvnet/ruflo/security/advisories) (13, two critical), [Paperclip](https://github.com/paperclipai/paperclip/security/advisories) (12, five critical), [RTK](https://github.com/rtk-ai/rtk/security/advisories) (3), [Headroom](https://github.com/headroomlabs-ai/headroom/security/advisories) (2), [Graphify](https://github.com/Graphify-Labs/graphify/security/advisories) (2 high) and [OmniRoute](https://github.com/cheaper-inference/OmniRoute/security/advisories) (1 critical). A tool installed to save tokens runs with the agent's permissions. Pin its version like any other dependency.
+
+Anthropic added two controls in this area: plugin pinning to git commit SHAs in 2.1.14 (January 20), and [skill and plugin scanning for malicious content](https://claude.com/changelog/skill-and-plugin-security-scanning-beta) on Enterprise plans (August 6, beta, off by default). Anthropic calls the scan "one layer of protection".
+
+---
+
 ## What to check in your own setup
 
 | Check | Why | Where |
@@ -232,9 +325,10 @@ Business figure, vendor claim: on February 12 Anthropic reported a Claude Code r
 | Which model `/model` and `/status` report | The default Opus model changed at least twice in 2026: Opus 5 (v2.1.219), then Opus 5.5 (v2.1.280) | [Pricing section](../ultimate-guide.md#pricing-model-rates-checked-november-23-2026) |
 | Pinned model IDs in scripts, CI and agent frontmatter | Eight models were retired on Anthropic-operated platforms in 2026, and Opus 4.5 retires in January | [Deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) |
 | Permission mode in shared settings | Interactive sessions start in auto mode when no mode is configured (v2.1.284), and `default` is now called Manual | [Release history](./claude-code-releases.md) |
+| `blockWritesOutsideWorkingDirectories` and `denyInsteadOfPrompting` for unattended runs | The first keeps the file tools inside the project; the second turns a prompt that nobody will answer into a denial. Neither limits shell commands | [Milestones](#milestones) |
 | Whether a project has `CLAUDE.md` or only `AGENTS.md` | Claude Code falls back to `AGENTS.md` when `CLAUDE.md` is absent, so an `AGENTS.md` in a cloned repository can become instructions | [changelog](https://claude.com/changelog/claude-code-reads-agents-md) |
 | Sandbox access to SSH and cloud logins after 2.1.341 | Sandboxed commands no longer read them by default, which can break scripts that relied on it | [Claude Code changelog](https://code.claude.com/docs/en/changelog) |
-| Claude Code version on every machine | Security fixes kept landing in 2026, for example the shell startup files fix in v2.1.309 and the MCP OAuth and sandbox-bypass fixes in v2.1.321 | [Security hardening](../security/security-hardening.md) |
+| Claude Code version on every machine | 23 security advisories were published in 2026, and publication can trail the fix by months. Later fixes include the shell startup files fix in v2.1.309 and the MCP OAuth and sandbox-bypass fixes in v2.1.321 | [Security hardening](../security/security-hardening.md) |
 
 ---
 
@@ -257,4 +351,4 @@ The source report contained these statements. They are left out of the page abov
 | Fable 5.1 released on September 1 or September 15 | The Anthropic page says "September 2026" without a day. Claude Code made it the default on September 1 |
 | The Amodei essay is dated November 30 | The page shows "November 2026" without a day |
 
-Not covered: competitor pricing, enterprise case studies reported by aggregators, Anthropic's IPO and valuation figures, and Claude Code security advisories published after October 26.
+Not covered: competitor pricing, enterprise case studies reported by aggregators, Anthropic's IPO and valuation figures, status-page incident counts (the history page loads them with JavaScript, so they could not be read), and legal events (the Pentagon designation and rulings, the authors' settlement, the music publishers' suits, the EU Digital Omnibus): the court coverage and government pages refused automated reads or did not show the claim. Star growth over 2026 is also left out, because it rests on archive snapshots taken between December 18, 2025 and January 7, 2026.

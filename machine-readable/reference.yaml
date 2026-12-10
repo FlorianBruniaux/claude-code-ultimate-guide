@@ -70,8 +70,11 @@ deep_dive:
   claude_code_releases_yaml: "machine-readable/claude-code-releases.yaml"
   claude_2026_year_in_review: "guide/core/claude-2026-year-in-review.md"  # snapshot 2026-12-10: 2026 model releases and retirements, Claude Code milestones, surfaces, plans, security incidents, research, early-2027 signals
   claude_2026_models: "guide/core/claude-2026-year-in-review.md#1-models"  # Opus 4.6 to Fable 5.2, Fable 5 export-control suspension (Jun 12 to Jul 1), eight retirements, Opus 4.5 retires 2027-01-22
-  claude_2026_claude_code: "guide/core/claude-2026-year-in-review.md#2-claude-code-versions-and-features"  # 282 tracked releases, auto mode default, AGENTS.md fallback, cloud sessions GA, April quality postmortem
-  claude_2026_security: "guide/core/claude-2026-year-in-review.md#5-security-and-policy"  # npm source-map leak, FakeGit, tampered Cursor-marketplace extension, Yes Mode, Fable retention, Dec 8 cryptanalysis rule
+  claude_2026_claude_code: "guide/core/claude-2026-year-in-review.md#2-claude-code-versions-and-features"  # 297 releases on npm, /goal and agent view, artifacts, blockWritesOutsideWorkingDirectories, denyInsteadOfPrompting, auto mode default, AGENTS.md fallback, cloud sessions GA, April quality postmortem
+  claude_2026_security: "guide/core/claude-2026-year-in-review.md#5-security-and-policy"  # npm source-map leak, FakeGit, tampered Cursor-marketplace extension, Yes Mode, Fable retention, Cyber Verification Program tiers, Dec 8 cryptanalysis rule
+  claude_2026_advisories: "guide/core/claude-2026-year-in-review.md#claude-code-security-advisories"  # 23 Claude Code GitHub advisories in 2026 (17 high), trust dialog bypasses, sandbox escapes, writes outside the workspace
+  claude_2026_api_sdks: "guide/core/claude-2026-year-in-review.md#8-api-and-sdks"  # API version 2026-10-21, SDK majors under Apache 2.0, Python SDK 1.0 (httpx2), WIF, ramp limits, Start/Build/Scale tiers, AWS and Google Cloud
+  claude_2026_ecosystem: "guide/core/claude-2026-year-in-review.md#9-the-open-source-ecosystem"  # Superpowers, ECC, RTK, Caveman, claude-mem, ccusage, CodeGraph: stars vs downloads, community-first features, community tool advisories
   claude_2026_failed_claims: "guide/core/claude-2026-year-in-review.md#claims-that-did-not-survive-verification"
   # CC 2.1.3: Skills-Commands Merger
   skills_commands_merger_version: "2.1.3"
