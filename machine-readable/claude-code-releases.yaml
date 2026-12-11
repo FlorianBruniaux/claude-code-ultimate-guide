@@ -3,8 +3,8 @@
 # Purpose: Track Claude Code product releases for documentation sync
 # Maintained: Manual updates when new releases are announced
 
-latest: "2.1.340"
-updated: "2026-12-09"
+latest: "2.1.345"
+updated: "2026-12-11"
 
 # ════════════════════════════════════════════════════════════════
 # RELEASES (newest first, condensed highlights only)
@@ -14,6 +14,25 @@ releases:
   # ─────────────────────────────────────────────────────────────
   # 2.1.x Series (January-August 2026)
   # ─────────────────────────────────────────────────────────────
+
+  - version: "2.1.345"
+    date: "2026-12-10"
+    highlights:
+      - "⭐ Press `p` in `/workflows` to resume a workflow that failed or that you stopped (finished agents don't run again), and Shift-click selects text in fullscreen mode"
+      - "`/login` offers Workforce Identity (Vertex AI) and Microsoft Entra ID (Foundry) sign-in to Enterprise Admin Console organizations; new managed settings `permissions.webFetchAllowRulesSkipAsk` and `sandbox.allowManagedExcludedCommandsOnly`"
+      - "Hooks receive `model` and `context_window.context_window_size`, `/release-notes` becomes `/changelog`, and messages that safeguards flag as cryptanalysis switch Fable 5.2 to Fable 5.1 and Opus 5.5 to Opus 5"
+      - "Fixed `npm install` on Node.js 18 and 20 installing 2.1.197, conversations stuck on \"Prompt is too long\" when MCP tools are too large for one request, and background hooks failing silently"
+    breaking:
+      - "Auto mode ignores approvals from hooks of skills, commands and agents, and checks sandboxed Bash commands like any other: `sandbox.autoAllowBashIfSandboxed` no longer approves them. After Claude asks you a question, the other actions planned in the same reply no longer run. Managed `sandbox` settings holding an invalid value are no longer ignored and can restrict commands or stop startup (since 2.1.283). `claude login` and `claude logout` point to `claude auth login` and `claude auth logout`. Self-hosted runners get several breaking changes, including what Claude Code passes to git and who can edit `--base-dir`."
+
+  - version: "2.1.341"
+    date: "2026-12-09"
+    highlights:
+      - "`customHeadersHelper` setting runs a command that adds HTTP headers to model requests, for gateways that need a short-lived token"
+      - "`/compact`, auto-compact and `/rewind` write the summary directly, without a draft first; finished agents stay ready in the agents view for up to 4 hours"
+      - "Fixed sessions starting in auto mode when `\"defaultMode\": \"default\"` is set at the top level, memory growing by a gigabyte or more on repeated large-file edits, and Vertex requests refused since 2.1.340"
+    breaking:
+      - "Sandboxed commands no longer read saved SSH, cloud and similar logins by default: allow one with `sandbox.filesystem.allowRead`, or all with `sandbox.credentials.preset` set to `\"none\"`. Demo mode (`IS_DEMO`) and background sessions ask for folder trust. `claude -p` stops before continuing another account's or API key's session (rolling out; `--allow-account-switch` lets it continue). Dialog key hints are lower case, such as `enter to confirm`. MDM and `managed-settings.json` rules are no longer ignored when server settings hold nothing valid. On Windows, Bash refuses most commands whose backslashes a `PreToolUse` hook doubled."
 
   - version: "2.1.340"
     date: "2026-12-08"

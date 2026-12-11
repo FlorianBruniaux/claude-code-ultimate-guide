@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Guide-v3.47.0-brightgreen?style=flat-square" alt="Guide version 3.47.0" /></a>
-  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Updated-Dec_9,_2026_·_v3.47.0-brightgreen?style=flat-square" alt="Updated Dec 9, 2026, guide version 3.47.0" /></a>
+  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Updated-Dec_11,_2026_·_v3.47.0-brightgreen?style=flat-square" alt="Updated Dec 11, 2026, guide version 3.47.0" /></a>
   <a href="https://creativecommons.org/licenses/by-sa/4.0/"><img src="https://img.shields.io/badge/Guide-CC_BY--SA_4.0-blue?style=flat-square" alt="Guide license: CC BY-SA 4.0" /></a>
   <a href="https://cc.bruniaux.com/mcp/"><img src="https://img.shields.io/badge/MCP-npx_ready-blueviolet?style=flat-square" alt="MCP server available through npx" /></a>
   <a href="https://deepwiki.com/FlorianBruniaux/claude-code-ultimate-guide"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki" /></a>
@@ -426,4 +426,4 @@ Watch [GitHub Releases](https://github.com/FlorianBruniaux/claude-code-ultimate-
 
 ---
 
-*Version 3.47.0 | Updated daily · Dec 9, 2026*
+*Version 3.47.0 | Updated daily · Dec 11, 2026*

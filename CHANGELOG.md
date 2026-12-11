@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Claude Code releases 2.1.341 and 2.1.345
+
+- **Claude Code Releases**: tracking updated from v2.1.340 to v2.1.345 in [release history](guide/core/claude-code-releases.md), the YAML registry and its MCP mirror. Dates come from npm publication metadata; 2.1.342 to 2.1.344 have no upstream changelog entry and are skipped.
+  - v2.1.345: resume a failed or stopped workflow with `p` in `/workflows`, Shift-click selection in fullscreen, `/release-notes` renamed `/changelog`, auto mode ignores approvals from hooks of skills, commands and agents and no longer auto-approves sandboxed Bash
+  - v2.1.341: `customHeadersHelper` for gateways that need a short-lived token, compaction without a draft, sandboxed commands no longer read saved SSH and cloud logins by default
+- **MCP package 1.3.10** (still not published): bundled release registry and `llms.txt` updated, product manifest regenerated.
+
 ### Whitepapers: personal-brand layout and editorial pass
 
 - Restyle the 26 whitepaper PDFs (13 FR, 13 EN) with the personal-brand Typst template already used by the Claude Cowork Guide whitepapers: charcoal cover numbered from the new `wp-number` front-matter field, ivory pages with a parquet pattern, charcoal header and footer bands, Barlow Condensed headings, IBM Plex Sans and Mono body text, an "About the author" page before the contents, and a restyled FR "Fiche récap" card.

@@ -14,7 +14,7 @@
     "version": "3.47.0",
     "line_count": 26235,
     "index_entries": 2084,
-    "claude_code_releases": 304
+    "claude_code_releases": 306
   },
   "runtime": {
     "tools": [
@@ -491,5 +491,5 @@
       ]
     }
   },
-  "source_digest": "sha256:4c39d721fc92839396be524aea8ce95034abc7be87d910ba1fddcfe9c825c92f"
+  "source_digest": "sha256:139c45ab1796a1aa78246124b0b81d615a4b32970453100b5e78b7fcd7f4a521"
 }

@@ -17,12 +17,14 @@ keywords:
 > **Release dates**: UTC publication dates from the [official npm package metadata](https://registry.npmjs.org/@anthropic-ai%2Fclaude-code). Only versions with upstream changelog entries are included.
 > **Machine-readable**: [claude-code-releases.yaml](../../machine-readable/claude-code-releases.yaml)
 
-**Latest**: v2.1.340 | **Updated**: 2026-12-09
+**Latest**: v2.1.345 | **Updated**: 2026-12-11
 
 ---
 
 ## Quick jump
 
+- [v2.1.345](#v21345-2026-12-10): ⭐ resumable workflows, Shift-click selection, `/changelog` and stricter auto mode approvals
+- [v2.1.341](#v21341-2026-12-09): `customHeadersHelper`, faster compaction and saved logins hidden from sandboxed commands
 - [v2.1.340](#v21340-2026-12-08): `lockedEffortLevel`, background computer use on macOS, `mv` prompts in accept edits mode and a 64 KB frontmatter limit
 - [v2.1.339](#v21339-2026-12-07): ⭐ account-change prompt with `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`, Haiku 5.5 on cloud providers and ahead-of-time binaries
 - [v2.1.337](#v21337-2026-12-04): `/plugin install` from a git address, skills in the background and `claude -p` exiting 1 on unchecked actions
@@ -124,6 +126,20 @@ The Max 20x plan is now called Ultra and Max 5x is now called Max (pages updated
 ---
 
 ## 2.1.x series (January-August 2026)
+
+### v2.1.345 (2026-12-10)
+
+- ⭐ Press `p` in `/workflows` to resume a workflow that failed or that you stopped; agents that had finished don't run again. Shift-click selects text in fullscreen mode without dragging, in terminals that pass Shift-clicks to Claude Code. `/release-notes` becomes `/changelog`, which shows what's new since your last update and can be searched; the old name still works.
+- `/login` offers Workforce Identity (Vertex AI) and Microsoft Entra ID (Foundry) sign-in to organizations managed in Anthropic's Enterprise Admin Console, instead of gcloud or az. New managed settings: `permissions.webFetchAllowRulesSkipAsk` fetches the sites you allow without asking, and `sandbox.allowManagedExcludedCommandsOnly` lets only admins exclude commands from the sandbox. Tool, permission and Stop hooks receive `model` and `context_window.context_window_size`. Messages that safeguards flag as cryptanalysis switch Fable 5.2 to Fable 5.1 and Opus 5.5 to Opus 5.
+- Auto mode ignores approvals from hooks of skills, commands and agents (hooks in your settings and plugins can still approve), and checks sandboxed Bash commands like any other: `sandbox.autoAllowBashIfSandboxed` no longer approves them. After Claude asks you a question, the other actions it had planned in the same reply no longer run. Managed `sandbox` settings holding an invalid value are no longer ignored and can restrict commands or stop startup (breaking since 2.1.283; `claude doctor` lists most such values). `claude login` and `claude logout` point to `claude auth login` and `claude auth logout`. Self-hosted runners get several breaking changes, including what Claude Code passes to git, who can edit `--base-dir` and `--hooks-dir` startup failures.
+- Fixes cover `npm install` on Node.js 18 and 20 installing 2.1.197 from June, conversations stuck on "Prompt is too long" when MCP tools are too large for one request, MCP servers skipped for up to 15 minutes after a settings fix, background hooks failing silently, and rewind overwriting your own changes after a refused edit.
+
+### v2.1.341 (2026-12-09)
+
+- The `customHeadersHelper` setting runs a command that adds HTTP headers to model requests, for gateways that need a short-lived token. `/compact`, auto-compact and `/rewind` write the summary directly, without a draft first. Finished agents usually stay ready in the agents view for up to 4 hours instead of one.
+- Sandboxed commands no longer read saved SSH, cloud and similar logins by default; allow one with `sandbox.filesystem.allowRead`, or all with `sandbox.credentials.preset` set to `"none"`. Claude Desktop admins who want to keep access set `sandbox.credentials.preset` to `"none"` in managed settings.
+- Demo mode (`IS_DEMO`) and background sessions ask for folder trust. `claude -p` stops before continuing another account's or API key's session (rolling out; `--allow-account-switch` or `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` lets it continue). Dialog key hints are lower case, such as `enter to confirm`. MDM and `managed-settings.json` rules are no longer ignored when server settings hold nothing valid, and can stop startup. On Windows, Bash refuses most commands whose backslashes a `PreToolUse` hook doubled.
+- Fixes cover sessions starting in auto mode when `"defaultMode": "default"` is at the top level of managed or user settings, memory growing by a gigabyte or more when Claude edits large files many times in one turn, Vertex requests refused since 2.1.340, and scheduled tasks running in several sessions at once.
 
 ### v2.1.340 (2026-12-08)
 
@@ -3991,6 +4007,8 @@ The Max 20x plan is now called Ultra and Max 5x is now called Max (pages updated
 
 | Version | Change |
 |---------|--------|
+| v2.1.345 | Auto mode ignores approvals from hooks of skills, commands and agents, and `sandbox.autoAllowBashIfSandboxed` no longer approves sandboxed Bash commands. Actions planned after a question no longer run. Invalid managed `sandbox` values are no longer ignored. |
+| v2.1.341 | Sandboxed commands no longer read saved SSH and cloud logins by default (`sandbox.filesystem.allowRead` or `sandbox.credentials.preset: "none"`). `claude -p` stops before continuing another account's session (rolling out). Dialog key hints are lower case. |
 | v2.1.340 | Accept edits mode asks before every `mv` (unattended runs need `Bash(mv *)`). Project and plugin skills, commands and agents with frontmatter over 64 KB no longer load. Windows Bash commands treat backslashes as Git Bash does. |
 | v2.1.339 | Ahead-of-time binaries ignore `BUN_INSPECT` and most `BUN_OPTIONS` and need a 540 KB stack limit. Remote Control asks before turning on by default. Numeric env vars read `64k` as 64000 and ignore durations such as `60s`. |
 | v2.1.337 | `claude -p` and SDK runs exit 1 with `is_error: true` when auto mode could not check an action (`CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` opts out). |
