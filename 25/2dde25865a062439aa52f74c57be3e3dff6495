@@ -1,0 +1,119 @@
+CHANGELOG.md
+  s_631f0236b3aa13::t_5a748f03499b48 9-18
+whitepapers/en/00-series-introduction.qmd
+  s_d726e8d08b74fa::t_b187ce9d9f6895 5,9-10,43,138,210,223-224,278,290-291,314-315,328,340-341,354,377,411
+whitepapers/en/01-effective-prompts.qmd
+  s_d726e8d08b74fa::t_ee1411a9294b7a 5,9-10,43,79,127,144,155,173,197,220,234,244,259,274,281,319,364,373,377,659,683,700,720,739,774,778,789,813,831,874,910,987,1009
+whitepapers/en/02-customization.qmd
+  s_d726e8d08b74fa::t_385e874fa6233b 5,9-10,43,61,116-117,130,152-153,160,255,468-469,486,515-516,695,788,1109,1140
+whitepapers/en/03-security.qmd
+  s_d726e8d08b74fa::t_77aefd75af0a35 5,9-10,47,59,79,90,113,180,183,237,246,252,276-277,281,290,326,349,368-369,371,468,550,565,567,569,571,573,747,762,917,922,958,982-983,1056-1057,1059,1067
+whitepapers/en/04-architecture.qmd
+  s_d726e8d08b74fa::t_5f5110d4016b3d 5,9-10,43,150,154-155,188,228,412,499-500,509,682,726,735,804-805,842,866,878
+whitepapers/en/05-team.qmd
+  s_d726e8d08b74fa::t_9ebc019e86a88e 5,9-10,58,183,894,1068,1169,1202,1212
+whitepapers/en/06-privacy.qmd
+  s_d726e8d08b74fa::t_c4696f8983d50d 5,9-10,49,117,200-201,269,422,478,537,598,683
+whitepapers/en/07-reference-guide.qmd
+  s_d726e8d08b74fa::t_1bd099678d8c90 5,9-10,49,60,68,103,203,329,333,461,467,499,550,564,568,721,796,802,911,1022,1264,1273,1344,1427,1551,1561,1804,2102,2166,2191,2204,2217,2293
+whitepapers/en/08-agent-teams.qmd
+  s_d726e8d08b74fa::t_87fe7ed17469ab 5,9-10,43,51,101,140,155,314,396,504,547,561,630,727,749,805,947,982,984,1109,1262,1394,1421,2247
+whitepapers/en/09-learning-with-ai.qmd
+  s_d726e8d08b74fa::t_adc7f5474f6ceb 5,9-10,55,80,82,150,175,212,224-225,230-231,236-237,262,271,277,313,325,352,364,404,615,730,776,784,816,905
+whitepapers/en/10-ai-budget.qmd
+  s_d726e8d08b74fa::t_44c9a176cc4555 5,9-10,71,99,160,162,180,190,222,252,256,334,338,342,384
+whitepapers/en/11-team-metrics.qmd
+  s_d726e8d08b74fa::t_e909668248edf4 5,9-10,280,290,325,346,362,425,432,490,497,509,513,519
+whitepapers/en/12-agent-engineering.qmd
+  s_d726e8d08b74fa::t_4e226fb11f77d0 5,9-10,53,57,64,67,76,90,108,122,130,140,160,162,178,215,255,259,285,289,301,303,305,317,321,329,353
+whitepapers/en/_extensions/whitepaper/_extension.yml
+  s_d726e8d08b74fa::t_94af909221f0a2 14-15
+whitepapers/en/_extensions/whitepaper/assets/brique-chapitre.svg
+  s_d726e8d08b74fa::t_3bb071b86f3329 1
+whitepapers/en/_extensions/whitepaper/assets/hatch-band.svg
+  s_d726e8d08b74fa::t_4fa1d87168a6b4 1-8
+whitepapers/en/_extensions/whitepaper/assets/hatch-ivory.svg
+  s_d726e8d08b74fa::t_889587b58144da 1-8
+whitepapers/en/_extensions/whitepaper/fonts/LICENSES.txt
+  s_d726e8d08b74fa::t_8ceedeeba77fbf 1-15
+whitepapers/en/_extensions/whitepaper/fonts/OFL-Barlow.txt
+  s_d726e8d08b74fa::t_01000414699c36 1-93
+whitepapers/en/_extensions/whitepaper/fonts/OFL-IBM-Plex-Mono.txt
+  s_d726e8d08b74fa::t_db534452c7dd2c 1-93
+whitepapers/en/_extensions/whitepaper/fonts/OFL-IBM-Plex-Sans.txt
+  s_d726e8d08b74fa::t_89e36beaf41035 1-93
+whitepapers/en/_extensions/whitepaper/typst-show.typ
+  s_d726e8d08b74fa::t_18319dbbbefa41 4-5,62-64
+whitepapers/en/_extensions/whitepaper/typst-template.typ
+  s_d726e8d08b74fa::t_5fe9bd4d2daee5 1-5,8,11-55,58,61-70,72-87,89-96,98-99,101,104-105,108-109,112,121-324,336,338,340,344-345,352-357,359-360,363,366-377,379-380,382,384-393,396-406,409,411-419,422,425-428,431-461,466,468,471,476,479-490,493,495-500,504-507,511-514,518,521-572,574-575,577-580,583,587-593,596-610,615-616,618-619,621-626,629,632-635,638-639,642-646,650,653-658,660-669,674,677
+whitepapers/fr/00-introduction-serie.qmd
+  s_d726e8d08b74fa::t_7d5d8ebf5c1219 5,9-10,43,214,227-228,282,302-303,322-323,342-343,384
+whitepapers/fr/01-prompts-efficaces.qmd
+  s_d726e8d08b74fa::t_c56a02a937bee2 5,9-10,44,62,78,84,134,151,162,180,204,227,241,251,266,281,288,326,371,380,384,689,713,730,750,769,804,808,817,821,845,863,906,942,949,1021
+whitepapers/fr/02-personnalisation.qmd
+  s_d726e8d08b74fa::t_436e26fe370095 5,9-10,43,61,116,130,153-154,161,467-468,485,513-514,693,784,1085,1115
+whitepapers/fr/03-securite.qmd
+  s_d726e8d08b74fa::t_37b1a1cd8b11aa 5,9-10,47,59,79,90,109,115,149,209,218,224,246,248-249,253,262,289,298,417,667,682,871,887,967-968,970,978,982
+whitepapers/fr/04-architecture.qmd
+  s_d726e8d08b74fa::t_70751679ead4da 5,9-10,43,125,155,159-160,181,207,229,388,469-470,479,686,695,743-744,788,812,827
+whitepapers/fr/05-equipe.qmd
+  s_d726e8d08b74fa::t_8781d64bc3d605 5,9-10,58,179,918,1205,1238,1261
+whitepapers/fr/06-privacy.qmd
+  s_d726e8d08b74fa::t_6cc6868cee4dc0 5,9-10,133,204-205,273,421,467,507,584,628,634,682
+whitepapers/fr/07-guide-reference.qmd
+  s_d726e8d08b74fa::t_23233e9d6d71c3 5,9-10,49,60,68,103,178,205,223,271,330,356,362,383,421,435,439,542,598,672,678,730,781,845,971,991,1097,1107,1196,1758,1783,1796,1809,1909
+whitepapers/fr/08-agent-teams.qmd
+  s_d726e8d08b74fa::t_1319ee0f560f07 5,9-10,51,111,139,154,160,331,538,618,747,799,807,938
+whitepapers/fr/09-apprendre-avec-ia.qmd
+  s_d726e8d08b74fa::t_d540c7d7cf2217 5,9-10,55,80,82,144,150,175,212,224-225,230-231,236-237,256,262,271,315,327,354,366,406,475,507,612,628,689,737,741,790,798,830,919
+whitepapers/fr/10-budget-ia.qmd
+  s_d726e8d08b74fa::t_89e6cc2f1c108e 5,9-10,59,61,87,90,135,137,155,165,197,231,307,311,315,357
+whitepapers/fr/11-team-metrics.qmd
+  s_d726e8d08b74fa::t_e5fbfe6ee8218d 5,9-10,48,56,239-245,247,280,290,325,346,362,425,432,487,490,497,509,513,519
+whitepapers/fr/12-agent-engineering.qmd
+  s_d726e8d08b74fa::t_8d0a5dd78d4bcc 5,9-10,53,57,69,75,87,122,154,162,170,210,234,271,321,327,341,359,367,369,375,389,399,407,409,425,437,457,465,477,479,483,493
+whitepapers/fr/_extensions/whitepaper/_extension.yml
+  s_d726e8d08b74fa::t_a3065aed09535a 14-15
+whitepapers/fr/_extensions/whitepaper/assets/brique-chapitre.svg
+  s_d726e8d08b74fa::t_2f2ced0fdedee4 1
+whitepapers/fr/_extensions/whitepaper/assets/hatch-band.svg
+  s_d726e8d08b74fa::t_4b6d2dd650191e 1-8
+whitepapers/fr/_extensions/whitepaper/assets/hatch-ivory.svg
+  s_d726e8d08b74fa::t_7db45f5dca24d1 1-8
+whitepapers/fr/_extensions/whitepaper/fonts/LICENSES.txt
+  s_d726e8d08b74fa::t_6f47152c4cff71 1-15
+whitepapers/fr/_extensions/whitepaper/fonts/OFL-Barlow.txt
+  s_d726e8d08b74fa::t_3a8d1657ff91ad 1-93
+whitepapers/fr/_extensions/whitepaper/fonts/OFL-IBM-Plex-Mono.txt
+  s_d726e8d08b74fa::t_f04834f86aab94 1-93
+whitepapers/fr/_extensions/whitepaper/fonts/OFL-IBM-Plex-Sans.txt
+  s_d726e8d08b74fa::t_9365bd62bfeb81 1-93
+whitepapers/fr/_extensions/whitepaper/typst-show.typ
+  s_d726e8d08b74fa::t_0766e1a21158b2 4-5,62-64
+whitepapers/fr/_extensions/whitepaper/typst-template.typ
+  s_d726e8d08b74fa::t_b1ae91ad7eee83 1-5,8,11-55,58,61-70,72-87,89-96,98-99,101,104-105,108-109,112,121-324,336,338,340,344-345,352-357,359-360,363,366-377,379-380,382,384-393,396-406,409,411-419,422,425-428,431-461,466,468,471,476,479-490,493,495-500,504-507,511-514,518,521-572,574-575,577-580,583,587-593,596-610,615-616,618-619,621-626,629,632-635,638-639,642-646,650,653-658,660-669,674,677
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "252dde25865a062439aa52f74c57be3e3dff6495",
+  "prompts": {},
+  "sessions": {
+    "s_631f0236b3aa13": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25a22-eadc-75b1-9fc5-d5fe641dbf74",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_d726e8d08b74fa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f3fea928-543c-43f8-b79b-df92dbfe889c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
