@@ -33,7 +33,7 @@ cd whitepapers && ./render-epub.sh fr   # French only
 cd whitepapers && ./render-epub.sh en   # English only
 ```
 
-**PDF stack**: Quarto → bundled Typst → PDF. Template: `whitepapers/_extensions/whitepaper/`. Bold Guy palette (warm beige + burnt orange).
+**PDF stack**: Quarto → bundled Typst → PDF. Templates: `whitepapers/{fr,en}/_extensions/whitepaper/` for the whitepapers and `whitepapers/_extensions/whitepaper/` for the full guides, all in the personal-brand layout (charcoal and ivory pages, orange accent) with Barlow Condensed and IBM Plex embedded from each extension's `fonts/` folder.
 
 **EPUB stack**: Quarto → Pandoc → EPUB3. CSS: `whitepapers/epub-styles.css`. Cover: `_extensions/whitepaper/assets/claude-code-ai-logo.jpg`.
 
@@ -89,8 +89,10 @@ whitepapers. Outputs, render logs, and `manifest.json` go to
 `dist/publications/`, which is ignored by Git. The manifest records source and
 output hashes; a successful render does not establish semantic accuracy.
 
-Requirements: Python 3, Quarto 1.10.18 with bundled Typst, and the Inter and
-JetBrains Mono fonts. The extensions select native Typst syntax highlighting
+Requirements: Python 3 and Quarto 1.10.18 or later with bundled Typst. The
+whitepaper and full-guide extensions ship Barlow Condensed and IBM Plex in
+their `fonts/` folders (`font-paths`). Recap cards still need Inter and
+JetBrains Mono installed, and the cheatsheets Helvetica Neue and JetBrains Mono. The extensions select native Typst syntax highlighting
 (`syntax-highlighting: idiomatic`) to preserve code lines with the custom raw-text
 styles. Quarto 1.9 changed the default highlighter; see its
 [Typst documentation](https://quarto.org/docs/output-formats/typst.html). `pdfinfo`, when installed, also checks readability and
@@ -139,7 +141,9 @@ The source locations currently use these templates:
 | Full-guide wrappers in `whitepapers/` | `whitepapers/_extensions/whitepaper/typst-template.typ` |
 
 Editing the root copy does not update the FR or EN copies. Review a shared fix
-against all three templates, preserving their intended differences. Do not
+against all three templates, preserving their intended differences. The root
+copy adds a `paper-label` front-matter field for the cover label ("Full guide",
+"Guide complet") and draws the extra pictographs of the full guide. Do not
 assume that a parent extension will be available after removing a local copy.
 
 Recap cards use `whitepapers/_extensions/recap-card/`. Their FR and EN source

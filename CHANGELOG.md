@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Full guides: personal-brand layout and emailed downloads
+
+- Render the English and French full guides (`whitepapers/guide-export*.qmd`) with the personal-brand Typst template of the whitepapers: the root `whitepapers/_extensions/whitepaper/` extension now carries the same template, fonts and assets, plus a `paper-label` cover field ("Full guide", "Guide complet") and drawn equivalents for the extra pictographs of the guide. Every rebuilt PDF embeds Barlow Condensed and IBM Plex only, except a CJK fallback for the three Chinese characters of the Wenyan entry.
+- Bump both full-guide editions to 1.3.0, guide 3.47.0, dated 2026-12-11 (EN 543 pages, FR 577 pages). Use French typography in the French subtitle.
+- Record the French full-guide translation as current: the English delta since the recorded source (two DevFest sections and the MCP package pin) was already reconciled in French.
+- Publish the full guides behind the landing's email form: PDFs on the portfolio under the stable IDs `ultimate-guide.en` and `ultimate-guide.fr`, EPUBs on the landing. The GitHub release assets remain available.
+- Update `machine-readable/publications.json` for the 26 restyled whitepapers and the two full guides: URLs, SHA-256 checksums, sizes and page counts.
+- Document the full-guide template and the font requirements in `docs/workflows/whitepaper-build.md`.
+
 ### Claude Code releases 2.1.341 and 2.1.345
 
 - **Claude Code Releases**: tracking updated from v2.1.340 to v2.1.345 in [release history](guide/core/claude-code-releases.md), the YAML registry and its MCP mirror. Dates come from npm publication metadata; 2.1.342 to 2.1.344 have no upstream changelog entry and are skipped.
