@@ -2,11 +2,12 @@
 title: "Team Deployment"
 subtitle: "From solo to 50 devs: observability, CI/CD, adoption"
 author: "Florian BRUNIAUX"
-date: "2026-12-01"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.7.4"
+wp-version: "1.7.5"
+wp-number: "05"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -54,7 +55,7 @@ Your team of 8 devs has just adopted Claude Code. The first 3 weeks always look 
 | Uneven security | Risk exposure | Standardized hooks |
 | Resistance | Low adoption | Champions program |
 
-The real problem is never the tool. It's the moment when one dev's implicit conventions collide with another's. Without a shared `CLAUDE.md`, each developer creates their own prompt dialect, and code reviews become debates about generated style rather than business logic. Senior resistance is often the signal that a common framework is missing, not that the tool is inadequate.
+The problem comes from the moment when one dev's implicit conventions collide with another's, not from the tool. Without a shared `CLAUDE.md`, each developer creates their own prompt dialect, and code reviews become debates about generated style rather than business logic. Senior resistance is often the signal that a common framework is missing, not that the tool is inadequate.
 
 ## Decision matrix
 
@@ -179,11 +180,7 @@ HOOK_REQUIRED_LEVEL=strict   # All hooks active
 
 ## Why monitor
 
-- **Understand costs**: Estimate API spend before invoices land
-- **Identify patterns**: Most-used tools, repeated files
-- **Optimize workflow**: Find inefficiencies
-- **Track per project**: Compare usage across codebases
-- **Team visibility**: Aggregate for team budgeting
+Monitoring lets a team estimate API spend before invoices land, see which tools are used most and which files are read repeatedly, find workflow inefficiencies, compare usage across codebases, and aggregate the numbers for team budgeting.
 
 ## Session search & resume
 
@@ -286,7 +283,6 @@ printf '%s' "$INPUT" | jq -c '{
 
 For deliberate transformation, return the documented `hookSpecificOutput.updatedToolOutput` object with the correct tool-result schema. Echoing the hook input is not an output-replacement contract. A PostToolUse hook runs after the tool and cannot undo external effects. See [PostToolUse output](https://code.claude.com/docs/en/hooks#posttooluse-decision-control).
 
-{{< pagebreak >}}
 
 ## Session analysis
 
@@ -490,7 +486,6 @@ jobs:
 | 🟢 | Suggestion | Nice to have |
 | 💡 | Tip | Educational |
 
-{{< pagebreak >}}
 
 ## Security review
 
@@ -896,7 +891,7 @@ Agent Lead          Agent Security    Agent API    Agent Frontend
 
 **Anti-pattern** : >5 agents = coordination overhead > productivity
 
-The most frequent trap is deploying write-mode agents on shared files. Merge conflicts between agents are silent: no "resolve conflict" dialog, just a commit that overwrites another agent's work. Read-heavy tasks (review, analysis, audit) are the natural playground for multi-agent setups.
+The most frequent trap is deploying write-mode agents on shared files. Merge conflicts between agents are silent: no "resolve conflict" dialog, just a commit that overwrites another agent's work. Read-heavy tasks (review, analysis, audit) suit multi-agent setups better.
 
 ## Dedicated reviewer teammate (v3.38.0)
 
@@ -963,7 +958,6 @@ Useful for teams that alternate between quick reviews (frequent commits) and tho
 - `&` prefix / `Ctrl+B` → async, non-blocking
 - Task tool → sync, blocks until summary
 
-{{< pagebreak >}}
 
 ## Admit work at verification capacity
 
@@ -1071,7 +1065,7 @@ Propagating configuration to a team no longer means guessing at undocumented adm
 
 ## Shared vs personal separation
 
-The boundary between shared and personal configuration is a frequent source of confusion on teams. The rule is simple: anything that affects project behavior (tests, conventions, security hooks) goes in the repo, anything related to individual comfort (preferred model, response language) stays local.
+The boundary between shared and personal configuration is a frequent source of confusion on teams. The rule: anything that affects project behavior (tests, conventions, security hooks) goes in the repo, anything related to individual comfort (preferred model, response language) stays local.
 
 | Shared (repo) | Personal (~/.claude) |
 |----------------|----------------------|
@@ -1172,7 +1166,7 @@ The goal: a new dev fully operational with Claude Code in under an hour, without
 
 ## Team deployment checklist
 
-This checklist synthesizes the actions covered throughout this whitepaper. It serves as a reference during initial deployment and as a checkpoint for the post-first-month review.
+This checklist is a reference for the initial deployment and a checkpoint for the post-first-month review.
 
 | # | Action | Done |
 |---|--------|------|
@@ -1205,7 +1199,7 @@ These built-in commands cover the most frequent maintenance operations during a 
 
 ## Included scripts
 
-Three companion scripts are provided in the guide repository. They cover session search, usage analysis, and activity logging: the three pillars of team observability.
+Three scripts in the guide repository cover session search, usage analysis, and activity logging.
 
 | Script | Location | Usage |
 |--------|----------|-------|
@@ -1215,7 +1209,7 @@ Three companion scripts are provided in the guide repository. They cover session
 
 ## Recommended path
 
-This whitepaper covers operational team deployment. The following whitepapers go deeper into complementary dimensions: production hook security, internal architecture understanding, and data compliance for regulated organizations.
+Three other whitepapers build on this one: production hook security, internal architecture, and data compliance for regulated organizations.
 
 | After this whitepaper | Read next |
 |-----------------------|-----------|

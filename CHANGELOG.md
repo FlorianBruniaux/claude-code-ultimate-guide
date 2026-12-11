@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Whitepapers: personal-brand layout and editorial pass
+
+- Restyle the 26 whitepaper PDFs (13 FR, 13 EN) with the personal-brand Typst template already used by the Claude Cowork Guide whitepapers: charcoal cover numbered from the new `wp-number` front-matter field, ivory pages with a parquet pattern, charcoal header and footer bands, Barlow Condensed headings, IBM Plex Sans and Mono body text, an "About the author" page before the contents, and a restyled FR "Fiche récap" card.
+- Embed the Barlow Condensed, IBM Plex Sans and IBM Plex Mono fonts (OFL licences included) in `whitepapers/{fr,en}/_extensions/whitepaper/fonts/`. Every rebuilt PDF embeds these four faces only: template rules draw the emoji and geometric symbols that the fonts lack, and the sources keep their characters.
+- Keep native Typst syntax highlighting, remove Quarto's grey box inside code cards, let long code blocks break across pages, keep headings with the following block, and keep table rows on one page.
+- Remove duplicated manual numbers from 18 H2 headings (WP01 and WP03, FR and EN) and 37 manual page breaks placed for the former layout.
+- Apply an anti-AI editorial pass to the 26 sources. A per-file fingerprint shows no change to front matter (before the version bump), code blocks, URLs or numbers.
+- Bump each whitepaper edition by one patch and date it 2026-12-11. The guide version printed on the covers stays 3.44.1.
+- The two full-guide exports and the recap cards keep their current templates.
+
 ### Local inference: agent host and inference server
 
 - Add a caption-backed review of IndyDevDan's December 7 Mac Studio demonstration to the [local-vs-cloud inference guide](guide/ecosystem/local-vs-cloud-inference.md). Keep the reported ten-agent capacity, slowdown and projected payback separate from measured task success and tail latency.

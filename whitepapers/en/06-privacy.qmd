@@ -2,11 +2,12 @@
 title: "Privacy & Compliance"
 subtitle: "Your data at Anthropic: understand and control it"
 author: "Florian BRUNIAUX"
-date: "2026-12-01"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.3.4"
+wp-version: "1.3.5"
+wp-number: "06"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -45,7 +46,7 @@ lang: en
 
 ## Overview
 
-In a standard Claude Code session, a developer shares dozens of files with Anthropic's servers, sometimes including API keys without realizing it. Here is exactly what gets transmitted.
+In a standard Claude Code session, a developer shares dozens of files with Anthropic's servers, sometimes including API keys without realizing it.
 
 ```
 ┌───────────────────────────────────────────────────┐
@@ -113,7 +114,7 @@ Available opt-out variables: `DISABLE_TELEMETRY=1`, `DISABLE_ERROR_REPORTING=1`,
 
 ## Concrete examples
 
-The scenarios below illustrate everyday development situations and the data that actually transits to Anthropic in each case. These are not edge cases; they are the most common interactions in a standard Claude Code session.
+The scenarios below are the most common interactions in a standard Claude Code session, with the data that actually transits to Anthropic in each case.
 
 | Scenario | Data Sent |
 |----------|-----------|
@@ -196,8 +197,8 @@ Claude Code reads files to understand context. This behavior is **by design**: t
 
 > **Mitigation:** `permissions.deny` blocks unwanted reads; see [Section 4: Data Protection](#data-protection).
 
-::: {.callout-warning title="Scenario: Marie, lead dev at a regulated fintech"}
-**Context**: Marie works on a payment microservice. Her `.env.local` contains live Stripe keys and customer DB credentials.
+::: {.callout-warning title="Scenario: lead dev at a regulated fintech"}
+**Context**: a lead dev works on a payment microservice. Their `.env.local` contains live Stripe keys and customer DB credentials.
 
 **Risk**: Without `permissions.deny`, Claude reads `.env.local` to "understand context", and live Stripe keys can enter the conversation. Retention then follows the account settings and contract.
 
@@ -265,7 +266,7 @@ These community-reported incidents are not security flaws in the traditional sen
 | Credentials exposed via env variables | GitHub issues |
 | Prompt injection via malicious MCP servers | r/programming |
 
-> The common lesson: Claude Code is **securable**, not **secure by default**. Protection is an explicit configuration responsibility.
+> The common lesson: Claude Code is **securable**, not **secure by default**.
 
 ## Risk 6: Browser integration, silent native messaging host installation
 
@@ -418,7 +419,7 @@ MCP database access is the most underestimated exposure vector in Claude Code. U
 
 ## Recommendations by environment
 
-The level of protection required depends directly on your working environment. A developer running locally on test data does not face the same constraints as a team connected to staging with real data. The guiding principle is straightforward: the closer your data is to production, the more restrictive your retention tier should be.
+The level of protection required depends directly on your working environment. A developer running locally on test data does not face the same constraints as a team connected to staging with real data. The principle: the closer your data is to production, the more restrictive your retention tier should be.
 
 | Environment | Recommendation |
 |-------------|----------------|
@@ -474,7 +475,7 @@ MCP services add their own processing and storage policies. Review those indepen
 
 > **Disclaimer**: This whitepaper provides general information and does not constitute legal advice. Consult a qualified attorney for your specific situation.
 
-Using Claude Code in an enterprise context raises three categories of legal questions: intellectual property of generated code, GDPR compliance for data transiting through the Anthropic API, and contractual obligations tied to open-source licenses. These questions are not theoretical; they have direct implications for corporate liability.
+Using Claude Code in an enterprise context raises three categories of legal questions: intellectual property of generated code, GDPR compliance for data transiting through the Anthropic API, and contractual obligations tied to open-source licenses.
 
 ## Intellectual property
 
@@ -533,7 +534,7 @@ A privacy review must identify the controller, processors, purpose, data categor
 
 Use the [GDPR text](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng), including Articles 6, 9, 28, 32 and Chapter V, with the privacy owner. A DPA or encryption control alone is not a compliance verdict.
 
-**Session traceability (v2.1.86+)**: Claude Code now sends an `X-Claude-Code-Session-Id` header with every API call. This header lets proxies and observability infrastructure correlate all requests from a given session without exposing their content, a way to correlate requests without recording prompt content. Decide separately whether identifiers and logs contain personal data and how they are protected. Example nginx proxy config:
+**Session traceability (v2.1.86+)**: Claude Code now sends an `X-Claude-Code-Session-Id` header with every API call. This header lets proxies and observability infrastructure correlate all requests from a given session without exposing their content. Decide separately whether identifiers and logs contain personal data and how they are protected. Example nginx proxy config:
 
 ```nginx
 proxy_set_header X-Claude-Code-Session-Id $http_x_claude_code_session_id;
@@ -594,7 +595,7 @@ Record the relevant policy, test result and reviewer for each applicable item.
 
 ## Regular audit
 
-Initial configuration is not enough: MCP servers evolve, new developers join the team, and security hooks need updating with new Claude Code releases. A regular audit cycle ensures protections remain effective over time.
+Initial configuration is not enough: MCP servers evolve, new developers join the team, and security hooks need updating with new Claude Code releases. A regular audit cycle lets you verify that protections remain effective over time.
 
 | # | Frequency | Verification | Command | Done |
 |---|-----------|--------------|---------|------|
@@ -679,7 +680,7 @@ These commands let you quickly verify your privacy configuration without leaving
 
 ## Recommended reading path
 
-Privacy is a prerequisite, not an end in itself. This whitepaper covers the "what" and "why" of data protection; the following whitepapers address the operational "how" for securing, deploying, and configuring Claude Code across teams.
+This whitepaper covers the "what" and "why" of data protection; the following whitepapers address the operational "how" for securing, deploying, and configuring Claude Code across teams.
 
 | After this whitepaper | Read next |
 |-----------------------|-----------|

@@ -11,6 +11,8 @@ contributes:
       template-partials:
         - typst-template.typ
         - typst-show.typ
+      font-paths:
+        - _extensions/whitepaper/fonts
       toc: true
       number-sections: true
     cheatsheet-typst:

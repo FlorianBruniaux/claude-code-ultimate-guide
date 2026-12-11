@@ -2,11 +2,12 @@
 title: "Piloter une Équipe à l'Ère de l'IA"
 subtitle: "DORA, SPACE et les métriques du développement assisté par IA"
 author: "Florian BRUNIAUX"
-date: "2026-10-06"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.4.0"
+wp-version: "1.4.1"
+wp-number: "11"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -44,7 +45,7 @@ lang: fr
 
 # Le Problème de la Mesure
 
-Une hausse d’activité peut coexister avec des défauts, des reprises ou une perte de compréhension. Elle n’est ni automatique avec l’IA ni synonyme de valeur livrée. Comparez chaque service à sa propre baseline et vérifiez les facteurs qui changent entre périodes.
+Une hausse d’activité peut coexister avec des défauts, des reprises ou une perte de compréhension. Elle n’est ni automatique avec l’IA ni synonyme de valeur livrée. Comparez chaque service à sa propre baseline avant adoption et vérifiez les facteurs qui changent entre périodes.
 
 Les métriques d’activité arrivent souvent plus vite que les signaux de maintenabilité. Suivez les deux, en ajoutant les coûts d’usage, de revue et de correction. DORA décrit le système de livraison ; SPACE élargit l’observation au travail et aux personnes.
 
@@ -52,7 +53,7 @@ Les métriques d’activité arrivent souvent plus vite que les signaux de maint
 
 Anthropic a publié **+67 % de PRs mergées par ingénieur par jour** en janvier 2026 et 70 à 90 % de code livré avec une assistance IA dans une étude interne antérieure. Ces chiffres décrivent l'environnement d'Anthropic. Ils donnent un contexte, pas un benchmark indépendant ni une cible pour une autre équipe.
 
-Comparez chaque service à sa propre baseline avant adoption. Si le temps de code baisse sans réduire le change lead time, la contrainte se situe probablement dans la revue, la validation ou le déploiement.
+Si le temps de code baisse sans réduire le change lead time, la contrainte se situe probablement dans la revue, la validation ou le déploiement.
 
 # La Fondation DORA
 
@@ -235,15 +236,15 @@ Un essai de harness doit comparer deux ou trois candidats sur les mêmes tâches
 
 | Mesure | Question de décision |
 |--------|----------------------|
-| Verdict humain | Le changement est-il acceptable sans reprise imprévue? |
-| Interventions | Combien de corrections ou de redirections humaines ont été nécessaires? |
-| Dérive de plan | Le travail est-il resté dans le périmètre et le contrat annoncés? |
-| Temps écoulé | Quel est le délai du lancement au résultat vérifié? |
-| Coût par tâche acceptée | Quel coût associer aux tâches réellement retenues? |
-| Récupération | Que reste-t-il après un échec, une interruption ou un refus? |
-| Friction de mise en place | Quelles permissions, dépendances et opérations restent à maintenir? |
+| Verdict humain | Le changement est-il acceptable sans reprise imprévue ? |
+| Interventions | Combien de corrections ou de redirections humaines ont été nécessaires ? |
+| Dérive de plan | Le travail est-il resté dans le périmètre et le contrat annoncés ? |
+| Temps écoulé | Quel est le délai du lancement au résultat vérifié ? |
+| Coût par tâche acceptée | Quel coût associer aux tâches réellement retenues ? |
+| Récupération | Que reste-t-il après un échec, une interruption ou un refus ? |
+| Friction de mise en place | Quelles permissions, dépendances et opérations restent à maintenir ? |
 
-Le [protocole de test du Agent Harness Map](https://cc.bruniaux.com/guide/agent-harness-landscape/) relie ces mesures au choix entre runtime, contrat de dépôt et orchestrateur. Elles complètent DORA; elles ne mesurent pas les personnes.
+Le [protocole de test du Agent Harness Map](https://cc.bruniaux.com/guide/agent-harness-landscape/) relie ces mesures au choix entre runtime, contrat de dépôt et orchestrateur. Elles complètent DORA ; elles ne mesurent pas les personnes.
 
 ## Groupe 3 : Métriques de Gouvernance des Agents
 
@@ -276,7 +277,7 @@ Choisissez k et le nombre de tâches selon l’incertitude à mesurer. Relancer 
 
 # Métriques Produit
 
-Les métriques d'ingénierie mesurent comment le code est construit. Les métriques produit mesurent si le code résout réellement les bons problèmes. La plupart des équipes d'ingénierie trackent les premières et laissent entièrement les secondes aux product managers. Ça crée un angle mort où une équipe peut shipper vite, avec de bons scores DORA, pendant que le produit dérive loin des besoins utilisateurs.
+Les métriques d'ingénierie mesurent comment le code est construit. Les métriques produit mesurent si le code résout les bons problèmes. La plupart des équipes d'ingénierie trackent les premières et laissent entièrement les secondes aux product managers. Ça crée un angle mort où une équipe peut shipper vite, avec de bons scores DORA, pendant que le produit dérive loin des besoins utilisateurs.
 
 ## Time-to-value
 
@@ -286,7 +287,7 @@ Trackez ça en médiane sur vos cohortes utilisateurs, et surveillez les régres
 
 ## Feature adoption rate
 
-Parmi les utilisateurs qui pourraient utiliser la feature X, quel pourcentage l'utilise réellement dans les 14 jours suivant la release ? Une feature livrée à temps avec de bons métriques DORA mais que personne n'utilise reste une feature ratée.
+Parmi les utilisateurs qui pourraient utiliser la feature X, quel pourcentage l'utilise dans les 14 jours suivant la release ? Une feature livrée à temps avec de bonnes métriques DORA mais que personne n'utilise reste une feature ratée.
 
 Segmentez par cohorte utilisateur (nouveaux vs. utilisateurs existants, différents tiers de pricing) pour distinguer les problèmes d'adoption des problèmes de discoverability.
 
@@ -321,7 +322,7 @@ Des tailles d'équipe différentes ont des tolérances différentes à l'overhea
 **Outillage** : GitHub Insights plus un tableur partagé. Pas besoin de dashboard dédié à cette taille, l'overhead ne vaut pas le coup. Ce qui compte, c'est la discipline de revoir ces chiffres lors d'une retrospective mensuelle, pas la précision de l'outillage.
 
 ::: {.callout-note title="Le piège du 'on est trop petits'"}
-L'instinct à cette taille est souvent de sauter les métriques entièrement ("on est trop petits, on se connaît, on se parle tous les jours"). Résistez. La valeur des métriques à 5 personnes, c'est la discipline, pas la visibilité. Nommer une métrique north star et la vérifier chaque mois force des conversations que les standups quotidiens ne déclenchent pas naturellement.
+L'instinct à cette taille est souvent de sauter les métriques entièrement ("on est trop petits, on se connaît, on se parle tous les jours"). Résistez. À 5 personnes, les métriques valent plus par la discipline qu'elles imposent que par la visibilité qu'elles donnent. Nommer une métrique north star et la vérifier chaque mois force des conversations que les standups quotidiens ne déclenchent pas naturellement.
 :::
 
 ## Équipe de 25 Personnes
@@ -342,7 +343,7 @@ L'instinct à cette taille est souvent de sauter les métriques entièrement ("o
 **Outillage** : LinearB ou Faros.ai pour l'automatisation DORA, GitHub Analytics pour les données de contribution IA, PostHog ou Amplitude pour les métriques produit.
 
 ::: {.callout-warning title="Évitez les moyennes globales"}
-À 25 personnes, les moyennes globales masquent les problèmes au niveau des squads. Une équipe avec 3 squads dont 80 % des incidents viennent d'un seul squad affichera un CFR "Medium" globalement et manquera complètement le signal. Trackez DORA par squad, pas seulement par organisation.
+À 25 personnes, les moyennes globales masquent les problèmes au niveau des squads. Une équipe avec 3 squads dont 80 % des incidents viennent d'un seul squad affichera un CFR "Medium" globalement et manquera le signal. Trackez DORA par squad, pas seulement par organisation.
 
 Le temps de revue de PR est particulièrement révélateur à cette échelle. Quand la médiane de revue dépasse 24 heures, ça crée un overhead de context-switching : les développeurs passent à d'autres tâches en attendant, puis doivent recharger le contexte quand la revue revient. Ce coût de rechargement n'apparaît dans aucune métrique standard, mais il se cumule sur des dizaines de PRs par semaine.
 :::
@@ -358,7 +359,7 @@ Le temps de revue de PR est particulièrement révélateur à cette échelle. Qu
 | Story points | Throughput (features livrées) | Les points sont définis relativement à la baseline propre de l'équipe et sont manipulables en repointing. Le throughput compte les livrables réels. |
 | Taux de couverture de code | Score de mutation testing + Bug Escape Rate | La couverture mesure les éléments exécutés. Le mutation testing mesure la détection de mutations artificielles, sans prouver la détection de tous les défauts réels. |
 
-**Note sur les story points en contexte IA** : si l'IA génère le boilerplate et le scaffolding automatiquement, l'effort pour implémenter une "story à 3 points" a considérablement baissé. Les équipes qui n'ont pas recalibré leur pointing verront des augmentations de vélocité qui reflètent l'efficacité des outils, pas la capacité de l'équipe.
+**Note sur les story points en contexte IA** : si l'IA génère le boilerplate et le scaffolding automatiquement, l'effort pour implémenter une "story à 3 points" a baissé. Les équipes qui n'ont pas recalibré leur pointing verront des augmentations de vélocité qui reflètent l'efficacité des outils, pas la capacité de l'équipe.
 
 # Le Test en 4 Questions
 
@@ -421,14 +422,14 @@ Le tableau de départ ci-dessus couvre ce que la plupart des équipes essaient e
 
 ## Récits de Board Générés par IA
 
-En 2026, certaines de ces plateformes génèrent maintenant un récit écrit à partir des métriques qu'elles calculent déjà, plutôt que de laisser cette traduction à un humain, une capacité vraiment nouvelle. Deux exemples concrets.
+En 2026, certaines de ces plateformes génèrent maintenant un récit écrit à partir des métriques qu'elles calculent déjà, plutôt que de laisser cette traduction à un humain. Deux exemples suivent.
 
 **LinearB** génère un résumé d'itération par IA à partir des données Jira, Git, PR et déploiement, structuré autour de trois axes : ce qui a bien marché, ce qui n'a pas marché, ce qui pourrait s'améliorer. Il est livré automatiquement sur Slack ou Microsoft Teams en fin de sprint, remplaçant le compte rendu de rétro manuel qu'un tech lead aurait sinon produit.
 
 **L'"AI Executive Report" de Jellyfish** traduit les données d'adoption des outils IA (Copilot, Windsurf et similaires) en trois dimensions construites pour une audience exécutive non technique : adoption, output et impact, ce dernier formulé en temps gagné, argent gagné et risque réduit.
 
 ::: {.callout-note title="Ce que l'IA fait réellement"}
-Dans les deux cas, le rôle de l'IA générative est d'expliquer et de prioriser ce que l'analytics sous-jacente a déjà calculé, pas de faire le calcul elle-même. Le pass rate, le cycle time, la répartition du CFR : ces chiffres viennent de la même instrumentation couverte tout au long de ce whitepaper. Le travail du LLM, c'est de transformer un tableau en trois paragraphes qu'un stakeholder va réellement lire, pas de produire une analyse statistique nouvelle.
+Dans les deux cas, le rôle de l'IA générative est d'expliquer et de prioriser ce que l'analytics sous-jacente a déjà calculé, pas de faire le calcul elle-même. Le pass rate, le cycle time, la répartition du CFR : ces chiffres viennent de la même instrumentation couverte tout au long de ce whitepaper. Le travail du LLM, c'est de transformer un tableau en trois paragraphes qu'un stakeholder va lire, pas de produire une analyse statistique nouvelle.
 :::
 
 # Prévision Probabiliste de Livraison
@@ -483,17 +484,17 @@ Tout ce qui précède suppose une audience interne : votre propre équipe ou vot
 
 ## Le Diagnostic : un Problème de Confiance, pas un Problème de Données
 
-Quand un board commence à douter de la capacité de livraison d'une équipe après des estimations passées qui ont dérapé, ajouter plus de dashboards de delivery ne règle rarement le problème à lui seul. Le doute du board porte presque toujours sur la confiance et la visibilité, sur ce qui a causé le dérapage et sur le risque que ça se reproduise. Il porte beaucoup plus rarement sur les données elles-mêmes : les membres d'un board ne remettent généralement pas en cause le chiffre de vélocité affiché à l'écran, ils remettent en cause l'histoire que ce chiffre est censé soutenir.
+Quand un board commence à douter de la capacité de livraison d'une équipe après des estimations passées qui ont dérapé, ajouter plus de dashboards de delivery ne règle que rarement le problème à lui seul. Le doute du board porte presque toujours sur la confiance et la visibilité, sur ce qui a causé le dérapage et sur le risque que ça se reproduise. Il porte beaucoup plus rarement sur les données elles-mêmes : les membres d'un board ne remettent généralement pas en cause le chiffre de vélocité affiché à l'écran, ils remettent en cause l'histoire que ce chiffre est censé soutenir.
 
 ::: {.callout-warning title="Un manque de preuves, dit sans détour"}
-Les sources présentées ici n’établissent pas que l’outillage de delivery intelligence restaure la confiance d’un exécutif. Rien ici, et aucun des outils couverts plus haut, ne vient avec la preuve qu'il répare la confiance d'un board. Ce qui suit reformule la conversation en une décision que le board peut réellement prendre, pas en un remède garanti.
+Les sources présentées ici n’établissent pas que l’outillage de delivery intelligence restaure la confiance d’un exécutif. Ce qui suit reformule la conversation en une décision que le board peut réellement prendre, pas en un remède garanti.
 :::
 
 ## Apportez des Scénarios, pas un Graphique de Vélocité
 
 Un chiffre de vélocité unique appelle une question unique, celle de savoir si l'équipe peut aller plus vite. C'est rarement la bonne question, et c'est une question facile à perdre indépendamment des chiffres réels derrière.
 
-Apportez plutôt 2 à 3 scénarios de livraison nommés, chacun avec un calendrier concret, une estimation de rework ou de coût si le séquençage est compressé, et l'impact business de choisir cette option. "Livrer le scope complet en Q3 au rythme actuel" contre "compresser deux chantiers dans le Q2 avec un taux de défauts estimé plus élevé et des semaines-ingénieur de rework additionnelles" contre "couper du scope et livrer à la date d'origine" est une décision que le board peut réellement prendre. "Est-ce que l'équipe peut aller plus vite" n'en est pas une.
+Apportez plutôt 2 à 3 scénarios de livraison nommés, chacun avec un calendrier concret, une estimation de rework ou de coût si le séquençage est compressé, et l'impact business de choisir cette option. "Livrer le scope complet en Q3 au rythme actuel" contre "compresser deux chantiers dans le Q2 avec un taux de défauts estimé plus élevé et des semaines-ingénieur de rework additionnelles" contre "couper du scope et livrer à la date d'origine" est une décision que le board peut prendre. "Est-ce que l'équipe peut aller plus vite" n'en est pas une.
 
 ## Plafonnez les Objectifs Stratégiques, ne Roadmapez pas Chaque Feature
 
@@ -505,17 +506,17 @@ Plafonnez plutôt le nombre d'objectifs stratégiques au niveau board : un petit
 
 Tracez une ligne explicite entre ce que l'équipe s'engage à livrer et ce qu'elle va tenter en best-effort. Puis trackez, dans le temps, à quelle fréquence le scope engagé livre effectivement comme engagé.
 
-Ce taux de tenue historique devient la métrique de reconstruction de confiance à part entière. Un board qui voit "quand cette équipe s'engage, elle livre" se répéter release après release se soucie de ce pattern plus que de n'importe quel chiffre unique de throughput ou de vélocité. La confiance se reconstruit par un historique, pas par un graphique.
+Ce taux de tenue historique devient la métrique de reconstruction de confiance à part entière. Un board qui voit "quand cette équipe s'engage, elle livre" se répéter release après release se soucie de ce pattern plus que de n'importe quel chiffre unique de throughput ou de vélocité.
 
 ## Alignez les Stakeholders Avant la Salle, pas Dedans
 
-Une réunion plénière de board est un mauvais endroit pour un premier alignement sur une question de delivery contentieuse. Avant d'entrer dans la salle avec des scénarios et des chiffres, parlez aux membres du board individuellement et comprenez ce qui pousse réellement le doute de chacun : comparaison avec d'autres équipes du portefeuille, pression business externe sans rapport avec l'ingénierie, ou un raté passé spécifique qu'ils n'ont pas laissé filer. Ces trois causes appellent des cadrages différents, et une réunion plénière ne donne pas l'espace pour diagnostiquer laquelle vous affrontez une fois dans la salle.
+Une réunion plénière de board est un mauvais endroit pour un premier alignement sur une question de delivery contentieuse. Avant d'entrer dans la salle avec des scénarios et des chiffres, parlez aux membres du board individuellement et comprenez ce qui pousse le doute de chacun : comparaison avec d'autres équipes du portefeuille, pression business externe sans rapport avec l'ingénierie, ou un raté passé spécifique qu'ils n'ont pas laissé filer. Ces trois causes appellent des cadrages différents, et une réunion plénière ne donne pas l'espace pour diagnostiquer laquelle vous affrontez une fois dans la salle.
 
 ## Où la Prévision et les Récits IA S'Insèrent, et Où Ils Ne Suffisent Pas
 
 Les outils de prévision probabiliste couverts plus haut dans ce whitepaper donnent la fourchette honnête derrière chaque scénario ci-dessus : un intervalle simulé devient exploitable lorsque ses hypothèses et sa calibration sont exposées, sans présenter son niveau nominal comme une garantie. Les récits de board générés par IA d'outils comme LinearB et Jellyfish réduisent l'effort manuel de traduction des données de sprint en un résumé écrit qu'un membre de board non technique peut lire.
 
-Aucun des deux ne remplace le travail plus dur décrit ci-dessus. Une meilleure prévision et un résumé mieux écrit ne plafonneront pas votre roadmap, ne sépareront pas le scope engagé du best-effort, et n'auront pas les conversations individuelles qui font remonter ce qu'un membre de board donné doute réellement. Ces trois-là restent un travail de management, pas un travail d'outillage.
+Aucun des deux ne remplace le travail plus dur décrit ci-dessus. Une meilleure prévision et un résumé mieux écrit ne plafonneront pas votre roadmap, ne sépareront pas le scope engagé du best-effort, et n'auront pas les conversations individuelles qui font remonter ce dont un membre de board donné doute. Ces trois tâches restent du travail de management.
 
 # Récapitulatif : La Stack Complète
 

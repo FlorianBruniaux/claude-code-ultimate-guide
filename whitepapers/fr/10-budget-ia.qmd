@@ -2,11 +2,12 @@
 title: "Convaincre son Employeur d'Investir dans l'IA"
 subtitle: "Le dossier d'argumentation pour CEO, CTO et CFO"
 author: "Florian BRUNIAUX"
-date: "2026-11-11"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.3.1"
+wp-version: "1.3.2"
+wp-number: "10"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -55,9 +56,9 @@ Ce whitepaper est le dossier à construire avant d'entrer dans cette réunion. A
 
 ## Ce que ce document n'est pas
 
-Pas une promesse de "2× la productivité". Éviter ce genre de bold statement : si tu le pousses en interne, on peut te demander des comptes. Et tu peux finir par te sentir redevable de le prouver, ce qui mène à bosser jusqu'à 2h du mat' juste pour démontrer la valeur.
+Pas une promesse de "2× la productivité". Éviter ce genre de bold statement : si vous le poussez en interne, on peut vous demander des comptes. Et vous pouvez finir par vous sentir redevable de le prouver, ce qui mène à bosser jusqu'à 2h du mat' juste pour démontrer la valeur.
 
-L'argument honnête : on livre dans le même ordre de grandeur qu'avant, avec un code documenté, testé, et une barrière à la contribution abaissée. L'ancienneté sur le projet ne joue plus autant sur la partie technique. C'est un argument de durabilité, pas de performance brute.
+On livre dans le même ordre de grandeur qu'avant, avec un code documenté, testé, et une barrière à la contribution abaissée. L'ancienneté sur le projet ne joue plus autant sur la partie technique. C'est un argument de durabilité, pas de performance brute.
 
 ## Hypothèses de calcul à remplacer
 
@@ -83,10 +84,10 @@ Appliquez la [boucle AI FinOps](https://github.com/FlorianBruniaux/claude-code-u
 
 ## La comparaison workforce
 
-Les licences IA vont de 10 à 200$/dev/mois selon l'outil. Même au tarif haut, si elles augmentent significativement la capacité de l'équipe, c'est une expansion de la capacité de l'équipe existante, pas un substitut au recrutement.
+Les licences IA vont de 10 à 200$/dev/mois selon l'outil. Même au tarif haut, si elles augmentent la capacité de l'équipe, c'est une expansion de la capacité de l'équipe existante, pas un substitut au recrutement.
 
 ::: {.callout-warning}
-**Piège à éviter absolument** : ne jamais présenter les licences IA comme "l'équivalent de recruter un dev en plus". Si tu frames ça comme un substitut headcount, le CFO raisonne immédiatement "OK, mais on enlève autant côté effectifs". Tu perds la salle. L'argument juste : c'est de la capacité additionnelle sur l'équipe existante (plus de tests, plus de docs, plus de dette traitée), pas un remplacement de personne.
+**Piège à éviter** : ne jamais présenter les licences IA comme "l'équivalent de recruter un dev en plus". Si vous présentez cela comme un substitut headcount, le CFO raisonne immédiatement "OK, mais on enlève autant côté effectifs". Vous perdez la salle. L'argument juste : c'est de la capacité additionnelle sur l'équipe existante (plus de tests, plus de docs, plus de dette traitée), pas un remplacement de personne.
 :::
 
 Aucun recrutement n'augmente la capacité de l'équipe existante à ce prix. Un salarié dev junior en France coûte charges incluses bien au-delà de ça chaque mois. L'IA ne remplace pas ce dev; elle amplifie ce que font ceux qui sont déjà là.
@@ -131,9 +132,9 @@ Faites confirmer la classification comptable, la déductibilité éventuelle, le
 
 ## Pour le CTO
 
-**Ce que les études mesurent vraiment**
+**Ce que les études mesurent**
 
-Deux études récentes donnent des chiffres exploitables, avec des nuances importantes à connaître avant d'en parler à un décideur.
+Deux études récentes donnent des chiffres exploitables, à citer avec leurs nuances devant un décideur.
 
 *Borg et al. "Echoes of AI" (2025, 151 participants, 95% devs pro)* : la Phase 1 observationnelle mesure +30.7% de vitesse en médiane sur une tâche contrôlée. Les utilisateurs habituels IA sont ~55.9% plus rapides. La Phase 2, le vrai RCT au sens strict, mesure la maintenabilité du code produit : les devs qui évoluent du code IA-assisted ne mettent pas plus de temps, et la qualité est préservée. Co-signée par Dave Farley de "Continuous Delivery".
 
@@ -151,7 +152,7 @@ C'est un argument de durabilité et de résilience équipe, pas juste de perform
 
 La vraie valeur ajoutée d'un software engineer, c'est le temps qu'il passe à réfléchir à l'ingénierie: architecture, design, investigation, choix techniques. Pas à écrire du code mécanique sur des patterns qu'on peut reproduire d'une base de connaissance. Les LLMs font ce dernier travail vite et bien : tests unitaires, boilerplate, config, CRUD, migrations répétitives. Ce qui était du temps d'ingé consommé sur de la mécanique.
 
-Chaque heure récupérée sur du code mécanique est une heure réinvestie en réflexion architecturale, en design, en investigation de sujets complexes. L'IA ne remplace pas l'ingénieur; elle libère son temps sur ce qui justifie son salaire. Pour un CTO, c'est l'argument le plus solide : pas "on code plus vite", mais "nos ingénieurs passent plus de temps sur ce qui a de la valeur".
+Chaque heure récupérée sur du code mécanique est une heure réinvestie en réflexion architecturale, en design, en investigation de sujets complexes. L'IA libère le temps de l'ingénieur sur ce qui justifie son salaire. Pour un CTO, c'est l'argument le plus solide : "nos ingénieurs passent plus de temps sur ce qui a de la valeur", plutôt que "on code plus vite".
 
 **Ce qu'on peut livrer qu'on ne livrait pas avant**
 
@@ -161,7 +162,7 @@ Les outils IA permettent de traiter de la dette technique qu'on n'avait jamais l
 
 La propriété, les droits d’usage et l’indemnisation éventuelle doivent être vérifiés selon le contrat et la juridiction ; une indemnisation a des conditions et exclusions. Et l'étude Borg elle-même signale le "code bloat" comme risque à monitorer. Plus de code généré ne signifie pas automatiquement moins de dette technique.
 
-**Watch point sur les gains anecdotiques** : les devs arrivent parfois avec "j'ai fait en 2 jours un truc chiffré à 5". C'est réel sur un one-shot. Mais si on regarde les stats sur plusieurs semaines, la productivité peut baisser le lendemain du pic (fatigue mentale post-sprint IA, tickets découpés différemment avec l'IA, sujets sur lesquels l'IA n'apporte pas). L'honnêteté intellectuelle impose de mesurer la moyenne sur 3-4 semaines, pas le meilleur jour. Les pics individuels ne font pas la performance durable.
+**Watch point sur les gains anecdotiques** : les devs arrivent parfois avec "j'ai fait en 2 jours un truc chiffré à 5". C'est réel sur un one-shot. Mais si on regarde les stats sur plusieurs semaines, la productivité peut baisser le lendemain du pic (fatigue mentale post-sprint IA, tickets découpés différemment avec l'IA, sujets sur lesquels l'IA n'apporte pas). L'honnêteté intellectuelle impose de mesurer la moyenne sur 3-4 semaines, pas le meilleur jour.
 
 **La courbe d'apprentissage (retour terrain, pas une étude mesurée)**
 
@@ -193,7 +194,7 @@ Examinez avec le service financier une ligne budgétaire adaptée et les règles
 
 **"On arrive en septembre, les budgets sont bouclés depuis janvier."**
 
-Réalité terrain de la majorité des organisations. Trois approches selon le contexte :
+Réalité terrain de la majorité des organisations. Quatre approches selon le contexte :
 
 1. **Réallocation depuis une ligne outillage existante** : est-ce qu'il y a un abonnement outil sous-utilisé (licences logicielles, accès cloud de staging, outils SaaS) qu'on peut désactiver pour financer le pilote ? Un pilote Cursor Premium x 5 devs coûte 150 USD par mois pour les licences, hors usage des modèles tiers, souvent sous le radar des lignes outillage.
 
@@ -227,7 +228,7 @@ Ces objections reviennent régulièrement en COMEX et ne sont pas liées au budg
 
 **"On crée une dépendance à des fournisseurs US."**
 
-C'est réel. Le code est analysé par des modèles hébergés par Anthropic, OpenAI ou Microsoft selon l'outil choisi. La réponse honnête : oui, il y a une dépendance, comme pour AWS, GitHub ou Slack. Deux mitigations concrètes. La portabilité d'abord : le code produit reste dans le repo, l'IA n'écrit pas de couche de dépendance au modèle. Si vous changez d'outil demain, le code ne change pas. Les solutions locales peuvent réduire les transferts de données si les modèles, outils et réseaux sont effectivement configurés ainsi. Vérifiez leurs performances sur vos tâches et leurs flux réels ; une installation locale ne prouve pas l’absence de tout envoi.
+C'est réel. Le code est analysé par des modèles hébergés par Anthropic, OpenAI ou Microsoft selon l'outil choisi. Oui, il y a une dépendance, comme pour AWS, GitHub ou Slack. Deux mitigations concrètes. La portabilité d'abord : le code produit reste dans le repo, l'IA n'écrit pas de couche de dépendance au modèle. Si vous changez d'outil demain, le code ne change pas. Les solutions locales peuvent réduire les transferts de données si les modèles, outils et réseaux sont effectivement configurés ainsi. Vérifiez leurs performances sur vos tâches et leurs flux réels ; une installation locale ne prouve pas l’absence de tout envoi.
 
 **"Notre IP sort de l'entreprise."**
 
@@ -303,15 +304,15 @@ Concrètement : un analyste business qui traite 30 rapports financiers par semai
 
 Pour le CEO, le cycle entre l'hypothèse business et le code qui la teste raccourcit. Les équipes tech et business peuvent itérer ensemble, le prototype fonctionnel arrivant en heures plutôt qu'en sprints. C'est une opportunité de co-développement que beaucoup d'organisations n'ont jamais eu.
 
-Ce périmètre élargi ne s'improvise pas; il demande une maîtrise solide de l'outillage IA par les devs d'abord. L'adoption commence par les équipes tech. Mais c'est rarement là qu'elle finit.
+Ce périmètre élargi ne s'improvise pas; il demande une maîtrise solide de l'outillage IA par les devs d'abord. L'adoption commence par les équipes tech.
 
 # L'IA comme augmentation, pas comme outil
 
-La distinction est pratique, pas philosophique. Un outil, tu l'installes et tu l'utilises : le gain est immédiat ou quasi-immédiat. Une augmentation, c'est différent: il y a une période de reconfiguration.
+La distinction est pratique. Un outil s'installe et s'utilise : le gain est immédiat ou quasi-immédiat. Une augmentation demande une période de reconfiguration.
 
 L’usage de Claude Code ou Cursor demande de choisir quand engager l’IA, comment formuler le problème et quel contexte fournir. Un ralentissement initial est possible, sans être inévitable ; mesurez apprentissage, délai et qualité sur des tâches comparables.
 
-Ce qui se passe ensuite est plus intéressant. Le dev augmenté ne code pas juste plus vite; il change de périmètre. Il s'aventure sur des langages qu'il n'aurait pas touchés, des stacks qu'il aurait passées à un spécialiste, des domaines métier qu'il aurait laissés aux seuls seniors qui les connaissaient. L'IA rend la prise en main de nouveaux territoires moins coûteuse. Le dev devient progressivement un mini-CTO de son périmètre : il peut raisonner et livrer sur des sujets plus larges, avec moins de dépendances.
+Le dev augmenté ne code pas juste plus vite; il change de périmètre. Il s'aventure sur des langages qu'il n'aurait pas touchés, des stacks qu'il aurait passées à un spécialiste, des domaines métier qu'il aurait laissés aux seuls seniors qui les connaissaient. L'IA rend la prise en main de nouveaux territoires moins coûteuse. Le dev devient progressivement un mini-CTO de son périmètre : il peut raisonner et livrer sur des sujets plus larges, avec moins de dépendances.
 
 C'est pourquoi l'onboarding sur un outil IA ne ressemble pas à un onboarding sur un IDE. L'onboarding outil : 30 minutes de démo. L’onboarding augmentation : pratique des patterns, des pièges et des décisions de délégation, avec une durée ajustée aux observations du pilote.
 
@@ -353,7 +354,7 @@ Si le pilote est positif, la question suivante est immédiate : comment on passe
 
 Ce tableau compare les abonnements de base. Ajoutez l’usage facturé à part et vérifiez les conditions de l’offre d’équipe.
 
-Chaque cohorte = 2h d'onboarding par dev sur les patterns efficaces et les pièges. Pas de déploiement "dump the tool, figure it out". L'onboarding est la variable qui fait la différence entre adoption réelle et adoption sur papier.
+Chaque cohorte = 2h d'onboarding par dev sur les patterns efficaces et les pièges. Pas de déploiement "dump the tool, figure it out".
 
 **Point sur les seuils enterprise** : si le déploiement vise au-delà de quelques dizaines de devs, vérifier les minimums de licences enterprise en vigueur pour l'outil choisi avant de construire l'échéancier. Certaines offres ont des seuils qui changent la structure du deal (négociation MSA, SLA dédié, procurement formel).
 

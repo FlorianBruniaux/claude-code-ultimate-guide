@@ -2,11 +2,12 @@
 title: "Privacy & Compliance"
 subtitle: "Vos données chez Anthropic : comprendre et contrôler"
 author: "Florian BRUNIAUX"
-date: "2026-12-01"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.3.4"
+wp-version: "1.3.5"
+wp-number: "06"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -129,7 +130,7 @@ Variables d'opt-out disponibles : `DISABLE_TELEMETRY=1`, `DISABLE_ERROR_REPORTIN
 
 ## Exemples concrets
 
-Les scénarios ci-dessous illustrent des situations quotidiennes de développement et les données qui transitent effectivement vers Anthropic dans chaque cas. Ce ne sont pas des cas limites : ce sont les interactions les plus courantes d'une session Claude Code standard.
+Les scénarios ci-dessous sont les interactions les plus courantes d'une session Claude Code standard, avec les données qui transitent effectivement vers Anthropic dans chaque cas.
 
 | Scénario | Données Envoyées |
 |----------|------------------|
@@ -166,7 +167,6 @@ Les transcriptions locales sont des fichiers en clair sous `~/.claude/projects/`
 
 Vérifiez le compte utilisé et les [paramètres de confidentialité](https://claude.ai/settings/data-privacy-controls). Pour un compte grand public, examinez le choix d’entraînement. Pour un usage commercial, vérifiez le contrat, les règles de l’organisation et les options de rétention ; ne déduisez pas leur activation du seul nom de l’abonnement.
 
-{{< pagebreak >}}
 
 **Frontière du compte** : usages programmatique et interactif peuvent partager les limites de l’abonnement. Le crédit mensuel programmatique annoncé séparément a été suspendu ; cette annonce ne définit pas un nouveau régime de facturation ou de rétention. Identifiez le compte actif, le fournisseur et les contrôles contractuels de conservation pour chaque chemin. [Séparation de facturation annoncée puis suspendue](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md#the-interactiveprogrammatic-billing-split-announced-then-paused).
 
@@ -201,8 +201,8 @@ Claude Code lit des fichiers pour comprendre le contexte. Ce comportement est **
 
 > **Mitigation :** `permissions.deny` bloque les lectures non souhaitées. Voir [Section 4 : Protection des Données](#protection-des-données).
 
-::: {.callout-warning title="Scénario : Marie, lead dev chez une fintech régulée"}
-**Contexte** : Marie travaille sur un microservice de paiement. Son `.env.local` contient les clés Stripe live et les credentials de la DB clients.
+::: {.callout-warning title="Scénario : lead dev dans une fintech régulée"}
+**Contexte** : un lead dev travaille sur un microservice de paiement. Son `.env.local` contient les clés Stripe live et les credentials de la DB clients.
 
 **Risque** : Sans `permissions.deny`, Claude lit `.env.local` pour "comprendre le contexte" et les clés Stripe live se retrouvent dans la conversation, retenues selon les conditions du compte ; jusqu’à 5 ans si l’entraînement grand public est activé.
 
@@ -270,7 +270,7 @@ Ces incidents, rapportés par la communauté, ne sont pas des failles de sécuri
 | Credentials exposées via env variables | GitHub issues |
 | Prompt injection via MCP malveillants | r/programming |
 
-> La leçon commune : Claude Code est **sécurisable**, pas **sécurisé par défaut**. La protection est une responsabilité de configuration explicite.
+> La leçon commune : Claude Code est **sécurisable**, pas **sécurisé par défaut**.
 
 ## Risque 6 : Intégration navigateur, installation Silencieuse du native messaging host
 
@@ -418,7 +418,7 @@ L'accès MCP aux bases de données est le vecteur d'exposition le plus sous-esti
 
 ## Recommandations par Environnement
 
-Le niveau de protection requis dépend directement de l'environnement de travail. Un développeur en local sur des données de test n'a pas les mêmes contraintes qu'une équipe connectée à un staging avec des données réelles. Le principe directeur est simple : plus les données sont proches de la production, plus le tier de rétention doit être restrictif.
+Le niveau de protection requis dépend directement de l'environnement de travail. Un développeur en local sur des données de test n'a pas les mêmes contraintes qu'une équipe connectée à un staging avec des données réelles. Le principe : plus les données sont proches de la production, plus le tier de rétention doit être restrictif.
 
 | Environnement | Recommandation |
 |---------------|----------------|
@@ -464,7 +464,7 @@ Les serveurs MCP sont des processus distincts avec leurs propres permissions et 
 
 > **Avertissement** : Ce whitepaper fournit une information générale et ne constitue pas un avis juridique. Consultez un professionnel du droit pour votre situation spécifique.
 
-L'utilisation de Claude Code en entreprise soulève trois catégories de questions juridiques : la propriété intellectuelle du code généré, la conformité GDPR pour les données transitant par l'API Anthropic, et les obligations contractuelles liées aux licences open-source. Ces questions ont des implications directes sur la responsabilité de l'entreprise.
+L'utilisation de Claude Code en entreprise soulève trois catégories de questions juridiques : la propriété intellectuelle du code généré, la conformité GDPR pour les données transitant par l'API Anthropic, et les obligations contractuelles liées aux licences open-source.
 
 ## Propriété Intellectuelle
 
@@ -504,7 +504,7 @@ Les modèles sont entraînés sur du code open-source, incluant des licences vir
 
 ### Bonnes pratiques IP
 
-En attendant que le cadre juridique se stabilise, ces quatre pratiques permettent de réduire l'exposition au risque IP tout en continuant à utiliser Claude Code efficacement.
+Ces quatre pratiques réduisent l'exposition au risque IP en attendant que le cadre juridique se stabilise, sans empêcher d'utiliser Claude Code.
 
 1. **Documenter l'origine** : Logger quand Claude génère vs modifie du code
 2. **Revue humaine** : Toute contribution AI doit être revue/modifiée
@@ -581,7 +581,7 @@ Ces dix actions couvrent la configuration initiale nécessaire avant tout déplo
 
 ## Audit Régulier
 
-La configuration initiale ne suffit pas. Les serveurs MCP évoluent, de nouveaux développeurs rejoignent l'équipe, et les hooks de sécurité doivent être mis à jour avec les nouvelles versions de Claude Code. Un cycle d'audit régulier garantit que les protections restent effectives dans le temps.
+La configuration initiale ne suffit pas. Les serveurs MCP évoluent, de nouveaux développeurs rejoignent l'équipe, et les hooks de sécurité doivent être mis à jour avec les nouvelles versions de Claude Code. Un cycle d'audit régulier permet de vérifier que les protections restent effectives dans le temps.
 
 | # | Fréquence | Vérification | Commande | Fait |
 |---|-----------|--------------|----------|------|
@@ -625,13 +625,13 @@ Anthropic construit Claude (et Claude Code) sur un cadre de valeurs hiérarchis�
 | **1. Sûreté** | Ne jamais compromettre la sécurité des systèmes | Peut refuser des opérations risquées même si demandées explicitement |
 | **2. Éthique** | Respecter les valeurs éthiques fondamentales | Peut refuser des actions légales mais nuisibles |
 | **3. Conformité Anthropic** | Respecter les politiques Anthropic | Peut refuser des usages hors politique d'utilisation |
-| **4. Utilité** | Être genuinement utile à l'utilisateur | Priorité basse en cas de conflit avec 1-3 |
+| **4. Utilité** | Être véritablement utile à l'utilisateur | Priorité basse en cas de conflit avec 1-3 |
 
 **Implications pratiques pour les équipes** :
 
 - Les refus de Claude Code reflètent cette hiérarchie de valeurs, pas un bug
 - Les paramètres de configuration (`permissions.deny`, hooks) permettent de restreindre, mais pas d'élargir les limites définies par les niveaux 1-3
-- Pour les environnements réglementés (HIPAA, SOC2) : la priorité "Sûreté" est alignée avec les exigences de conformité. les garde-fous du modèle ne remplacent ni les permissions, ni le bac à sable, ni les contrôles de conformité
+- Pour les environnements réglementés (HIPAA, SOC2) : la priorité "Sûreté" est alignée avec les exigences de conformité. Les garde-fous du modèle ne remplacent ni les permissions, ni le bac à sable, ni les contrôles de conformité
 
 {{< pagebreak >}}
 
@@ -679,7 +679,7 @@ Ces commandes permettent de vérifier rapidement l'état de votre configuration 
 
 ## Parcours recommandé
 
-La confidentialité est un prérequis, pas une fin en soi. Ce whitepaper couvre le "quoi" et le "pourquoi" de la protection des données ; les whitepapers suivants traitent du "comment" opérationnel pour sécuriser, déployer et configurer Claude Code en équipe.
+Ce whitepaper couvre le "quoi" et le "pourquoi" de la protection des données ; les whitepapers suivants traitent du "comment" opérationnel pour sécuriser, déployer et configurer Claude Code en équipe.
 
 | Après ce whitepaper | Lire ensuite |
 |---------------------|--------------|

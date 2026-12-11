@@ -2,11 +2,12 @@
 title: "Whitepaper 08 : Agent Teams"
 subtitle: "Coordination multi-agents pour tâches complexes"
 author: "Florian BRUNIAUX"
-date: "2026-12-01"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.7.2"
+wp-version: "1.7.3"
+wp-number: "08"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -47,7 +48,7 @@ lang: fr
 
 Les agent teams permettent à **plusieurs instances Claude de travailler en parallèle** sur des sous-tâches différentes, coordonnées via une liste de tâches et une messagerie. Les agents prennent en charge des tâches et échangent des résultats ; l’intégration Git reste une étape explicitement organisée par le lead ou l’utilisateur.
 
-L'idée centrale est simple : certaines tâches de développement sont naturellement décomposables en sous-problèmes indépendants. Quand un humain fait une revue de code, il examine la sécurité, la qualité API et le frontend séquentiellement. Avec des agent teams, ces trois analyses se déroulent en même temps, chaque agent apportant son expertise dans un domaine dédié. Le gain éventuel de temps ou de coût dépend du découpage, de la coordination, de la revue et des reprises. Comparez le résultat accepté à une baseline en agent unique.
+Certaines tâches de développement se décomposent naturellement en sous-problèmes indépendants. Quand un humain fait une revue de code, il examine la sécurité, la qualité API et le frontend séquentiellement. Avec des agent teams, ces trois analyses se déroulent en même temps, chaque agent travaillant dans un domaine dédié. Le gain éventuel de temps ou de coût dépend du découpage, de la coordination, de la revue et des reprises. Comparez le résultat accepté à une baseline en agent unique.
 
 ## Statut et Maturité
 
@@ -107,7 +108,7 @@ Additionnez les tokens d’entrée et de sortie de chaque participant, le cache,
 
 Un runtime harness reçoit un objectif, utilise des outils, observe leurs résultats et décide du tour suivant. L'orchestrateur répartit des objectifs entre plusieurs runtimes ou sessions, puis organise les dépendances et les résultats. Les Agent Teams relèvent principalement de cette seconde responsabilité: ils coordonnent les participants, mais chaque participant conserve sa propre boucle d'agent.
 
-Le choix dépend donc du problème. Pour une tâche de code bornée, tester un runtime et son contrat de dépôt suffit souvent. Ajouter un orchestrateur devient pertinent lorsque la coordination, l'isolement des espaces de travail ou la reprise entre tâches constituent le vrai problème. Le [panorama des harnesses](https://cc.bruniaux.com/guide/agent-harness-landscape/) maintient cette séparation; [Agent Tools](https://cc.bruniaux.com/guide/agentic-tools/) couvre les outils adjacents.
+Pour une tâche de code bornée, tester un runtime et son contrat de dépôt suffit souvent. Ajouter un orchestrateur devient pertinent lorsque la coordination, l'isolement des espaces de travail ou la reprise entre tâches constituent le vrai problème. Le [panorama des harnesses](https://cc.bruniaux.com/guide/agent-harness-landscape/) maintient cette séparation; [Agent Tools](https://cc.bruniaux.com/guide/agentic-tools/) couvre les outils adjacents.
 
 ## Architecture lead-teammate
 
@@ -135,7 +136,7 @@ Teammate 1 ←──── messages pair-à-pair ────→ Teammate 2
 
 ### Patterns de Communication
 
-Le système de messagerie supporte quatre directions de communication, ce qui le différencie d'un modèle purement hiérarchique. La possibilité pour les *teammates* de communiquer directement entre eux est ce qui rend possible la validation croisée sans surcharger le *team lead*.
+Le système de messagerie supporte quatre directions de communication, contrairement à un modèle purement hiérarchique. Comme les *teammates* peuvent s'écrire directement, la validation croisée ne passe pas par le *team lead*.
 
 - **Lead -> Teammate** : Messages directs ou diffusion à tous
 - **Teammate -> Lead** : Mises à jour de progression, questions, découvertes
@@ -150,18 +151,13 @@ Team Lead: "Examinez cette PR pour les problèmes de sécurité"
 +- Team Lead: Synthétise les découvertes -> Présente réponse unifiée à l'utilisateur
 ```
 
-**Ce que cela permet** :
-
-- Les agents se challengent activement entre eux
-- Débattent des solutions sans intervention humaine
-- Coordination indépendante (auto-organisation)
-- Partagent des découvertes en cours de workflow (via messages, pas via contexte)
+**Ce que cela permet** : les agents se challengent entre eux, débattent des solutions sans intervention humaine, s'auto-organisent et partagent leurs découvertes en cours de workflow, par messages et non par contexte partagé.
 
 **Limitation** : L'isolation de contexte reste --- les agents ne partagent pas leur fenêtre de contexte complète, seulement les messages explicites.
 
 ### Diagramme de Séquence : Coordination Typique
 
-Ce diagramme montre le flux réel d'une coordination entre *team lead* et deux *teammates*, depuis la création de tâches jusqu'à la synthèse des résultats.
+Le diagramme suit une coordination entre *team lead* et deux *teammates*, de la création de tâches à la synthèse des résultats.
 
 ```
 1. User  → Lead : "Revue sécurité PR #42"
@@ -332,7 +328,7 @@ cat ~/.claude/settings.json | grep CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS
 | **Application de recherche d'emploi** | Paul Rayner (LinkedIn) | "*Pretty impressive*" | Recherche design + correction de bugs |
 | **Automatisation ops business** | Paul Rayner (LinkedIn) | N/A | Système opérationnel + planification conférence |
 
-Ces cas d'usage illustrent un dénominateur commun : les agent teams brillent quand la tâche se décompose en domaines indépendants avec peu de chevauchement de fichiers. Le cas Fountain repose sur l'analyse parallèle de couches distinctes (sécurité, API, frontend), tandis que le compilateur C s'appuie sur des phases bien définies avec des interfaces claires entre elles.
+Ces cas ont un point commun : la tâche se décompose en domaines indépendants avec peu de chevauchement de fichiers. Le cas Fountain repose sur l'analyse parallèle de couches distinctes (sécurité, API, frontend), tandis que le compilateur C s'appuie sur des phases bien définies avec des interfaces claires entre elles.
 
 ## Revue de code multi-couche (fountain)
 
@@ -539,7 +535,7 @@ Séparer le WHY du WHAT réduit les allers-retours : l'agent comprend le but ava
 
 ## AGENTS.md pour l'Apprentissage Continu
 
-Le fichier `AGENTS.md` (ou `CLAUDE.md` pour les projets Claude Code) joue un rôle clé dans les équipes multi-agents : il ancre les décisions architecturales, les conventions de code et les patterns découverts lors des sessions précédentes.
+Le fichier `AGENTS.md` (ou `CLAUDE.md` pour les projets Claude Code) ancre, dans les équipes multi-agents, les décisions architecturales, les conventions de code et les patterns découverts lors des sessions précédentes.
 
 **Ce que documenter dans AGENTS.md** :
 
@@ -619,7 +615,7 @@ Les coéquipiers peuvent utiliser des modèles différents. Le modèle demandé 
 
 # Patterns d'Orchestration Avancés
 
-Les patterns précédents couvrent la décomposition de base et la coordination des tâches. À l'échelle, sept modes de défaillance récurrents apparaissent : un coordinateur qui fait le travail à la place des agents, des agents qui démarrent sans que les prérequis soient réunis, des chercheurs qui piétinent sur le même terrain, des pipelines qui repartent de zéro après un crash, des boucles sans critère d'arrêt, et des sous-tâches trop vagues pour être validées. Sept patterns y répondent.
+Les patterns précédents couvrent la décomposition de base et la coordination des tâches. À l'échelle, sept modes de défaillance récurrents apparaissent : un coordinateur qui fait le travail à la place des agents, des agents qui démarrent sans que les prérequis soient réunis, un routage des tâches codé en dur, des chercheurs qui piétinent sur le même terrain, des pipelines qui repartent de zéro après un crash, des boucles sans critère d'arrêt, et des sous-tâches trop vagues pour être validées. Sept patterns y répondent, dans cet ordre.
 
 ## Coordinateur Hub-and-spoke
 
@@ -748,7 +744,7 @@ Le choix de la topologie détermine la structure de communication entre agents e
 Mesurez coût total, temps de revue, reprises et résultats acceptés. Aucun multiplicateur universel ne découle du nombre d’agents.
 :::
 
-**Quand chaque topologie brille** :
+**Quand utiliser chaque topologie** :
 
 - **Pipeline** : Compilateur (lexer -> parser -> codegen), pipeline ETL, génération de rapport multi-étapes
 - **Review** : PRs critiques en production, fonctionnalités finance/santé, code de sécurité
@@ -800,7 +796,7 @@ Dépendances strictes ?
 
 **Ce que "experimental" signifie** : breaking changes possibles, bugs attendus, performance variable. Plan de repli obligatoire. Signaler les problèmes sur [Anthropic GitHub Issues](https://github.com/anthropics/claude-code/issues).
 
-**Isolation de contexte** : les agents ne partagent pas leur fenêtre de contexte. L'Agent 2 ne voit pas les découvertes de l'Agent 1 sauf message explicite via mailbox. Cette contrainte est fondamentale pour la décomposition des tâches : tout contexte partagé doit être explicite dans le prompt du team lead.
+**Isolation de contexte** : les agents ne partagent pas leur fenêtre de contexte. L'Agent 2 ne voit pas les découvertes de l'Agent 1 sauf message explicite via mailbox. Cette contrainte pèse sur la décomposition des tâches : tout contexte partagé doit être explicite dans le prompt du team lead.
 
 **Dérive d'identité après compaction**: dans les sessions longues, un agent peut perdre ses instructions de rôle après une compaction. Pattern de mitigation : hook `UserPromptSubmit` qui détecte l'absence d'un marqueur d'identité dans le dernier message assistant et ré-injecte `.claude/agent-identity.txt` via `additionalContext`. Voir `examples/hooks/bash/identity-reinjection.sh`.
 
@@ -808,7 +804,7 @@ Dépendances strictes ?
 
 ## Teams vs multi-instance vs dual-instance vs cross-session messaging
 
-Avant de déployer des agent teams, il faut évaluer si la tâche nécessite réellement une coordination intégrée. Trois alternatives plus simples existent : le multi-instance (plusieurs terminaux indépendants), le dual-instance (split plan/execution), et la messagerie cross-session (`ListAgents`/`SendMessage` entre sessions déjà lancées indépendamment). Chaque approche a ses cas d'usage légitimes, et choisir la mauvaise augmente les coûts sans bénéfice réel.
+Avant de déployer des agent teams, il faut évaluer si la tâche nécessite réellement une coordination intégrée. Trois alternatives plus simples existent : le multi-instance (plusieurs terminaux indépendants), le dual-instance (split plan/execution), et la messagerie cross-session (`ListAgents`/`SendMessage` entre sessions déjà lancées indépendamment). Choisir la mauvaise augmente les coûts sans bénéfice réel.
 
 **Tableau comparatif** :
 
@@ -939,7 +935,7 @@ Agent 2 : frontend (src/components/auth/*)"
 
 # Diagnostic et Résolution de Problèmes
 
-Quand quelque chose ne fonctionne pas avec les agent teams, le problème tombe généralement dans l'une de trois catégories : configuration (les agents ne se lancent pas), coordination (conflits de merge, résultats incohérents), ou performance (coûts, lenteur). Le flowchart ci-dessous vous guide vers la bonne catégorie.
+Quand quelque chose ne fonctionne pas avec les agent teams, le problème tombe généralement dans l'une de trois catégories : configuration (les agents ne se lancent pas), coordination (conflits de merge, résultats incohérents), ou performance (coûts, lenteur).
 
 ```
 Problème détecté

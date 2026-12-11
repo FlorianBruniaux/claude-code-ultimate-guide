@@ -2,11 +2,12 @@
 title: "Claude Code: The Reference Guide"
 subtitle: "Complete synthesis + advanced workflows"
 author: "Florian BRUNIAUX"
-date: "2026-12-01"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.5.3"
+wp-version: "1.5.4"
+wp-number: "07"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -45,7 +46,7 @@ lang: en
 
 ## What is Claude Code
 
-Claude Code is Anthropic's official CLI tool for AI-assisted development. In one sentence: **an autonomous coding agent that operates directly in your terminal, reads your codebase, proposes modifications, and executes commands with your explicit approval**.
+Claude Code is Anthropic's official CLI tool for AI-assisted development. It is **an autonomous coding agent that operates directly in your terminal, reads your codebase, proposes modifications, and executes commands with your explicit approval**.
 
 | Feature | Description |
 |---------|-------------|
@@ -56,7 +57,7 @@ Claude Code is Anthropic's official CLI tool for AI-assisted development. In one
 
 ## The 5 golden rules
 
-These five principles emerged from thousands of production sessions. They address the most common mistakes during the first weeks of adoption: accepting code without review, saturating the context window, writing vague prompts, losing conventions between sessions, and working directly on main. Applying them from day one avoids the majority of frustrations reported by the community.
+These five principles emerged from thousands of production sessions. They address the most common mistakes during the first weeks of adoption: accepting code without review, saturating the context window, writing vague prompts, losing conventions between sessions, and working directly on main.
 
 1. **Claude proposes, you decide**: every modification goes through your explicit validation
 2. **Context is king**: watch `Ctx(u):` and prepare `/compact` at 50%, run it at 70%
@@ -64,7 +65,7 @@ These five principles emerged from thousands of production sessions. They addres
 4. **CLAUDE.md is your memory**: document conventions and preferences
 5. **Feature branches always**: never work directly on main/master
 
-These five rules form the foundation on which the rest of this guide is built. Parts I through IV put them into practice: Part I teaches you to formulate your requests (rule 3) and manage context (rule 2), Part II to configure your project memory (rule 4), Part III to structure your Git workflows (rule 5), and Part IV to manage risks (rule 1).
+Parts I through IV put these rules into practice: Part I teaches you to formulate your requests (rule 3) and manage context (rule 2), Part II to configure your project memory (rule 4), Part III to structure your Git workflows (rule 5), and Part IV to manage risks (rule 1).
 
 ## How to use this guide
 
@@ -99,7 +100,7 @@ My level?
 
 *-> To go deeper: WP01 "Prompts That Work"*
 
-Before configuring anything, you need to know how to talk to Claude Code. The quality of your prompts directly determines the quality of the responses and the number of iterations required.
+Before configuring anything, learn to formulate your requests: the quality of your prompts determines the quality of the responses and the number of iterations required.
 
 ## The problem: Vague prompts
 
@@ -199,7 +200,7 @@ Apply to src/utils/helpers.ts
 
 *Original section, not covered in the whitepapers*
 
-If you've mastered prompt formulation (Ch.1), the next question is often: "How do I integrate Claude Code into my existing workflow?" This chapter is for those coming from Copilot, Cursor, or another code assistance tool.
+This chapter is for those coming from Copilot, Cursor, or another code assistance tool. Once prompt formulation is mastered (Ch.1), the question is often: "How do I integrate Claude Code into my existing workflow?"
 
 ## Why Claude Code is different
 
@@ -325,11 +326,11 @@ You: "Review my changes. Check for security issues."
 
 *-> To go deeper: WP04 "Architecture Demystified"*
 
-Now that you know how to formulate your prompts (Ch.1) and position Claude Code in your tooling (Ch.2), there's one fundamental concept left to master before moving on to configuration: **context**. It's the most precious resource in a Claude Code session, and poor management is the leading cause of degraded results.
+**Context** is the most precious resource in a Claude Code session, and poor management is the leading cause of degraded results. Once prompts (Ch.1) and tool positioning (Ch.2) are in place, it remains to master context before moving on to configuration.
 
 ## Context is Critical
 
-Claude Code's context budget depends on the selected model and provider. Understanding how it fills up is essential for productive sessions.
+Claude Code's context budget depends on the selected model and provider. Understanding how it fills up helps keep sessions productive.
 
 > **Current windows:** Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2 use native 1M context on the direct API; Haiku 4.5 (200K) is legacy. Native 1M models use standard rates beyond 200K and do not require the old beta header. Older `[1m]` variants retain plan/provider restrictions. Inspect `/context`; the schematic below is an illustrative 200K budget, not the current default. See **#4 Architecture** (`04-architecture.qmd`).
 
@@ -457,13 +458,13 @@ Claude explores -> summary comes back -> main context preserved
 
 # PART II: CUSTOMIZE
 
-Part I gave you the fundamentals: crafting effective prompts, positioning Claude Code in your tooling, and managing context. Part II moves to customization: how to make Claude Code *your* tool, adapted to *your* project and *your* conventions.
+Part II adapts Claude Code to *your* project and *your* conventions.
 
 # Chapter 4: CLAUDE.md
 
 *-> To go deeper: WP02 "Customization"*
 
-The CLAUDE.md file is the heart of customization. It transforms Claude Code from a generic tool into an assistant that knows your project, your conventions, and your preferences.
+The CLAUDE.md file transforms Claude Code, a generic tool, into an assistant that knows your project, your conventions, and your preferences.
 
 ## The 3-level hierarchy
 
@@ -495,7 +496,7 @@ User and project instructions are combined. Child CLAUDE.md files and rules scop
 
 ## Recommended structure
 
-An effective CLAUDE.md is short (under 500 lines), organized with clear sections, and focused on what actually changes Claude's behavior. The template below covers the six categories of information that have the most impact on response quality: project context, tech stack, conventions, useful commands, and explicit guardrails.
+An effective CLAUDE.md is short (under 500 lines), organized with clear sections, and focused on what actually changes Claude's behavior. The template below covers six categories of information: project context, tech stack, conventions, useful commands, and explicit guardrails.
 
 ````markdown
 # [Project Name]
@@ -546,7 +547,7 @@ Always run: `pnpm lint && pnpm test`
 
 ## Common mistakes
 
-The three mistakes below come up consistently in community feedback. They are all avoidable with minimal discipline from the first week of use.
+The three mistakes below come up in community feedback. Minimal discipline from the first week of use avoids them.
 
 | Mistake | Problem | Solution |
 |---------|---------|----------|
@@ -560,11 +561,11 @@ The three mistakes below come up consistently in community feedback. They are al
 
 *-> To go deeper: WP02 "Customization"*
 
-CLAUDE.md defines *what* Claude Code knows about your project. Extensions (Commands, Skills, Agents) define *how* it acts. It's the difference between giving a collaborator instructions and giving them dedicated tools.
+CLAUDE.md defines *what* Claude Code knows about your project. Extensions (Commands, Skills, Agents) define *how* it acts.
 
 ## When to use what
 
-The choice between user-invocable skill, model-invocable skill, and agent depends on how the behavior should be triggered and the need for context isolation. A user-invocable skill is a reusable prompt triggered manually; a model-invocable skill bundles its own reference files and activates automatically; an agent embodies a specialized persona with dedicated behavioral instructions.
+The choice between user-invocable skill, model-invocable skill, and agent depends on how the behavior should be triggered and the need for context isolation. A user-invocable skill is a reusable prompt triggered manually; a model-invocable skill bundles its own reference files and activates automatically; an agent defines a specialized persona with its own behavioral instructions.
 
 | Extension | When | Example |
 |-----------|------|---------|
@@ -717,7 +718,7 @@ Ask Claude: Use the security-auditor subagent to review authentication.
 
 *Original section, not covered in the whitepapers*
 
-You now have a well-structured CLAUDE.md (Ch.4) and ready-to-use extensions (Ch.5). The last step of customization is integrating Claude Code into your daily development environment, so it's accessible without leaving your editor.
+Once CLAUDE.md is structured (Ch.4) and the extensions are ready (Ch.5), the last step of customization is integrating Claude Code into your daily development environment, so you can use it without leaving your editor.
 
 ## VS Code integration
 
@@ -792,13 +793,13 @@ The split terminal is the most widely adopted setup among advanced Claude Code u
 
 # PART III: ADVANCED WORKFLOWS
 
-Parts I and II gave you the basics and customization tools. Part III gets into concrete workflows: how Claude Code integrates with your Git practices, which advanced patterns to leverage, and which methodology to choose for your context.
+Part III covers concrete workflows: how Claude Code fits into your Git practices, which advanced patterns to leverage, and which methodology to choose for your context.
 
 # Chapter 7: Git best practices
 
 *Original section, not covered in the whitepapers*
 
-Claude Code interacts directly with Git: it creates commits, manages branches, and can even amend history. These capabilities are powerful but require clear guardrails to avoid accidents.
+Claude Code interacts directly with Git: it creates commits, manages branches, and can even amend history. These capabilities require clear guardrails to avoid accidents.
 
 ## Commit messages
 
@@ -907,7 +908,7 @@ Changes committed and pushed? -> git revert
 
 ## Git worktrees
 
-Worktrees let you work on multiple branches simultaneously. This is an often-overlooked Git feature that becomes particularly powerful with Claude Code: you can launch a Claude session per worktree and make progress on multiple fronts in parallel.
+Worktrees let you work on multiple branches simultaneously. With Claude Code, you can launch a Claude session per worktree and make progress on multiple fronts in parallel.
 
 **Traditional problem:**
 
@@ -1018,7 +1019,7 @@ fi
 
 ## Todo as instruction mirrors
 
-TodoWrite goes beyond tracking: it is an instruction mechanism. Well-written todos guide Claude's execution.
+TodoWrite also works as an instruction mechanism: well-written todos guide Claude's execution.
 
 ### The mirror principle
 
@@ -1260,7 +1261,7 @@ Workflow:
 
 A dynamic workflow is a `.js` file exporting a `meta` object and a default execution function. The runtime injects four primitives into scope: `agent` (spawn one subagent), `parallel` (fan out subagents concurrently), `pipeline` (chain stages sequentially), and `phase` (group steps under a named UI header). The orchestrator script itself consumes zero tokens; only the `agent()` calls inside it cost tokens.
 
-**Trigger keyword**: `ultracode` (renamed from `workflow` in v2.1.160 -- existing scripts using the old keyword must be updated). **Monitor**: `/workflows`.
+**Trigger keyword**: `ultracode` (renamed from `workflow` in v2.1.160; existing scripts using the old keyword must be updated). **Monitor**: `/workflows`.
 
 | Criterion | Agent tool | Skill | Dynamic Workflow |
 |-----------|-----------|-------|-------------------|
@@ -1269,7 +1270,7 @@ A dynamic workflow is a `.js` file exporting a `meta` object and a default execu
 | Structured data handoff | Manual | Manual | Built-in (schema validation) |
 | Orchestrator token cost | Moderate | Moderate | Zero |
 
-**When to use**: three or more of the following hold -- multi-stage task, some stages parallelizable, long enough that resume matters, reproducibility required, or structured JSON handoff needed between stages. For a single subagent doing one thing, use the Agent tool directly; for a reusable procedure where Claude picks the steps, use a Skill.
+**When to use**: three or more of the following hold: multi-stage task, some stages parallelizable, long enough that resume matters, reproducibility required, or structured JSON handoff needed between stages. For a single subagent doing one thing, use the Agent tool directly; for a reusable procedure where Claude picks the steps, use a Skill.
 
 ## Auto-Memories (since v2.1.32)
 
@@ -1340,7 +1341,7 @@ You: "Show me the diff between both approaches"
 
 ## Session Search & Resume: cc-sessions
 
-Naming sessions (`--name "name"`) and forking them is useful. *Finding* them after several days of work is the next challenge. Native `claude --resume` opens a picker; `--resume <id>` selects a known session. `cc-sessions` adds full-text search and additional filters.
+Naming sessions (`--name "name"`) and forking them is useful, but finding them after several days of work is harder. Native `claude --resume` opens a picker; `--resume <id>` selects a known session. `cc-sessions` adds full-text search and additional filters.
 
 | Need | `cc-sessions` |
 |------|--------------|
@@ -1423,7 +1424,7 @@ Claude generates a temporary link. Scanning that link from your phone opens a we
 
 *Original section, based on methodologies.md*
 
-The patterns from Ch.8 cover the "how to interact" with Claude Code on a daily basis. This chapter steps back to address the "how to structure" an entire project with Claude Code. The choice of methodology determines whether you fully leverage the tool's capabilities or miss its potential.
+The patterns from Ch.8 cover the "how to interact" with Claude Code on a daily basis. This chapter addresses the "how to structure" an entire project with Claude Code. The choice of methodology determines how far you leverage the tool's capabilities.
 
 ## Decision tree: Which methodology?
 
@@ -1547,7 +1548,7 @@ Research shows that **more instructions = less adherence** to each one. Beyond a
 
 # PART IV: PRODUCTION
 
-You now have the basics, customization, and workflows. Part IV addresses what happens when Claude Code moves beyond individual use into production: security, data privacy, and team adoption. These topics are often overlooked during initial adoption but become critical as usage scales.
+Part IV covers Claude Code in production, beyond individual use: security, data privacy, and team adoption. These topics are often overlooked during initial adoption but become critical as usage scales.
 
 # Chapter 10: Essential security
 
@@ -1557,7 +1558,7 @@ Claude Code executes commands on your machine with your user's permissions. This
 
 ## The 5 attack vectors
 
-Claude Code executes shell commands with the same permissions as your system user. Each vector below exploits a different entry point: the prompt, the tools, the conversation history, the configuration files, or the extension supply chain. Understanding these vectors helps you choose the appropriate defense hooks.
+Each vector below exploits a different entry point: the prompt, the tools, the conversation history, the configuration files, or the extension supply chain. Understanding these vectors helps you choose the appropriate defense hooks.
 
 | Vector | Mechanism | Risk |
 |--------|-----------|------|
@@ -1800,7 +1801,7 @@ Sources: [Data usage](https://code.claude.com/docs/en/data-usage), [Zero Data Re
 
 *-> To go deeper: WP05 "Team"*
 
-With security and privacy covered, the final question is: how do you go from individual use to team adoption? The challenge is mostly organizational: standards, onboarding, and measuring impact. The configuration side stays covered by previous chapters.
+Going from individual use to team adoption is mostly an organizational challenge: standards, onboarding, and measuring impact. The configuration side is covered by previous chapters.
 
 ## Decision matrix
 
@@ -1911,7 +1912,6 @@ Measuring adoption without concrete metrics leads to subjective decisions. The f
 | Bugs introduced | Defects per sprint | -20% |
 | Satisfaction | Survey 1-5 | >4 |
 
-{{< pagebreak >}}
 
 ## Measure cost per accepted task
 
@@ -2099,7 +2099,7 @@ Reliable knowledge cutoffs: Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2, June 
 
 ## Keyboard shortcuts
 
-Keyboard shortcuts let you control Claude Code without breaking your flow. The most important is `Shift+Tab`, which cycles through the permission modes -- this is the central mechanism for fine-grained control over Claude's autonomy.
+`Shift+Tab` is the most important shortcut: it cycles through the permission modes, the central mechanism for fine-grained control over Claude's autonomy.
 
 ::: {.callout-tip title="Shortcut guide: Permission modes (Shift+Tab)"}
 `Shift+Tab` cycles through the permission modes, visible in the prompt (Default, acceptEdits, Plan, then Auto and Bypass when available). The three most-used modes:
@@ -2163,7 +2163,7 @@ For large monorepos, configure `worktree.sparsePaths` in `.claude/settings.json`
 }
 ```
 
-This significantly speeds up worktree creation on repositories with thousands of files.
+This speeds up worktree creation on repositories with thousands of files.
 :::
 
 ::: {.callout-note title="Advanced Settings Features"}
@@ -2188,7 +2188,7 @@ This significantly speeds up worktree creation on repositories with thousands of
 
 ## Junior developer (week 1)
 
-The goal of week one is to build fundamental reflexes: always review diffs, watch the context, and understand that Claude proposes but does not decide. Do not try to master everything -- focus on the 6 points below.
+The goal of week one is to build fundamental reflexes: always review diffs, watch the context, and understand that Claude proposes but does not decide. Do not try to master everything: focus on the 6 points below.
 
 ````markdown
 [] Installation and authentication OK
@@ -2201,7 +2201,7 @@ The goal of week one is to build fundamental reflexes: always review diffs, watc
 
 ## Intermediate developer (week 2-4)
 
-By this stage, you should be comfortable with basic interactions. The focus for weeks 2 through 4 is to move from occasional use to a structured workflow: custom commands, validation hooks, and a first specialized agent for your recurring tasks.
+By this stage, you should be comfortable with basic interactions. Weeks 2 through 4 move from occasional use to a structured workflow: custom commands, validation hooks, and a first specialized agent for your recurring tasks.
 
 ````markdown
 [] Master the WHAT/WHERE/HOW/VERIFY formula
@@ -2214,7 +2214,7 @@ By this stage, you should be comfortable with basic interactions. The focus for 
 
 ## Power user (month 1+)
 
-The Power User milestone is reached when Claude Code integrates naturally into your daily workflow without friction. MCP servers, security hooks, and a chosen methodology (TDD, SDD) transform the tool from an occasional assistant into a permanent development partner.
+The Power User milestone is reached when Claude Code is part of your daily workflow. MCP servers, security hooks, and a chosen methodology (TDD, SDD) move the tool from occasional use to permanent use.
 
 ````markdown
 [] MCP servers configured (Context7, Sequential)
@@ -2269,7 +2269,6 @@ Depending on your immediate goal, you do not need to read all 9 whitepapers. Thi
 | Deploy for a team | 05 |
 | Complete overview | 07 (this document) |
 
-{{< pagebreak >}}
 
 **RTK disclosure**: the guide’s author is a core contributor to RTK. Its output-reduction estimate is not a measured reduction in provider billing or proof of security. See the [dated benchmark methods and results](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ecosystem/context-engineering-tools.md#independent-benchmarks), which also state the publishers’ interests.
 
@@ -2291,7 +2290,7 @@ These three sources constitute the reference documentation maintained by Anthrop
 
 ## Complementary tools
 
-These tools integrate with Claude Code via MCP or slash commands to extend its capabilities in specific domains: specifications, API contracts, and documentation.
+These tools integrate with Claude Code via MCP or slash commands: specifications, API contracts, and documentation.
 
 | Tool | Usage | URL |
 |------|-------|-----|

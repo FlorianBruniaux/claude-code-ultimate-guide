@@ -2,11 +2,12 @@
 title: "Personnaliser Claude"
 subtitle: "CLAUDE.md, Agents, Skills : votre assistant sur-mesure"
 author: "Florian BRUNIAUX"
-date: "2026-11-23"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.5.7"
+wp-version: "1.5.8"
+wp-number: "02"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -39,7 +40,7 @@ lang: fr
 - CLAUDE.md versionnée = adoption équipe scalable
 :::
 
-> **En 5 lignes :** Claude Code devient vraiment puissant quand vous le personnalisez pour votre contexte. Cet ebook couvre les 3 mécanismes de personnalisation (agents, skills, commands), la hiérarchie de mémoire sur 3 niveaux, et comment versionner votre configuration pour que toute l'équipe bénéficie des mêmes conventions sans effort de transmission.
+> **En 5 lignes :** Claude Code s'adapte à votre contexte grâce à 3 mécanismes de personnalisation (agents, skills, commands) et à une hiérarchie de mémoire sur 3 niveaux. Versionner cette configuration donne à toute l'équipe les mêmes conventions, sans effort de transmission.
 
 # Les 3 Niveaux de Personnalisation
 
@@ -57,7 +58,7 @@ Claude Code propose un système de personnalisation à trois niveaux, du plus si
 
 ## Quand utiliser quoi
 
-Le choix du bon mécanisme dépend de la fréquence de la tâche et du niveau de réutilisation souhaité. Un agent mal placé gaspille des tokens à chaque session ; une command manquante force des copier-coller manuels. L'arbre ci-dessous résume la logique de décision.
+Le choix du bon mécanisme dépend de la fréquence de la tâche et du niveau de réutilisation souhaité. Un agent mal placé gaspille des tokens à chaque session ; une command manquante force des copier-coller manuels.
 
 ```
 Besoin → Solution
@@ -112,7 +113,7 @@ Nouvelle instruction Claude Code
 3. **À quelle fréquence ?** Toujours → rules/. Parfois → skill ou CLAUDE.md.
 :::
 
-**Paradigm Shift (depuis Claude Code 1.0.x)** : `.claude/rules/` change la donne :
+**Depuis Claude Code 1.0.x**, `.claude/rules/` évite le fichier unique trop long :
 
 - **Avant** : Tout dans CLAUDE.md (risque de fichier 500+ lignes)
 - **Maintenant** : CLAUDE.md = essentiel (< 200 lignes) + rules/*.md pour conventions détaillées
@@ -126,7 +127,7 @@ Nouvelle instruction Claude Code
 > **"You should never have to correct Claude twice for the same mistake."**
 > Boris Cherny, creator of Claude Code
 
-**Mental Model** : CLAUDE.md fonctionne comme un **système d'apprentissage organisationnel**, bien au-delà d'un simple fichier de config, où chaque erreur se transforme en connaissance permanente.
+**Mental Model** : CLAUDE.md fonctionne comme un **système d'apprentissage organisationnel** : chaque erreur se transforme en connaissance permanente.
 
 **Comment ça fonctionne** :
 
@@ -149,15 +150,15 @@ Mois 3 :    50 règles → 50 erreurs évitées + onboarding rapide
 - Capture conventions projet, décisions archi, "gotchas"
 - Nouveaux membres bénéficient instantanément de la connaissance tribale
 
-::: {.callout-note title="Scénario : Antoine, dev backend dans une startup healthtech (8 devs)"}
-Antoine perd 20 minutes chaque lundi matin : Claude utilise `npm` au lieu de `pnpm`, génère des classes au lieu de fonctions, et oublie que le projet utilise Drizzle et non Prisma. Il crée un CLAUDE.md de 40 lignes avec stack, conventions et commandes. Dès la session suivante, Claude respecte les conventions sans rappel. Trois semaines plus tard, le fichier atteint 80 lignes -- chaque erreur corrigée une seule fois y est capturée.
+::: {.callout-note title="Scénario illustratif : un dev backend dans une startup healthtech (8 devs)"}
+Ce développeur perd 20 minutes chaque lundi matin : Claude utilise `npm` au lieu de `pnpm`, génère des classes au lieu de fonctions, et oublie que le projet utilise Drizzle et non Prisma. Il crée un CLAUDE.md de 40 lignes avec stack, conventions et commandes. Dès la session suivante, Claude respecte les conventions sans rappel. Trois semaines plus tard, le fichier atteint 80 lignes : chaque erreur corrigée une seule fois y est capturée.
 :::
 
 ## Anatomie d'un Fichier Efficace
 
 Un CLAUDE.md bien structuré contient 6 sections **essentielles**. Les trois premières (stack, conventions, architecture) ancrent le contexte technique ; les trois suivantes (commandes, safety, architecture) cadrent le workflow quotidien. Voici d'abord un exemple concret, puis le template générique.
 
-::: {.callout-note title="Exemple concret : Karim, fullstack dans une fintech (12 devs)"}
+::: {.callout-note title="Exemple concret : un dev fullstack dans une fintech (12 devs)"}
 ````markdown
 # Project: payflow-api
 
@@ -416,7 +417,6 @@ Le champ `memory` du frontmatter agent (voir plus haut) distingue lui trois scop
 
 > **Note** : Auto-memories est en évolution active ; attendez des raffinements dans les prochaines versions. Les comportements actuels peuvent changer.
 
-{{< pagebreak >}}
 
 ## Anti-patterns CLAUDE.md
 
@@ -464,8 +464,8 @@ Puis référencer depuis CLAUDE.md :
 @docs/conventions/architecture.md
 ````
 
-::: {.callout-note title="Exemple concret : Sophie, tech lead, 3 outils IA en parallele"}
-Sophie utilise Claude Code, CodeRabbit sur les PRs, et Copilot dans VS Code. Ses conventions vivent dans `/docs/conventions/coding-standards.md`. Les references :
+::: {.callout-note title="Exemple concret : un tech lead, 3 outils IA en parallele"}
+Ce tech lead utilise Claude Code, CodeRabbit sur les PRs, et Copilot dans VS Code. Ses conventions vivent dans `/docs/conventions/coding-standards.md`. Les references :
 
 - **CLAUDE.md** : `@docs/conventions/coding-standards.md`
 - **.coderabbit.yaml** : `path_instructions: [{ path: "**/*", instructions: "Follow /docs/conventions/coding-standards.md" }]`
@@ -482,7 +482,7 @@ Resultat : une seule mise a jour propage les conventions partout.
 
 # Agents : Isolation de contexte, pas anthropomorphisme
 
-CLAUDE.md et rules/ posent le socle : Claude sait comment travailler dans votre projet. Les agents vont plus loin en créant des contextes dédiés pour des tâches spécifiques -- chaque agent opère dans sa propre bulle, sans polluer ni être pollué par le contexte de la session principale.
+CLAUDE.md et rules/ posent le socle : Claude sait comment travailler dans votre projet. Les agents vont plus loin en créant des contextes dédiés pour des tâches spécifiques : chaque agent opère dans sa propre bulle, sans polluer ni être pollué par le contexte de la session principale.
 
 ## Le Vrai Rôle des Agents
 
@@ -510,8 +510,8 @@ CLAUDE.md et rules/ posent le socle : Claude sait comment travailler dans votre 
 - Agent pour tests de module indépendants (scope: exécution de tests sans interférer avec workflow principal)
 ```
 
-::: {.callout-note title="Scénario : Nadia, lead front dans une agence web (15 devs)"}
-Nadia lance un audit sécurité sur une app e-commerce. En session principale, Claude a déjà 60% de contexte occupé par le code métier. Au lieu de tout charger dans la même session, elle crée un agent `security-auditor` avec `tools: Read, Grep, Glob` et un scope limité aux fichiers `src/auth/` et `src/api/`. L'agent produit un rapport de vulnérabilités sans polluer le contexte principal -- Nadia continue son dev en parallèle.
+::: {.callout-note title="Scénario illustratif : un lead front dans une agence web (15 devs)"}
+Ce lead lance un audit sécurité sur une app e-commerce. En session principale, Claude a déjà 60% de contexte occupé par le code métier. Au lieu de tout charger dans la même session, il crée un agent `security-auditor` avec `tools: Read, Grep, Glob` et un scope limité aux fichiers `src/auth/` et `src/api/`. L'agent produit un rapport de vulnérabilités sans polluer le contexte principal, et il continue son dev en parallèle.
 :::
 
 ## Quand Utiliser des Agents
@@ -604,7 +604,6 @@ Le choix du modèle dans le frontmatter détermine le rapport qualité/coût de 
 | `sonnet` | Développement général (choix explicite) | Équilibré | Moyen |
 | `opus` | Raisonnement complexe, architecture | Lent | Élevé |
 
-{{< pagebreak >}}
 
 ## Exemples d'Agents
 
@@ -644,7 +643,6 @@ Senior code reviewer expert en :
 **Suggestions** (Nice to Have): [Improvement]
 ````
 
-{{< pagebreak >}}
 
 ### Debugger
 
@@ -692,7 +690,7 @@ Debugger systématique qui :
 
 **Nouveau (v2.1.32+)** : Les Agent Teams permettent l'orchestration multi-agents avec communication persistante, notamment les patterns Parallel Specialists et Swarm pour analyses parallèles sur grandes codebases.
 
-> **Statut expérimental** : research preview officiellement annoncé par Anthropic (v2.1.32+), derrière le flag `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`. Aucune garantie de stabilité -- rester prudent en production.
+> **Statut expérimental** : research preview officiellement annoncé par Anthropic (v2.1.32+), derrière le flag `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`. Aucune garantie de stabilité : rester prudent en production.
 
 → Voir **#8 Agent Teams** (`08-agent-teams.qmd`) pour la documentation complète : backends, patterns, exemples de code.
 
@@ -783,7 +781,7 @@ Skills 2.0 introduit trois outils d'évaluation : **Benchmark Mode** (suivi du t
 
 ## Pourquoi des Skills ?
 
-Imaginez 4 agents qui doivent tous vérifier la conformité OWASP. Sans skill partagé, vous maintenez 4 copies des mêmes règles de sécurité. Quand OWASP ajoute une nouvelle catégorie, vous devez mettre à jour 4 fichiers -- et vous en oublierez un.
+Imaginez 4 agents qui doivent tous vérifier la conformité OWASP. Sans skill partagé, vous maintenez 4 copies des mêmes règles de sécurité. Quand OWASP ajoute une nouvelle catégorie, vous devez mettre à jour 4 fichiers, et vous en oublierez un.
 
 **Sans skills** :
 ```
@@ -872,7 +870,6 @@ Utilise le niveau d'effort courant (${CLAUDE_EFFORT}) pour calibrer la profondeu
 
 Utile pour les skills qui doivent s'adapter au contexte : mode rapide (`low`) ou analyse approfondie (`xhigh`).
 
-{{< pagebreak >}}
 
 ## Exemple : TDD skill
 
@@ -998,7 +995,6 @@ You received: $ARGUMENTS
 Process accordingly.
 ````
 
-{{< pagebreak >}}
 
 ## Exemple : Commit command
 
@@ -1086,7 +1082,7 @@ Ce command combine Plan Mode + review structuré → idéal avant tout changemen
 
 # Memory loading comparison
 
-Comprendre **quand** chaque méthode de mémoire se charge est critique pour l'optimisation tokens :
+Savoir **quand** chaque méthode de mémoire se charge permet d'optimiser les tokens :
 
 | Méthode | Quand Chargé | Token Cost | Use Case |
 |---------|--------------|------------|----------|
@@ -1116,7 +1112,7 @@ Note : Ces fichiers sont chargés **une fois au session start**, pas par requêt
 
 **Comment** : Déplacer les conventions rarement utilisées de `rules/` vers des skills (à la demande). Garder `rules/` pour ce qui s'applique à chaque session.
 
-**Vérifier** : Compter les fichiers dans `.claude/rules/` -- au-delà de 5 fichiers, envisager une consolidation.
+**Vérifier** : Compter les fichiers dans `.claude/rules/` : au-delà de 5 fichiers, envisager une consolidation.
 :::
 
 {{< pagebreak >}}
@@ -1258,7 +1254,6 @@ Les sous-agents personnalisés chargent normalement les instructions du projet. 
 
 > 📖 **Pour aller plus loin :** [§3.3 Settings & Permissions](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md#33-settings--permissions): precedence rules, scopes, JSON schema
 
-{{< pagebreak >}}
 
 **Usage observé** : une évaluation d’agents de Vercel rapporte l’invocation de skills dans 56 % de ses cas ([Gao, 2026](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals)). Cette évaluation bornée ne mesure pas toutes les sessions. Placez les instructions critiques dans le CLAUDE.md ou les règles applicables ; distinguez l’invocation d’un skill, son exécution réussie et son utilité.
 

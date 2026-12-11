@@ -2,11 +2,12 @@
 title: "Déployer en Équipe"
 subtitle: "De solo à 50 devs : observabilité, CI/CD, adoption"
 author: "Florian BRUNIAUX"
-date: "2026-12-01"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.7.4"
+wp-version: "1.7.5"
+wp-number: "05"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -54,7 +55,7 @@ Votre équipe de 8 devs vient d'adopter Claude Code. Les 3 premières semaines r
 | Sécurité inégale | Risques | Hooks standardisés |
 | Résistances | Adoption faible | Champions program |
 
-Le vrai problème n'est jamais l'outil. C'est le moment où les conventions implicites d'un dev entrent en collision avec celles d'un autre. Sans `CLAUDE.md` partagé, chaque développeur crée son propre dialecte de prompts, et les revues de code deviennent des débats sur le style généré plutôt que sur la logique métier. La résistance des seniors est souvent le signal qu'il manque un cadre commun, pas que l'outil est inadapté.
+Le problème vient du moment où les conventions implicites d'un dev entrent en collision avec celles d'un autre, pas de l'outil. Sans `CLAUDE.md` partagé, chaque développeur crée son propre dialecte de prompts, et les revues de code deviennent des débats sur le style généré plutôt que sur la logique métier. La résistance des seniors est souvent le signal qu'il manque un cadre commun, pas que l'outil est inadapté.
 
 ## Matrice de Décision
 
@@ -175,13 +176,7 @@ HOOK_REQUIRED_LEVEL=strict   # Tous les hooks actifs
 
 ## Pourquoi monitorer
 
-Sans monitoring, les équipes découvrent leurs coûts réels à la réception de la facture API, souvent trop tard pour ajuster les comportements. Les outils présentés dans cette section permettent de quantifier l'usage en continu, par développeur et par projet.
-
-- **Comprendre les coûts** : Estimer la dépense API avant les factures
-- **Identifier les patterns** : Outils les plus utilisés, fichiers répétés
-- **Optimiser le workflow** : Trouver les inefficacités
-- **Suivre par projet** : Comparer l'usage entre codebases
-- **Visibilité équipe** : Agréger pour budget team
+Sans monitoring, les équipes découvrent leurs coûts réels à la réception de la facture API, souvent trop tard pour ajuster les comportements. Les outils ci-dessous quantifient l'usage en continu, par développeur et par projet : ils permettent d'estimer la dépense API avant les factures, de repérer les outils les plus utilisés et les fichiers relus en boucle, de trouver les inefficacités du workflow, de comparer l'usage entre codebases et d'agréger les chiffres pour le budget de l'équipe.
 
 ## Session search & resume
 
@@ -284,7 +279,6 @@ printf '%s' "$INPUT" | jq -c '{
 
 Pour transformer une sortie, retournez l’objet documenté `hookSpecificOutput.updatedToolOutput` en respectant le schéma du résultat. Réémettre l’entrée du hook n’est pas un contrat de remplacement. Un hook PostToolUse intervient après l’outil et ne peut pas annuler ses effets externes. Voir le [contrôle de sortie PostToolUse](https://code.claude.com/docs/en/hooks#posttooluse-decision-control).
 
-{{< pagebreak >}}
 
 ## Analyse des Sessions
 
@@ -521,7 +515,6 @@ jobs:
 | 🟢 | Suggestion | Nice to have |
 | 💡 | Tip | Éducatif |
 
-{{< pagebreak >}}
 
 ## Security review
 
@@ -922,7 +915,7 @@ export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
 
 **Point de vigilance** : ajouter des agents augmente la coordination ; mesurez le résultat accepté et les reprises avant d’élargir l’équipe.
 
-Le piège le plus fréquent est de déployer des agents en écriture sur des fichiers partagés. Des éditions concurrentes peuvent se chevaucher ou écraser du travail. Les verrous de prise de tâche ne verrouillent pas les fichiers source ; séparez les responsabilités et prévoyez une intégration explicite. Les tâches read-heavy (review, analyse, audit) sont le terrain de jeu naturel du multi-agent.
+Le piège le plus fréquent est de déployer des agents en écriture sur des fichiers partagés. Des éditions concurrentes peuvent se chevaucher ou écraser du travail. Les verrous de prise de tâche ne verrouillent pas les fichiers source ; séparez les responsabilités et prévoyez une intégration explicite. Les tâches read-heavy (review, analyse, audit) conviennent mieux au multi-agent.
 
 ## Reviewer Teammate Dédié (v3.38.0)
 
@@ -980,7 +973,6 @@ Utile pour les équipes qui alternent entre reviews rapides (commits fréquents)
 
 Demandez un sous-agent en arrière-plan pour une tâche indépendante, ou utilisez `Ctrl+B` sur une exécution éligible. `/tasks` affiche le suivi. Le préfixe `&` correspond au transfert vers le cloud lorsqu’il est disponible, pas à une commande générique de tâche locale. L’outil Agent peut fonctionner au premier plan ou en arrière-plan.
 
-{{< pagebreak >}}
 
 ## Admettre le travail selon la capacité de vérification
 
@@ -1210,7 +1202,7 @@ L'objectif : un nouveau dev opérationnel avec Claude Code en moins d'une heure,
 
 ## Checklist Déploiement Équipe
 
-Cette checklist synthétise les actions couvertes dans ce whitepaper. Elle sert de référence lors du déploiement initial et de point de contrôle lors de la revue post-premier-mois.
+Cette checklist sert de référence au déploiement initial et de point de contrôle à la revue post-premier-mois.
 
 | # | Action | Fait |
 |---|--------|------|
@@ -1243,7 +1235,7 @@ Ces commandes intégrées couvrent les opérations de maintenance les plus fréq
 
 ## Scripts fournis
 
-Trois scripts complémentaires sont fournis dans le repository du guide. Ils couvrent la recherche de sessions passées, l'analyse d'usage, et le logging d'activité : les trois piliers de l'observabilité en équipe.
+Trois scripts du repository du guide couvrent la recherche de sessions passées, l'analyse d'usage et le logging d'activité.
 
 | Script | Location | Usage |
 |--------|----------|-------|
@@ -1266,7 +1258,7 @@ Trois scripts complémentaires sont fournis dans le repository du guide. Ils cou
 
 ## Parcours recommandé
 
-Ce whitepaper couvre le déploiement opérationnel en équipe. Les whitepapers suivants approfondissent les dimensions complémentaires : sécurité des hooks en production, compréhension de l'architecture interne, et conformité données pour les entreprises réglementées.
+Trois autres whitepapers prolongent celui-ci : sécurité des hooks en production, architecture interne, et conformité des données pour les entreprises réglementées.
 
 | Après ce whitepaper | Lire ensuite |
 |---------------------|--------------|

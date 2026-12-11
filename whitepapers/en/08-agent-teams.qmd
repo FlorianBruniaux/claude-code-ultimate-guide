@@ -2,11 +2,12 @@
 title: "Whitepaper 08: Agent Teams"
 subtitle: "Multi-agent coordination for complex tasks"
 author: "Florian BRUNIAUX"
-date: "2026-11-23"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.7.3"
+wp-version: "1.7.4"
+wp-number: "08"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -39,7 +40,7 @@ lang: en
 - Start with sub-agents when tasks can return independent results
 :::
 
-> **In 5 lines:** There's a persistent confusion in the ecosystem between sub-agents and agent teams. Sub-agents (Agent tool) enable parallel task delegation: suited to independent delegated work. Agent teams (P2P coordination between Claude instances) are experimental and add coordination and token costs that depend on the workload. This whitepaper clarifies when to use which, with concrete examples of both patterns.
+> **In 5 lines:** Sub-agents (Agent tool) enable parallel task delegation, suited to independent delegated work. Agent teams (P2P coordination between Claude instances) are experimental and add coordination and token costs that depend on the workload. This whitepaper covers when to use which, with concrete examples of both patterns.
 
 # Introduction
 
@@ -47,7 +48,7 @@ lang: en
 
 Agent teams enable **multiple Claude instances to work in parallel** on different subtasks with shared task tracking and mailbox messages. Agents can claim work and send findings to one another. Source integration and conflict resolution still need an explicit workflow.
 
-The core idea is simple: certain development tasks are naturally decomposable into independent sub-problems. When a human does a code review, they examine security, API quality, and the frontend sequentially. With agent teams, all three analyses happen at the same time, each agent contributing its expertise in a dedicated domain. Whether this saves time or money depends on decomposition, coordination, review and retries. Compare the accepted outcome with a single-agent baseline.
+Certain development tasks decompose naturally into independent sub-problems. When a human does a code review, they examine security, API quality, and the frontend sequentially. With agent teams, all three analyses happen at the same time, each agent working in a dedicated domain. Whether this saves time or money depends on decomposition, coordination, review and retries. Compare the accepted outcome with a single-agent baseline.
 
 ## Status and maturity
 
@@ -97,7 +98,7 @@ Quick decision --- for the full decision tree and detailed criteria, see -> **#6
 
 A runtime harness receives a goal, uses tools, observes their results, and selects the next turn. An orchestrator distributes goals across several runtimes or sessions, then manages dependencies and results. Agent Teams primarily serve the second responsibility: they coordinate participants while each participant keeps its own agent loop.
 
-The choice follows the problem. For a bounded coding task, testing one runtime and its repository contract is often sufficient. An orchestrator becomes relevant when coordination, isolated workspaces, or recovery across tasks is the real constraint. The [Agent Harness Map](https://cc.bruniaux.com/guide/agent-harness-landscape/) keeps that boundary visible; [Agent Tools](https://cc.bruniaux.com/guide/agentic-tools/) covers adjacent tools.
+For a bounded coding task, testing one runtime and its repository contract is often sufficient. An orchestrator becomes relevant when coordination, isolated workspaces, or recovery across tasks is the real constraint. The [Agent Harness Map](https://cc.bruniaux.com/guide/agent-harness-landscape/) keeps that boundary visible; [Agent Tools](https://cc.bruniaux.com/guide/agentic-tools/) covers adjacent tools.
 
 ## Lead-teammate architecture
 
@@ -136,7 +137,7 @@ The agent teams architecture relies on a hierarchical model with lateral communi
 
 ### Communication patterns
 
-The messaging system supports four communication directions, which sets it apart from a purely hierarchical model. The ability for teammates to communicate directly with each other is what makes cross-validation possible without overloading the team lead.
+The messaging system supports four communication directions, unlike a purely hierarchical model. Because teammates can message each other directly, cross-validation does not go through the team lead.
 
 - **Lead -> Teammate**: Direct messages or broadcasts to all
 - **Teammate -> Lead**: Progress updates, questions, findings
@@ -151,12 +152,7 @@ Team Lead: "Review this PR for security issues"
 +- Team Lead: Synthesizes findings -> Presents unified response to user
 ```
 
-**What this enables**:
-
-- Agents actively challenge each other
-- Debate solutions without human intervention
-- Independent coordination (self-organization)
-- Share discoveries mid-workflow (via messages, not context)
+**What this enables**: agents challenge each other, debate solutions without human intervention, self-organize and share discoveries mid-workflow, through messages rather than shared context.
 
 **Limitation**: Context isolation remains --- agents don't share their full 1M token context window, only explicit messages.
 
@@ -315,7 +311,7 @@ cat ~/.claude/settings.json | grep CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS
 | **Job search app** | Paul Rayner (LinkedIn) | "Pretty impressive" | Design research + bug fixing |
 | **Business ops automation** | Paul Rayner (LinkedIn) | N/A | Operating system + conference planning |
 
-These use cases illustrate a common denominator: agent teams shine when the task decomposes into independent domains with little file overlap. The Fountain case relies on parallel analysis of distinct layers (security, API, frontend), while the C compiler builds on well-defined phases with clear interfaces between them.
+These cases share one trait: the task decomposes into independent domains with little file overlap. The Fountain case relies on parallel analysis of distinct layers (security, API, frontend), while the C compiler builds on well-defined phases with clear interfaces between them.
 
 ## Multi-Layer code review (fountain)
 
@@ -397,7 +393,7 @@ For teams who want multi-agent review without manually orchestrating agent teams
 
 **Solution**: Agent teams with task decomposition and progress tracking
 
-This case is significant because it demonstrates that agent teams can handle sequential dependencies between phases (the lexer output feeds the parser, etc.) while parallelizing work within each phase. The key: clear interfaces between phases.
+The case shows agent teams handling sequential dependencies between phases (the lexer output feeds the parser, etc.) while parallelizing work within each phase, helped by clear interfaces between phases.
 
 **Phases completed**:
 
@@ -505,7 +501,7 @@ Coordinate changes via shared interfaces"
 
 **Source**: [Claude Opus 4.6 for Developers](https://dev.to/thegdsks/claude-opus-46-for-developers-agent-teams-1m-context-and-what-actually-matters-4h8c), dev.to, Feb 2026
 
-The table above highlights a paradigm shift: with agent teams, the developer moves from the role of **orchestrator** (feeding, summarizing, manually splitting) to the role of **observer** (defining the task, letting agents explore, validating results). This shift significantly reduces cognitive load, especially on complex tasks touching many files.
+With agent teams, the developer moves from the role of **orchestrator** (feeding, summarizing, manually splitting) to the role of **observer** (defining the task, letting agents explore, validating results). This shift reduces cognitive load, especially on complex tasks touching many files.
 
 ## Context management improvements
 
@@ -548,7 +544,7 @@ Sub-agents can already read in parallel. Agent teams add mailbox messages and sh
 
 ## Coordination benefits
 
-Moving from manual to built-in coordination fundamentally changes the developer's role. Instead of orchestrating Claude sessions yourself (copy-pasting findings, mentally tracking modified files), you define the task and the team lead handles the rest. The primary gain is a significant reduction in cognitive load, beyond time savings alone.
+Built-in coordination changes the developer's role. Instead of orchestrating Claude sessions yourself (copy-pasting findings, mentally tracking modified files), you define the task and the team lead handles the rest. The primary gain is reduced cognitive load, beyond time savings alone.
 
 **Built-in vs manual coordination**:
 
@@ -562,7 +558,7 @@ Moving from manual to built-in coordination fundamentally changes the developer'
 
 ## Cost Trade-offs
 
-Token overhead is the direct counterpart of parallelization. Understanding the actual multipliers --- which vary depending on task size --- is essential for deciding when agent teams are economically justified.
+Token overhead is the direct counterpart of parallelization. The multipliers vary with task size, and they decide when agent teams are economically justified.
 
 **Illustrative token budget assumptions** (not measured current-model benchmarks):
 
@@ -631,7 +627,7 @@ interface UserService {
 
 ## Coordination patterns
 
-The patterns below represent three levels of organizational complexity. Start with fan-out/fan-in (simplest and most common), then escalate to sequential phases or hierarchical delegation only if the task demands it.
+The three patterns below are ordered by complexity. Start with fan-out/fan-in (simplest and most common), then escalate to sequential phases or hierarchical delegation only if the task demands it.
 
 ```
 Fan-out, Fan-in
@@ -728,9 +724,7 @@ For large-scale homogeneous changes, Claude Code 2.1.63 ships `/batch`, a bundle
 
 ### Git worktree command suite (v3.27.4)
 
-To simplify worktree management in a multi-agent context, the guide provides four dedicated commands. They automate worktree creation, monitoring, and cleanup, which prevents common manual errors such as orphaned worktrees and unmerged branches left behind.
-
-The guide provides 4 commands to manage worktrees efficiently:
+The guide provides 4 commands for worktree management in a multi-agent context. They automate worktree creation, monitoring, and cleanup, which prevents common manual errors such as orphaned worktrees and unmerged branches left behind:
 
 | Command | Action |
 |---------|--------|
@@ -752,7 +746,7 @@ The guide provides 4 commands to manage worktrees efficiently:
 
 ## Cost optimization
 
-Reducing agent teams cost does not mean using fewer agents, but using them more intelligently. The four strategies below let you preserve the benefits of parallelization while limiting token consumption to operations that genuinely benefit from it.
+The four strategies below preserve the benefits of parallelization while limiting token consumption to operations that benefit from it.
 
 **Token-saving strategies**:
 
@@ -808,7 +802,7 @@ Separating WHY from WHAT reduces back-and-forth: the agent understands the goal 
 
 ## AGENTS.md for compound learning
 
-The `AGENTS.md` file (or `CLAUDE.md` for Claude Code projects) plays a key role in multi-agent teams: it anchors architectural decisions, code conventions, and patterns discovered in previous sessions.
+The `AGENTS.md` file (or `CLAUDE.md` for Claude Code projects) anchors, in multi-agent teams, architectural decisions, code conventions, and patterns discovered in previous sessions.
 
 **What to document in AGENTS.md**:
 
@@ -950,7 +944,7 @@ The choice of topology determines the communication structure between agents and
 The numeric costs and times in this table are illustrative assumptions, not measured benchmarks. Compare full cost, review effort and accepted outcomes before selecting a topology.
 :::
 
-**When each topology shines**:
+**When to use each topology**:
 
 - **Pipeline**: Compiler (lexer -> parser -> codegen), ETL pipeline, multi-step report generation
 - **Review**: Critical production PRs, finance/healthcare features, security-sensitive code
@@ -985,9 +979,9 @@ Strict dependencies?
 
 **Core limitation**: Agent teams excel at read-heavy tasks but struggle with write-heavy tasks where multiple agents modify the same files.
 
-This distinction is the most important one to understand before adopting agent teams. Analysis tasks (code review, bug tracing, architecture analysis) are naturally parallelizable because agents read without creating conflicts. Modification tasks (refactoring shared types, database schema changes) create merge conflicts that can wipe out time savings.
+Analysis tasks (code review, bug tracing, architecture analysis) are naturally parallelizable because agents read without creating conflicts. Modification tasks (refactoring shared types, database schema changes) create merge conflicts that can wipe out time savings.
 
-**Why this matters**:
+**Examples**:
 ```
 Read-heavy (good for teams):
 - Code review: Agents read code, provide analysis
@@ -1112,7 +1106,7 @@ Cost multiplier: ~3x
 
 ## Teams vs multi-instance vs dual-instance
 
-Before deploying agent teams, you need to evaluate whether the task truly requires built-in coordination. Two simpler alternatives exist: multi-instance (multiple independent terminals) and dual-instance (plan/execute split). Each approach has legitimate use cases, and choosing the wrong one increases costs without real benefit.
+Before deploying agent teams, evaluate whether the task truly requires built-in coordination. Two simpler alternatives exist: multi-instance (multiple independent terminals) and dual-instance (plan/execute split). Choosing the wrong one increases costs without real benefit.
 
 **Comparison table**:
 
@@ -1265,7 +1259,7 @@ npm run lint                       # Check code style
 
 ## Success metrics
 
-Measuring agent teams ROI is essential to justify the token overhead to your team and management. The five metrics below cover confidence (convergence), efficiency (time savings, unique insights), and accuracy (false positives, bug detection). Track them from the first session to establish a baseline.
+Measuring agent teams ROI helps justify the token overhead to your team and management. The five metrics below cover confidence (convergence), efficiency (time savings, unique insights), and accuracy (false positives, bug detection). Track them from the first session to establish a baseline.
 
 **How to Measure Agent Teams ROI**:
 
@@ -1397,7 +1391,7 @@ Decomposition by layer (not by feature):
 
 ## Multi-terminal setup
 
-Running multiple terminals lets you separate concerns (research, execution, ops) while benefiting from agent teams in each context. This pattern is particularly useful when working on independent workstreams that don't share the same repository.
+Running multiple terminals lets you separate concerns (research, execution, ops) while using agent teams in each context. This pattern fits independent workstreams that don't share the same repository.
 
 **Pattern** (from practitioner reports):
 
@@ -1424,7 +1418,7 @@ claude -c
 
 # Troubleshooting
 
-When something goes wrong with agent teams, the problem typically falls into one of three categories: configuration (agents won't spawn), coordination (merge conflicts, inconsistent results), or performance (costs, slowness). The flowchart below guides you to the right category.
+When something goes wrong with agent teams, the problem typically falls into one of three categories: configuration (agents won't spawn), coordination (merge conflicts, inconsistent results), or performance (costs, slowness).
 
 ```
 Troubleshooting: Problem detected
@@ -2250,7 +2244,7 @@ def iterative_refine(
     return state
 ```
 
-Stopping criteria matter. "Keep going until it's perfect" is not a stopping criterion. Define `target_quality` as a numeric threshold based on a validation set, and `max_iterations` as a hard budget. Without both, the loop either terminates too early or runs indefinitely.
+"Keep going until it's perfect" is not a stopping criterion. Define `target_quality` as a numeric threshold based on a validation set, and `max_iterations` as a hard budget. Without both, the loop either terminates too early or runs indefinitely.
 
 ## Narrow task decomposition
 

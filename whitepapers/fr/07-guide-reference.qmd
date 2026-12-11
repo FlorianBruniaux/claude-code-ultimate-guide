@@ -2,11 +2,12 @@
 title: "Claude Code : Le Guide de Référence"
 subtitle: "Synthèse complète + workflows avancés"
 author: "Florian BRUNIAUX"
-date: "2026-12-01"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.5.3"
+wp-version: "1.5.4"
+wp-number: "07"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -45,7 +46,7 @@ lang: fr
 
 ## Qu'est-ce que Claude Code
 
-La plupart des développeurs qui adoptent Claude Code font la même erreur les premières semaines : ils l'utilisent comme un outil d'autocomplétion amélioré. C'est passer à côté de l'essentiel. Claude Code est **un agent de codage autonome qui opère directement dans votre terminal, lit votre codebase, propose des modifications, et exécute des commandes selon les permissions, le mode et les politiques applicables**.
+La plupart des développeurs qui adoptent Claude Code font la même erreur les premières semaines : ils l'utilisent comme un outil d'autocomplétion amélioré. Or Claude Code est **un agent de codage autonome qui opère directement dans votre terminal, lit votre codebase, propose des modifications, et exécute des commandes selon les permissions, le mode et les politiques applicables**.
 
 | Caractéristique | Description |
 |-----------------|-------------|
@@ -56,7 +57,7 @@ La plupart des développeurs qui adoptent Claude Code font la même erreur les p
 
 ## Les 5 Règles d'Or
 
-Ces cinq principes ont émergé de milliers de sessions d'utilisation en production. Ils couvrent les erreurs les plus fréquentes des premières semaines : accepter du code sans review, saturer le contexte, écrire des prompts vagues, perdre des conventions entre sessions, et travailler directement sur main. Les appliquer dès le départ évite la majorité des frustrations signalées par la communauté.
+Ces cinq principes ont émergé de milliers de sessions d'utilisation en production. Ils visent les erreurs les plus fréquentes des premières semaines : accepter du code sans review, saturer le contexte, écrire des prompts vagues, perdre des conventions entre sessions, et travailler directement sur main.
 
 1. **Claude propose, vous décidez** : définissez les permissions puis relisez les changements ; chaque mode n’exige pas une validation par édition
 2. **Le contexte est roi** : inspectez `/context`, ciblez les lectures et sauvegardez les décisions avant compaction
@@ -64,7 +65,7 @@ Ces cinq principes ont émergé de milliers de sessions d'utilisation en product
 4. **CLAUDE.md est votre mémoire** : documentez conventions et préférences
 5. **Feature branches toujours** : jamais de travail direct sur main/master
 
-Ces cinq règles forment le socle sur lequel repose tout le reste de ce guide. Les Parties I à IV les déclinent en pratiques concrètes : la Partie I vous apprend à formuler vos demandes (règle 3) et à gérer le contexte (règle 2), la Partie II à configurer votre mémoire projet (règle 4), la Partie III à structurer vos workflows Git (règle 5), et la Partie IV à maîtriser les risques (règle 1).
+Les Parties I à IV déclinent ces règles en pratiques concrètes : la Partie I vous apprend à formuler vos demandes (règle 3) et à gérer le contexte (règle 2), la Partie II à configurer votre mémoire projet (règle 4), la Partie III à structurer vos workflows Git (règle 5), et la Partie IV à maîtriser les risques (règle 1).
 
 ## Comment utiliser ce guide
 
@@ -99,7 +100,7 @@ Mon niveau ?
 
 *→ Pour approfondir : WP01 "Prompts qui Marchent"*
 
-Avant de configurer quoi que ce soit, il faut savoir parler à Claude Code. La qualité de vos prompts détermine directement la qualité des réponses et le nombre d'itérations nécessaires.
+Avant de configurer quoi que ce soit, apprenez à formuler vos demandes : la qualité de vos prompts détermine la qualité des réponses et le nombre d'itérations nécessaires.
 
 ## Le problème : Prompts vagues
 
@@ -174,7 +175,7 @@ Pour les tâches multi-fichiers, utilisez le format XML :
 
 ## Techniques Avancées
 
-Deux techniques complémentaires permettent d'améliorer la précision de Claude sur les tâches complexes : guider son raisonnement étape par étape, et lui montrer des exemples du pattern attendu. Elles s'appliquent de manière indépendante selon le type de tâche.
+Deux techniques améliorent la précision de Claude sur les tâches complexes : guider son raisonnement étape par étape, et lui montrer des exemples du pattern attendu. Elles s'appliquent indépendamment, selon le type de tâche.
 
 ### Chaîne de Pensée
 
@@ -201,7 +202,7 @@ Applique à src/utils/helpers.ts
 
 *Section inédite, non couverte dans les whitepapers*
 
-Si vous maîtrisez la formulation de vos prompts (Ch.1), la question suivante est souvent : "Comment intégrer Claude Code dans mon workflow actuel ?" Ce chapitre s'adresse à ceux qui viennent de Copilot, Cursor, ou d'un autre outil d'assistance au code.
+Ce chapitre s'adresse à ceux qui viennent de Copilot, Cursor ou d'un autre outil d'assistance au code. Une fois la formulation des prompts maîtrisée (Ch.1), la question est souvent : "Comment intégrer Claude Code dans mon workflow actuel ?"
 
 ## Comparer sur le Workflow Réel
 
@@ -219,7 +220,7 @@ Vous pouvez conserver un éditeur pour les complétions et utiliser un agent de 
 
 ## Migration checklist
 
-Les trois premières semaines sont la phase critique d'adoption. Cette checklist séquence les actions dans l'ordre optimal : fondamentaux d'abord, personnalisation ensuite, intégration avancée en dernier.
+Les trois premières semaines sont la phase critique d'adoption. Cette checklist séquence les actions : fondamentaux d'abord, personnalisation ensuite, intégration avancée en dernier.
 
 ### Semaine 1 : Phase d'apprentissage
 
@@ -267,7 +268,7 @@ Les trois premières semaines sont la phase critique d'adoption. Cette checklist
 
 *→ Pour approfondir : WP04 "L'Architecture Démystifiée"*
 
-Maintenant que vous savez formuler vos prompts (Ch.1) et positionner Claude Code dans votre outillage (Ch.2), il reste un concept fondamental à maîtriser avant de passer à la configuration : **le contexte**. C'est la ressource la plus précieuse d'une session Claude Code, et sa mauvaise gestion est la première cause de résultats dégradés.
+Le **contexte** est la ressource la plus précieuse d'une session Claude Code, et sa mauvaise gestion est la première cause de résultats dégradés. Une fois les prompts (Ch.1) et le positionnement de l'outil (Ch.2) acquis, il reste à le maîtriser avant de passer à la configuration.
 
 ## Examiner le Contexte
 
@@ -326,7 +327,7 @@ L’auto-compaction se déclenche selon l’espace restant et la configuration. 
 
 ## Stratégies d'Optimisation
 
-La gestion proactive du contexte est plus efficace que la gestion réactive. Ces deux patterns permettent de maintenir une qualité de session constante sur des tâches longues.
+Gérer le contexte en amont est plus efficace que de réagir après coup. Ces deux patterns maintiennent la qualité de session sur des tâches longues.
 
 ### Diviser les grandes tâches
 
@@ -352,13 +353,13 @@ Claude explore → résumé revient → contexte principal préservé
 
 # PARTIE II : PERSONNALISER
 
-La Partie I vous a donné les fondamentaux : formuler des prompts efficaces, positionner Claude Code dans votre outillage, et gérer le contexte. La Partie II passe à la personnalisation : comment faire de Claude Code *votre* outil, adapté à *votre* projet et *vos* conventions.
+La Partie II adapte Claude Code à *votre* projet et à *vos* conventions.
 
 # Chapitre 4 : CLAUDE.md
 
 *→ Pour approfondir : WP02 "Personnalisation"*
 
-Le fichier CLAUDE.md est le coeur de la personnalisation. C'est lui qui transforme Claude Code d'un outil générique en un assistant qui connaît votre projet, vos conventions et vos préférences.
+Le fichier CLAUDE.md transforme Claude Code, outil générique, en assistant qui connaît votre projet, vos conventions et vos préférences.
 
 ## Portée des Instructions et Mémoire
 
@@ -379,7 +380,7 @@ La mémoire d’agent est distincte : `user` utilise `~/.claude/agent-memory/<na
 
 ## Structure Recommandée
 
-Un CLAUDE.md efficace est court (moins de 500 lignes), structuré par sections claires, et focalisé sur ce qui change le comportement de Claude. Le template ci-dessous couvre les six catégories d'information qui ont le plus d'impact sur la qualité des réponses : contexte projet, stack, conventions, commandes utiles, et garde-fous explicites.
+Un CLAUDE.md efficace est court (moins de 500 lignes), structuré par sections claires, et focalisé sur ce qui change le comportement de Claude. Le template ci-dessous couvre six catégories d'information : contexte projet, stack, conventions, commandes utiles et garde-fous explicites.
 
 ````markdown
 # [Nom du Projet]
@@ -417,7 +418,7 @@ Les conventions Git (Conventional Commits, feature branches, pré-commit checks)
 
 ## Erreurs courantes
 
-Les trois erreurs ci-dessous reviennent systématiquement dans les retours de la communauté. Elles sont toutes évitables avec un minimum de discipline dès la première semaine d'utilisation.
+Les trois erreurs ci-dessous reviennent dans les retours de la communauté. Un minimum de discipline dès la première semaine d'utilisation les évite.
 
 | Erreur | Problème | Solution |
 |--------|----------|----------|
@@ -431,11 +432,11 @@ Les trois erreurs ci-dessous reviennent systématiquement dans les retours de la
 
 *→ Pour approfondir : WP02 "Personnalisation"*
 
-Le CLAUDE.md définit *ce que* Claude Code sait de votre projet. Les extensions (Commands, Skills, Agents) définissent *comment* il agit. C'est la différence entre donner des instructions à un collaborateur et lui donner des outils dédiés.
+Le CLAUDE.md définit *ce que* Claude Code sait de votre projet. Les extensions (Commands, Skills, Agents) définissent *comment* il agit.
 
 ## Quand utiliser quoi
 
-Le choix entre skill user-invocable, skill model-invocable et agent dépend de la façon dont le comportement doit être déclenché et du besoin en isolation de contexte. Un skill user-invocable est un prompt réutilisable déclenché manuellement ; un skill model-invocable embarque ses propres fichiers de référence et s'active automatiquement ; un agent incarne une persona spécialisée avec des instructions comportementales dédiées.
+Le choix entre skill user-invocable, skill model-invocable et agent dépend de la façon dont le comportement doit être déclenché et du besoin en isolation de contexte. Un skill user-invocable est un prompt réutilisable déclenché manuellement ; un skill model-invocable embarque ses propres fichiers de référence et s'active automatiquement ; un agent définit une persona spécialisée avec ses propres instructions de comportement.
 
 | Extension | Quand | Exemple |
 |-----------|-------|---------|
@@ -538,7 +539,7 @@ Les skills peuvent inclure des fichiers :
 
 ## Agents custom
 
-Les agents custom définissent un persona spécialisé avec un comportement dédié à un domaine précis. Contrairement aux Commands qui encapsulent une action, un agent incarne une expertise : il a une méthodologie propre, des outils autorisés spécifiques, et un format de sortie standardisé.
+Les agents custom définissent un persona spécialisé avec un comportement dédié à un domaine précis. Contrairement aux Commands qui encapsulent une action, un agent porte une expertise : il a une méthodologie propre, des outils autorisés spécifiques, et un format de sortie standardisé.
 
 ### Anatomie d'un Agent
 
@@ -594,7 +595,7 @@ Ask Claude to delegate the authentication review to security-auditor
 
 *Section inédite, non couverte dans les whitepapers*
 
-Vous avez maintenant un CLAUDE.md bien structuré (Ch.4) et des extensions prêtes à l'emploi (Ch.5). La dernière étape de la personnalisation est d'intégrer Claude Code dans votre environnement de développement quotidien, pour qu'il soit accessible sans quitter votre éditeur.
+Une fois le CLAUDE.md structuré (Ch.4) et les extensions prêtes (Ch.5), la dernière étape de la personnalisation consiste à intégrer Claude Code dans votre environnement de développement quotidien, pour l'utiliser sans quitter votre éditeur.
 
 ## VS Code et JetBrains
 
@@ -668,13 +669,13 @@ Le split terminal est le setup le plus adopté par les utilisateurs avancés de 
 
 # PARTIE III : WORKFLOWS AVANCÉS
 
-Les Parties I et II vous ont donné les bases et les outils de personnalisation. La Partie III entre dans les workflows concrets : comment Claude Code s'intègre dans vos pratiques Git, quels patterns avancés exploiter, et quelle méthodologie choisir selon votre contexte.
+La Partie III traite des workflows concrets : l'intégration de Claude Code dans vos pratiques Git, les patterns avancés à exploiter et la méthodologie à choisir selon votre contexte.
 
 # Chapitre 7 : Git best practices
 
 *Section inédite, non couverte dans les whitepapers*
 
-Claude Code interagit directement avec Git : il crée des commits, gère des branches, et peut même amender l'historique. Ces capacités sont puissantes, mais nécessitent des garde-fous clairs pour éviter les accidents.
+Claude Code interagit directement avec Git : il crée des commits, gère des branches, et peut même amender l'historique. Ces capacités exigent des garde-fous clairs pour éviter les accidents.
 
 ## Commit messages
 
@@ -726,7 +727,7 @@ Rewind n’annule pas les effets Bash, les appels API, les écritures externes o
 
 ## Git worktrees
 
-Les worktrees permettent de travailler sur plusieurs branches simultanément. C'est une fonctionnalité Git souvent méconnue qui prend tout son sens avec Claude Code : vous pouvez lancer une session Claude par worktree et avancer sur plusieurs fronts en parallèle.
+Les worktrees permettent de travailler sur plusieurs branches simultanément. Avec Claude Code, vous pouvez lancer une session Claude par worktree et avancer sur plusieurs fronts en parallèle.
 
 **Problème traditionnel :**
 
@@ -777,7 +778,7 @@ claude                    # Continuer la feature
 
 *Section inédite, non couverte dans les whitepapers*
 
-Les patterns de ce chapitre sont le fruit de retours d'expérience de la communauté Claude Code. Ils couvrent deux axes : accélérer les boucles de feedback (pour détecter les erreurs plus tôt) et structurer les interactions avec Claude (pour des résultats plus prévisibles).
+Les patterns de ce chapitre viennent de retours d'expérience de la communauté Claude Code. Ils couvrent deux axes : accélérer les boucles de feedback (pour détecter les erreurs plus tôt) et structurer les interactions avec Claude (pour des résultats plus prévisibles).
 
 ## Tight feedback loops
 
@@ -841,7 +842,7 @@ PostToolUse intervient après l’édition ; son retour informe Claude mais n’
 
 ## Todo as instruction mirrors
 
-TodoWrite dépasse le simple tracking : c'est un mécanisme d'instruction. Des todos bien écrits guident l'exécution de Claude.
+TodoWrite sert aussi de mécanisme d'instruction : des todos bien écrits guident l'exécution de Claude.
 
 ### Le principe mirror
 
@@ -967,7 +968,7 @@ Apply to all .tsx files in the directory.
 
 *Section inédite, basée sur methodologies.md*
 
-Les patterns du Ch.8 couvrent le "comment interagir" avec Claude Code au quotidien. Ce chapitre prend du recul pour aborder le "comment structurer" un projet entier avec Claude Code. Le choix de méthodologie détermine si vous exploitez pleinement les capacités de l'outil ou si vous passez à côté de son potentiel.
+Les patterns du Ch.8 couvrent le "comment interagir" avec Claude Code au quotidien. Ce chapitre traite du "comment structurer" un projet entier. Le choix de méthodologie détermine dans quelle mesure vous exploitez les capacités de l'outil.
 
 ## Decision tree : Quelle Méthodologie ?
 
@@ -987,7 +988,7 @@ Le choix d'une méthodologie dépend de votre objectif principal, pas de la tail
 
 ## Les 6 Tiers de Méthodologies
 
-Les 15 méthodologies sont organisées en 6 tiers selon leur niveau d'abstraction et leur audience principale. Chaque tier est indépendant -- vous pouvez adopter une méthodologie de Tier 3 sans avoir besoin de celles du Tier 1.
+Les 15 méthodologies sont organisées en 6 tiers selon leur niveau d'abstraction et leur audience principale. Chaque tier est indépendant : vous pouvez adopter une méthodologie de Tier 3 sans avoir besoin de celles du Tier 1.
 
 ### Tier 1 : Orchestration Stratégique
 
@@ -1093,7 +1094,7 @@ La recherche montre que **plus d'instructions = moins d'adhérence** à chacune.
 
 # PARTIE IV : PRODUCTION
 
-Vous avez désormais les bases, la personnalisation et les workflows. La Partie IV traite de ce qui se passe quand Claude Code sort du cadre individuel pour entrer en production : sécurité, confidentialité des données, et adoption par une équipe. Ces sujets sont souvent négligés lors de l'adoption initiale, mais deviennent critiques à mesure que l'usage se généralise.
+La Partie IV traite de Claude Code en production, au-delà de l'usage individuel : sécurité, confidentialité des données et adoption par une équipe. Ces sujets sont souvent négligés lors de l'adoption initiale, mais deviennent critiques à mesure que l'usage se généralise.
 
 # Chapitre 10 : Sécurité Essentielle
 
@@ -1103,7 +1104,7 @@ Claude Code exécute des commandes sur votre machine avec les permissions de vot
 
 ## Les 5 Vecteurs d'Attaque
 
-Claude Code exécute des commandes shell avec les mêmes permissions que votre utilisateur système. Chaque vecteur ci-dessous exploite un point d'entrée différent : le prompt, les outils, l'historique de conversation, les fichiers de configuration, ou la chaîne d'approvisionnement des extensions. Comprendre ces vecteurs permet de choisir les hooks de défense appropriés.
+Chaque vecteur ci-dessous exploite un point d'entrée différent : le prompt, les outils, l'historique de conversation, les fichiers de configuration, ou la chaîne d'approvisionnement des extensions. Comprendre ces vecteurs permet de choisir les hooks de défense appropriés.
 
 | Vecteur | Mécanisme | Risque |
 |---------|-----------|--------|
@@ -1192,7 +1193,7 @@ Sources : [utilisation des données](https://code.claude.com/docs/en/data-usage)
 
 *→ Pour approfondir : WP05 "Équipe"*
 
-La sécurité et la privacy étant couvertes, la dernière question est : comment passer de l'usage individuel à l'adoption par une équipe ? Le défi est surtout organisationnel : standards, onboarding, et mesure de l'impact. La configuration, elle, reste couverte par les chapitres précédents.
+Passer de l'usage individuel à l'adoption par une équipe est surtout un défi organisationnel : standards, onboarding et mesure de l'impact. La configuration est couverte par les chapitres précédents.
 
 ## Matrice de Décision
 
@@ -1301,7 +1302,6 @@ Mesurer l'adoption sans métriques concrètes mène à des décisions subjective
 | Bugs introduits | Defects par sprint | -20% |
 | Satisfaction | Survey 1-5 | >4 |
 
-{{< pagebreak >}}
 
 ## Mesurer le coût par tâche acceptée
 
@@ -1755,7 +1755,7 @@ Pour les monorepos volumineux, configurez `worktree.sparsePaths` dans `.claude/s
 }
 ```
 
-Cela accélère significativement la création de worktrees sur les dépôts avec des milliers de fichiers.
+Cela accélère la création de worktrees sur les dépôts avec des milliers de fichiers.
 :::
 
 ::: {.callout-note title="Fonctionnalités Settings avancées"}
@@ -1780,7 +1780,7 @@ Cela accélère significativement la création de worktrees sur les dépôts ave
 
 ## Junior developer (semaine 1)
 
-L'objectif de la première semaine est d'acquérir les réflexes fondamentaux : toujours review les diffs, surveiller le contexte, et comprendre que Claude propose mais ne décide pas. Ne cherchez pas à tout maîtriser -- concentrez-vous sur les 6 points ci-dessous.
+L'objectif de la première semaine est d'acquérir les réflexes fondamentaux : toujours review les diffs, surveiller le contexte, et comprendre que Claude propose mais ne décide pas. Ne cherchez pas à tout maîtriser : concentrez-vous sur les 6 points ci-dessous.
 
 ````markdown
 □ Installation et authentification OK
@@ -1793,7 +1793,7 @@ L'objectif de la première semaine est d'acquérir les réflexes fondamentaux : 
 
 ## Intermediate developer (semaine 2-4)
 
-À ce stade, vous devriez être à l'aise avec les interactions de base. L'enjeu des semaines 2 à 4 est de passer de l'usage ponctuel à un workflow structuré : commandes custom, hooks de validation, et un premier agent spécialisé pour vos tâches récurrentes.
+À ce stade, vous devriez être à l'aise avec les interactions de base. Les semaines 2 à 4 servent à passer de l'usage ponctuel à un workflow structuré : commandes custom, hooks de validation, et un premier agent spécialisé pour vos tâches récurrentes.
 
 ````markdown
 □ Maîtriser la formule WHAT/WHERE/HOW/VERIFY
@@ -1806,7 +1806,7 @@ L'objectif de la première semaine est d'acquérir les réflexes fondamentaux : 
 
 ## Power user (mois 1+)
 
-Le cap du Power User se franchit quand Claude Code s'intègre naturellement dans votre workflow quotidien sans friction. Les MCP servers, les hooks de sécurité, et une méthodologie choisie (TDD, SDD) transforment l'outil d'un assistant occasionnel en partenaire de développement permanent.
+Le statut de Power User s'atteint quand Claude Code fait partie de votre workflow quotidien. Les MCP servers, les hooks de sécurité et une méthodologie choisie (TDD, SDD) font passer l'outil de l'usage occasionnel à l'usage permanent.
 
 ````markdown
 □ MCP servers configurés (Context7, Sequential)
@@ -1865,7 +1865,6 @@ Selon votre objectif immédiat, vous n'avez pas besoin de lire les 13 livres bla
 | Déployer en équipe | 05 |
 | Vue complète | 07 (ce document) |
 
-{{< pagebreak >}}
 
 **Déclaration RTK** : l’auteur du guide contribue au cœur de RTK. L’estimation de réduction des sorties ne mesure pas une baisse de facture fournisseur et ne prouve pas la sécurité. Les [méthodes et résultats datés des benchmarks](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ecosystem/context-engineering-tools.md#independent-benchmarks) précisent aussi les intérêts de leurs auteurs.
 
@@ -1907,7 +1906,7 @@ Pour choisir un harness portable, distinguer le runtime qui possède la boucle, 
 
 ## Outils Complémentaires
 
-Ces outils s'intègrent avec Claude Code via MCP ou slash commands pour étendre ses capacités dans des domaines spécifiques : spécifications, contrats API, et documentation.
+Ces outils s'intègrent à Claude Code via MCP ou slash commands : spécifications, contrats API et documentation.
 
 | Outil | Usage | Lien |
 |-------|-------|------|

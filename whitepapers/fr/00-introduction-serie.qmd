@@ -2,11 +2,12 @@
 title: "Claude Code : De Zéro à Productif"
 subtitle: "Les fondamentaux pour démarrer efficacement"
 author: "Florian BRUNIAUX"
-date: "2026-12-01"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.5.6"
+wp-version: "1.5.7"
+wp-number: "00"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -39,7 +40,7 @@ lang: fr
 - CLAUDE.md est la mémoire persistante du projet; le créer en premier
 :::
 
-> **En 5 lignes :** Claude Code n'est pas un assistant de chat avec des super-pouvoirs. C'est un agent autonome qui lit vos fichiers, exécute vos commandes et modifie votre code directement. La différence structurelle avec les outils précédents (Copilot, ChatGPT) est que Claude Code agit, il ne suggère pas. Ce guide explique comment transformer ce potentiel en productivité mesurable, de la première session à l'adoption en équipe.
+> **En 5 lignes :** Claude Code n'est pas un assistant de chat avec des super-pouvoirs. C'est un agent autonome qui lit vos fichiers, exécute vos commandes et modifie votre code directement. La différence structurelle avec les outils précédents (Copilot, ChatGPT) est que Claude Code agit, il ne suggère pas. Ce guide suit le parcours de la première session à l'adoption en équipe.
 
 # Qu'est-ce que Claude Code
 
@@ -210,7 +211,7 @@ Ces règles condensent les erreurs les plus fréquentes observées lors des prem
 
 > **"Stop treating it like a chatbot. Give it structured context. Changes everything."** (Robin Lorenz)
 
-Claude Code n'est pas un chatbot amélioré, c'est un **système de contexte à 4 couches**. Chaque couche représente un niveau de mémoire persistante que vous construisez progressivement : la première (CLAUDE.md) se met en place en quelques minutes, les suivantes s'ajoutent au fil des semaines à mesure que vous identifiez les patterns récurrents de votre workflow.
+Claude Code fonctionne comme un **système de contexte à 4 couches**. Chaque couche représente un niveau de mémoire persistante que vous construisez progressivement : la première (CLAUDE.md) se met en place en quelques minutes, les suivantes s'ajoutent au fil des semaines à mesure que vous identifiez les patterns récurrents de votre workflow.
 
 | Couche | Mécanisme | Quand l'ajouter |
 |--------|-----------|----------------|
@@ -223,8 +224,8 @@ Claude Code n'est pas un chatbot amélioré, c'est un **système de contexte à 
 
 > **Auto Dream** consolide en arrière-plan la mémoire du projet lorsqu’il est activé. Ouvrez `/memory` pour voir les réglages disponibles.
 
-::: {.callout-note title="Scénario illustratif : Antoine, dev full-stack dans un cabinet de conseil tech"}
-Antoine commence par un `CLAUDE.md` basique listant sa stack (Next.js, Prisma, PostgreSQL). Dès la première semaine, il constate que Claude respecte ses conventions sans qu'il ait besoin de les rappeler. En semaine 2, il ajoute un Skill "conventions API REST" qui encode ses patterns de validation. En semaine 3, un hook pre-commit vérifie automatiquement que les migrations Prisma sont générées. Résultat : ses prompts passent de 4 lignes de contexte à une simple instruction, et Claude produit du code conforme du premier coup.
+::: {.callout-note title="Scénario illustratif : un dev full-stack dans un cabinet de conseil tech"}
+Il commence par un `CLAUDE.md` basique listant sa stack (Next.js, Prisma, PostgreSQL). Dès la première semaine, il constate que Claude respecte ses conventions sans qu'il ait besoin de les rappeler. En semaine 2, il ajoute un Skill "conventions API REST" qui encode ses patterns de validation. En semaine 3, un hook pre-commit vérifie automatiquement que les migrations Prisma sont générées. Résultat : ses prompts passent de 4 lignes de contexte à une simple instruction, et Claude produit du code conforme du premier coup.
 :::
 
 ## La formule WHAT/WHERE/HOW/VERIFY
@@ -278,7 +279,7 @@ L’annonce des heures de pointe de mars 2026 est historique, pas une garantie d
 
 # La Série de Whitepapers
 
-Les bases sont posées: installation, premiers workflows, gestion du contexte. Cette introduction fait partie d'une série de 13 livres blancs techniques. Chaque whitepaper approfondit un aspect spécifique, de la rédaction de prompts jusqu'à l'orchestration multi-agents. Vous n'avez pas besoin de tout lire : la section "Parcours Recommandés" en fin de document vous oriente selon votre profil.
+Cette introduction ouvre une série de 13 livres blancs techniques, de la rédaction de prompts à l'orchestration multi-agents. Vous n'avez pas besoin de tout lire : la section "Parcours Recommandés" en fin de document vous oriente selon votre profil.
 
 | WP | Titre | Public | Ce que vous apprenez |
 |----|-------|--------|---------------------|
@@ -298,8 +299,8 @@ Les bases sont posées: installation, premiers workflows, gestion du contexte. C
 - Structurer vos prompts pour que Claude comprenne le contexte sans relecture
 - Identifier les anti-patterns (prompts vagues, demandes trop larges) et les corriger
 
-::: {.callout-note title="Scénario illustratif : Léa, développeuse junior dans une startup SaaS"}
-Léa demande "refactorise le code" et obtient des changements incohérents sur 12 fichiers. Après avoir lu le WP #1, elle reformule : "Extraire la logique de validation de `OrderService.ts` dans un module `validators/order.ts`, conserver les tests existants verts." Résultat : un diff ciblé, accepté du premier coup.
+::: {.callout-note title="Scénario illustratif : une développeuse junior dans une startup SaaS"}
+Elle demande "refactorise le code" et obtient des changements incohérents sur 12 fichiers. Après avoir lu le WP #1, elle reformule : "Extraire la logique de validation de `OrderService.ts` dans un module `validators/order.ts`, conserver les tests existants verts." Résultat : un diff ciblé, accepté du premier coup.
 :::
 
 ## #2 : Personnaliser Claude (~20 min)
@@ -318,8 +319,8 @@ Léa demande "refactorise le code" et obtient des changements incohérents sur 1
 - Implémenter des hooks de validation pre/post-exécution pour auditabilité
 - Protéger les secrets et clés API contre la fuite involontaire vers le contexte
 
-::: {.callout-note title="Scénario : Karim, DevSecOps dans une fintech (50 devs)"}
-Karim découvre qu'un développeur a involontairement chargé un `.env` contenant des clés Stripe dans le contexte Claude. Après avoir lu le WP #3, il déploie un hook `pre-tool-use` qui bloque automatiquement la lecture de tout fichier matchant `*.env*` ou `*secret*`. Résultat : les clés ne quittent plus le poste, l'équipe audit garde ses preuves de conformité.
+::: {.callout-note title="Scénario illustratif : un DevSecOps dans une fintech (50 devs)"}
+Il découvre qu'un développeur a involontairement chargé un `.env` contenant des clés Stripe dans le contexte Claude. Après avoir lu le WP #3, il déploie un hook `pre-tool-use` qui bloque automatiquement la lecture de tout fichier matchant `*.env*` ou `*secret*`. Résultat : les clés ne quittent plus le poste, l'équipe audit garde ses preuves de conformité.
 :::
 
 ## #4 : L'Architecture Démystifiée (~20 min)
@@ -338,8 +339,8 @@ Karim découvre qu'un développeur a involontairement chargé un `.env` contenan
 - Brancher Claude Code sur votre pipeline CI/CD pour revues et checks automatisés
 - Mesurer l'adoption et l'impact avec les outils d'observabilité disponibles
 
-::: {.callout-note title="Scénario : Sophie, Tech Lead dans une PME e-commerce (12 devs)"}
-Sophie constate que chaque développeur utilise Claude Code différemment : conventions de nommage incohérentes, tests parfois ignorés. Après le WP #5, elle met en place un `CLAUDE.md` partagé dans le monorepo avec les conventions d'équipe, et un agent `reviewer` dans le pipeline CI. Résultat : les PR générées par Claude respectent les standards dès la première soumission.
+::: {.callout-note title="Scénario illustratif : une Tech Lead dans une PME e-commerce (12 devs)"}
+Elle constate que chaque développeur utilise Claude Code différemment : conventions de nommage incohérentes, tests parfois ignorés. Après le WP #5, elle met en place un `CLAUDE.md` partagé dans le monorepo avec les conventions d'équipe, et un agent `reviewer` dans le pipeline CI. Résultat : les PR générées par Claude respectent les standards dès la première soumission.
 :::
 
 ## #6 : Privacy & Compliance (~15 min)
@@ -380,7 +381,7 @@ Le **#8 Agent Teams** couvre l'orchestration multi-agents expérimentale (v2.1.3
 
 ## Solo vs Équipe vs Enterprise
 
-Les besoins de configuration et de gouvernance évoluent avec la taille de l'équipe. Un développeur solo peut se contenter d'un `CLAUDE.md` projet, tandis qu'une équipe de 20+ personnes devra centraliser les permissions, les hooks de sécurité, et les règles de conformité. Ce tableau résume les différences clés pour calibrer votre investissement initial.
+Les besoins de configuration et de gouvernance évoluent avec la taille de l'équipe. Un développeur solo peut se contenter d'un `CLAUDE.md` projet, tandis qu'une équipe de 20+ personnes devra centraliser les permissions, les hooks de sécurité, et les règles de conformité.
 
 | Dimension | Dev solo | Équipe (2-20) | Enterprise (20+) |
 |-----------|----------|---------------|------------------|

@@ -2,11 +2,12 @@
 title: "Prompts That Work"
 subtitle: "A method for precise, verifiable prompts"
 author: "Florian BRUNIAUX"
-date: "2026-12-01"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.3.8"
+wp-version: "1.3.9"
+wp-number: "01"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -39,7 +40,7 @@ lang: en
 - Most frequent anti-patterns: vague prompts, unclear scope, missing success criteria
 :::
 
-> **In 5 lines:** The quality of your Claude Code outputs depends directly on the quality of your prompts. This whitepaper breaks down the mechanics of effective prompting: why a structured prompt beats a vague one, how XML tags change precision levels, and which anti-patterns sabotage your sessions without you noticing. Applicable from your next interaction.
+> **In 5 lines:** The quality of your Claude Code outputs depends directly on the quality of your prompts. A structured prompt beats a vague one, XML tags change precision levels, and some anti-patterns sabotage your sessions without you noticing. Applicable from your next interaction.
 
 # The problem: Vague prompts
 
@@ -75,7 +76,7 @@ The model will guess, and its assumptions don't necessarily match your expectati
 Vague prompt → Claude guesses → Approximate result → You rephrase → ...
 ```
 
-This cycle is more than a minor inconvenience: each iteration consumes context (Claude's working memory), and that context doesn't recharge for free. After 3-4 corrections, Claude is working with a history polluted by failed attempts, which degrades the quality of subsequent responses. It's a double cost: wasted human time AND progressively declining response quality.
+Each iteration consumes context (Claude's working memory), and that context doesn't recharge for free. After 3-4 corrections, Claude is working with a history polluted by failed attempts, which degrades the quality of subsequent responses. It's a double cost: wasted human time AND progressively declining response quality.
 
 {{< pagebreak >}}
 
@@ -111,8 +112,6 @@ VERIFY: Empty email shows "Email required", invalid format shows "Invalid email"
 
 ## Breakdown
 
-Each element of the formula deserves careful attention. The following sections detail what Claude expects for each one, with concrete examples of the difference between a vague element and an actionable one.
-
 ### WHAT: The deliverable
 
 Be specific about what you expect:
@@ -125,7 +124,7 @@ Be specific about what you expect:
 
 ### WHERE: The location
 
-Without WHERE, Claude has to scan the codebase to guess where to intervene -- burning context and often landing on the wrong file. Provide explicit paths, down to the function name when possible.
+Without WHERE, Claude has to scan the codebase to guess where to intervene, burning context and often landing on the wrong file. Provide explicit paths, down to the function name when possible.
 
 ```
 WHERE: src/auth/login.ts (function validateCredentials)
@@ -142,7 +141,7 @@ WHERE:
 
 ### HOW: The constraints
 
-HOW is the element developers forget most often, because they assume Claude knows the project's conventions. In reality, without explicit direction, Claude will pick the library or pattern it considers most common -- not necessarily the one used in your codebase. Specify the technical approach, including the exact library to use.
+HOW is the element developers forget most often, because they assume Claude knows the project's conventions. In reality, without explicit direction, Claude will pick the library or pattern it considers most common, not necessarily the one used in your codebase. Specify the technical approach, including the exact library to use.
 
 ```
 HOW:
@@ -153,7 +152,7 @@ HOW:
 
 ### VERIFY: The criteria
 
-VERIFY turns an instruction prompt into a verifiable one. Without success criteria, Claude considers the task done as soon as the code compiles -- even if the behavior is not what you expected. Provide concrete tests you can run immediately.
+VERIFY turns an instruction prompt into a verifiable one. Without success criteria, Claude considers the task done as soon as the code compiles, even if the behavior is not what you expected. Provide concrete tests you can run immediately.
 
 ```
 VERIFY:
@@ -171,7 +170,7 @@ A vague payment-validation prompt can target the wrong layer. Name the relevant 
 
 **Typical format**: `[Precise action] WHERE: [path:line] HOW: [lib/pattern] VERIFY: [concrete test]`
 
-**Anti-pattern**: Omitting WHERE -- Claude will pick a random file from the codebase.
+**Anti-pattern**: Omitting WHERE. Claude will pick a random file from the codebase.
 
 **Expected result**: A response whose scope and verification can be checked; no first-try success rate is established here.
 :::
@@ -195,7 +194,7 @@ XML is not always necessary. For a simple single-file task, the WHAT/WHERE/HOW/V
 
 ## Basic structure
 
-The minimal structure relies on four tags that map to the fundamental questions of any task: what to do, in what context, with what constraints, and in what format to deliver the result. You can add other tags as needed, but these four form the foundation.
+The minimal structure relies on four tags that map to the four questions of any task: what to do, in what context, with what constraints, and in what format to deliver the result. You can add other tags as needed, but these four form the foundation.
 
 ```xml
 <instruction>
@@ -218,7 +217,7 @@ The minimal structure relies on four tags that map to the fundamental questions 
 
 ## Common tags
 
-Beyond the basic structure, Claude recognizes a set of specialized tags. Each category below groups tags by intent: describing the task, providing context, showing code, or setting boundaries.
+Beyond the basic structure, Claude recognizes a set of specialized tags.
 
 ### Instructions and tasks
 
@@ -232,7 +231,7 @@ These tags define what Claude should accomplish. Use `<instruction>` for the mai
 
 ### Context and information
 
-Context tags help Claude situate the task within its environment. Without them, Claude infers context from the files it reads -- which can be incomplete or misleading, especially in a multi-module project.
+Context tags help Claude situate the task within its environment. Without them, Claude infers context from the files it reads, which can be incomplete or misleading, especially in a multi-module project.
 
 ```xml
 <context>Project uses Next.js 14</context>
@@ -242,7 +241,7 @@ Context tags help Claude situate the task within its environment. Without them, 
 
 ### Code and examples
 
-Wrapping code in dedicated tags lets Claude distinguish existing code (to modify) from reference code (to imitate). This distinction matters: without it, Claude may confuse an example to follow with code to fix.
+Wrapping code in dedicated tags lets Claude distinguish existing code (to modify) from reference code (to imitate). Without it, Claude may confuse an example to follow with code to fix.
 
 ```xml
 <code_example>
@@ -257,7 +256,7 @@ Wrapping code in dedicated tags lets Claude distinguish existing code (to modify
 
 ### Constraints and rules
 
-Constraints are what separate an amateur prompt from a professional one. Claude respects limitations better when they are explicitly isolated in tags, rather than buried in a paragraph of context.
+Claude respects limitations better when they are explicitly isolated in tags, rather than buried in a paragraph of context.
 
 ```xml
 <constraints>
@@ -272,15 +271,14 @@ Constraints are what separate an amateur prompt from a professional one. Claude 
 </avoid>
 ```
 
-XML is not an arbitrary syntax choice: Claude was trained with XML tags in its alignment data (system prompts, tool use). By structuring your prompts as XML, you speak the model's native language -- it distinguishes sections better and respects constraints more reliably.
+Claude was trained with XML tags in its alignment data (system prompts, tool use). Structuring your prompts as XML matches the model's native format: it distinguishes sections better and respects constraints more reliably.
 
 > 📖 **Further reading:** [§2.8 Structured Prompting with XML Tags](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md#28-structured-prompting-with-xml-tags): complete XML tags catalog
 
-{{< pagebreak >}}
 
 ## Full example: Security review
 
-This example shows how to structure a security audit in XML. The `<context>` and `<constraints>` tags are particularly important here: they force Claude to analyze the code from a compliance angle (PCI DSS, OWASP) rather than limiting itself to a functional review.
+In this security audit, the `<context>` and `<constraints>` tags force Claude to analyze the code from a compliance angle (PCI DSS, OWASP) rather than limiting itself to a functional review.
 
 ```xml
 <instruction>
@@ -318,7 +316,7 @@ async function authenticate(req, res, next) {
 
 ## Full example: Bug investigation
 
-Bug investigation is the use case where XML adds the most value. The `<problem>`, `<state>`, and `<context>` tags cleanly separate observed symptoms, system state, and recent changes -- three pieces of information that Claude needs to distinguish in order to form a relevant hypothesis.
+Bug investigation is the use case where XML adds the most value. The `<problem>`, `<state>`, and `<context>` tags cleanly separate observed symptoms, system state, and recent changes, three pieces of information that Claude needs to distinguish in order to form a relevant hypothesis.
 
 ```xml
 <task>
@@ -363,7 +361,7 @@ Git diff v2.2.0 → v2.3.0 shows changes to:
 
 **Typical format**: `<instruction>` + `<context>` + `<constraints>` + `<output>`
 
-**Anti-pattern**: Using XML for a simple single-file task -- unnecessary overhead.
+**Anti-pattern**: Using XML for a simple single-file task. It adds unnecessary overhead.
 
 **Expected result**: Claude separates information better and respects each constraint individually.
 :::
@@ -372,13 +370,11 @@ Git diff v2.2.0 → v2.3.0 shows changes to:
 
 # Advanced techniques v3.26
 
-So far, we've covered how to structure an individual prompt (WHAT/WHERE/HOW/VERIFY formula) and how to organize it visually (XML). The next step: controlling what Claude sees before you even write your prompt.
-
-The WHAT/WHERE/HOW/VERIFY formula is a starting structure, not a measured coverage percentage. The techniques below apply when you need fine-grained control over the context Claude receives, or to automate prompt validation.
+The WHAT/WHERE/HOW/VERIFY formula is a starting structure, not a measured coverage percentage. The techniques below serve when you need fine-grained control over the context Claude receives, or to automate prompt validation.
 
 ## Prompting techniques comparison
 
-Four fundamental approaches, each suited to a specific context:
+Four approaches, each suited to a specific context:
 
 | Technique | When to use | Advantages | Limitations |
 |-----------|-------------|------------|-------------|
@@ -660,7 +656,7 @@ If you notice Claude ignoring your inline instructions, check whether your CLAUD
 
 # Anti-patterns to avoid
 
-## 1. Overly long prompt
+## Overly long prompt
 
 **Problem**: More than 200-300 words (excluding code) -> Claude loses track.
 
@@ -684,7 +680,7 @@ CONTEXT: Hybrid auth (JWT + legacy sessions)
 VERIFY: Token refresh returns new valid token
 ```
 
-## 2. Missing file context
+## Missing file context
 
 **Problem**: Claude looks in the wrong place.
 
@@ -701,7 +697,7 @@ Fix email validation regex (rejects valid addresses with subdomains).
 WHERE: src/utils/validators.ts:45 (validateEmail function)
 ```
 
-## 3. Contradictory instructions
+## Contradictory instructions
 
 **Problem**: Claude doesn't know which directive to follow.
 
@@ -721,7 +717,7 @@ Priority 2: Add error logging (if simple)
 CONSTRAINT: Minimal changes, no architecture refactor
 ```
 
-## 4. "Do Whatever You Want"
+## "Do Whatever You Want"
 
 **Problem**: Claude makes choices you don't want.
 
@@ -739,9 +735,8 @@ Schema location: src/schemas/user.ts
 Pattern: Follow existing loginSchema in same file.
 ```
 
-{{< pagebreak >}}
 
-## 5. Multiple tasks without structure
+## Multiple tasks without structure
 
 **Problem**: Claude mixes everything up or forgets some.
 
@@ -776,11 +771,11 @@ The five anti-patterns below share a common root cause: lack of specificity. Use
 | Multi-task | Tasks forgotten/mixed up | One at a time or numbered list |
 
 ::: {.callout-tip title="Memo -- Anti-Patterns in 30 seconds"}
-**Principle**: The 5 most frequent mistakes share a common cause -- lack of specificity.
+**Principle**: The 5 most frequent mistakes share a common cause, lack of specificity.
 
 **Quick test**: Re-read your prompt. If Claude could interpret it 3 different ways, you're missing a WHERE or HOW.
 
-**Ultimate anti-pattern**: "Fix the bug" without location -- the most rephrased prompt across teams.
+**Ultimate anti-pattern**: "Fix the bug" without location, the most rephrased prompt across teams.
 
 **Expected result**: Each prompt should admit only one reasonable interpretation.
 :::
@@ -791,7 +786,7 @@ The five anti-patterns below share a common root cause: lack of specificity. Use
 
 ## Decision tree
 
-This tree covers the most common situations. Follow the branches top to bottom: the first condition that applies determines the format to use.
+Follow the branches top to bottom: the first condition that applies determines the format to use.
 
 ```
 ┌─ Simple task (1 file, clear)?
@@ -815,7 +810,7 @@ This tree covers the most common situations. Follow the branches top to bottom: 
 
 ## Examples by situation
 
-The following examples illustrate each branch of the decision tree with a ready-to-use prompt. Notice how the level of structure scales with task complexity.
+Each example below matches a branch of the decision tree, with a ready-to-use prompt. The level of structure scales with task complexity.
 
 ### Simple task
 
@@ -833,7 +828,7 @@ Explain the authentication flow in this codebase.
 Focus on: session management, token refresh, logout.
 ```
 
-**Plan file naming**: since v3.39, plan files are named after the initial prompt rather than a generic identifier. A plan launched on "Refactor auth flow" produces `refactor-auth-flow.md` -- easier to find when multiple plans coexist in the same project.
+**Plan file naming**: since v3.39, plan files are named after the initial prompt rather than a generic identifier. A plan launched on "Refactor auth flow" produces `refactor-auth-flow.md`, easier to find when multiple plans coexist in the same project.
 
 ### Complex task
 
@@ -876,7 +871,7 @@ Broken: main branch (post-merge)
 </state>
 ```
 
-The decision tree above covers the most common cases. When in doubt, start with a direct prompt plus WHERE: it offers the best effort-to-precision ratio. Reserve XML for tasks involving 3+ files or requiring rich context.
+When in doubt, start with a direct prompt plus WHERE: it offers the best effort-to-precision ratio. Reserve XML for tasks involving 3+ files or requiring rich context.
 
 ## Decision tree: Which technique to choose?
 
@@ -912,7 +907,7 @@ Task type?
 
 **High risk (production)**: `/plan` first, structured prompt after.
 
-**Anti-pattern**: Using XML for "Fix typo in Error.tsx:12" -- token waste.
+**Anti-pattern**: Using XML for "Fix typo in Error.tsx:12" wastes tokens.
 :::
 
 {{< pagebreak >}}
@@ -989,7 +984,7 @@ VERIFY: XSS payload "<script>alert(1)</script>" is escaped
 
 **Output**: Each issue found = numbered options (a/b/c) + "do nothing". Integrated with AskUserQuestion for structured interaction.
 
-**ROI**: Based on field experience, an upfront plan review significantly reduces post-implementation corrections -- typically 2 to 4 round-trips avoided.
+**ROI**: Based on field experience, an upfront plan review significantly reduces post-implementation corrections, typically 2 to 4 round-trips avoided.
 
 ::: {.callout-note title="Example: /review-plan on a monolith-to-microservices migration"}
 Before writing a single line of code, `/review-plan` reviews the architecture. On a monolith-to-microservices migration, Claude identifies a circular dependency between two services. Fixed in 10 minutes at design time, instead of several days of refactoring after implementation.
@@ -1011,7 +1006,7 @@ Before writing a single line of code, `/review-plan` reviews the architecture. O
 
 `/review-plan` reviews a plan before Claude executes it. Review-driven context optimization operates at the opposite end of the loop: it extracts durable CLAUDE.md rules from the inline comments you leave *during* code review, after Claude has already produced output.
 
-The gap this closes: asking yourself "what should go in CLAUDE.md?" at the end of a session relies on memory. You recall the frustrating moments but lose the specifics: which file, which line, what Claude produced versus what you wanted. Capturing feedback at review time keeps that signal scoped to a location instead of paraphrased after the fact.
+Asking yourself "what should go in CLAUDE.md?" at the end of a session relies on memory. You recall the frustrating moments but lose the specifics: which file, which line, what Claude produced versus what you wanted. Capturing feedback at review time keeps that signal scoped to a location instead of paraphrased after the fact.
 
 **The loop**:
 
@@ -1049,8 +1044,6 @@ The round-to-round diff is the verification step. If you flagged an issue in rou
 {{< pagebreak >}}
 
 # New workflows v3.37+
-
-These commands and mechanisms extend the prompting workflows covered earlier.
 
 ## New slash commands
 

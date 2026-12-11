@@ -2,11 +2,12 @@
 title: "Customizing Claude"
 subtitle: "CLAUDE.md, Agents, Skills: Your Tailor-Made Assistant"
 author: "Florian BRUNIAUX"
-date: "2026-11-23"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.5.7"
+wp-version: "1.5.8"
+wp-number: "02"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -39,7 +40,7 @@ lang: en
 - Versioned CLAUDE.md = scalable team adoption
 :::
 
-> **In 5 lines:** Claude Code becomes truly powerful when you customize it for your context. This whitepaper covers the 3 customization mechanisms (agents, skills, commands), the 3-level memory hierarchy, and how to version your configuration so the entire team benefits from the same conventions without transmission overhead.
+> **In 5 lines:** Claude Code adapts to your context through 3 customization mechanisms (agents, skills, commands) and a 3-level memory hierarchy. Versioning that configuration gives the entire team the same conventions, without transmission overhead.
 
 # The 3 levels of customization
 
@@ -57,7 +58,7 @@ Claude Code offers a three-tier customization system, from simplest to most adva
 
 ## When to use what
 
-Choosing the right mechanism depends on task frequency and the level of reuse you need. A misplaced agent wastes tokens every session; a missing command forces manual copy-pasting. The decision tree below captures the logic at a glance.
+Choosing the right mechanism depends on task frequency and the level of reuse you need. A misplaced agent wastes tokens every session; a missing command forces manual copy-pasting.
 
 ```
 Need → Solution
@@ -112,7 +113,8 @@ New Claude Code instruction
 3. **How often?** Always → rules/. Sometimes → skill or CLAUDE.md.
 :::
 
-**Paradigm Shift (since Claude Code 1.0.x)**: `.claude/rules/` changes the game:
+**Since Claude Code 1.0.x**, `.claude/rules/` avoids the single oversized file:
+
 - **Before**: Everything in CLAUDE.md (risk of 500+ line files)
 - **Now**: CLAUDE.md = essentials only (< 200 lines) + rules/*.md for detailed conventions
 
@@ -125,7 +127,7 @@ New Claude Code instruction
 > **"You should never have to correct Claude twice for the same mistake."**
 > Boris Cherny, creator of Claude Code
 
-**Mental Model**: CLAUDE.md isn't just a config file; it's an **organizational learning system** where every mistake turns into permanent knowledge.
+**Mental Model**: CLAUDE.md works as an **organizational learning system**: every mistake turns into permanent knowledge.
 
 **How it works**:
 
@@ -147,15 +149,15 @@ Month 3: 50 rules → 50 mistakes avoided + fast onboarding
 - Captures project conventions, architecture decisions, "gotchas"
 - New members instantly benefit from tribal knowledge
 
-::: {.callout-note title="Scenario: Antoine, backend dev at a healthtech startup (8 devs)"}
-Antoine wastes 20 minutes every Monday morning: Claude uses `npm` instead of `pnpm`, generates classes instead of functions, and forgets the project uses Drizzle not Prisma. He creates a 40-line CLAUDE.md with stack, conventions, and commands. From the next session on, Claude follows conventions without reminders. Three weeks later, the file has grown to 80 lines -- each mistake corrected once is captured there permanently.
+::: {.callout-note title="Illustrative scenario: a backend dev at a healthtech startup (8 devs)"}
+This developer wastes 20 minutes every Monday morning: Claude uses `npm` instead of `pnpm`, generates classes instead of functions, and forgets the project uses Drizzle not Prisma. He creates a 40-line CLAUDE.md with stack, conventions, and commands. From the next session on, Claude follows conventions without reminders. Three weeks later, the file has grown to 80 lines: each mistake corrected once is captured there permanently.
 :::
 
 ## Anatomy of an effective file
 
 A well-structured CLAUDE.md contains 6 **essential** sections. The first three (stack, conventions, architecture) anchor the technical context; the next three (commands, safety, architecture) frame the daily workflow. Here is a concrete example first, then the generic template.
 
-::: {.callout-note title="Concrete example: Karim, fullstack dev at a fintech startup (12 devs)"}
+::: {.callout-note title="Concrete example: a fullstack dev at a fintech startup (12 devs)"}
 ````markdown
 # Project: payflow-api
 
@@ -250,7 +252,7 @@ Don't try to write a perfect CLAUDE.md from the start. Begin with 20 lines. Add 
 
 ## The 3 levels of CLAUDE.md
 
-The distinction between global, project, and local is not just about scope -- it is a governance choice. Global captures your personal habits, project encodes team decisions, and local allows overrides without friction. Mixing these levels leads to silent conflicts that are hard to diagnose.
+The distinction between global, project, and local goes beyond scope: it is a governance choice. Global captures your personal habits, project encodes team decisions, and local allows overrides without friction. Mixing these levels leads to silent conflicts that are hard to diagnose.
 
 ### Level 1: Global (~/.claude/CLAUDE.md)
 
@@ -416,7 +418,6 @@ The agent frontmatter's `memory` field (see above) distinguishes three real scop
 
 > **Note**: Auto-memories is actively evolving; expect refinements in upcoming versions. Current behaviors may change.
 
-{{< pagebreak >}}
 
 ## CLAUDE.md anti-patterns
 
@@ -464,8 +465,8 @@ Then reference from CLAUDE.md:
 @docs/conventions/architecture.md
 ````
 
-::: {.callout-note title="Concrete example: Sophie, tech lead, 3 AI tools in parallel"}
-Sophie uses Claude Code, CodeRabbit on PRs, and Copilot in VS Code. Her conventions live in `/docs/conventions/coding-standards.md`. The references:
+::: {.callout-note title="Concrete example: a tech lead, 3 AI tools in parallel"}
+This tech lead uses Claude Code, CodeRabbit on PRs, and Copilot in VS Code. Their conventions live in `/docs/conventions/coding-standards.md`. The references:
 
 - **CLAUDE.md**: `@docs/conventions/coding-standards.md`
 - **.coderabbit.yaml**: `path_instructions: [{ path: "**/*", instructions: "Follow /docs/conventions/coding-standards.md" }]`
@@ -482,7 +483,7 @@ Result: a single update propagates conventions everywhere.
 
 # Agents: Context isolation, not anthropomorphism
 
-CLAUDE.md and rules/ lay the foundation: Claude knows how to work in your project. Agents go further by creating dedicated contexts for specific tasks -- each agent operates in its own bubble, without polluting or being polluted by the main session context.
+CLAUDE.md and rules/ lay the foundation: Claude knows how to work in your project. Agents go further by creating dedicated contexts for specific tasks: each agent operates in its own bubble, without polluting or being polluted by the main session context.
 
 ## The real role of agents
 
@@ -511,8 +512,8 @@ Good (Context Control):
 - Agent for independent module tests (scope: test execution without interfering with main workflow)
 ```
 
-::: {.callout-note title="Scenario: Nadia, front-end lead at a web agency (15 devs)"}
-Nadia launches a security audit on an e-commerce app. In her main session, Claude already has 60% context occupied by business logic code. Instead of loading everything in the same session, she creates a `security-auditor` agent with `tools: Read, Grep, Glob` and a scope limited to `src/auth/` and `src/api/` files. The agent produces a vulnerability report without polluting the main context -- Nadia continues her dev work in parallel.
+::: {.callout-note title="Illustrative scenario: a front-end lead at a web agency (15 devs)"}
+This lead launches a security audit on an e-commerce app. In the main session, Claude already has 60% context occupied by business logic code. Instead of loading everything in the same session, the lead creates a `security-auditor` agent with `tools: Read, Grep, Glob` and a scope limited to `src/auth/` and `src/api/` files. The agent produces a vulnerability report without polluting the main context, and the lead continues dev work in parallel.
 :::
 
 ## When to use agents
@@ -605,7 +606,6 @@ The model choice in the frontmatter determines the quality-to-cost ratio of each
 | `sonnet` | General development (explicit choice) | Balanced | Medium |
 | `opus` | Complex reasoning, architecture | Slow | High |
 
-{{< pagebreak >}}
 
 ## Agent examples
 
@@ -645,7 +645,6 @@ Senior code reviewer expert in:
 **Suggestions** (Nice to Have): [Improvement]
 ````
 
-{{< pagebreak >}}
 
 ### Debugger
 
@@ -693,7 +692,7 @@ Systematic debugger who:
 
 **New (v2.1.32+)**: TeammateTool enables multi-agent orchestration with persistent communication; Parallel Specialists and Swarm patterns for parallel analysis on large codebases.
 
-> **Experimental status**: official Anthropic research preview (v2.1.32+), behind the flag `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`. No stability guarantee -- stay cautious in production.
+> **Experimental status**: official Anthropic research preview (v2.1.32+), behind the flag `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`. No stability guarantee: stay cautious in production.
 
 → See **#8 Agent Teams** (`08-agent-teams.qmd`) for full documentation: backends, patterns, code examples.
 
@@ -786,7 +785,7 @@ Skills 2.0 introduces three evaluation tools: **Benchmark Mode** (track pass rat
 
 ## Why skills?
 
-Imagine 4 agents that all need to check OWASP compliance. Without a shared skill, you maintain 4 copies of the same security rules. When OWASP adds a new category, you need to update 4 files -- and you will forget one.
+Imagine 4 agents that all need to check OWASP compliance. Without a shared skill, you maintain 4 copies of the same security rules. When OWASP adds a new category, you need to update 4 files, and you will forget one.
 
 **Without skills**:
 ```
@@ -875,7 +874,6 @@ Use the current effort level (${CLAUDE_EFFORT}) to calibrate analysis depth.
 
 Useful for skills that need to adapt to context: fast mode (`low`) or in-depth analysis (`xhigh`).
 
-{{< pagebreak >}}
 
 ## Example: TDD skill
 
@@ -1021,7 +1019,6 @@ You received: $ARGUMENTS
 Process accordingly.
 ````
 
-{{< pagebreak >}}
 
 ## Example: Commit command
 
@@ -1109,7 +1106,7 @@ This command combines Plan Mode + structured review, ideal before any architectu
 
 # Memory loading comparison
 
-Understanding **when** each memory method loads is critical for token optimization:
+Knowing **when** each memory method loads helps optimize tokens:
 
 | Method | When Loaded | Token Cost | Use Case |
 |--------|-------------|------------|----------|
@@ -1140,7 +1137,7 @@ Note: These files are loaded **once at session start**, not per request. A 200-l
 
 **How**: Move rarely-used conventions from `rules/` to skills (on-demand). Keep `rules/` for what applies to every session.
 
-**Verify**: Count files in `.claude/rules/` -- beyond 5 files, consider consolidation.
+**Verify**: Count files in `.claude/rules/`: beyond 5 files, consider consolidation.
 :::
 
 {{< pagebreak >}}

@@ -2,11 +2,12 @@
 title: "Making the Case for AI Investment"
 subtitle: "The argumentation guide for CEOs, CTOs and CFOs"
 author: "Florian BRUNIAUX"
-date: "2026-11-11"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.3.1"
+wp-version: "1.3.2"
+wp-number: "10"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -67,7 +68,7 @@ This whitepaper is the case to build before walking into that meeting. Factual a
 
 Not a promise of "2× productivity". Avoid that kind of bold statement: if you push it internally, you can be held accountable. And you might end up feeling compelled to prove it, which leads to working until 2am just to demonstrate the value.
 
-The honest argument: we deliver roughly the same scope as before, with documented and tested code, and a lower contribution barrier. Seniority on the project no longer matters as much on the technical side. That's a durability argument, not a raw performance one.
+We deliver roughly the same scope as before, with documented and tested code, and a lower contribution barrier. Seniority on the project no longer matters as much on the technical side. That's a durability argument, not a raw performance one.
 
 ## The base numbers
 
@@ -95,7 +96,7 @@ Use the [AI FinOps loop](https://github.com/FlorianBruniaux/claude-code-ultimate
 
 ## The workforce comparison
 
-AI licenses run from $10 to $200/dev/month depending on the tool. Even at the high end, if they meaningfully increase team capacity, they expand the capacity of your existing team, not a substitute for headcount.
+AI licenses run from $10 to $200/dev/month depending on the tool. Even at the high end, if they increase team capacity, they expand the capacity of your existing team, not a substitute for headcount.
 
 ::: {.callout-warning}
 **Framing trap to avoid**: never pitch AI licenses as "the equivalent of hiring an extra developer". The moment you frame it as a headcount substitute, the CFO's next thought is "OK, so we cut a position." You lose the room. The right frame: this is additive capacity on the existing team (more tests, more docs, more debt addressed), not a replacement for anyone.
@@ -156,9 +157,9 @@ Finance should determine the accounting and tax treatment of the actual purchase
 
 ## For the CTO
 
-**What the Studies Actually Measure**
+**What the Studies Measure**
 
-Two recent studies provide usable numbers, with important nuances to understand before citing them to a decision-maker.
+Two recent studies provide usable numbers, to be cited with their nuances.
 
 *Borg et al. "Echoes of AI" (2025, 151 participants, 95% professional devs)*: Phase 1, which was observational, measured a +30.7% median speed improvement on a controlled task (extending a Java web app). Habitual AI users were ~55.9% faster. Phase 2, the true RCT in the strict sense, measured the maintainability of the produced code: developers who evolved AI-assisted code took no longer and produced no lower quality than with human-written code. Co-authored by Dave Farley of "Continuous Delivery."
 
@@ -176,7 +177,7 @@ This is a team durability and resilience argument, not just an individual perfor
 
 The real value a software engineer brings is the time they spend thinking about engineering: architecture, design, investigation, technical decisions. Not writing mechanical code on patterns that can be reproduced from a knowledge base. That's exactly what LLMs do well and fast: unit tests, boilerplate, config, CRUD, repetitive migrations. The stuff that was consuming engineering time on mechanics.
 
-Every hour reclaimed from mechanical code is an hour reinvested in architectural thinking, design, and investigation of complex problems. AI doesn't replace the engineer; it frees their time for what actually justifies their salary. For a CTO, this is the most defensible argument: not "we code faster", but "our engineers spend more time on what matters."
+Every hour reclaimed from mechanical code is an hour reinvested in architectural thinking, design, and investigation of complex problems. AI frees the engineer's time for what justifies their salary. For a CTO, this is the most defensible argument: "our engineers spend more time on what matters", rather than "we code faster."
 
 **What We Can Now Deliver That We Couldn't Before**
 
@@ -186,7 +187,7 @@ AI tools make it possible to tackle technical debt that was never touched. Docum
 
 The IP ownership question for generated code deserves verification depending on the tool; Copilot Business offers include IP indemnification. And the Borg study itself flags "code bloat" as a risk to monitor. More generated code doesn't automatically mean less technical debt.
 
-**Watch point on anecdotal gains**: developers sometimes come in with "I built in 2 days what was estimated at 5." It's real on a one-shot. But look at the stats over several weeks and productivity can drop the day after the peak, from mental fatigue post-AI-sprint, tickets scoped differently when working with AI, or tasks where AI provides no leverage. Intellectual honesty means measuring the average over 3-4 weeks, not the best day. Individual peaks don't make for durable performance.
+**Watch point on anecdotal gains**: developers sometimes come in with "I built in 2 days what was estimated at 5." It's real on a one-shot. But look at the stats over several weeks and productivity can drop the day after the peak, from mental fatigue post-AI-sprint, tickets scoped differently when working with AI, or tasks where AI provides no leverage. Intellectual honesty means measuring the average over 3-4 weeks, not the best day.
 
 **The Learning Curve (field observation, not a controlled study)**
 
@@ -218,7 +219,7 @@ Check whether the purchase fits an existing tooling budget and its approval poli
 
 **"We're coming in mid-year, budgets were locked in January."**
 
-The reality for the majority of organizations. Three approaches depending on context:
+The reality for the majority of organizations. Four approaches depending on context:
 
 1. **Reallocation from an existing tooling line**: is there an underused tool subscription (software licenses, staging cloud access, SaaS tools) that can be deactivated to fund the pilot? A Cursor Premium pilot for 5 developers costs $150/month in subscriptions, plus third-party model usage.
 
@@ -248,11 +249,11 @@ Current pricing is attractive. Two risks to integrate into any long-term busines
 
 ## Non-Cost COMEX objections
 
-These objections surface regularly at the executive level and aren't budget-related. Worth preparing for them.
+These objections surface regularly at the executive level and aren't budget-related. Prepare answers in advance.
 
 **"We're creating dependency on US vendors."**
 
-That's real. Code is processed by models hosted by Anthropic, OpenAI, or Microsoft depending on the tool. The honest answer: yes, there's dependency, just like AWS, GitHub, or Slack. Two concrete mitigations. Portability first: the code produced lives in the repo; AI doesn't write a model-dependency layer into your codebase. Change tools tomorrow, the code doesn't change. On-premise alternatives second: Ollama and LM Studio let you run models locally with no data leaving your infrastructure. Less capable than Claude Max, but a genuine option if vendor dependency is a hard regulatory constraint.
+That's real. Code is processed by models hosted by Anthropic, OpenAI, or Microsoft depending on the tool. Yes, there's dependency, just like AWS, GitHub, or Slack. Two concrete mitigations. Portability first: the code produced lives in the repo; AI doesn't write a model-dependency layer into your codebase. Change tools tomorrow, the code doesn't change. On-premise alternatives second: Ollama and LM Studio let you run models locally with no data leaving your infrastructure. Less capable than Claude Max, but an option if vendor dependency is a hard regulatory constraint.
 
 **"Our IP is leaving the building."**
 
@@ -330,15 +331,15 @@ Concretely: a business analyst who processes 30 financial reports per week can d
 
 For the CEO, the cycle between a business hypothesis and the code that tests it shortens. Tech and business teams can iterate together, with functional prototypes arriving in hours rather than sprints. It's a co-development opportunity most organizations have never had.
 
-This expanded scope doesn't happen by itself; it requires solid AI tooling mastery by developers first. Adoption starts with engineering teams. But it rarely ends there.
+This expanded scope doesn't happen by itself; it requires solid AI tooling mastery by developers first. Adoption starts with engineering teams.
 
 # AI as augmentation, not a tool
 
-The distinction is practical, not philosophical. A tool you install and use: the gain is immediate or near-immediate. Augmentation is different: there's a reconfiguration period.
+The distinction is practical. A tool is installed and used, and its gain is immediate or near-immediate. Augmentation involves a reconfiguration period.
 
 Using Claude Code or Cursor requires deciding when to engage AI, how to frame the problem and what context to provide. An initial slowdown is possible, not inevitable; measure learning, completion time and quality on comparable tasks.
 
-What happens next is more interesting. The augmented developer doesn't just code faster; their scope changes. They venture into languages they wouldn't have touched, stacks they would have handed to a specialist, business domains they would have left to the few seniors who knew them. AI makes the cost of entering new territory much lower. Progressively, the developer becomes a mini-CTO for their area: able to reason and deliver across a wider scope with fewer dependencies.
+The augmented developer doesn't just code faster; their scope changes. They venture into languages they wouldn't have touched, stacks they would have handed to a specialist, business domains they would have left to the few seniors who knew them. AI makes the cost of entering new territory much lower. Progressively, the developer becomes a mini-CTO for their area: able to reason and deliver across a wider scope with fewer dependencies.
 
 This is why onboarding on an AI tool doesn't look like onboarding on an IDE. Tool onboarding: a 30-minute demo. Augmentation onboarding: practice effective patterns, pitfalls and delegation decisions, with duration adjusted to observations from the pilot.
 
@@ -380,7 +381,7 @@ If the pilot is positive, the next question comes immediately: how do we scale? 
 
 The table shows base subscriptions. Add separately billed usage and check the terms of the team plan.
 
-Each cohort = 2-hour onboarding per developer on effective patterns vs common pitfalls. No "dump the tool, figure it out" rollouts. Onboarding is the variable that separates real adoption from paper adoption.
+Each cohort = 2-hour onboarding per developer on effective patterns vs common pitfalls. No "dump the tool, figure it out" rollouts.
 
 **Enterprise threshold note**: if the deployment targets more than a few dozen developers, verify the current enterprise license minimums for the chosen tool before building the timeline. Some offerings have thresholds that change the deal structure (MSA negotiation, dedicated SLA, formal procurement process).
 
