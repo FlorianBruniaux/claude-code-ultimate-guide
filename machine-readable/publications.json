@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "guide_version": "3.44.1",
-  "built_at": "2026-10-06T13:53:39.053675+00:00",
-  "source_commit": "0d02f03515e9d8293edb3a6b82fab99bc2e9498d",
+  "guide_version": "3.47.0",
+  "built_at": "2026-12-11T14:49:22.798470+00:00",
+  "source_commit": "b8a7158c539e0507ee19706db1b1b01836e332cc",
   "runtime": {
-    "quarto": "1.10.18",
+    "quarto": "1.11.9",
     "typst": "typst 0.15.1 (9dfd3a08)",
     "fonts": {
       "Inter-Black.ttf": "6bdebeb76083e187c7ae59420bfc24e851edb572e1a8d97c1c37b7b2dc26148c",
@@ -78,7 +78,11 @@
       "JetBrainsMonoNL-SemiBoldItalic.ttf": "f813544badbdab235b1f2f9933bb978be0a87cbde0133aaa05b80a84a7d94c22",
       "JetBrainsMonoNL-Thin.ttf": "1acb532f18726155022a1e8b717bf7bde3eb30e9e064ccc6d17b3d91e95204b0",
       "JetBrainsMonoNL-ThinItalic.ttf": "58812240c633523eb930ac6ce86f392f4e2b5ad920549278d1758d70af972ad7",
-      "JetBrainsMono[wght].ttf": "662a196d58f1183bf2d77428b6d5283fe3f45161ab021bea4036bc98e5cac016"
+      "JetBrainsMono[wght].ttf": "662a196d58f1183bf2d77428b6d5283fe3f45161ab021bea4036bc98e5cac016",
+      "barlow-condensed-700.ttf": "7dde307fa887fc65ff5830cfada77a7decc5dae8d3c816c9d39ba3f1af1c4ed7",
+      "ibm-plex-mono-400.ttf": "a7fdc993f9f0387caedba4e42521136fa97e4c0837ae6239bf0413ccf8af00c2",
+      "ibm-plex-sans-400.ttf": "6dbe082463cf749cfa057d45c3048c90f4df031496498e5b5bdfd0b6babb9d16",
+      "ibm-plex-sans-600.ttf": "5311c66fd6d04ae45671236f7eae667b671c06c1dc7e88d52c206e5fadd0fb21"
     }
   },
   "artifacts": [
@@ -1266,46 +1270,46 @@
       "collection": "guides",
       "language": "en",
       "source": "whitepapers/guide-export.qmd",
-      "sha256": "cbde0abed9e5d2e7126947aa1f9d81dee57d2b91f6a9108fa55881f1a0003487",
-      "bytes": 722555,
+      "sha256": "ea5ae127cee6f78ff378d0647fa27564f55501e50bb46422c37dca74d2984280",
+      "bytes": 745153,
       "format": "epub",
-      "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/releases/download/guide-export-v3.44.1/guide-export.epub"
+      "url": "https://cc.bruniaux.com/ebooks/epub/en/ultimate-guide.epub"
     },
     {
       "collection": "guides",
       "language": "en",
       "source": "whitepapers/guide-export.qmd",
-      "sha256": "a513f9ca1d6d9a3361eeb54bf0b17485049761ebafb86472b152f42fadbe74fe",
-      "bytes": 11917596,
+      "sha256": "c2a3af39db5dea17555f130f53e24ae58f49d2430787f009d2cfb9d2e4274d29",
+      "bytes": 11233367,
       "format": "pdf",
-      "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/releases/download/guide-export-v3.44.1/guide-export.pdf",
-      "pages": 672
+      "url": "https://florian.bruniaux.com/guides/ultimate-guide.en.v3.47.0.c2a3af39db5d.pdf",
+      "pages": 543
     },
     {
       "collection": "guides",
       "language": "fr",
       "source": "whitepapers/guide-export-fr.qmd",
-      "sha256": "7b0ee8b93d95f79cba13503e2d68cb8326f1ba28f4eab554aecd2ea84ea30bf5",
-      "bytes": 780375,
+      "sha256": "2f0080e8184f462fdb95d7e741b957f7dd465b5bffb23eb94d83fcde80ff93ae",
+      "bytes": 808075,
       "format": "epub",
-      "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/releases/download/guide-export-v3.44.1/guide-export-fr.epub"
+      "url": "https://cc.bruniaux.com/ebooks/epub/fr/ultimate-guide.epub"
     },
     {
       "collection": "guides",
       "language": "fr",
       "source": "whitepapers/guide-export-fr.qmd",
-      "sha256": "e877b8d23b9949907e37f6681de8413f66273279c30da22f00206ac2f724a362",
-      "bytes": 12381822,
+      "sha256": "8d115c416331512e89f43549c643fe265d41b3447773a8ffdc7566934425f846",
+      "bytes": 11736999,
       "format": "pdf",
-      "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/releases/download/guide-export-v3.44.1/guide-export-fr.pdf",
-      "pages": 710
+      "url": "https://florian.bruniaux.com/guides/ultimate-guide.fr.v3.47.0.8d115c416331.pdf",
+      "pages": 577
     },
     {
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/00-series-introduction.qmd",
-      "sha256": "d27dc7a787e92bc2e024f26f28feca25daf35dd1eaefeba28d87141ac3c175f1",
-      "bytes": 151792,
+      "sha256": "0de2161253f63c77d40dcb62323aa5dc4413d7636f03344cac2a35fb8b39e147",
+      "bytes": 1020441,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/en/00-series-introduction.epub"
     },
@@ -1313,18 +1317,18 @@
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/00-series-introduction.qmd",
-      "sha256": "8f7a16eeecaf6af797955133a1667abb76909ca6784d8491bf9a30b95d26b41a",
-      "bytes": 432164,
+      "sha256": "c34e3ff245c3ee10060b44ec032f003d9004566759dd3cacf3611a1a31b3b906",
+      "bytes": 957105,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/00-series-introduction.en.v3.44.1.8f7a16eeecaf.pdf",
-      "pages": 20
+      "url": "https://florian.bruniaux.com/guides/00-series-introduction.en.v3.44.1.c34e3ff245c3.pdf",
+      "pages": 19
     },
     {
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/01-effective-prompts.qmd",
-      "sha256": "fa6bffe57ecb26611ffb1577a3f58a1670632dea1d45a1288fe4b7191bc1ad2b",
-      "bytes": 196666,
+      "sha256": "bc6708caf911f7a0601dc330150d4aea0d93814d532b366dde47d0ba5f201c1e",
+      "bytes": 1064908,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/en/01-effective-prompts.epub"
     },
@@ -1332,18 +1336,18 @@
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/01-effective-prompts.qmd",
-      "sha256": "e4951ad7e9bc4e1b8b92b2c9011df41cf17ffc50c9ead7b7ebb183578bac0197",
-      "bytes": 698582,
+      "sha256": "00fda98b7b2edcbc007bc892801b99fa9190e837e2c848df15262a10b56def15",
+      "bytes": 1143911,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/01-effective-prompts.en.v3.44.1.e4951ad7e9bc.pdf",
-      "pages": 41
+      "url": "https://florian.bruniaux.com/guides/01-effective-prompts.en.v3.44.1.00fda98b7b2e.pdf",
+      "pages": 34
     },
     {
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/02-customization.qmd",
-      "sha256": "daea3293ec17c30ef022852ba3bff488acefab2bc26dc253389e3eba78cfb4c3",
-      "bytes": 190173,
+      "sha256": "ef2fede4abd4512decddf76e1ad37d1117599762db17a87924781cec6f24a207",
+      "bytes": 1059125,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/en/02-customization.epub"
     },
@@ -1351,18 +1355,18 @@
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/02-customization.qmd",
-      "sha256": "34c233820e2ec06d420e89b0cad29d43b8d524c589435955e493708e3e002480",
-      "bytes": 831698,
+      "sha256": "4d7de0ef12f2ea2aece0d63772fa94dd2340b8ffd24ae6f8da57164c371fdd07",
+      "bytes": 1276968,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/02-customization.en.v3.44.1.34c233820e2e.pdf",
-      "pages": 47
+      "url": "https://florian.bruniaux.com/guides/02-customization.en.v3.44.1.4d7de0ef12f2.pdf",
+      "pages": 37
     },
     {
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/03-security.qmd",
-      "sha256": "00a114f4195bf6eec43ec3fe9a2281dff4550726b69714edc49c5884167563d8",
-      "bytes": 191807,
+      "sha256": "3ae23a557e73bfbba3cf665fb8583c626bdb16ec9d5d52de0e238cacd261b4be",
+      "bytes": 1062090,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/en/03-security.epub"
     },
@@ -1370,18 +1374,18 @@
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/03-security.qmd",
-      "sha256": "c8fe3a1843cffaf79d161a0f43147ec8f8d4d9482b1263bacfe94ab20bcdd722",
-      "bytes": 959606,
+      "sha256": "a1782c36e67f687d1f0fc8cd427839864d7c311852a640b13d499681e7736466",
+      "bytes": 1369905,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/03-security.en.v3.44.1.c8fe3a1843cf.pdf",
-      "pages": 46
+      "url": "https://florian.bruniaux.com/guides/03-security.en.v3.44.1.a1782c36e67f.pdf",
+      "pages": 38
     },
     {
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/04-architecture.qmd",
-      "sha256": "f98ccecfdb3318aae177c280feeaaa71c97a7059ce7e5cdd2360ade1f87f05b9",
-      "bytes": 210658,
+      "sha256": "7c92771139026a9685cf5751fc319bc1f439f47dc9bb6575eee2297a87843e65",
+      "bytes": 1079500,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/en/04-architecture.epub"
     },
@@ -1389,18 +1393,18 @@
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/04-architecture.qmd",
-      "sha256": "f248b6ed4253ed76b7d10e41b5e4e99d8b2fd607bcdd8c273f99f325be732a99",
-      "bytes": 717757,
+      "sha256": "ed42fc75d282dc4f3e0cf21a6bb60af0a1efd029a31671458601e997b2669ec8",
+      "bytes": 1174850,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/04-architecture.en.v3.44.1.f248b6ed4253.pdf",
-      "pages": 37
+      "url": "https://florian.bruniaux.com/guides/04-architecture.en.v3.44.1.ed42fc75d282.pdf",
+      "pages": 33
     },
     {
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/05-team.qmd",
-      "sha256": "ba10e9f3538a76e32f3b5e7b49672296860064fe8b088abdefe1f686e816bbc2",
-      "bytes": 190432,
+      "sha256": "fc00cd5bed8403654e6520d181d656fed13b7b375d4ba0d32b541d7fb229c560",
+      "bytes": 1059862,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/en/05-team.epub"
     },
@@ -1408,18 +1412,18 @@
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/05-team.qmd",
-      "sha256": "849e6c3b162e241c57254938195075e8894825b1ee09c1ec20cd7fe542ef4526",
-      "bytes": 905729,
+      "sha256": "5ddfe9005dda56528f0c7584840d936054480868ecfc6a9fe68f0a62ebf9c967",
+      "bytes": 1260812,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/05-team.en.v3.44.1.849e6c3b162e.pdf",
-      "pages": 44
+      "url": "https://florian.bruniaux.com/guides/05-team.en.v3.44.1.5ddfe9005dda.pdf",
+      "pages": 36
     },
     {
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/06-privacy.qmd",
-      "sha256": "c85c4bf8e4a4370abec6a916e4b9c8e61efc666905d0d719fd460e447cc23bd3",
-      "bytes": 185183,
+      "sha256": "5a968f966e0c9f149185ee51eb2eda73faa482ad2395e1b3ec73b618863fc102",
+      "bytes": 1053821,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/en/06-privacy.epub"
     },
@@ -1427,18 +1431,18 @@
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/06-privacy.qmd",
-      "sha256": "ecc7466cba22a84182f72dbe55beaa534cc2a34293bb42a7ef8fbf32a069ffb1",
-      "bytes": 573459,
+      "sha256": "eef3e09446371aa37f5e41fc92151f53bbf4bb77fc9d54f83539d816f67da9a2",
+      "bytes": 1083628,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/06-privacy.en.v3.44.1.ecc7466cba22.pdf",
-      "pages": 32
+      "url": "https://florian.bruniaux.com/guides/06-privacy.en.v3.44.1.eef3e0944637.pdf",
+      "pages": 25
     },
     {
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/07-reference-guide.qmd",
-      "sha256": "46adc760c067a4889ba14ffcf4795a9ca8357b615c7697fd1d460fe03e609100",
-      "bytes": 330765,
+      "sha256": "7a197696c768258d8218ea25597142d1b11ee7e28bb9fc22e28294f91bdfba90",
+      "bytes": 1199800,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/en/07-reference-guide.epub"
     },
@@ -1446,18 +1450,18 @@
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/07-reference-guide.qmd",
-      "sha256": "4404334c55a8ab5236305167ef2c4fbab4ea4368cb3fb7916f52c711a70521b9",
-      "bytes": 1479006,
+      "sha256": "8f2208f7798f8d96def1570c213c0a0376a9bf43c54de1d2a6c5dd1ed0da7be2",
+      "bytes": 1946620,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/07-reference-guide.en.v3.44.1.4404334c55a8.pdf",
-      "pages": 85
+      "url": "https://florian.bruniaux.com/guides/07-reference-guide.en.v3.44.1.8f2208f7798f.pdf",
+      "pages": 69
     },
     {
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/08-agent-teams.qmd",
-      "sha256": "b7d88325449c077df7f8c78bf3e5f9b6f02f405e92103ac26c9c525069accf5b",
-      "bytes": 274285,
+      "sha256": "ee521b8b5c7048d49e393561defe4cf0f315223a71958431b873b705b2a712cc",
+      "bytes": 1142614,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/en/08-agent-teams.epub"
     },
@@ -1465,18 +1469,18 @@
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/08-agent-teams.qmd",
-      "sha256": "f189d555e3d2f30f590e64cc4ab89ec8868575dd29a7f8495a1cae43b56a9cf7",
-      "bytes": 1147403,
+      "sha256": "68a3dd6acebd0843af29cd9eaa1d64e8f1e920afd7842d7e52207b5631185bc5",
+      "bytes": 1634800,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/08-agent-teams.en.v3.44.1.f189d555e3d2.pdf",
-      "pages": 73
+      "url": "https://florian.bruniaux.com/guides/08-agent-teams.en.v3.44.1.68a3dd6acebd.pdf",
+      "pages": 60
     },
     {
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/09-learning-with-ai.qmd",
-      "sha256": "dab7bd6030c67c43f32802b33a7ca53b32ee5bd667fb6b67f44850a27291a4f5",
-      "bytes": 210360,
+      "sha256": "48d37949067b9bff7189919c048c777fa9ae87dd886b938745572b146ce7abd8",
+      "bytes": 1078846,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/en/09-learning-with-ai.epub"
     },
@@ -1484,18 +1488,18 @@
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/09-learning-with-ai.qmd",
-      "sha256": "8d88dca4f31875ebb8aa62c736526794dd0150ba2751e5efa73ec09f77a1a5da",
-      "bytes": 762781,
+      "sha256": "00e483362104c6ebf143ec8918b897c6597037f8800385a6caf2edbe792dbfa4",
+      "bytes": 1270730,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/09-learning-with-ai.en.v3.44.1.8d88dca4f318.pdf",
-      "pages": 42
+      "url": "https://florian.bruniaux.com/guides/09-learning-with-ai.en.v3.44.1.00e483362104.pdf",
+      "pages": 34
     },
     {
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/10-ai-budget.qmd",
-      "sha256": "6d173d03b5d04b9a390e6645eb67a0fc7a7b97e7dc6f07bf1f33d3acd80abd98",
-      "bytes": 192508,
+      "sha256": "7350a4314d27632cefc411ca5a7b4f090d3cc0b23f72aaafe06a7a98419ffb31",
+      "bytes": 1061660,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/en/10-ai-budget.epub"
     },
@@ -1503,18 +1507,18 @@
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/10-ai-budget.qmd",
-      "sha256": "67986a5cec360cf10577c29f1d1e2468f50d2a2a9678bc278317082d6be53337",
-      "bytes": 409055,
+      "sha256": "eb6e216899d59d248f48b24acd15123097a9a7fe7de2e453cf52c14f31cb9e66",
+      "bytes": 939396,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/10-ai-budget.en.v3.44.1.67986a5cec36.pdf",
-      "pages": 26
+      "url": "https://florian.bruniaux.com/guides/10-ai-budget.en.v3.44.1.eb6e216899d5.pdf",
+      "pages": 25
     },
     {
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/11-team-metrics.qmd",
-      "sha256": "9c6e554a9924dd0d31f865a8cd96a9cc8ee9d54c8fb90c764c63ad40084bc063",
-      "bytes": 228727,
+      "sha256": "4f4218d1b36d7500d38e2c69d7622cc2691f7b2b5956f5e519a734c7b30d623b",
+      "bytes": 1097366,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/en/11-team-metrics.epub"
     },
@@ -1522,18 +1526,18 @@
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/11-team-metrics.qmd",
-      "sha256": "6255f0f2b16c355d6529d9479a12f6dee0a977aa1b2e2521f58ed1a0bb411eff",
-      "bytes": 510936,
+      "sha256": "1d4e5066ba9dfb76fca24773a36e939b1980f7c0ef3f6752096eae098463dcb8",
+      "bytes": 1043015,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/11-team-metrics.en.v3.44.1.6255f0f2b16c.pdf",
-      "pages": 35
+      "url": "https://florian.bruniaux.com/guides/11-team-metrics.en.v3.44.1.1d4e5066ba9d.pdf",
+      "pages": 31
     },
     {
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/12-agent-engineering.qmd",
-      "sha256": "888dcc63a10edaed0e1cce581cac8cfc6fb4285fab6753017cb4cade19330f04",
-      "bytes": 188150,
+      "sha256": "e7a42b6e54d69cd1dbff60ca28127c4873f6d1e21d48a2f063fd226015f019ae",
+      "bytes": 1056591,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/en/12-agent-engineering.epub"
     },
@@ -1541,18 +1545,18 @@
       "collection": "whitepapers",
       "language": "en",
       "source": "whitepapers/en/12-agent-engineering.qmd",
-      "sha256": "fec57a194714a3ed7a877b74607d336ba4a31efeb9d76daf6eab702581e8a9e0",
-      "bytes": 455013,
+      "sha256": "fa6083bfc2723563daf91debcd0249fcec2100f7d4ab7d812406366fa7e2975a",
+      "bytes": 967800,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/12-agent-engineering.en.v3.44.1.fec57a194714.pdf",
-      "pages": 27
+      "url": "https://florian.bruniaux.com/guides/12-agent-engineering.en.v3.46.0.fa6083bfc272.pdf",
+      "pages": 26
     },
     {
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/00-introduction-serie.qmd",
-      "sha256": "6efffb6bdc30fbca8187a5686d37ccee2a02e8b83faf6d74c355ab9323070391",
-      "bytes": 154165,
+      "sha256": "0a1afec8311841c31b57866bb9783c6b4bac6da38bd2eed2907be00cf034ccad",
+      "bytes": 1023193,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/fr/00-introduction-serie.epub"
     },
@@ -1560,18 +1564,18 @@
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/00-introduction-serie.qmd",
-      "sha256": "bc8f2dea0e6d142127abd4062e2072151fdb1ea3dd68d3676382c6a848a59ec8",
-      "bytes": 488981,
+      "sha256": "bb5a71c6b84f121160f6cc1914daae55a75c21c6264d4420ece7969501aa133e",
+      "bytes": 1002800,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/00-introduction-serie.fr.v3.44.1.bc8f2dea0e6d.pdf",
-      "pages": 20
+      "url": "https://florian.bruniaux.com/guides/00-introduction-serie.fr.v3.44.1.bb5a71c6b84f.pdf",
+      "pages": 19
     },
     {
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/01-prompts-efficaces.qmd",
-      "sha256": "ba1ab431d56f3ad28415c9c6fb712c9be69c5f30e41a6f54eae35badb6cb2636",
-      "bytes": 198689,
+      "sha256": "3930161258ee5cefc90f5cdde744fe06d0c7e235bac329d337dc25747b9a43ed",
+      "bytes": 1066616,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/fr/01-prompts-efficaces.epub"
     },
@@ -1579,18 +1583,18 @@
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/01-prompts-efficaces.qmd",
-      "sha256": "d479d38b5e735e824c5dc03b0117223eb4575feba2414ed53046b50bfa2889f9",
-      "bytes": 743492,
+      "sha256": "a0a57b3e639c2dfe656b84fb1f5dd8e23620fc0c87cc217afc6dd92c034df2bc",
+      "bytes": 1177069,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/01-prompts-efficaces.fr.v3.44.1.d479d38b5e73.pdf",
-      "pages": 43
+      "url": "https://florian.bruniaux.com/guides/01-prompts-efficaces.fr.v3.44.1.a0a57b3e639c.pdf",
+      "pages": 35
     },
     {
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/02-personnalisation.qmd",
-      "sha256": "315dda3d06ce2498507fe94d9ce34ff4932d982b3a517042f4b5f580671764eb",
-      "bytes": 192974,
+      "sha256": "8cb82cc560871bf6f698b49d69ce16ee62ad72befea438e135e0dc5b9f01260d",
+      "bytes": 1061955,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/fr/02-personnalisation.epub"
     },
@@ -1598,18 +1602,18 @@
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/02-personnalisation.qmd",
-      "sha256": "680094642a485aec053dc381c60d27e8a6779b4b6d9e1185e5757c2b420b1e65",
-      "bytes": 881988,
+      "sha256": "e6e75093684e66e4809ba900f57ce56574b5d8c3536aa7bcc406e2d6f4dff726",
+      "bytes": 1328135,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/02-personnalisation.fr.v3.44.1.680094642a48.pdf",
-      "pages": 46
+      "url": "https://florian.bruniaux.com/guides/02-personnalisation.fr.v3.44.1.e6e75093684e.pdf",
+      "pages": 40
     },
     {
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/03-securite.qmd",
-      "sha256": "9ffba135eb6f6692568e690510d1f3974bc1400d4a4dbbcab3fe5de6329ba8b1",
-      "bytes": 192600,
+      "sha256": "570759ad7f63b93a7ed72db7530d6616092f47e42afe35792417136810cfe7ca",
+      "bytes": 1063126,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/fr/03-securite.epub"
     },
@@ -1617,18 +1621,18 @@
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/03-securite.qmd",
-      "sha256": "652125748514b3c8236339e46dd1b7f897dcd411d06685ffc81d4b55c71e6403",
-      "bytes": 989483,
+      "sha256": "e566862b0bbf5f0052e6f873b3f81dce22315303fe0eed37ad2aeb2042f0974b",
+      "bytes": 1387183,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/03-securite.fr.v3.44.1.652125748514.pdf",
-      "pages": 45
+      "url": "https://florian.bruniaux.com/guides/03-securite.fr.v3.44.1.e566862b0bbf.pdf",
+      "pages": 38
     },
     {
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/04-architecture.qmd",
-      "sha256": "7b496637188d58924fd15a3d4bfb3f71fd8a650103dd35982d89d37c35073892",
-      "bytes": 212625,
+      "sha256": "385b4c41db76b7119e17fcec3bf726e39c6ed2a2373c761aeabcec35d5c34c30",
+      "bytes": 1081530,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/fr/04-architecture.epub"
     },
@@ -1636,18 +1640,18 @@
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/04-architecture.qmd",
-      "sha256": "e2e91b3bac1fe7d63073d89eff1c18637b4971350a099b213b414aef3760a792",
-      "bytes": 727813,
+      "sha256": "ba45fef00c93b2bc8db1964f6d89ca45e610dd9ce4fcb39c5a3194b94e46b59c",
+      "bytes": 1196073,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/04-architecture.fr.v3.44.1.e2e91b3bac1f.pdf",
-      "pages": 38
+      "url": "https://florian.bruniaux.com/guides/04-architecture.fr.v3.44.1.ba45fef00c93.pdf",
+      "pages": 32
     },
     {
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/05-equipe.qmd",
-      "sha256": "eb9ca6cd0948e1e0167b592b74a8c0bcaa7f1c47241956bbde9d9b005ead1bea",
-      "bytes": 196168,
+      "sha256": "4dd1f0a05c38f414381fd1a0d2797b2c88621d1df2202d955669b1c3e9cceb0c",
+      "bytes": 1065757,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/fr/05-equipe.epub"
     },
@@ -1655,18 +1659,18 @@
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/05-equipe.qmd",
-      "sha256": "ed954dc94afd51d250e4737cb0c55e7af1632ce80e97b4099f782faeb4f96598",
-      "bytes": 993360,
+      "sha256": "9d41b50603aa0aa3dbefc17e99949e7564e4e2229314317a702e2be09436e749",
+      "bytes": 1338220,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/05-equipe.fr.v3.44.1.ed954dc94afd.pdf",
-      "pages": 48
+      "url": "https://florian.bruniaux.com/guides/05-equipe.fr.v3.44.1.9d41b50603aa.pdf",
+      "pages": 39
     },
     {
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/06-privacy.qmd",
-      "sha256": "fb89a07cd51cf353b6397a25da2631eea02d07e8a3ec509bbe2d38f4f97c0589",
-      "bytes": 187996,
+      "sha256": "f2f647dfbd7e115843e0c8f1a5c6efd122cbfe27764ef1280ee41b5f01757758",
+      "bytes": 1056639,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/fr/06-privacy.epub"
     },
@@ -1674,18 +1678,18 @@
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/06-privacy.qmd",
-      "sha256": "88762e2fc16f2aa6bc23582109237e3b7b9956b07514a7a964b9c7f1d8619e1a",
-      "bytes": 621453,
+      "sha256": "37d95159f6cd7fb960d587a9456e40990094d0cea3a607ef8035287b28547825",
+      "bytes": 1124420,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/06-privacy.fr.v3.44.1.88762e2fc16f.pdf",
-      "pages": 34
+      "url": "https://florian.bruniaux.com/guides/06-privacy.fr.v3.44.1.37d95159f6cd.pdf",
+      "pages": 26
     },
     {
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/07-guide-reference.qmd",
-      "sha256": "36bc00f0535ec6ffeade6300bf6be50886c923f59bb008d03b6c8be8885dc9ff",
-      "bytes": 330260,
+      "sha256": "78611cd78403c1875506bcd196c5f93f270ddf900ebbc96a6d592cd4cab915a1",
+      "bytes": 1199283,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/fr/07-guide-reference.epub"
     },
@@ -1693,18 +1697,18 @@
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/07-guide-reference.qmd",
-      "sha256": "9c9bb07d022b7a1270ce22762011263ba8a4b59716efc49e560f890903ac3d28",
-      "bytes": 1423877,
+      "sha256": "7efdb6f77f36334bfb2c8775855493176ace3d84ff70a6fcdfcc3492e953c1d8",
+      "bytes": 1852015,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/07-guide-reference.fr.v3.44.1.9c9bb07d022b.pdf",
-      "pages": 76
+      "url": "https://florian.bruniaux.com/guides/07-guide-reference.fr.v3.44.1.7efdb6f77f36.pdf",
+      "pages": 65
     },
     {
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/08-agent-teams.qmd",
-      "sha256": "6da913571792670325e5c3e103f12691bdee3dda348afc6c8f73a623dc095a21",
-      "bytes": 252265,
+      "sha256": "62e2cf7e995f416e503fdd919d9b9ee4615fe318cb6105c34869ceafc4f2cd45",
+      "bytes": 1120847,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/fr/08-agent-teams.epub"
     },
@@ -1712,18 +1716,18 @@
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/08-agent-teams.qmd",
-      "sha256": "b58d168855b34c958c8d6614e535c5d6e2d2cca56470dde23bc94e8aeefadcca",
-      "bytes": 886826,
+      "sha256": "cee876405faf151492d1f5711e5eaba9fa9cad438c30737e237e8820738faf49",
+      "bytes": 1370551,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/08-agent-teams.fr.v3.44.1.b58d168855b3.pdf",
-      "pages": 50
+      "url": "https://florian.bruniaux.com/guides/08-agent-teams.fr.v3.44.1.cee876405faf.pdf",
+      "pages": 46
     },
     {
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/09-apprendre-avec-ia.qmd",
-      "sha256": "9d6cda7e9e065f107b988e9168cf051ce28db0f790de091167f594075bcde7d0",
-      "bytes": 221189,
+      "sha256": "863cd2b22cb07ddde422e4a8cc2b78d5f672d6a2ca1267c43a1c53e77bc9d3e8",
+      "bytes": 1089538,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/fr/09-apprendre-avec-ia.epub"
     },
@@ -1731,18 +1735,18 @@
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/09-apprendre-avec-ia.qmd",
-      "sha256": "2c752d403a8d09a05c381f307899cd3c733d9f6ed6d671e0c4afb4115781d921",
-      "bytes": 804586,
+      "sha256": "f6188207c6547e87800b66e35e6ce2fefeb7da6e55f5e0b1755dcc23d3d4a1fe",
+      "bytes": 1304012,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/09-apprendre-avec-ia.fr.v3.44.1.2c752d403a8d.pdf",
-      "pages": 46
+      "url": "https://florian.bruniaux.com/guides/09-apprendre-avec-ia.fr.v3.44.1.f6188207c654.pdf",
+      "pages": 38
     },
     {
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/10-budget-ia.qmd",
-      "sha256": "399955019f9153cfdfe1d32314db2f90a1090098f236d7de303a5409739df676",
-      "bytes": 194506,
+      "sha256": "84d01ab012381096eac3515dbb87a0fb661153f3e3eb53e2848a75ab97ad2792",
+      "bytes": 1063410,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/fr/10-budget-ia.epub"
     },
@@ -1750,18 +1754,18 @@
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/10-budget-ia.qmd",
-      "sha256": "c55da2054811f9a6449b777e645168985504d70144f6ac8eaa43d268eedfc623",
-      "bytes": 409007,
+      "sha256": "355d128f6d9c97ff5fe21e8876ab5fa0ed7c5de910cc106fa93419abe5d7509a",
+      "bytes": 936600,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/10-budget-ia.fr.v3.44.1.c55da2054811.pdf",
-      "pages": 26
+      "url": "https://florian.bruniaux.com/guides/10-budget-ia.fr.v3.44.1.355d128f6d9c.pdf",
+      "pages": 25
     },
     {
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/11-team-metrics.qmd",
-      "sha256": "e75a25d37314d39ab45d9c42d82abfcf063135efaef39dee1fcdc5c6c93954f7",
-      "bytes": 233127,
+      "sha256": "f1dfba78fc2bca594ace1007c20e3c3f5a403b8061f4dbe3e65ce56464173b99",
+      "bytes": 1101793,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/fr/11-team-metrics.epub"
     },
@@ -1769,18 +1773,18 @@
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/11-team-metrics.qmd",
-      "sha256": "9b3895c789055b0352b1c20ddf91ca67069edcf8d01dcd34c44a7d8ad5e24fc9",
-      "bytes": 539668,
+      "sha256": "dc5e620599d197d48ddb6e07486ab73a3adfb6863daa2c5d660871fd3a30f47c",
+      "bytes": 1066170,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/11-team-metrics.fr.v3.44.1.9b3895c78905.pdf",
-      "pages": 37
+      "url": "https://florian.bruniaux.com/guides/11-team-metrics.fr.v3.44.1.dc5e620599d1.pdf",
+      "pages": 31
     },
     {
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/12-agent-engineering.qmd",
-      "sha256": "1f6b2fe343c5edbcd56bc8d017d10df51402c96d759b5e4cf850491dc33a2529",
-      "bytes": 200869,
+      "sha256": "ca15a6c0b25f8a015b3afcae79dd90648e343e5b5de9c2b91557a880130e362a",
+      "bytes": 1069332,
       "format": "epub",
       "url": "https://cc.bruniaux.com/ebooks/epub/fr/12-agent-engineering.epub"
     },
@@ -1788,11 +1792,11 @@
       "collection": "whitepapers",
       "language": "fr",
       "source": "whitepapers/fr/12-agent-engineering.qmd",
-      "sha256": "ac215b399827f413131b0240c067065c259cfbf302229c947ce4356baf9650f0",
-      "bytes": 595464,
+      "sha256": "ae5dc207a4fcd856a080a06c738c16c7aac7dba3da98ea6642f30b6f85385bac",
+      "bytes": 1093504,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/12-agent-engineering.fr.v3.44.1.ac215b399827.pdf",
-      "pages": 39
+      "url": "https://florian.bruniaux.com/guides/12-agent-engineering.fr.v3.46.0.ae5dc207a4fc.pdf",
+      "pages": 34
     },
     {
       "collection": "card_archives",
