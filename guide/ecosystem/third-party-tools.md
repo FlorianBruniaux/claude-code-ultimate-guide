@@ -638,6 +638,36 @@ A local CLI and MCP server that indexes session transcripts across Claude Code a
 
 ---
 
+### ColdMemory
+
+A local-first AI agent memory CLI and stdio MCP server for Markdown notes and repository docs. Instead of embedding chunks into a vector database or running an LLM at ingest time, ColdMemory compiles a local SQLite store with pure Python stdlib and verifies live `file:line` quotes directly from disk on every query.
+
+| Attribute | Details |
+|-----------|---------|
+| **Source** | [GitHub: ColdStack-dev/coldstack](https://github.com/ColdStack-dev/coldstack) / [PyPI: coldmemory](https://pypi.org/project/coldmemory/0.3.8/) |
+| **Install** | `pip install coldmemory`, `brew install coldstack-dev/tap/coldmemory`, or `/plugin marketplace add coldstack-dev/coldstack` then `/plugin install coldmemory@coldstack` |
+| **Quick test** | `uvx coldmemory demo` (self-contained temporary store, zero files left behind) |
+| **Language** | Python 3.11+ (pure stdlib, `dependencies = []`) |
+| **License** | Apache-2.0 |
+
+**Key features**:
+
+- **Live disk grounding**: every query returns `file:line` quotes verified from disk; deleted files are forgotten on the next query
+- **Keyed Decision Ledger (`--why-not`)**: records explicit project decisions so current rules override stale log repetition and survive context compaction
+- **Low schema overhead**: single-tool MCP mode (`--tools memory_ask`) uses 234 `o200k_base` schema tokens (198 wire tokens) over stdio, with `$0` LLM calls at ingest
+- **Secret redaction**: strips detected secrets on ingest before indexing
+- **Native Claude Code plugin**: ships `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, and `.mcp.json` on `main`, and is listed in the Official MCP Registry (`io.github.coldstack-dev/coldmemory`)
+
+**When to choose ColdMemory over deja-vu or claude-code-viewer**:
+
+- You want grounded retrieval over curated Markdown notes, ADRs, and repository docs rather than raw session transcripts
+- You need a strict local-only Python stdlib MCP server with zero runtime dependencies and zero ingest API costs
+- You want explicit decision records (`--why-not`) that override conflicting older notes after compaction
+
+**Limitations**: Early release (`v0.3.8`, macOS and Linux only). Indexes local Markdown notes and repository docs rather than passively capturing raw Claude Code UI transcripts without configuration. No web UI or cost/latency dashboard.
+
+---
+
 ### Entire CLI
 
 Git-integrated capture of agent sessions, and terminal client of the Entire Git forge.
