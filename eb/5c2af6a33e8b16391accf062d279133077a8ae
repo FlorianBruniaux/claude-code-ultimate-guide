@@ -1,0 +1,23 @@
+CHANGELOG.md
+  s_88c456cd690340::t_8324757145045c 9-13
+guide/core/claude-2026-year-in-review.md
+  s_88c456cd690340::t_ac407f6a818c7e 2-3,7-9
+guide/ecosystem/context-engineering-tools.md
+  s_88c456cd690340::t_1645734d88f024 2-3,7,13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "eb5c2af6a33e8b16391accf062d279133077a8ae",
+  "prompts": {},
+  "sessions": {
+    "s_88c456cd690340": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c039-0bcc-7fd1-b112-3a3fb7d379f1",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
