@@ -6,6 +6,8 @@ contributes:
   formats:
     typst:
       syntax-highlighting: idiomatic
+      font-paths:
+        - _extensions/whitepaper/fonts
       filters:
         - table-widths.lua
       template-partials:

@@ -15,6 +15,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Update `machine-readable/publications.json` for the 26 restyled whitepapers and the two full guides: URLs, SHA-256 checksums, sizes and page counts.
 - Document the full-guide template and the font requirements in `docs/workflows/whitepaper-build.md`.
 
+### Recap cards and cheatsheets: personal-brand layout
+
+- Render the 116 recap cards with the personal-brand layout of the whitepapers: charcoal header band with the card number, ivory page, orange accent, Barlow Condensed and IBM Plex embedded from `whitepapers/_extensions/recap-card/fonts/`. Every card still fits one A4 page. The previous renders fell back to a serif font for code, because Inter and JetBrains Mono were missing on the build machine.
+- Render the English and French cheatsheets with the same layout (4 and 5 pages, previously 5 and 6). The two `cheatsheet` extension copies are now identical: the Golden Rules title and the Do/Don't labels follow the document language.
+- Publish the new cards and series ZIPs on the portfolio, point the landing card links and email ZIPs to them, and replace the landing cheatsheet PDFs. `machine-readable/publications.json` records the new URLs, checksums, sizes and page counts, and lists only the four brand fonts.
+
 ### Claude Code releases 2.1.341 and 2.1.345
 
 - **Claude Code Releases**: tracking updated from v2.1.340 to v2.1.345 in [release history](guide/core/claude-code-releases.md), the YAML registry and its MCP mirror. Dates come from npm publication metadata; 2.1.342 to 2.1.344 have no upstream changelog entry and are skipped.

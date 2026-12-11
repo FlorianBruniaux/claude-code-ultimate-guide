@@ -33,7 +33,7 @@ cd whitepapers && ./render-epub.sh fr   # French only
 cd whitepapers && ./render-epub.sh en   # English only
 ```
 
-**PDF stack**: Quarto → bundled Typst → PDF. Templates: `whitepapers/{fr,en}/_extensions/whitepaper/` for the whitepapers and `whitepapers/_extensions/whitepaper/` for the full guides, all in the personal-brand layout (charcoal and ivory pages, orange accent) with Barlow Condensed and IBM Plex embedded from each extension's `fonts/` folder.
+**PDF stack**: Quarto → bundled Typst → PDF. Templates: `whitepapers/{fr,en}/_extensions/whitepaper/` for the whitepapers, `whitepapers/_extensions/whitepaper/` for the full guides, `whitepapers/_extensions/recap-card/` for the recap cards and `whitepapers/{fr,en}/_extensions/cheatsheet/` (identical copies) for the cheatsheets, all in the personal-brand layout (charcoal and ivory pages, orange accent) with Barlow Condensed and IBM Plex embedded from each extension's `fonts/` folder.
 
 **EPUB stack**: Quarto → Pandoc → EPUB3. CSS: `whitepapers/epub-styles.css`. Cover: `_extensions/whitepaper/assets/claude-code-ai-logo.jpg`.
 
@@ -56,7 +56,7 @@ cd whitepapers/recap-cards && ./render-recap-cards.sh fr
 cd whitepapers/recap-cards && ./render-recap-cards.sh all
 ```
 
-**Stack**: `recap-card` extension (`whitepapers/_extensions/recap-card/`). Format `recap-card-typst`. Same Bold Guy palette.
+**Stack**: `recap-card` extension (`whitepapers/_extensions/recap-card/`). Format `recap-card-typst`. Personal-brand layout of the whitepapers (charcoal header band, ivory page, orange accent), with Barlow Condensed and IBM Plex embedded from the extension's `fonts/` folder. A card must still fit one A4 page: the validator fails on a second page.
 
 **Sources**: `whitepapers/recap-cards/fr/*.qmd` (FR), `whitepapers/recap-cards/en/*.qmd` (EN).
 
@@ -91,8 +91,9 @@ output hashes; a successful render does not establish semantic accuracy.
 
 Requirements: Python 3 and Quarto 1.10.18 or later with bundled Typst. The
 whitepaper and full-guide extensions ship Barlow Condensed and IBM Plex in
-their `fonts/` folders (`font-paths`). Recap cards still need Inter and
-JetBrains Mono installed, and the cheatsheets Helvetica Neue and JetBrains Mono. The extensions select native Typst syntax highlighting
+their `fonts/` folders (`font-paths`); the recap-card extension carries its own
+copy, and the cheatsheet extensions load the whitepaper `fonts/` folder next to
+them. No system font is required. The extensions select native Typst syntax highlighting
 (`syntax-highlighting: idiomatic`) to preserve code lines with the custom raw-text
 styles. Quarto 1.9 changed the default highlighter; see its
 [Typst documentation](https://quarto.org/docs/output-formats/typst.html). `pdfinfo`, when installed, also checks readability and
