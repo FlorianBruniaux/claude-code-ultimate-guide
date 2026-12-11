@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Guide hubs and implementation references
+
+- Distinguish the context-tools implementation reference from the public tool-selection hub, with a descriptive link between the two reading steps.
+- Present the Claude in 2026 guide as the dated source reference behind the setup decisions and checklist. Preserve its snapshot date, tables, measurements and verification limits.
+
 ### Full guides: personal-brand layout and emailed downloads
 
 - Render the English and French full guides (`whitepapers/guide-export*.qmd`) with the personal-brand Typst template of the whitepapers: the root `whitepapers/_extensions/whitepaper/` extension now carries the same template, fonts and assets, plus a `paper-label` cover field ("Full guide", "Guide complet") and drawn equivalents for the extra pictographs of the guide. Every rebuilt PDF embeds Barlow Condensed and IBM Plex only, except a CJK fallback for the three Chinese characters of the Wenyan entry.

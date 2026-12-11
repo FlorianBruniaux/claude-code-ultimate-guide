@@ -1,10 +1,12 @@
 ---
-title: "Claude in 2026: Year in Review"
-description: "Dated, source-checked review of what Anthropic shipped around Claude and Claude Code in 2026: model releases and retirements, Claude Code versions and features, plans and limits, platform and MCP changes, security incidents and advisories, API and SDK changes, the open-source ecosystem, research, and the signals for early 2027"
+title: "Claude in 2026: Dated Reference"
+description: "Dated source tables for Claude and Claude Code changes in 2026: models, releases, plans, security and API updates, with verification limits."
 tags: [reference, releases, models, claude-code, security, guide]
 ---
 
-# Claude in 2026: year in review
+# Claude in 2026: dated changes and source reference
+
+This dated reference keeps the change tables, sources, verification method and rejected claims behind the [Claude in 2026 setup decisions and checklist](https://cc.bruniaux.com/claude-2026/). Use the overview to decide what to check in your setup, and this page to inspect the evidence.
 
 > **Reading time**: ≈20 minutes
 >
