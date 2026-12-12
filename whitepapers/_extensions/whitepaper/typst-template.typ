@@ -388,10 +388,10 @@
     ]
     #mono-label(size: 8.5pt, fill: band-accent)[#if date != none [#date · ]#l-edition #wp-version]
     #v(8pt)
-    #block(width: 100%)[#par(leading: 0.15em, justify: false)[#display(46pt, fill: band-text)[#title]]]
+    #block(width: 100%)[#par(leading: 18pt, justify: false)[#display(46pt, fill: band-text)[#title]]]
     #if subtitle != none [
       #v(10pt)
-      #block(width: 92%)[#par(leading: 0.3em, justify: false)[#display(21pt, fill: orange)[#subtitle]]]
+      #block(width: 92%)[#par(leading: 8pt, justify: false)[#display(21pt, fill: orange)[#subtitle]]]
     ]
 
     #v(1.1cm)

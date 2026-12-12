@@ -93,11 +93,11 @@ def input_hashes(job):
             raise ValueError(f"Missing extension {extension}: {job['source']}")
     for name in ("nocite.lua", "fix-lists.lua"):
         paths.add(ROOT / "whitepapers" / name)
-    # EPUB-only inputs: the stylesheet and the directory metadata that embeds
+    # EPUB-only inputs: the stylesheet, its filter and the directory metadata that embeds
     # the fonts. They must not invalidate the PDFs, whose bytes are not
     # reproducible across renders.
     if job["format"] == "epub":
-        paths.add(ROOT / "whitepapers" / "epub-styles.css")
+        paths.update(ROOT / "whitepapers" / name for name in ("epub-styles.css", "epub.lua"))
         metadata = (ROOT / job["source"]).parent / "_quarto.yml"
         if metadata.is_file():
             paths.add(metadata)
@@ -106,6 +106,49 @@ def input_hashes(job):
         paths.add(ROOT / f"guide/ultimate-guide{suffix}.md")
         paths.add(ROOT / "scripts/preprocess-guide.py")
     return {path.relative_to(ROOT).as_posix(): digest(path) for path in sorted(paths)}
+
+
+MONTHS = {
+    "en": ("January", "February", "March", "April", "May", "June", "July",
+           "August", "September", "October", "November", "December"),
+    "fr": ("janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+           "août", "septembre", "octobre", "novembre", "décembre"),
+}
+COVER_FIELDS = ("title", "subtitle", "author", "version", "wp-version",
+                "series", "paper-label", "wp-number", "lang", "region")
+
+
+def render_cover(job, target):
+    """Render the PDF cover page of one source as the PNG cover of its EPUB.
+
+    The Typst template is compiled with the cover metadata and no content, so
+    both formats share one cover design. The front matter of the sources uses
+    one double-quoted or bare scalar per line.
+    """
+    source = ROOT / job["source"]
+    front_matter = source.read_text().split("\n---", 1)[0]
+    fields = {}
+    for key, value in re.findall(r"^([a-z-]+):[ \t]+(.+?)[ \t]*$", front_matter, re.MULTILINE):
+        fields[key] = value[1:-1] if value[:1] == value[-1:] == '"' else value
+    for key in ("title", "date", "version", "wp-version"):
+        if not fields.get(key):
+            raise ValueError(f"Missing cover field {key}: {job['source']}")
+    year, month, _ = fields["date"].split("-")
+    values = {key: fields[key] for key in COVER_FIELDS if key in fields}
+    values["date"] = f"{MONTHS[job['language']][int(month) - 1]} {year}"
+    template = source.parent / "_extensions/whitepaper"
+    program = (template / "typst-template.typ").read_text() + "\n#whitepaper(\n"
+    program += "".join(f'  {key}: sys.inputs.at("{key}"),\n' for key in values)
+    program += "  toc: false,\n  [],\n)\n"
+    command = ["quarto", "typst", "compile", "-", str(target), "--root", str(source.parent),
+               "--font-path", str(template / "fonts"), "--ignore-system-fonts",
+               "--pages", "1", "--format", "png", "--ppi", "194"]
+    for key, value in values.items():
+        command += ["--input", f"{key}={value}"]
+    process = subprocess.run(command, cwd=source.parent, input=program, text=True,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if process.returncode or not target.is_file():
+        raise RuntimeError(f"Cover failed: {job['output']}\n{process.stdout}")
 
 
 def render(job, destination, resume):
@@ -121,10 +164,16 @@ def render(job, destination, resume):
     source = ROOT / job["source"]
     # Different formats of the same source run in sequence to avoid Quarto
     # temporary-file collisions. Independent sources may render concurrently.
-    process = subprocess.run(["quarto", "render", source.name, "--to", job["format"],
-                              "-M", "from:markdown+lists_without_preceding_blankline"],
-                             cwd=source.parent, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                             text=True)
+    command = ["quarto", "render", source.name, "--to", job["format"],
+               "-M", "from:markdown+lists_without_preceding_blankline"]
+    if job["format"] == "epub":
+        cover = output.with_suffix(".cover.png")
+        render_cover(job, cover)
+        # Replaces the generic epub-cover-image of the front matter.
+        command += [f"--epub-cover-image={cover}",
+                    f"--lua-filter={ROOT / 'whitepapers/epub.lua'}"]
+    process = subprocess.run(command, cwd=source.parent, stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, text=True)
     output.with_suffix(output.suffix + ".log").write_text(process.stdout)
     if process.returncode:
         raise RuntimeError(f"Render failed: {job['output']} (see its .log file)")

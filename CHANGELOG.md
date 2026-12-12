@@ -20,12 +20,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Update `machine-readable/publications.json` for the 26 restyled whitepapers and the two full guides: URLs, SHA-256 checksums, sizes and page counts.
 - Document the full-guide template and the font requirements in `docs/workflows/whitepaper-build.md`.
 
-### EPUB editions: personal-brand stylesheet
+### EPUB editions: personal-brand layout
 
-- Restyle the 28 EPUB editions (26 whitepapers and the two full guides) to match the PDFs: Barlow Condensed headings, IBM Plex Sans body, IBM Plex Mono code, charcoal table headers, brick links and callout rules, orange accents. `whitepapers/epub-styles.css` overrides Quarto's inline callout colours and leaves the page background to the reading app.
+- Restyle the 28 EPUB editions (26 whitepapers and the two full guides) to match the PDFs: large orange chapter numbers, Barlow Condensed titles, IBM Plex Sans body, IBM Plex Mono code, ruled tables, one callout style, and a table of contents in the text colour with hanging section numbers.
+- Keep `whitepapers/epub-styles.css` readable on light and dark pages. Apple Books in dark mode forces the text colour and clears every background, so accents no longer rely on fills. The page background stays with the reading app.
 - Embed the four brand TTF files from `_extensions/whitepaper/fonts/` in every EPUB. The previous stylesheet pointed at `fonts/` relative to `EPUB/styles/`, a path absent from the built archives, and its WOFF2 files were not tracked, so a clean checkout embedded nothing. `whitepapers/{fr,en}/_quarto.yml` are now tracked, and the full-guide wrappers list the fonts themselves.
-- `scripts/render-publications.py` counts the stylesheet and `_quarto.yml` as EPUB inputs only, so a stylesheet edit no longer invalidates the PDFs.
-- The cover image is unchanged.
+- Restore the recap sheet of 11 French whitepapers, an empty section in their EPUB because the component is raw Typst. The new `whitepapers/epub.lua` filter converts it, and replaces English curly quotes with guillemets in French editions.
+- Fix the MCP chapter of both full-guide EPUBs, malformed XHTML because a `<details>` block wrapped several headings. The filter unfolds these blocks and sets their summary in bold.
+- Give every EPUB the cover of its PDF (series label, number, title, edition, guide version, date) instead of the generic logo. `scripts/render-publications.py` compiles the cover page of the Typst template to PNG from the front matter of each source.
+- Loosen the line spacing of two-line titles on the whitepaper and full-guide cover template, where accents and descenders touched the neighbouring line. The published PDFs keep the previous spacing until their next render.
+- `scripts/render-publications.py` counts the stylesheet, the filter and `_quarto.yml` as EPUB inputs only, so an EPUB edit no longer invalidates the PDFs.
 
 ### Recap cards and cheatsheets: personal-brand layout
 
