@@ -1,0 +1,33 @@
+CHANGELOG.md
+  s_d726e8d08b74fa::t_091e4f29c798df 35-40
+docs/workflows/whitepaper-build.md
+  s_d726e8d08b74fa::t_2e2ba88199f018 59
+whitepapers/_extensions/recap-card/typst-show.typ
+  s_d726e8d08b74fa::t_9733dbda5e98d8 32-34
+whitepapers/_extensions/recap-card/typst-template.typ
+  s_d726e8d08b74fa::t_7d3f5727bfc099 176,246,369-378,380-418
+whitepapers/recap-cards/en/03-permission-modes.qmd
+  s_d726e8d08b74fa::t_ca0ff2e1b870ae 13
+whitepapers/recap-cards/en/c08-surface-attaque-menaces.qmd
+  s_d726e8d08b74fa::t_ff840ff07b0a12 13
+whitepapers/recap-cards/fr/03-permission-modes.qmd
+  s_d726e8d08b74fa::t_3599488cce883b 13
+whitepapers/recap-cards/fr/c08-surface-attaque-menaces.qmd
+  s_d726e8d08b74fa::t_83db7d19ddae8c 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c7b96020ff043cb5ae5da838300ea7933aadc1e8",
+  "prompts": {},
+  "sessions": {
+    "s_d726e8d08b74fa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f3fea928-543c-43f8-b79b-df92dbfe889c",
+        "model": "unknown"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
