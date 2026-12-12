@@ -18,19 +18,11 @@ runs:
         sudo apt-get update -q
         sudo apt-get install -y pandoc
 
-    - name: Install Inter + JetBrains Mono fonts
+    # The brand fonts ship with the Typst extensions. This one only covers the
+    # few Chinese characters of the guide, which otherwise print as empty boxes.
+    - name: Install a Chinese fallback font
       shell: bash
-      run: |
-        mkdir -p ~/.local/share/fonts
-        # Inter
-        curl -sL https://github.com/rsms/inter/releases/download/v4.0/Inter-4.0.zip -o /tmp/inter.zip
-        unzip -q /tmp/inter.zip -d /tmp/inter
-        find /tmp/inter -name "*.ttf" -exec cp {} ~/.local/share/fonts/ \;
-        # JetBrains Mono
-        curl -sL https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip -o /tmp/jbmono.zip
-        unzip -q /tmp/jbmono.zip -d /tmp/jbmono
-        find /tmp/jbmono -name "*.ttf" -exec cp {} ~/.local/share/fonts/ \;
-        fc-cache -f
+      run: sudo apt-get install -y fonts-wqy-microhei
 
     - name: Check guide translation provenance
       id: translation
@@ -49,7 +41,7 @@ runs:
 
     - name: Render reviewed guide languages
       shell: bash
-      run: TYPST_FONT_PATHS="$HOME/.local/share/fonts" python3 scripts/render-publications.py --lang "${{ steps.translation.outputs.languages }}" --collections guides --jobs 2
+      run: python3 scripts/render-publications.py --lang "${{ steps.translation.outputs.languages }}" --collections guides --jobs 2
 
     - name: Preserve source and output evidence
       uses: actions/upload-artifact@v4

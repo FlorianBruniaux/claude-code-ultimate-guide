@@ -27,6 +27,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Keep a callout title with its content in those PDFs. Ten callouts left their title alone at the bottom of a page.
 - Raise the edition (PATCH) of the nine French whitepapers whose text changed. See `whitepapers/CHANGELOG.md`.
 
+### Release exports and recap card T08
+
+- Install `fonts-wqy-microhei` in the guide export build. The GitHub release PDFs printed the Chinese name of the Wenyan mode as empty boxes. Drop the Inter and JetBrains Mono downloads, unused since the brand fonts ship with the Typst extensions.
+- Restore a missing accent on the French recap card T08 (edition 1.0.2).
+
 ### EPUB editions: personal-brand layout
 
 - Restyle the 28 EPUB editions (26 whitepapers and the two full guides) to match the PDFs: large orange chapter numbers, Barlow Condensed titles, IBM Plex Sans body, IBM Plex Mono code, ruled tables, one callout style, and a table of contents in the text colour with hanging section numbers.
