@@ -32,6 +32,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Install `fonts-wqy-microhei` in the guide export build. The GitHub release PDFs printed the Chinese name of the Wenyan mode as empty boxes. Drop the Inter and JetBrains Mono downloads, unused since the brand fonts ship with the Typst extensions.
 - Restore a missing accent on the French recap card T08 (edition 1.0.2).
 
+### Recap cards: balanced columns and larger text
+
+- Split each two-column card where both columns end at the closest height, with a preference for a section start. Before, 59 of the 116 cards filled less than a quarter of their second column.
+- Enlarge the content of a card by up to 25% when the page has room. The new `max-zoom` front-matter field lowers that limit; cards T03 and C08 set it to 1 because their narrow table cells hold long words.
+- Wording is unchanged and every card still fits one page. Nine cards no longer repeat a table header, because the table is no longer cut between columns.
+
 ### EPUB editions: personal-brand layout
 
 - Restyle the 28 EPUB editions (26 whitepapers and the two full guides) to match the PDFs: large orange chapter numbers, Barlow Condensed titles, IBM Plex Sans body, IBM Plex Mono code, ruled tables, one callout style, and a table of contents in the text colour with hanging section numbers.

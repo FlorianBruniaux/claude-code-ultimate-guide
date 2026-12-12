@@ -56,7 +56,7 @@ cd whitepapers/recap-cards && ./render-recap-cards.sh fr
 cd whitepapers/recap-cards && ./render-recap-cards.sh all
 ```
 
-**Stack**: `recap-card` extension (`whitepapers/_extensions/recap-card/`). Format `recap-card-typst`. Personal-brand layout of the whitepapers (charcoal header band, ivory page, orange accent), with Barlow Condensed and IBM Plex embedded from the extension's `fonts/` folder. A card must still fit one A4 page: the validator fails on a second page.
+**Stack**: `recap-card` extension (`whitepapers/_extensions/recap-card/`). Format `recap-card-typst`. Personal-brand layout of the whitepapers (charcoal header band, ivory page, orange accent), with Barlow Condensed and IBM Plex embedded from the extension's `fonts/` folder. A card must still fit one A4 page: the validator fails on a second page. The template balances the two columns and enlarges the content by up to 25% when the page has room. Set `max-zoom: 1` in the front matter when long words overflow narrow table cells, or insert a `#colbreak()` to choose the split yourself (this turns balancing and enlargement off).
 
 **Sources**: `whitepapers/recap-cards/fr/*.qmd` (FR), `whitepapers/recap-cards/en/*.qmd` (EN).
 

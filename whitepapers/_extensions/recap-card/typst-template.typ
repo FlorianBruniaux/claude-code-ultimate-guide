@@ -173,6 +173,7 @@
   date: none,
   lang: "fr",
   layout: "two-col",
+  max-zoom: 1.25, // lower it for a card whose narrow table cells hold long words
   doc,
 ) = {
   let fr = lang == "fr"
@@ -242,7 +243,7 @@
       )
     },
   ))
-  pad(x: -mx, block(width: 100%, height: 2.5pt, fill: orange, above: 0pt, below: 0pt))
+  pad(x: -mx, block(width: 100%, height: 2.5pt, fill: orange, above: 0pt, below: 0pt)[#metadata(none) <card-head>])
   v(9pt)
 
   // ==========================================
@@ -365,9 +366,55 @@
   // CONTENT LAYOUT
   // ==========================================
 
-  if layout == "two-col" {
-    columns(2, gutter: 14pt, doc)
-  } else {
+  // Split the card where both columns end at the closest height, with a
+  // preference for a section start, then enlarge the content (up to max-zoom) when
+  // the page has room. Typst fills the first column before the second, which
+  // left many second columns nearly empty. A manual #colbreak() wins, and a card
+  // too long for this split keeps the plain flow.
+  let gutter = 14pt
+  let kids = if doc.has("children") { doc.children } else { () }
+  let is-gap(it) = it.func() == parbreak or it.func() == [ ].func()
+
+  if layout != "two-col" {
     doc
+  } else if kids.len() == 0 or kids.any(it => it.func() == colbreak) {
+    columns(2, gutter: gutter, doc)
+  } else {
+    // Break only between blocks: never inside a paragraph or a list, never
+    // right after a heading
+    let breaks = range(1, kids.len()).filter(k => {
+      let next = kids.at(k).func()
+      if is-gap(kids.at(k)) or next in (list.item, enum.item) { return false }
+      if next != heading and kids.at(k - 1).func() != parbreak { return false }
+      let before = kids.slice(0, k).filter(it => not is-gap(it))
+      before.len() > 0 and before.last().func() != heading
+    })
+    std.layout(size => context {
+      // Measured from the header rule, which stays on page 1 even while the
+      // content is tried on page 2. 24pt covers the rule and the gaps below it.
+      let head = query(<card-head>)
+      let head-y = if head.len() > 0 { head.first().location().position().y } else { 150pt }
+      let room = size.height - head-y - 24pt
+      let best = none
+      let zoom = 1
+      for z in (1.25, 1.2, 1.15, 1.1, 1.05, 1).filter(z => z <= max-zoom) {
+        let col = (size.width / z - gutter) / 2
+        let height(part) = measure(block(width: col, part.join())).height
+        for k in breaks {
+          let tallest = calc.max(height(kids.slice(0, k)), height(kids.slice(k)))
+          // Dearest break: between a table or code block and the line introducing it
+          let next = kids.at(k).func()
+          let cost = tallest + if next == heading { 0pt } else if next in (figure, table, raw) { 120pt } else { 40pt }
+          if tallest * z <= room and (best == none or cost < best.cost) { best = (cost: cost, at: k) }
+        }
+        if best != none { zoom = z; break }
+      }
+      if best == none { columns(2, gutter: gutter, doc) } else {
+        scale(zoom * 100%, reflow: true, origin: top + left, block(width: size.width / zoom, grid(
+          columns: (1fr, 1fr), column-gutter: gutter,
+          kids.slice(0, best.at).join(), kids.slice(best.at).join(),
+        )))
+      }
+    })
   }
 }
