@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Claude API costs
+
+- Add reproducible Sonnet 5.5 and Opus 5.5 prompt-cache cost examples and link them from the local-versus-cloud decision framework. Suggested by @MartinCampbell1 in #140.
+
 ### Guide hubs and implementation references
 
 - Distinguish the context-tools implementation reference from the public tool-selection hub, with a descriptive link between the two reading steps.
