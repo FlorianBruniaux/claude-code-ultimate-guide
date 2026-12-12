@@ -1,0 +1,23 @@
+CHANGELOG.md
+  s_04e3b477da015f::t_cdec304384a5df 9-12
+guide/ecosystem/local-vs-cloud-inference.md
+  s_04e3b477da015f::t_fd6bc1dea3846e 663-664
+guide/ops/ai-unit-economics.md
+  s_04e3b477da015f::t_2834bea7b62835 86-105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "63ea3d412739a0281238f767f034e461557f484e",
+  "prompts": {},
+  "sessions": {
+    "s_04e3b477da015f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bea-88bf-7251-a929-e000d92e547d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
