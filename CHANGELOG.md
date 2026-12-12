@@ -20,6 +20,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Update `machine-readable/publications.json` for the 26 restyled whitepapers and the two full guides: URLs, SHA-256 checksums, sizes and page counts.
 - Document the full-guide template and the font requirements in `docs/workflows/whitepaper-build.md`.
 
+### EPUB editions: personal-brand stylesheet
+
+- Restyle the 28 EPUB editions (26 whitepapers and the two full guides) to match the PDFs: Barlow Condensed headings, IBM Plex Sans body, IBM Plex Mono code, charcoal table headers, brick links and callout rules, orange accents. `whitepapers/epub-styles.css` overrides Quarto's inline callout colours and leaves the page background to the reading app.
+- Embed the four brand TTF files from `_extensions/whitepaper/fonts/` in every EPUB. The previous stylesheet pointed at `fonts/` relative to `EPUB/styles/`, a path absent from the built archives, and its WOFF2 files were not tracked, so a clean checkout embedded nothing. `whitepapers/{fr,en}/_quarto.yml` are now tracked, and the full-guide wrappers list the fonts themselves.
+- `scripts/render-publications.py` counts the stylesheet and `_quarto.yml` as EPUB inputs only, so a stylesheet edit no longer invalidates the PDFs.
+- The cover image is unchanged.
+
 ### Recap cards and cheatsheets: personal-brand layout
 
 - Render the 116 recap cards with the personal-brand layout of the whitepapers: charcoal header band with the card number, ivory page, orange accent, Barlow Condensed and IBM Plex embedded from `whitepapers/_extensions/recap-card/fonts/`. Every card still fits one A4 page. The previous renders fell back to a serif font for code, because Inter and JetBrains Mono were missing on the build machine.

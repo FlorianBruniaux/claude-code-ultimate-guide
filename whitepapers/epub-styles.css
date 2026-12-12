@@ -1,156 +1,174 @@
 /* ============================================================
-   EPUB Styles — Claude Code Ultimate Guide
-   Bold Guy Palette (Warm Beige + Orange Brûlé)
-   Fonts: Inter (body) + JetBrains Mono (code) — embedded
+   EPUB styles, Claude Code Ultimate Guide
+   Personal-brand layout, aligned on the Typst PDF templates:
+   charcoal ink, ivory surfaces, brick accent, orange rules.
+   Fonts: Barlow Condensed 700 (headings), IBM Plex Sans 400/600
+   (body), IBM Plex Mono 400 (code). Each EPUB embeds the TTF files
+   from _extensions/whitepaper/fonts/ through `epub-fonts`; Pandoc
+   stores them in EPUB/fonts/, next to EPUB/styles/, hence "../fonts/".
+   No body background: reading apps keep control of night mode.
    ============================================================ */
 
-/* --- Embedded Fonts --- */
-@font-face {
-  font-family: "Inter";
-  src: url("fonts/Inter-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+@namespace epub "http://www.idpf.org/2007/ops";
 
+/* --- Embedded fonts --- */
 @font-face {
-  font-family: "Inter";
-  src: url("fonts/Inter-Italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Inter";
-  src: url("fonts/Inter-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Inter";
-  src: url("fonts/Inter-MediumItalic.woff2") format("woff2");
-  font-weight: 500;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Inter";
-  src: url("fonts/Inter-Bold.woff2") format("woff2");
+  font-family: "Barlow Condensed";
+  src: url("../fonts/barlow-condensed-700.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
-  font-display: swap;
 }
 
 @font-face {
-  font-family: "Inter";
-  src: url("fonts/Inter-BoldItalic.woff2") format("woff2");
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/ibm-plex-sans-400.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
 }
 
 @font-face {
-  font-family: "JetBrains Mono";
-  src: url("fonts/JetBrainsMono-Bold.woff2") format("woff2");
-  font-weight: 700;
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/ibm-plex-sans-600.ttf") format("truetype");
+  font-weight: 600;
   font-style: normal;
-  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-400.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
 }
 
 /* --- Global --- */
 body {
-  font-family: "Inter", "Helvetica Neue", "Arial", sans-serif;
+  font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
   font-size: 0.95em;
-  line-height: 1.75;
-  color: #1a1207;
-  background-color: #ffffff;
-  max-width: 680px;
+  line-height: 1.65;
+  color: #0a0a0a;
   margin: 0 auto;
-  padding: 2em 2.5em;
+  padding: 1.5em 2em;
 }
 
-/* --- Headings --- */
-h1, h2, h3, h4, h5, h6 {
-  color: #1a1207;
-  line-height: 1.25;
-  margin-top: 1.5em;
-  margin-bottom: 0.5em;
+/* --- Headings: Barlow Condensed, charcoal --- */
+h1, h2, h3 {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
   font-weight: 700;
+  color: #0a0a0a;
+  line-height: 1.1;
+  margin-top: 1.6em;
+  margin-bottom: 0.5em;
+  page-break-after: avoid;
 }
 
 h1 {
-  font-size: 1.8em;
-  letter-spacing: -0.02em;
-  border-bottom: 3px solid #d4520a;
+  font-size: 2em;
   padding-bottom: 0.25em;
+  border-bottom: 3px solid #f97316;
 }
 
 h2 {
-  font-size: 1.4em;
-  color: #d4520a;
-  letter-spacing: -0.01em;
+  font-size: 1.55em;
+  padding-left: 0.45em;
+  border-left: 0.35em solid #f97316;
 }
 
 h3 {
-  font-size: 1.15em;
-  color: #4a3f31;
+  font-size: 1.25em;
+  color: #45413f;
 }
 
 h4, h5, h6 {
+  font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 600;
   font-size: 1em;
-  color: #4a3f31;
+  color: #a63f05;
+  margin-top: 1.3em;
+  margin-bottom: 0.4em;
+  page-break-after: avoid;
 }
 
-/* --- Links --- */
-a {
-  color: #d4520a;
-  text-decoration: none;
+.header-section-number {
+  color: #a63f05;
+  margin-right: 0.3em;
 }
 
-a:hover {
-  text-decoration: underline;
+/* --- Title page --- */
+.titlepage {
+  margin-top: 2em;
 }
 
-/* --- Paragraphs --- */
+.titlepage .title {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  font-size: 2.6em;
+  line-height: 1.05;
+  color: #0a0a0a;
+  border-bottom: 4px solid #f97316;
+  padding-bottom: 0.2em;
+}
+
+.titlepage .subtitle {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  font-size: 1.4em;
+  line-height: 1.2;
+  color: #a63f05;
+}
+
+.titlepage .author,
+.titlepage .date {
+  font-family: "IBM Plex Mono", Menlo, "Courier New", monospace;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #69615a;
+}
+
+/* --- Text --- */
 p {
   margin: 0.75em 0;
 }
 
-/* --- Code (inline) --- */
+a {
+  color: #a63f05;
+  text-decoration: underline;
+}
+
+strong, b {
+  font-weight: 600;
+  color: #0a0a0a;
+}
+
+em, i {
+  color: #45413f;
+}
+
+/* --- Inline code --- */
 code {
-  font-family: "JetBrains Mono", "Menlo", "Courier New", monospace;
-  font-size: 0.87em;
-  background-color: #f5f0eb;
-  color: #1a1207;
-  padding: 0.1em 0.35em;
-  border-radius: 3px;
+  font-family: "IBM Plex Mono", Menlo, "Courier New", monospace;
+  font-size: 0.86em;
+  background-color: #eae5dc;
+  color: #0a0a0a;
+  padding: 0.08em 0.3em;
+  border-radius: 2px;
 }
 
 /* --- Code blocks --- */
 pre {
-  font-family: "JetBrains Mono", "Menlo", "Courier New", monospace;
-  font-size: 0.85em;
-  background-color: #f5f0eb;
-  color: #1a1207;
-  padding: 1em 1.25em;
-  border-left: 4px solid #d4520a;
-  border-radius: 0 4px 4px 0;
+  font-family: "IBM Plex Mono", Menlo, "Courier New", monospace;
+  font-size: 0.8em;
+  line-height: 1.5;
+  background-color: #fbf9f4;
+  color: #0a0a0a;
+  padding: 0.9em 1.1em;
+  border: 1px solid #d4cdc5;
+  border-left: 3px solid #f97316;
+  border-radius: 0 2px 2px 0;
   margin: 1em 0;
-  overflow-x: auto;
   white-space: pre-wrap;
-  word-break: break-word;
+  word-wrap: break-word;
 }
 
 pre code {
@@ -159,61 +177,85 @@ pre code {
   font-size: inherit;
 }
 
+/* Syntax highlighting, muted to the palette. Quarto injects its own
+   `code span.xx` rules after this sheet: the `pre` prefix outranks them. */
+pre code span { color: #0a0a0a; }
+pre code span.co { color: #69615a; }                   /* comment */
+pre code span.kw, pre code span.cf { color: #a63f05; } /* keyword, control flow */
+pre code span.st, pre code span.ch { color: #3f6212; } /* string, char */
+pre code span.dv, pre code span.fl, pre code span.bn { color: #9a3412; } /* numbers */
+pre code span.fu, pre code span.bu { color: #1e3a5f; } /* function, builtin */
+pre code span.ex, pre code span.at { color: #45413f; } /* extension, attribute */
+pre code span.va, pre code span.ot, pre code span.op { color: #0a0a0a; }
+
 /* --- Tables --- */
 table {
   width: 100%;
   border-collapse: collapse;
   margin: 1.25em 0;
-  font-size: 0.9em;
+  font-size: 0.86em;
+}
+
+caption {
+  font-family: "IBM Plex Mono", Menlo, "Courier New", monospace;
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #69615a;
+  text-align: left;
+  padding-bottom: 0.4em;
 }
 
 thead th {
-  background-color: #1a1207;
-  color: #f5f0eb;
-  padding: 0.6em 0.85em;
-  text-align: left;
+  background-color: #191b1d;
+  color: #f5f0e6;
   font-weight: 600;
+  text-align: left;
+  padding: 0.55em 0.75em;
+  border-bottom: 2px solid #f97316;
 }
 
-tbody tr:nth-child(odd) {
-  background-color: #f5f0eb;
+tbody tr:nth-child(odd),
+tbody tr.odd {
+  background-color: #fbf9f4;
 }
 
-tbody tr:nth-child(even) {
-  background-color: #ffffff;
+tbody tr:nth-child(even),
+tbody tr.even {
+  background-color: #f3f0e9;
 }
 
 tbody td {
-  padding: 0.5em 0.85em;
+  color: #0a0a0a;
+  padding: 0.5em 0.75em;
   border-bottom: 1px solid #d4cdc5;
   vertical-align: top;
 }
 
 /* --- Blockquotes --- */
 blockquote {
-  border-left: 4px solid #d4520a;
-  background-color: #f5f0eb;
-  margin: 1em 0;
-  padding: 0.75em 1em;
-  color: #4a3f31;
-  font-style: italic;
+  margin: 1.1em 0;
+  padding: 0.7em 1em;
+  background-color: #fbf9f4;
+  border-left: 3px solid #a63f05;
+  color: #45413f;
 }
 
 blockquote p {
-  margin: 0;
+  margin: 0.3em 0;
 }
 
-/* --- Horizontal Rule --- */
+/* --- Horizontal rule --- */
 hr {
   border: none;
-  border-top: 2px solid #d4520a;
-  margin: 2em auto;
-  width: 40%;
+  border-top: 2px solid #f97316;
+  margin: 2em 0;
+  width: 3em;
 }
 
 /* --- Lists --- */
 ul, ol {
-  padding-left: 1.75em;
+  padding-left: 1.6em;
   margin: 0.5em 0;
 }
 
@@ -221,91 +263,73 @@ li {
   margin: 0.25em 0;
 }
 
-/* ============================================================
-   QUARTO CALLOUTS
-   ::: {.callout-note}   → bleu  (info)
-   ::: {.callout-tip}    → vert  (success)
-   ::: {.callout-warning}→ jaune (warning)
-   ::: {.callout-important} → rouge (danger)
-   ::: {.callout-caution}   → orange (caution)
-   ============================================================ */
-
-/* Base callout */
-.callout {
-  border-radius: 4px;
-  margin: 1.25em 0;
-  padding: 0.85em 1em;
-  border-left: 5px solid;
+ul li::marker {
+  color: #a63f05;
 }
 
-.callout-title {
-  font-weight: 700;
-  margin-bottom: 0.4em;
+/* ============================================================
+   Quarto callouts
+   Quarto adds inline styles after this sheet, with !important
+   on the type colour; the overrides below need the same weight.
+   One card style, as in the PDF: brick rule for notes and tips,
+   bright orange rule for warnings and important notes.
+   ============================================================ */
+
+div.callout,
+div.callout.callout-style-default,
+div.callout.callout-style-simple {
+  margin: 1.2em 0;
+  background-color: #fbf9f4;
+  border-top: 1px solid #d4cdc5 !important;
+  border-right: 1px solid #d4cdc5 !important;
+  border-bottom: 1px solid #d4cdc5 !important;
+  border-left: 3px solid #a63f05 !important;
+  border-radius: 0 2px 2px 0;
+}
+
+div.callout-warning,
+div.callout-important,
+div.callout-caution {
+  border-left-color: #f97316 !important;
+}
+
+div.callout .callout-icon-container,
+div.callout .callout-icon {
+  display: none !important;
+}
+
+div.callout.callout-style-default .callout-title,
+div.callout .callout-title {
+  background-color: transparent !important;
+  opacity: 1 !important;
+  font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 600;
   font-size: 0.95em;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  color: #a63f05;
+  padding: 0.35em 0.9em 0 0.9em;
 }
 
-/* Note / Info — bleu */
-.callout-note {
-  background-color: #e0f2fe;
-  border-color: #0284c7;
-  color: #0c4a6e;
+div.callout-warning .callout-title,
+div.callout-important .callout-title,
+div.callout-caution .callout-title {
+  color: #0a0a0a;
 }
 
-.callout-note .callout-title {
-  color: #0284c7;
+div.callout.callout-style-default .callout-body,
+div.callout .callout-body {
+  font-size: 0.95em;
+  color: #0a0a0a;
 }
 
-/* Tip / Success — vert */
-.callout-tip {
-  background-color: #dcfce7;
-  border-color: #16a34a;
-  color: #14532d;
-}
-
-.callout-tip .callout-title {
-  color: #16a34a;
-}
-
-/* Warning — jaune */
-.callout-warning {
-  background-color: #fef3c7;
-  border-color: #d97706;
-  color: #78350f;
-}
-
-.callout-warning .callout-title {
-  color: #d97706;
-}
-
-/* Important / Danger — rouge */
-.callout-important {
-  background-color: #fee2e2;
-  border-color: #dc2626;
-  color: #7f1d1d;
-}
-
-.callout-important .callout-title {
-  color: #dc2626;
-}
-
-/* Caution — orange brûlé */
-.callout-caution {
-  background-color: #fff7ed;
-  border-color: #d4520a;
-  color: #431407;
-}
-
-.callout-caution .callout-title {
-  color: #d4520a;
+div.callout.callout-style-default div.callout-content,
+div.callout div.callout-content {
+  padding: 0 0.9em;
 }
 
 /* ============================================================
-   EPUB-SPECIFIC: Cover page, TOC, Navigation
+   Navigation and chapter breaks
    ============================================================ */
 
-/* TOC */
 nav[epub|type="toc"] ol {
   list-style: none;
   padding-left: 0;
@@ -313,33 +337,26 @@ nav[epub|type="toc"] ol {
 
 nav[epub|type="toc"] li {
   margin: 0.4em 0;
-  border-bottom: 1px dotted #d4cdc5;
   padding-bottom: 0.3em;
+  border-bottom: 1px solid #d4cdc5;
 }
 
 nav[epub|type="toc"] a {
-  color: #1a1207;
-  font-weight: 500;
+  color: #0a0a0a;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 nav[epub|type="toc"] li li {
-  padding-left: 1.5em;
-  font-size: 0.9em;
+  padding-left: 1.4em;
+  font-size: 0.92em;
+  border-bottom: none;
+}
+
+nav[epub|type="toc"] li li a {
   font-weight: 400;
 }
 
-/* Chapter breaks */
 section[epub|type="chapter"] {
   page-break-before: always;
-}
-
-/* Strong / Bold */
-strong, b {
-  color: #1a1207;
-  font-weight: 700;
-}
-
-/* Emphasis */
-em, i {
-  color: #4a3f31;
 }

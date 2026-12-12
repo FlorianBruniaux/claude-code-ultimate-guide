@@ -91,8 +91,16 @@ def input_hashes(job):
             break
         if parent == ROOT:
             raise ValueError(f"Missing extension {extension}: {job['source']}")
-    for name in ("epub-styles.css", "nocite.lua", "fix-lists.lua"):
+    for name in ("nocite.lua", "fix-lists.lua"):
         paths.add(ROOT / "whitepapers" / name)
+    # EPUB-only inputs: the stylesheet and the directory metadata that embeds
+    # the fonts. They must not invalidate the PDFs, whose bytes are not
+    # reproducible across renders.
+    if job["format"] == "epub":
+        paths.add(ROOT / "whitepapers" / "epub-styles.css")
+        metadata = (ROOT / job["source"]).parent / "_quarto.yml"
+        if metadata.is_file():
+            paths.add(metadata)
     if job["collection"] == "guides":
         suffix = ".fr" if job["language"] == "fr" else ""
         paths.add(ROOT / f"guide/ultimate-guide{suffix}.md")

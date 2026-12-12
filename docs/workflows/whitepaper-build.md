@@ -35,7 +35,7 @@ cd whitepapers && ./render-epub.sh en   # English only
 
 **PDF stack**: Quarto → bundled Typst → PDF. Templates: `whitepapers/{fr,en}/_extensions/whitepaper/` for the whitepapers, `whitepapers/_extensions/whitepaper/` for the full guides, `whitepapers/_extensions/recap-card/` for the recap cards and `whitepapers/{fr,en}/_extensions/cheatsheet/` (identical copies) for the cheatsheets, all in the personal-brand layout (charcoal and ivory pages, orange accent) with Barlow Condensed and IBM Plex embedded from each extension's `fonts/` folder.
 
-**EPUB stack**: Quarto → Pandoc → EPUB3. CSS: `whitepapers/epub-styles.css`. Cover: `_extensions/whitepaper/assets/claude-code-ai-logo.jpg`.
+**EPUB stack**: Quarto → Pandoc → EPUB3. CSS: `whitepapers/epub-styles.css`, in the personal-brand palette of the PDFs. Fonts: the four TTF files of `_extensions/whitepaper/fonts/`, listed under `epub-fonts` in `whitepapers/{fr,en}/_quarto.yml` and in the full-guide wrappers; Pandoc stores them in `EPUB/fonts/`, so the stylesheet loads them from `../fonts/`. Cover: `_extensions/whitepaper/assets/claude-code-ai-logo.jpg`.
 
 **Available skill**: `/pdf-generator` for contextual help (YAML template, stack, troubleshooting).
 
