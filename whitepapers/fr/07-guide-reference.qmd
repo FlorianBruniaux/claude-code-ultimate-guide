@@ -2,11 +2,11 @@
 title: "Claude Code : Le Guide de Référence"
 subtitle: "Synthèse complète + workflows avancés"
 author: "Florian BRUNIAUX"
-date: "2026-12-11"
+date: "2026-12-12"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.5.4"
+wp-version: "1.5.5"
 wp-number: "07"
 series: "Claude Code Ultimate Guide"
 format:
@@ -140,7 +140,7 @@ HOW: Use Zod schema, display inline errors below each field
 VERIFY: Empty email shows "Email required", invalid format shows "Invalid email"
 ```
 
-::: {.callout-tip title="Memo : Formule WHAT/WHERE/HOW/VERIFY"}
+::: {.callout-tip title="Mémo : Formule WHAT/WHERE/HOW/VERIFY"}
 **Quoi** : Définir livrable, périmètre, méthode et vérification en quatre dimensions, puis contrôler le résultat.
 
 **Quand** : Systématiquement pour toute tâche non triviale (>5 lignes de changement).

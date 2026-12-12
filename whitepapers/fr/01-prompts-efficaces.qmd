@@ -2,11 +2,11 @@
 title: "Prompts qui Marchent"
 subtitle: "Une méthode pour des prompts précis et vérifiables"
 author: "Florian BRUNIAUX"
-date: "2026-12-11"
+date: "2026-12-12"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.3.9"
+wp-version: "1.3.10"
 wp-number: "01"
 series: "Claude Code Ultimate Guide"
 format:
@@ -172,8 +172,8 @@ VERIFY:
 Un prompt vague sur la validation du paiement peut viser la mauvaise couche. Nommez les fichiers du formulaire et de l’API concernés, décrivez l’échec observé et indiquez le contrôle qui établit la correction. Mesurez l’acceptation au premier essai et l’effort total de revue sur vos tâches.
 :::
 
-::: {.callout-tip title="Memo -- WHAT/WHERE/HOW/VERIFY en 30 secondes"}
-**Principe** : 4 elements obligatoires pour eliminer l'ambiguite.
+::: {.callout-tip title="Mémo -- WHAT/WHERE/HOW/VERIFY en 30 secondes"}
+**Principe** : 4 éléments obligatoires pour éliminer l'ambiguïté.
 
 **Format type** : `[Action precise] WHERE: [chemin:ligne] HOW: [lib/pattern] VERIFY: [test concret]`
 
@@ -278,7 +278,7 @@ Claude respecte mieux les limitations quand elles sont explicitement isolées da
 </avoid>
 ```
 
-Claude a ete entraine avec des balises XML dans ses donnees d'alignement (system prompts, tool use). Structurer vos prompts en XML correspond au format natif du modele : il distingue mieux les sections et respecte davantage les contraintes.
+Claude a été entraîné avec des balises XML dans ses données d'alignement (system prompts, tool use). Structurer vos prompts en XML correspond au format natif du modèle : il distingue mieux les sections et respecte davantage les contraintes.
 
 > 📖 **Pour aller plus loin :** [§2.8 Structured Prompting with XML Tags](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md#28-structured-prompting-with-xml-tags): catalogue complet des balises XML
 
@@ -363,21 +363,21 @@ Git diff v2.2.0 → v2.3.0 shows changes to:
 </output>
 ```
 
-::: {.callout-tip title="Memo -- XML Prompting en 30 secondes"}
-**Principe** : Structurer en balises XML pour les taches complexes (multi-fichiers, debug, revue de code).
+::: {.callout-tip title="Mémo -- XML Prompting en 30 secondes"}
+**Principe** : Structurer en balises XML pour les tâches complexes (multi-fichiers, debug, revue de code).
 
 **Format type** : `<instruction>` + `<context>` + `<constraints>` + `<output>`
 
-**Anti-pattern** : Utiliser XML pour une tache simple a un fichier. Surcharge inutile.
+**Anti-pattern** : Utiliser XML pour une tâche simple à un fichier. Surcharge inutile.
 
-**Resultat attendu** : Claude separe mieux les informations et respecte chaque contrainte individuellement.
+**Résultat attendu** : Claude sépare mieux les informations et respecte chaque contrainte individuellement.
 :::
 
 {{< pagebreak >}}
 
 # Techniques Avancées v3.26
 
-La formule WHAT/WHERE/HOW/VERIFY fournit une structure de départ, pas un pourcentage de couverture mesuré. Les techniques ci-dessous servent quand vous devez controler finement le contexte que Claude recoit ou automatiser la validation de vos prompts.
+La formule WHAT/WHERE/HOW/VERIFY fournit une structure de départ, pas un pourcentage de couverture mesuré. Les techniques ci-dessous servent quand vous devez contrôler finement le contexte que Claude reçoit ou automatiser la validation de vos prompts.
 
 ## Comparatif des Techniques de Prompting
 
@@ -429,14 +429,14 @@ Before editing auth.ts, load context:
 Now analyze authentication flow.
 ```
 
-::: {.callout-tip title="Memo -- References fichier en 30 secondes"}
-**Quoi** : Charger des fichiers dans le contexte sans declencher d'action.
+::: {.callout-tip title="Mémo -- Références fichier en 30 secondes"}
+**Quoi** : Charger des fichiers dans le contexte sans déclencher d'action.
 
-**Quand** : Avant une modification, pour que Claude ait la vue complete.
+**Quand** : Avant une modification, pour que Claude ait la vue complète.
 
-**Comment** : `@chemin/fichier` dans votre prompt, ou `@dossier/` pour tout un repertoire.
+**Comment** : `@chemin/fichier` dans votre prompt, ou `@dossier/` pour tout un répertoire.
 
-**Verifier** : Claude mentionne le contenu du fichier charge dans sa reponse.
+**Vérifier** : Claude mentionne le contenu du fichier chargé dans sa réponse.
 :::
 
 ## Thinking Modes et Efficacité
@@ -483,14 +483,14 @@ Currently full table scan, target < 200ms
 
 **Note v2.1.89** : `showThinkingSummaries` est maintenant `false` par défaut. Pour rétablir les résumés de raisonnement visibles : `"showThinkingSummaries": true` dans `settings.json`.
 
-::: {.callout-tip title="Memo -- Thinking Modes en 30 secondes"}
-**Quoi** : Le parametre `effort` calibre le budget de calcul du modele sur 5 paliers (low a max), pas seulement le raisonnement.
+::: {.callout-tip title="Mémo -- Thinking Modes en 30 secondes"}
+**Quoi** : Le paramètre `effort` calibre le budget de calcul du modèle sur 5 paliers (low à max), pas seulement le raisonnement.
 
 **Quand** : évaluer `low`/`medium` pour les tâches bornées et `high`/`xhigh` pour l’analyse. Augmenter l’effort ou comparer les modèles lorsque les échecs mesurés le justifient. Dans Claude Code, Opus 5.5, Sonnet 5.5, Haiku 5.5 et Fable 5.2 utilisent `medium` par défaut.
 
 **Comment** : exprimer WHAT/WHERE/HOW/VERIFY à tous les niveaux d’effort. Plus de raisonnement ne fournit pas les critères manquants.
 
-**Verifier** : Si la reponse manque de profondeur en effort bas, montez de palier ou ajoutez du contexte au prompt.
+**Vérifier** : Si la réponse manque de profondeur en effort bas, montez de palier ou ajoutez du contexte au prompt.
 :::
 
 ## Context engineering : Les couches de contexte
@@ -633,34 +633,34 @@ You: Forget approach A. What are 3 OTHER solutions?
 
 **Effet** : Évite l'ancrage sur première idée.
 
-::: {.callout-note title="Exemple : Gatekeeper Pattern sur une requete SQL lente"}
-Claude propose d'ajouter un index pour resoudre une requete SQL lente. Au lieu d'accepter directement, le Gatekeeper Pattern force la verification : "Prouve que l'index est la bonne solution. Montre le plan d'execution avant/apres et compare avec une solution par cache." Claude produit une analyse comparative et revele que le vrai probleme est un N+1 dans l'ORM, pas un index manquant.
+::: {.callout-note title="Exemple : Gatekeeper Pattern sur une requête SQL lente"}
+Claude propose d'ajouter un index pour résoudre une requête SQL lente. Au lieu d'accepter directement, le Gatekeeper Pattern force la vérification : "Prouve que l'index est la bonne solution. Montre le plan d'exécution avant/après et compare avec une solution par cache." Claude produit une analyse comparative et révèle que le vrai problème est un N+1 dans l'ORM, pas un index manquant.
 :::
 
-::: {.callout-tip title="Memo -- Provocation Patterns en 30 secondes"}
-**Quoi** : 3 patterns pour forcer Claude a justifier ses choix au lieu d'accepter sa premiere proposition.
+::: {.callout-tip title="Mémo -- Provocation Patterns en 30 secondes"}
+**Quoi** : 3 patterns pour forcer Claude à justifier ses choix au lieu d'accepter sa première proposition.
 
-**Quand** : Choix technique structurant, optimisation de performance, selection de librairie.
+**Quand** : Choix technique structurant, optimisation de performance, sélection de librairie.
 
-**Comment** : Gatekeeper ("Prouve-le"), Proof Demand ("Montre les metriques"), Reset ("Oublie ca, 3 autres solutions").
+**Comment** : Gatekeeper ("Prouve-le"), Proof Demand ("Montre les métriques"), Reset ("Oublie ça, 3 autres solutions").
 
-**Verifier** : Claude produit une analyse comparative au lieu d'une reponse unique.
+**Vérifier** : Claude produit une analyse comparative au lieu d'une réponse unique.
 :::
 
 > 📖 **Pour aller plus loin :** [§9.15 Named Prompting Patterns](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md#915-named-prompting-patterns): 15+ patterns nommés avec exemples
 
 ::: {.callout-note title="Exemple : skill /add-feature qui injecte le contexte projet"}
-Un skill `/add-feature` peut injecter automatiquement le CLAUDE.md du projet, les conventions de nommage et le pattern de tests. Les devs juniors n'ont alors plus besoin de se souvenir de la formule WHAT/WHERE/HOW/VERIFY : le skill la genere. Resultat : les code reviews signalent 40% moins de problemes de conventions.
+Un skill `/add-feature` peut injecter automatiquement le CLAUDE.md du projet, les conventions de nommage et le pattern de tests. Les devs juniors n'ont alors plus besoin de se souvenir de la formule WHAT/WHERE/HOW/VERIFY : le skill la génère. Résultat : les code reviews signalent 40% moins de problèmes de conventions.
 :::
 
-::: {.callout-tip title="Memo -- Context Engineering en 30 secondes"}
-**Principe** : Controler les couches de contexte (CLAUDE.md, Skills, Hooks, Memory, Review-Driven Optimization) pour que Claude ait les bonnes informations avant chaque prompt.
+::: {.callout-tip title="Mémo -- Context Engineering en 30 secondes"}
+**Principe** : Contrôler les couches de contexte (CLAUDE.md, Skills, Hooks, Memory, Review-Driven Optimization) pour que Claude ait les bonnes informations avant chaque prompt.
 
-**Format type** : CLAUDE.md pour les regles durables, Skills pour les workflows repetitifs, Hooks pour la validation automatique, crit pour capturer les corrections de revue.
+**Format type** : CLAUDE.md pour les règles durables, Skills pour les workflows répétitifs, Hooks pour la validation automatique, crit pour capturer les corrections de revue.
 
-**Anti-pattern** : Repeter les memes instructions dans chaque prompt au lieu de les placer dans CLAUDE.md.
+**Anti-pattern** : Répéter les mêmes instructions dans chaque prompt au lieu de les placer dans CLAUDE.md.
 
-**Resultat attendu** : Des prompts plus courts et des reponses plus coherentes avec les conventions du projet.
+**Résultat attendu** : Des prompts plus courts et des réponses plus cohérentes avec les conventions du projet.
 :::
 
 ## Ordre de Priorité des Instructions
@@ -800,14 +800,14 @@ Les cinq anti-patterns ci-dessous partagent une cause commune : le manque de sp�
 | "Comme tu veux" | Choix techniques surprenants | Spécifier librairies/patterns |
 | Multi-tâches | Tâches oubliées/mélangées | Une à la fois ou liste |
 
-::: {.callout-tip title="Memo -- Anti-Patterns en 30 secondes"}
-**Principe** : Les 5 erreurs les plus frequentes partagent une cause commune, le manque de specificite.
+::: {.callout-tip title="Mémo -- Anti-Patterns en 30 secondes"}
+**Principe** : Les 5 erreurs les plus fréquentes partagent une cause commune, le manque de spécificité.
 
-**Test rapide** : Relisez votre prompt. Si Claude peut l'interpreter de 3 facons differentes, il manque un WHERE ou un HOW.
+**Test rapide** : Relisez votre prompt. Si Claude peut l'interpréter de 3 façons différentes, il manque un WHERE ou un HOW.
 
-**Anti-pattern supreme** : "Fix the bug" sans localisation : c'est le prompt le plus reformule dans les equipes.
+**Anti-pattern suprême** : "Fix the bug" sans localisation : c'est le prompt le plus reformulé dans les équipes.
 
-**Resultat attendu** : Chaque prompt ne devrait admettre qu'une seule interpretation raisonnable.
+**Résultat attendu** : Chaque prompt ne devrait admettre qu'une seule interprétation raisonnable.
 :::
 
 {{< pagebreak >}}
@@ -903,7 +903,7 @@ Broken: main branch (post-merge)
 </state>
 ```
 
-Dans le doute, commencez par un prompt direct avec WHERE : c'est le format qui offre le meilleur ratio effort/precision. Reservez XML aux taches impliquant 3+ fichiers ou necessitant un contexte riche.
+Dans le doute, commencez par un prompt direct avec WHERE : c'est le format qui offre le meilleur ratio effort/précision. Réservez XML aux tâches impliquant 3+ fichiers ou nécessitant un contexte riche.
 
 ## Arbre de Décision : Quelle Technique Choisir ?
 
@@ -930,14 +930,14 @@ Type de tâche ?
                             (préciser stack et contraintes)
 ```
 
-::: {.callout-tip title="Memo -- Choisir son format de prompt en 30 secondes"}
-**Regle d'or** : Complexite du format = complexite de la tache. Ne pas sur-structurer.
+::: {.callout-tip title="Mémo -- Choisir son format de prompt en 30 secondes"}
+**Règle d'or** : Complexité du format = complexité de la tâche. Ne pas sur-structurer.
 
 **1 fichier, action claire** : Prompt direct + WHERE.
 
-**Multi-fichiers ou debug** : XML structure.
+**Multi-fichiers ou debug** : XML structuré.
 
-**Risque eleve (production)** : `/plan` d'abord, prompt structure ensuite.
+**Risque élevé (production)** : `/plan` d'abord, prompt structuré ensuite.
 
 **Anti-pattern** : Utiliser XML pour "Fix typo in Error.tsx:12". C'est un gaspillage de tokens.
 :::
@@ -1018,22 +1018,22 @@ VERIFY: XSS payload "<script>alert(1)</script>" is escaped
 
 **Output** : Chaque problème trouvé = options numérotées (a/b/c) + "ne rien faire". Intégré avec AskUserQuestion pour interaction structurée.
 
-**ROI** : D'apres les retours d'experience, une revue de plan en amont reduit significativement les corrections post-implementation, typiquement 2 a 4 allers-retours evites.
+**ROI** : D'après les retours d'expérience, une revue de plan en amont réduit significativement les corrections post-implémentation, typiquement 2 à 4 allers-retours évités.
 
 ::: {.callout-note title="Exemple : /review-plan sur une migration monolithe vers microservices"}
-Avant d'ecrire une ligne de code, `/review-plan` passe l'architecture en revue. Sur une migration monolithe vers microservices, Claude identifie un probleme de dependance circulaire entre deux services. Correction en 10 minutes a la conception, au lieu de plusieurs jours de refactoring apres implementation.
+Avant d'écrire une ligne de code, `/review-plan` passe l'architecture en revue. Sur une migration monolithe vers microservices, Claude identifie un problème de dépendance circulaire entre deux services. Correction en 10 minutes à la conception, au lieu de plusieurs jours de refactoring après implémentation.
 :::
 
 > Template : `examples/skills/review-plan/SKILL.md`
 
-::: {.callout-tip title="Memo -- Review Plan en 30 secondes"}
-**Quoi** : Revue structuree sur 4 axes (Architecture, Qualite, Tests, Performance) avant d'ecrire du code.
+::: {.callout-tip title="Mémo -- Review Plan en 30 secondes"}
+**Quoi** : Revue structurée sur 4 axes (Architecture, Qualité, Tests, Performance) avant d'écrire du code.
 
 **Quand** : Tout changement architecturalement significatif, migration, ou feature complexe.
 
-**Comment** : `/review-plan` pour la revue complete, `/review-plan small` pour qualite + tests uniquement.
+**Comment** : `/review-plan` pour la revue complète, `/review-plan small` pour qualité + tests uniquement.
 
-**Verifier** : Claude produit des options numerotees (a/b/c) pour chaque probleme identifie.
+**Vérifier** : Claude produit des options numérotées (a/b/c) pour chaque problème identifié.
 :::
 
 {{< pagebreak >}}
@@ -1090,7 +1090,7 @@ Trois éléments font un bon goal : un état final mesurable, un mécanisme de v
 /branch                              # Fork vers exploration alternative
 ```
 
-::: {.callout-tip title="Memo -- Nouveaux Workflows en 30 secondes"}
+::: {.callout-tip title="Mémo -- Nouveaux Workflows en 30 secondes"}
 **`/investigate`** : root-cause avant tout fix (Iron Law).
 
 **`/loop`** : intervalle fixe si précisé ; sinon Claude choisit le délai.

@@ -2,11 +2,11 @@
 title: "Déployer en Équipe"
 subtitle: "De solo à 50 devs : observabilité, CI/CD, adoption"
 author: "Florian BRUNIAUX"
-date: "2026-12-11"
+date: "2026-12-12"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.7.5"
+wp-version: "1.7.6"
 wp-number: "05"
 series: "Claude Code Ultimate Guide"
 format:
@@ -1142,7 +1142,7 @@ cat /tmp/team-logs/*/activity-*.jsonl | \
 find ~/.claude/logs -name "*.jsonl" -mtime +30 -delete
 ```
 
-::: {.callout-tip title="Memo : Onboarding Premier Mois"}
+::: {.callout-tip title="Mémo : Onboarding Premier Mois"}
 **Quoi** : Déployer Claude Code sur une équipe existante sans casser le workflow en place.
 
 **Quand** : Semaine 1 = config minimale + 2 champions. Semaine 2-3 = élargissement. Semaine 4 = review.

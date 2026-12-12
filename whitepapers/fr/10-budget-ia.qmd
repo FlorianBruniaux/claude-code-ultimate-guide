@@ -2,11 +2,11 @@
 title: "Convaincre son Employeur d'Investir dans l'IA"
 subtitle: "Le dossier d'argumentation pour CEO, CTO et CFO"
 author: "Florian BRUNIAUX"
-date: "2026-12-11"
+date: "2026-12-12"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.3.2"
+wp-version: "1.3.3"
 wp-number: "10"
 series: "Claude Code Ultimate Guide"
 format:
@@ -50,7 +50,7 @@ Le dossier doit relier une dépense vérifiable à des résultats observables da
 
 L'IA coûte de l'argent visible: une ligne dans le budget, une facture mensuelle, un chiffre que le CFO voit. Les gains, eux, sont diffus. "J'ai été plus rapide" ne se voit pas dans un compte de résultat. "On a livré mieux" est difficile à prouver sans métriques préparées à l'avance.
 
-C'est le mur que rencontrent la plupart des devs qui veulent faire adopter ces outils à leur boite. Pas de résistance de principe, mais pas de budget non plus, parce que personne n'a traduit les gains en langage décideur.
+C'est le mur que rencontrent la plupart des devs qui veulent faire adopter ces outils à leur boîte. Pas de résistance de principe, mais pas de budget non plus, parce que personne n'a traduit les gains en langage décideur.
 
 Ce whitepaper est le dossier à construire avant d'entrer dans cette réunion. Arguments factuels, objections préparées, checklist pré-pitch, et un prompt pour générer un argumentaire à partir des données réelles de votre repo.
 

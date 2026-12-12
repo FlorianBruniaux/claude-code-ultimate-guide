@@ -2,11 +2,11 @@
 title: "Privacy & Compliance"
 subtitle: "Vos données chez Anthropic : comprendre et contrôler"
 author: "Florian BRUNIAUX"
-date: "2026-12-11"
+date: "2026-12-12"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.3.5"
+wp-version: "1.3.6"
 wp-number: "06"
 series: "Claude Code Ultimate Guide"
 format:
@@ -590,7 +590,7 @@ La configuration initiale ne suffit pas. Les serveurs MCP évoluent, de nouveaux
 
 ## Fiches Mémo Compliance
 
-::: {.callout-important title="Memo Compliance -- RGPD (Art. 28, 30, 32)"}
+::: {.callout-important title="Mémo Compliance -- RGPD (Art. 28, 30, 32)"}
 **Obligation** : Tout sous-traitant traitant des données personnelles doit être encadré par un DPA (Data Processing Agreement) avec clauses Art. 28 RGPD.
 
 **Action Claude Code** : (1) Vérifier l'existence d'un DPA Anthropic pour votre plan (`trust.anthropic.com`). (2) Documenter le traitement dans votre registre des activités (Art. 30). (3) Évaluer les conditions de l’article 9 et les mesures adaptées avec le DPO.
@@ -598,7 +598,7 @@ La configuration initiale ne suffit pas. Les serveurs MCP évoluent, de nouveaux
 **Vérification** : examiner le DPA applicable et les rapports accessibles via le Trust Center ; une réponse HTTP ne valide pas le contenu contractuel.
 :::
 
-::: {.callout-important title="Memo Compliance -- SOC2 Type II"}
+::: {.callout-important title="Mémo Compliance -- SOC2 Type II"}
 **Obligation** : Démontrer que les contrôles de sécurité sont opérationnels dans la durée (pas juste au moment de l'audit).
 
 **Action Claude Code** : (1) Configurer `permissions.deny` + hooks de sécurité. (2) Activer les logs d'audit. (3) Planifier revues trimestrielles des configurations MCP.
@@ -606,7 +606,7 @@ La configuration initiale ne suffit pas. Les serveurs MCP évoluent, de nouveaux
 **Vérification** : `./examples/scripts/audit-scan.sh` pour lancer l'audit automatisé et archiver le rapport.
 :::
 
-::: {.callout-important title="Memo Compliance -- Classification des Données"}
+::: {.callout-important title="Mémo Compliance -- Classification des Données"}
 **Obligation** : Identifier les niveaux de sensibilité des données manipulées par Claude Code avant de choisir le tier de rétention.
 
 **Action Claude Code** : relier chaque niveau de classification aux données permises, au plan approuvé, à la rétention et aux contrôles définis par votre organisation. Examiner le ZDR lorsque requis par cette analyse.

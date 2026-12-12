@@ -20,6 +20,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Update `machine-readable/publications.json` for the 26 restyled whitepapers and the two full guides: URLs, SHA-256 checksums, sizes and page counts.
 - Document the full-guide template and the font requirements in `docs/workflows/whitepaper-build.md`.
 
+### French whitepapers: accents, and title spacing in the PDFs
+
+- Restore the missing accents of the French whitepapers: most of whitepaper 09, the callouts and several paragraphs of 01 and 03, and a few words in 02, 08 and 10. "Memo" callouts become "Mémo". Every edited line equals the previous one once accents are removed, except three typos fixed in whitepaper 09.
+- Loosen the line spacing of two-line chapter, section and recap-sheet titles in the whitepaper and full-guide PDF template. The spacing was set in `em`, which Typst resolved against the body size, so accents touched the line above.
+- Keep a callout title with its content in those PDFs. Ten callouts left their title alone at the bottom of a page.
+- Raise the edition (PATCH) of the nine French whitepapers whose text changed. See `whitepapers/CHANGELOG.md`.
+
 ### EPUB editions: personal-brand layout
 
 - Restyle the 28 EPUB editions (26 whitepapers and the two full guides) to match the PDFs: large orange chapter numbers, Barlow Condensed titles, IBM Plex Sans body, IBM Plex Mono code, ruled tables, one callout style, and a table of contents in the text colour with hanging section numbers.
@@ -28,7 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Restore the recap sheet of 11 French whitepapers, an empty section in their EPUB because the component is raw Typst. The new `whitepapers/epub.lua` filter converts it, and replaces English curly quotes with guillemets in French editions.
 - Fix the MCP chapter of both full-guide EPUBs, malformed XHTML because a `<details>` block wrapped several headings. The filter unfolds these blocks and sets their summary in bold.
 - Give every EPUB the cover of its PDF (series label, number, title, edition, guide version, date) instead of the generic logo. `scripts/render-publications.py` compiles the cover page of the Typst template to PNG from the front matter of each source.
-- Loosen the line spacing of two-line titles on the whitepaper and full-guide cover template, where accents and descenders touched the neighbouring line. The published PDFs keep the previous spacing until their next render.
+- Loosen the line spacing of two-line titles on the whitepaper and full-guide cover template, where accents and descenders touched the neighbouring line.
 - `scripts/render-publications.py` counts the stylesheet, the filter and `_quarto.yml` as EPUB inputs only, so an EPUB edit no longer invalidates the PDFs.
 
 ### Recap cards and cheatsheets: personal-brand layout

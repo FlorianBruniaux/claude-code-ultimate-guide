@@ -2,11 +2,11 @@
 title: "Personnaliser Claude"
 subtitle: "CLAUDE.md, Agents, Skills : votre assistant sur-mesure"
 author: "Florian BRUNIAUX"
-date: "2026-12-11"
+date: "2026-12-12"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.5.8"
+wp-version: "1.5.9"
 wp-number: "02"
 series: "Claude Code Ultimate Guide"
 format:
@@ -370,7 +370,7 @@ Copiez les templates qui correspondent à vos besoins dans `.claude/rules/` et a
 
 ## Auto-memories et agent memory (v2.1.32+)
 
-**Nouveau (Fev 2026)** : Claude Code capture et rappelle automatiquement le contexte important à travers les sessions sans édition manuelle de CLAUDE.md.
+**Nouveau (Fév 2026)** : Claude Code capture et rappelle automatiquement le contexte important à travers les sessions sans édition manuelle de CLAUDE.md.
 
 **Comment ça fonctionne** :
 
@@ -407,7 +407,7 @@ Le champ `memory` du frontmatter agent (voir plus haut) distingue lui trois scop
 - **CLAUDE.md** : Conventions niveau-équipe que tout le monde doit suivre
 - **Auto-Memories** : Insights personnels découverts durant dev sessions
 
-::: {.callout-tip title="Memo -- Activer Auto-Memories en 30 secondes"}
+::: {.callout-tip title="Mémo -- Activer Auto-Memories en 30 secondes"}
 **Quoi** : Claude retient automatiquement les décisions et préférences entre sessions.
 
 **Comment** : Ouvrir `/memory` pour inspecter les fichiers et activer ou désactiver la mémoire. Le réglage est `autoMemoryEnabled` ; `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` la désactive.
@@ -464,14 +464,14 @@ Puis référencer depuis CLAUDE.md :
 @docs/conventions/architecture.md
 ````
 
-::: {.callout-note title="Exemple concret : un tech lead, 3 outils IA en parallele"}
-Ce tech lead utilise Claude Code, CodeRabbit sur les PRs, et Copilot dans VS Code. Ses conventions vivent dans `/docs/conventions/coding-standards.md`. Les references :
+::: {.callout-note title="Exemple concret : un tech lead, 3 outils IA en parallèle"}
+Ce tech lead utilise Claude Code, CodeRabbit sur les PRs, et Copilot dans VS Code. Ses conventions vivent dans `/docs/conventions/coding-standards.md`. Les références :
 
 - **CLAUDE.md** : `@docs/conventions/coding-standards.md`
 - **.coderabbit.yaml** : `path_instructions: [{ path: "**/*", instructions: "Follow /docs/conventions/coding-standards.md" }]`
 - **.github/copilot-instructions.md** : `See /docs/conventions/coding-standards.md for all code style rules`
 
-Resultat : une seule mise a jour propage les conventions partout.
+Résultat : une seule mise à jour propage les conventions partout.
 :::
 
 **Bénéfice** : Tous les outils appliquent les mêmes standards.
@@ -532,7 +532,7 @@ Les agents vivent dans `.claude/agents/` et combinent un frontmatter YAML (metad
 
 Fichier `.claude/agents/mon-agent.md` :
 
-::: {.callout-note title="Exemple concret : agent d'audit de dependances"}
+::: {.callout-note title="Exemple concret : agent d'audit de dépendances"}
 ````markdown
 ---
 name: dep-auditor

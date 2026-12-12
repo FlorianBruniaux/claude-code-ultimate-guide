@@ -105,8 +105,7 @@
     below: 1.1em,
     [
       #if title != none [
-        #text(font: sans-font, weight: 600, size: 10pt, fill: if is-strong { ink } else { accent })[#title]
-        #v(3pt)
+        #block(sticky: true, above: 0pt, below: 14pt)[#text(font: sans-font, weight: 600, size: 10pt, fill: if is-strong { ink } else { accent })[#title]]
       ]
       #if body != none { body }
     ],
@@ -274,7 +273,7 @@
       [
         #mono-label(size: 7pt, fill: band-accent)[Fiche récap]
         #v(2pt)
-        #par(leading: 0.2em, justify: false)[#display(20pt, fill: band-text)[#title]]
+        #par(leading: 8pt, justify: false)[#display(20pt, fill: band-text)[#title]]
         #if subtitle != none [
           #v(1pt)
           #text(size: 9.5pt, fill: band-muted)[#subtitle]
@@ -482,7 +481,7 @@
     } else { none }
     v(0.3em)
     block(below: 0.4em, breakable: false)[
-      #par(leading: 0.2em, justify: false)[
+      #par(leading: 12pt, justify: false)[
         #if num != none [#display(30pt, fill: orange)[#num]#h(10pt)]#display(30pt)[#it.body]
       ]
     ]
@@ -494,7 +493,7 @@
   show heading.where(level: 2): it => {
     v(1.1em)
     block(below: 0.6em, breakable: false, sticky: true)[
-      #par(leading: 0.25em, justify: false)[
+      #par(leading: 8pt, justify: false)[
         #if it.numbering != none [#display(19pt, fill: accent)[#counter(heading).display(it.numbering)]#h(8pt)]#display(19pt)[#it.body]
       ]
     ]
