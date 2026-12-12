@@ -1,13 +1,13 @@
 CHANGELOG.md
-  s_e43023f7f4fe99::t_427b594b3348b7 17
-examples/hooks/bash/output-secrets-scanner.sh
-  s_1d4fd6074d3311::t_89865d78c4dc1c 58
+  s_e43023f7f4fe99::t_daf9e3763cc74b 17
 examples/hooks/bash/test-private-key-detection.sh
-  s_146d4c9b46a846::t_5897b8dc8e96ae 68-71
+  s_146d4c9b46a846::t_acbe1264cdd644 68-71
+examples/hooks/bash/output-secrets-scanner.sh
+  s_1d4fd6074d3311::t_78678d0f26e4c2 58
 ---
 {
   "schema_version": "authorship/3.0.0",
-  "git_ai_version": "1.7.5",
+  "git_ai_version": "1.7.7",
   "base_commit_sha": "4eac08b91d98b58f16150d1b35ba44447bd36489",
   "prompts": {},
   "sessions": {
