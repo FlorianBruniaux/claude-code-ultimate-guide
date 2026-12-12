@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "guide_version": "3.47.0",
-  "built_at": "2026-12-12T16:39:25Z",
-  "source_commit": "a65955ced92333fe4851bccae798f852918f9087",
+  "built_at": "2026-12-12T20:36:36Z",
+  "source_commit": "be981c840218e9f8a3c4cc7b961fd475a74385a2",
   "runtime": {
     "quarto": "1.11.9",
     "typst": "typst 0.15.1 (9dfd3a08)",
@@ -1028,10 +1028,10 @@
       "collection": "cards",
       "language": "fr",
       "source": "whitepapers/recap-cards/fr/t08-auto-memories.qmd",
-      "sha256": "7d1ea7bd5eba7fed34c41d7fcc6bdf01bdac1818bc8503f80eec593b0b4faad5",
-      "bytes": 61940,
+      "sha256": "f1f7d0eec3130e9a385ad0f1f0584b775a79a937bbc0bd46c9d9fd2cb9308c83",
+      "bytes": 62015,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/recap-cards/t08-auto-memories.fr.v3.44.1.7d1ea7bd5eba.pdf",
+      "url": "https://florian.bruniaux.com/guides/recap-cards/t08-auto-memories.fr.v3.44.1.f1f7d0eec313.pdf",
       "pages": 1
     },
     {
@@ -1775,9 +1775,9 @@
       "collection": "card_archives",
       "language": "fr",
       "format": "zip",
-      "url": "https://florian.bruniaux.com/guides/recap-cards/recap-cards-technique.fr.v3.47.0.9e7bbf41de09.zip",
-      "sha256": "9e7bbf41de0989574108b899c53ec8784a12b51d6ca5f528f1742a5ee376e561",
-      "bytes": 1001645,
+      "url": "https://florian.bruniaux.com/guides/recap-cards/recap-cards-technique.fr.v3.47.0.34c3d7dbbc21.zip",
+      "sha256": "34c3d7dbbc21740a7f84fa03d9946de777669f4432e7aa5cd308c5239225dee0",
+      "bytes": 1001715,
       "items": 22
     }
   ]
