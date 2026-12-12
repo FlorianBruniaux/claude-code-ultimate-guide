@@ -1,0 +1,43 @@
+.gitignore
+  s_d726e8d08b74fa::t_d3de076bdcf019 66,76
+CHANGELOG.md
+  s_d726e8d08b74fa::t_40c0edfdbca51d 18-24
+docs/workflows/whitepaper-build.md
+  s_d726e8d08b74fa::t_bc8fe49693e23f 38
+scripts/render-publications.py
+  s_ad263cb8385693::t_6e54de86dd1818 94,96-103
+whitepapers/en/_quarto.yml
+  s_d726e8d08b74fa::t_a449142a426386 1-7
+whitepapers/epub-styles.css
+  s_d726e8d08b74fa::t_678a99e985ccce 2-9,12-14,16-18,23-24,30-32,37-38,45-46,48-49,51,54-56,58-62,66,68,72-74,78-79,83-84,86-89,92-94,97-99,102-129,134-148,150-155,160-168,171,180-190,196,199-204,206-211,213-215,218-220,223-225,229-230,237-241,245,248,251-253,258,266-267,270-276,278-287,290-293,296-298,301-309,312-315,318-321,324-326,330,341,345-347,351-356
+whitepapers/fr/_quarto.yml
+  s_d726e8d08b74fa::t_01daa8815e6e63 1-7
+whitepapers/guide-export-fr.qmd
+  s_d726e8d08b74fa::t_5e74d13ee737b7 25-29
+whitepapers/guide-export.qmd
+  s_d726e8d08b74fa::t_b99ac508154520 25-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "38b51965d37a34bab1ad5769b120738e10bedc3e",
+  "prompts": {},
+  "sessions": {
+    "s_ad263cb8385693": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "32040121-7222-494c-bde0-7bd659a9f0cb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_d726e8d08b74fa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f3fea928-543c-43f8-b79b-df92dbfe889c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
