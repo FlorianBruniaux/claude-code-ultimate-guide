@@ -1,0 +1,27 @@
+docs/resource-evaluations/README.md
+  s_88c456cd690340::t_62e91a42e87c57 83,102
+docs/resource-evaluations/airgap-tagged-source.md
+  s_88c456cd690340::t_19c28db6b1f9a6 1-15
+docs/resource-evaluations/coldmemory-tagged-source.md
+  s_88c456cd690340::t_ffe1bbb2193db8 1-15
+guide/core/memory-systems.md
+  s_88c456cd690340::t_ec2f97f38d06b8 677-681
+guide/security/sandbox-isolation.md
+  s_88c456cd690340::t_06e9d1d3fe908e 468-476
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d6fc1a65c911a2df887143945219e09d7de19862",
+  "prompts": {},
+  "sessions": {
+    "s_88c456cd690340": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c039-0bcc-7fd1-b112-3a3fb7d379f1",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
