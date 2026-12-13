@@ -465,6 +465,15 @@ Open-source sandbox platform for AI agents and LLM applications.
 - **Deployment**: Cloud-hosted, BYOC (AWS/GCP/Azure), self-hosted on-premises/VPC
 - **Pricing**: Free tier ($100 credits, 1h max), Pro from $150/month (24h max)
 
+### airgap (MCP execution router)
+
+[airgap v0.3.2](https://github.com/dhruvil-codes/airgap/tree/9ef0df825bfdba7274d06b71f5358797b01fff7a) is a Rust MCP server that sends selected code and commands to GMI Cloud AgentBox (default) or E2B sandboxes. Its optional local Docker backend shares the host kernel.
+
+- **Setup effects**: Claude Code setup adds the broad `mcp__airgap__*` allow rule and, unless disabled, `PreToolUse` (`Bash|PowerShell|Read`) and `PostToolUse` (`*`) hooks. It preserves the permission mode by default. The command-matching host hook is not a security boundary and routing instructions cannot force remote execution. [Pinned setup contract](https://github.com/dhruvil-codes/airgap/blob/9ef0df825bfdba7274d06b71f5358797b01fff7a/docs/setup.md#claude-code-hook).
+- **Data flow**: Snapshots are uploaded unchanged to the selected compute provider; returned logs receive local heuristic redaction. Standalone text scans support local heuristics with optional GMI MaaS classification. `airgap_verify_pr` requires GMI MaaS for redacted PR title/body, audits changed manifests locally, then checks out the selected commit and runs tests in the chosen sandbox. Generic sandbox execution does not automatically run those scans. [Pinned security model](https://github.com/dhruvil-codes/airgap/blob/9ef0df825bfdba7274d06b71f5358797b01fff7a/docs/security-model.md).
+- **Limits**: Scanners and manifest audits are heuristics. Hostile code can forge test output and exit codes, so `verified` is insufficient to make a PR safe. The project documents outbound networking; the reviewed AgentBox/E2B creation requests set no egress policy. Provider isolation, network enforcement and retention are separate dependencies. This is static source evidence, not a backend/network test. The maintainer [reports a GMI HTTP 403 limitation for patch verification](https://github.com/dhruvil-codes/airgap/blob/9ef0df825bfdba7274d06b71f5358797b01fff7a/docs/validation.md#live-gmi-checks).
+
+
 ### Native Claude Code sandbox mode
 
 > **Source**: [code.claude.com/docs/en/sandboxing](https://code.claude.com/docs/en/sandboxing)

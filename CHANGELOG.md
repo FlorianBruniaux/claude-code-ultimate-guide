@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### airgap source-qualified cloud entry
+
+- Add a version-pinned airgap v0.3.2 entry under cloud sandboxes, distinguishing setup permissions/hooks, compute uploads, classifier data flow and heuristic checks. Keep it out of the quick-pick table and omit install/pricing claims. Suggested in #143.
+
 ### ColdMemory source-qualified mention
 
 - Place a short ColdMemory v0.7.2 entry beside Basic Memory in Memory Systems, with pinned plugin defaults, decision-ledger behavior and explicit retrieval/privacy boundaries. Omit unverified token-count and blanket citation guarantees. Suggested in #142.
