@@ -5,10 +5,10 @@ card-number: "T08"
 category: "Technique"
 difficulty: "intermediate"
 guide-version: "3.44.1"
-wp-version: "1.0.1"
+wp-version: "1.0.2"
 author: "Florian BRUNIAUX"
 version: "3.44.1"
-date: "2026-10-06"
+date: "2026-12-12"
 layout: "two-col"
 lang: fr
 format:
@@ -51,7 +51,7 @@ Problèmes connus :
 
 | Aspect | CLAUDE.md | Auto-Memories |
 |--------|-----------|---------------|
-| Gestion | Edition manuelle | Capture automatique |
+| Gestion | Édition manuelle | Capture automatique |
 | Source | Documentation explicite | Analyse de conversation |
 | Visibilité | Git, partagé équipe | Local utilisateur, gitignore |
 | Contenu idéal | Conventions équipe | Découvertes personnelles |

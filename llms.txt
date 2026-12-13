@@ -2,7 +2,7 @@
 
 > The most comprehensive documentation for Claude Code CLI by Anthropic. Covers beginner to advanced: hooks, skills, agents, MCP servers, context engineering, memory systems, multi-agent orchestration, and production patterns.
 
-Guide version 3.47.0, tracking Claude Code up to v2.1.333 (December 2026).
+Guide version 3.47.0, tracking Claude Code up to v2.1.345 (December 2026).
 
 ## What is covered
 
@@ -47,6 +47,8 @@ Guide version 3.47.0, tracking Claude Code up to v2.1.333 (December 2026).
 - Architect-engineer handoffs: versioned self-contained contracts, ADRs, separate task/run/decision state, live-state reconciliation on resume, and review feedback. See guide/workflows/dual-instance-planning.md; role separation has no guaranteed cost or quality benefit, and Honkonen's eng CLI is custom tooling.
 - Harness improvement: recoverable local quality requirements, semantic ownership, MLD observations before memory promotion, isolated curation candidates and versioned publication, worker requalification and four clocks. Selectively adapted from lopopolo/harness-engineering, an anthology rather than a runtime; no local gains measured.
 - Operator testimony: Hugo Lassiège on factory maintenance, observability and human trade-offs (Agentic Crafters, November 24, 2026). Automatic transcript attribution, not inspected implementation or measured review effectiveness. See guide/core/agent-harness.md#operator-account-from-agentic-crafters.
+
+- DevFest Toulouse field cases: Botify, Clever Cloud, OpenAirlines and GroupBees operator accounts; test boundaries, MCP call authorization, presentation-variation evaluations and rendered accessibility checks. Source: docs/resource-evaluations/devfest-toulouse-2026.md. Contract-first workflow and local teaching demo distinguish simulation from provider integration.
 
 ## Machine-readable entry points
 

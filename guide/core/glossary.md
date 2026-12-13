@@ -13,17 +13,29 @@ For practical comparisons, read [AI Concept Boundaries](./ai-concept-boundaries.
 
 ## A
 
+### Agent
+
+A system in which a model chooses actions through a loop of instructions, tool calls, observations, and stopping conditions. In Claude Code, a custom subagent definition configures a specialized assistant for delegated work. See [Agent reference](https://code.claude.com/docs/en/how-claude-code-works). Compare [AI Concept Boundaries](./ai-concept-boundaries.md).
+
+### Agent SDK
+
+Libraries for building applications on Claude Code’s agent technology, with an agent loop, tools, session handling, and configuration. Distinct from directly calling the Messages API and implementing your own loop. See [Agent SDK reference](https://platform.claude.com/docs/en/agent-sdk/overview).
+
 ### Agent teams
 
 Multiple independent Claude Code sessions coordinated by a team lead, with a shared task list and peer-to-peer messaging. Unlike subagents, which run within a single session, teammates each have their own context window and you can interact with any of them directly. This is an experimental feature; it requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` to enable. See [§4 Agents](../ultimate-guide.md#4-agents).
+
+### Agent-computer interface
+
+The commands, observations, feedback format, and interaction rules through which a model acts on a computer. A better interface can improve an agent without changing the model. [SWE-agent](https://arxiv.org/abs/2405.15793) uses this term for its repository-oriented command and feedback design. The interface is one component of a runtime harness, not only its visual UI.
 
 ### Agentic loop
 
 The cycle Claude works through for every task: gather context, take action, verify results, repeat until done. Each tool use returns information that informs the next step. Most extension points (hooks, skills, MCP) plug into specific phases of this loop. See [Architecture: the master loop](./architecture.md#1-the-master-loop).
 
-### Agent-computer interface
+### AGENTS.md
 
-The commands, observations, feedback format, and interaction rules through which a model acts on a computer. A better interface can improve an agent without changing the model. [SWE-agent](https://arxiv.org/abs/2405.15793) uses this term for its repository-oriented command and feedback design. The interface is one component of a runtime harness, not only its visual UI.
+A Markdown convention for repository instructions used by coding agents. Claude Code can load it according to the Project instructions setting and applicable `CLAUDE.md` or `CLAUDE.local.md` files. Support varies by session type. See [AGENTS.md reference](https://code.claude.com/docs/en/memory).
 
 ### Auto memory
 
@@ -31,7 +43,7 @@ Notes Claude writes for itself based on your corrections and preferences, stored
 
 ### Auto mode
 
-A permission mode where a separate classifier model reviews each action in the background instead of showing you approval prompts. The classifier blocks scope escalation, untrusted infrastructure, and prompt injection attempts. It never sees tool results, making it immune to injected instructions. This is a research preview. See [§1.4 Permission Modes](../ultimate-guide.md#14-permission-modes).
+A permission mode that sends eligible actions to a classifier to decide whether they align with the user’s request, reducing routine approval prompts. Its coverage and configuration have exceptions, and it does not guarantee protection from prompt injection. See [§1.4 Permission Modes](../ultimate-guide.md#14-permission-modes). See [permission-mode coverage](https://code.claude.com/docs/en/permission-modes).
 
 ---
 
@@ -39,7 +51,7 @@ A permission mode where a separate classifier model reviews each action in the b
 
 ### Bare mode
 
-A startup flag (`--bare`) that skips auto-discovery of hooks, skills, plugins, MCP servers, auto memory, and CLAUDE.md. Only flags you pass explicitly take effect. Recommended for CI and scripted calls where you need identical behavior across machines. Available since v2.1.81. See [§9 Headless Mode](../ultimate-guide.md#headless-mode).
+The `--bare` minimal-startup option that skips documented automatic discovery, including project instructions, auto memory, and extension content. Explicit inputs and settings still matter; for example, skills under an `--add-dir` directory can load. See [§9 Headless Mode](../ultimate-guide.md#headless-mode).
 
 ### Bundled skills
 
@@ -49,6 +61,10 @@ Prompt-based playbooks included with Claude Code, such as `/batch`, `/code-revie
 
 ## C
 
+### `.claude` directory
+
+Project or user configuration directories for instructions, rules, settings, skills, hooks, and subagent definitions. Main-session auto memory is stored separately under `~/.claude/projects/`. See [§3 Configuration](../ultimate-guide.md#3-memory--settings).
+
 ### Channel
 
 An MCP server that pushes events into your running session so Claude can react to things that happen while you're away from the terminal. Channels can be two-way: Claude reads an inbound event and replies back through the same channel. Telegram, Discord, and iMessage are included in the research preview. See [§8 MCP](../ultimate-guide.md#8-mcp-servers).
@@ -57,17 +73,29 @@ An MCP server that pushes events into your running session so Claude can react t
 
 A restore point created at each prompt you send. Claude Code snapshots files before every edit, so you can revert code, conversation, or both to an earlier state. Press `Esc` twice or run `/rewind` to restore. Checkpoints are local to the session, separate from git, and do not track changes made through the Bash tool. See [§2.4 Rewind](../ultimate-guide.md#24-rewind).
 
-### `.claude` directory
+### Claude Managed Agents
 
-The directory where Claude Code reads project-scoped configuration: settings, hooks, skills, subagents, rules, and auto memory. A project has `.claude/` at its root; your user-level defaults live at `~/.claude/`. See [§3 Configuration](../ultimate-guide.md#3-memory--settings).
+Anthropic’s managed agent harness and execution infrastructure for long-running asynchronous tasks. A separate API product with documented beta status, platform support, and data-handling conditions. See [Claude Managed Agents reference](https://platform.claude.com/docs/en/managed-agents/overview).
 
 ### CLAUDE.md
 
-A markdown file of persistent instructions you write for Claude, loaded at the start of every session as a user message after the system prompt. Put project conventions, architecture notes, and behavioral rules here. CLAUDE.md survives compaction and is re-read fresh from disk afterward. See [§3.1 Memory Files](../ultimate-guide.md#31-memory-files-claudemd).
+A markdown file of persistent instructions you write for Claude, loaded at the start of every session as a user message after the system prompt. Put project conventions, architecture notes, and behavioral rules here. `CLAUDE.md` survives compaction and is re-read fresh from disk afterward. See [§3.1 Memory Files](../ultimate-guide.md#31-memory-files-claudemd).
+
+### Code Mode
+
+An experimental Claude Code interface in which the model writes JavaScript that invokes several tools in one step and selects which results return to context. It has its own permission, hook, and session-resumption behavior. See [Code Mode reference](https://code.claude.com/docs/en/code-mode).
 
 ### Compaction
 
-Automatic summarization of your conversation when the context window approaches its limit. Older tool outputs clear first, then the conversation is summarized. CLAUDE.md and auto memory survive compaction and reload from disk; instructions given only in conversation may be lost. Run `/compact` to trigger manually. See [§2 Context Window](../ultimate-guide.md#2-core-concepts).
+Automatic summarization of your conversation when the context window approaches its limit. Older tool outputs clear first, then the conversation is summarized. `CLAUDE.md` and auto memory survive compaction and reload from disk; instructions given only in conversation may be lost. Run `/compact` to trigger manually. See [§2 Context Window](../ultimate-guide.md#2-core-concepts).
+
+### Context
+
+The information supplied to the model for its current work, including selected instructions, conversation, files, tool results, and memory. Distinct from the capacity of the context window. See [Context reference](https://cc.bruniaux.com/guide/ai-concept-boundaries/#context-context-window-and-memory). Compare [AI Concept Boundaries](./ai-concept-boundaries.md).
+
+### Contract-first development
+
+A workflow that versions an interface contract, generates repeatable artifacts, and tests named scenarios against it. Simulated checks do not establish authentication, authorization, or compatibility with a real provider. See [OpenAPI mock generation](https://orval.dev/docs/guides/msw/).
 
 ---
 
@@ -77,17 +105,45 @@ Automatic summarization of your conversation when the context window approaches 
 
 A phone-initiated task router that spawns a Claude Code session in the Desktop app when you send a coding task from the Claude mobile app. Your prompt routes to the right tool automatically. Available on Pro, Max, and Ultra plans (not Team or Enterprise). See [Desktop app](../ultimate-guide.md#desktop-app-claude-code-without-the-terminal).
 
+### Dynamic workflows
+
+JavaScript scripts that Claude writes to orchestrate subagents, with control flow and intermediate results held by the workflow runtime. Scripts can be inspected and rerun, with documented resume and budget limits. See [Dynamic workflows reference](https://code.claude.com/docs/en/workflows).
+
 ---
 
 ## E
 
 ### Effort level
 
-A setting that controls how much of the adaptive-reasoning thinking budget Claude uses per turn. Higher effort means more thinking tokens and deeper reasoning; lower effort is faster and cheaper. Supported on Opus 4.6+ and Sonnet 4.6+. Skills can override the session effort level in their frontmatter. See [§2.5 Model Selection](../ultimate-guide.md#25-model-selection--thinking-guide).
+A setting that steers supported adaptive reasoning. Available levels and defaults depend on the model and policy. It influences reasoning allocation, rather than guaranteeing a particular thinking-token count or quality. See [§2.5 Model Selection](../ultimate-guide.md#25-model-selection--thinking-guide).
+
+### Evaluation
+
+Measurement of a specified system on selected cases under defined conditions, using explicit criteria and judges. Evaluate the path as well as the final output, and keep production observations separate. See [Evaluation reference](https://cc.bruniaux.com/guide/ai-concept-boundaries/#evaluation-and-production-evidence). Continue with [Agent Evaluation](../roles/agent-evaluation.md).
+
+### Evaluation case
+
+A selected input or task, its starting conditions, and the behavior or outcome an evaluation checks. Repeated attempts on one case do not create new independent tasks. See [Evaluation case reference](https://cc.bruniaux.com/guide/agent-evaluation/). Continue with [Agent Evaluation](../roles/agent-evaluation.md).
+
+### Evaluation judge
+
+A deterministic check, human, model, or combination applying evaluation criteria. Record the evidence and judge configuration, and test disagreements rather than accepting a fluent explanation as proof. See [Evaluation judge reference](https://cc.bruniaux.com/guide/agent-evaluation/). Continue with [Agent Evaluation](../roles/agent-evaluation.md).
+
+### Evaluation rubric
+
+The criteria and decision rules used to judge an evaluation case. Define them before comparing treatments, including what counts as success, failure, abstention, or a required human decision. See [Evaluation rubric reference](https://cc.bruniaux.com/guide/agent-evaluation/). Continue with [Agent Evaluation](../roles/agent-evaluation.md).
 
 ### Extended thinking
 
-Visible step-by-step reasoning the model performs before responding. You can cap thinking tokens with `MAX_THINKING_TOKENS` or adjust the effort level. Thinking appears in gray italic text in the terminal. See [§2.5 Model Selection](../ultimate-guide.md#25-model-selection--thinking-guide).
+Model reasoning before or between actions. Current models use adaptive reasoning and supported effort levels; manual `MAX_THINKING_TOKENS` budgets apply only where the selected model and client support them. See [§2.5 Model Selection](../ultimate-guide.md#25-model-selection--thinking-guide).
+
+---
+
+## F
+
+### Fail-closed
+
+Refusing a protected action when a required check cannot establish permission, including defined error and timeout cases. A hook needs the documented failure policy and tests to provide this behavior. See [Fail-closed reference](https://code.claude.com/docs/en/hooks).
 
 ---
 
@@ -96,6 +152,10 @@ Visible step-by-step reasoning the model performs before responding. You can cap
 ### Graph engineering
 
 The design of an agent workflow as an explicit executable graph with versioned state, nodes, edges, routing conditions, joins, checkpoints, and recovery behavior. A graph can contain loops, but the two terms are not synonyms: a loop describes repeated feedback, while a graph describes the topology that routes work and state. The label is emerging rather than standardized. See [Loop & Graph Engineering](./loop-graph-engineering.md).
+
+### Guardrail
+
+A specified control limiting an operation or outcome. Name its enforcement boundary: a behavioral instruction, a permission rule, a sandbox, and an external approval do not stop the same actions. See [Guardrail reference](https://cc.bruniaux.com/guide/ai-concept-boundaries/#instructions-permissions-and-sandbox). Compare [AI Concept Boundaries](./ai-concept-boundaries.md).
 
 ---
 
@@ -109,6 +169,10 @@ The runtime around a model that executes an agent loop: it assembles context, ex
 
 A repeatable setup that runs an agent or model against defined tasks and records outcomes, costs, traces, or scores. An evaluation harness measures a system; it does not need to own the system's interactive tool loop or act on a repository. SWE-bench tooling is an evaluation harness, while SWE-agent is a coding runtime that can be evaluated with one. See [Agent Evaluation](../roles/agent-evaluation.md).
 
+### Harness optimizer
+
+An outer-loop system that proposes changes to a target harness, evaluates candidate versions, and retains or rejects those changes against defined metrics. Its search target may include prompts, context rules, tools, control flow, verification, or memory policy. A harness optimizer does not replace the runtime loop it evaluates. See [Harness Optimizers and Meta-Harnesses](./agent-harness.md#11-harness-optimizers-and-meta-harnesses).
+
 ### Harness-model pair
 
 The exact combination of model, runtime harness, configuration, tool set, repository environment, and budget used for a run. Evaluate this pair as one unit: changing the harness can change accuracy, cost, and failure modes even when the model stays fixed. [The Scaffold Effect](https://arxiv.org/abs/2607.22585) provides controlled evidence for this effect across two models and three coding harnesses. See [Agent Harness Engineering](./agent-harness.md#the-core-claim) and the [Agent Harness Landscape](../ecosystem/agent-harness-landscape.md).
@@ -116,10 +180,6 @@ The exact combination of model, runtime harness, configuration, tool set, reposi
 ### Harnessability
 
 A working evaluation dimension for how reliably a model follows a particular harness under realistic pressure: required checks, policy boundaries, recovery protocol, state transitions, and escalation rules. It is not a standardized scalar or an intrinsic property of the model. Report observed rates and failure modes for a specific model-harness pair instead of publishing a single universal score. See [Evaluate Judgment Allocation and Reviewer Independence](../roles/agent-evaluation.md#evaluate-judgment-allocation-and-reviewer-independence).
-
-### Harness optimizer
-
-An outer-loop system that proposes changes to a target harness, evaluates candidate versions, and retains or rejects those changes against defined metrics. Its search target may include prompts, context rules, tools, control flow, verification, or memory policy. A harness optimizer does not replace the runtime loop it evaluates. See [Harness Optimizers and Meta-Harnesses](./agent-harness.md#11-harness-optimizers-and-meta-harnesses).
 
 ### Hook
 
@@ -149,17 +209,21 @@ The design of a repeated feedback process that finds or receives work, invokes a
 
 A settings file enforced org-wide by IT or DevOps, placed at an OS-level path outside `~/.claude`. Users cannot override or exclude managed settings. Use this for security policies, compliance requirements, or standardized tooling across a fleet. See [§3.3 Settings](../ultimate-guide.md#33-settings--permissions).
 
-### Meta-harness
-
-An overloaded term with two current uses. In optimizer research, it is a system around one or more target harnesses that generates or modifies candidate harnesses, runs evaluations, and uses the results to guide another optimization step. [Meta-Harness](https://arxiv.org/abs/2603.28052) and [Agentic Harness Engineering](https://arxiv.org/abs/2604.25850) are current preprint examples. Some products use *meta-harness* for a common client that dispatches tasks to existing runtime harnesses. This guide classifies that second role as an orchestrator or control plane unless the system also changes and evaluates the harness itself. See [Agent Harness Engineering](./agent-harness.md#0-four-layers-four-responsibilities).
-
 ### MCP (Model Context Protocol)
 
-An open standard for connecting AI tools to external data sources and services. MCP servers give Claude new tools for Slack, Jira, databases, browsers, and hundreds of other integrations. Connect servers via `/mcp` or by adding them to `.mcp.json`. See [§8 MCP](../ultimate-guide.md#8-mcp-servers).
+A protocol connecting an AI host application to servers through client components. Servers expose tools, resources, or reusable prompts. Accessible operations depend on negotiated capabilities, credentials, permissions, and server-side authorization. See [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture) and [MCP integration](../ultimate-guide.md#8-mcp-servers).
 
 ### MCP tool search
 
-A context-saving mechanism that defers MCP tool schemas until needed. Only tool names load at startup; Claude fetches the full schema on demand when it decides to use a specific tool. This keeps idle MCP servers from consuming context. See [§8 MCP](../ultimate-guide.md#8-mcp-servers).
+On-demand discovery and loading of eligible MCP tool definitions to reduce upfront context. Configuration, server exceptions, provider support, and fallback behavior determine which schemas load upfront. See [§8 MCP](../ultimate-guide.md#8-mcp-servers).
+
+### Memory
+
+Information retained across requests or sessions and selected for later use. A larger context window does not guarantee that stored memory is loaded or relevant. See [Memory reference](https://code.claude.com/docs/en/memory). Compare [AI Concept Boundaries](./ai-concept-boundaries.md).
+
+### Meta-harness
+
+An overloaded term with two current uses. In optimizer research, it is a system around one or more target harnesses that generates or modifies candidate harnesses, runs evaluations, and uses the results to guide another optimization step. [Meta-Harness](https://arxiv.org/abs/2603.28052) and [Agentic Harness Engineering](https://arxiv.org/abs/2604.25850) are current preprint examples. Some products use *meta-harness* for a common client that dispatches tasks to existing runtime harnesses. This guide classifies that second role as an orchestrator or control plane unless the system also changes and evaluates the harness itself. See [Agent Harness Engineering](./agent-harness.md#0-four-layers-four-responsibilities).
 
 ---
 
@@ -179,7 +243,7 @@ A system that coordinates runs, workspaces, queues, budgets, handoffs, or human 
 
 ### Output style
 
-A configuration that modifies Claude's system prompt to change response behavior, tone, or format for the whole session, unlike CLAUDE.md (which is delivered as a user message). The built-in Proactive, Concise, Explanatory, and Learning styles keep the default software engineering instructions; a custom style drops them unless its frontmatter sets `keep-coding-instructions: true`. Default means no style is selected. See [§9.7 Output Styles](../ultimate-guide.md#97-output-styles).
+Session instructions that change how Claude works or responds. On the full system prompt, a custom style omits built-in coding instructions unless `keep-coding-instructions` is true. That field has no effect on a shorter prompt without those instructions. See [§9.7 Output Styles](../ultimate-guide.md#97-output-styles).
 
 ---
 
@@ -195,11 +259,15 @@ A settings entry that allows, asks about, or denies a tool invocation based on t
 
 ### Plan mode
 
-A permission mode where Claude researches and proposes changes without editing your source files. It can read, search, and run exploration commands, then presents a plan for approval before touching anything. Enter plan mode with `/plan` or by pressing `Shift+Tab`. See [§3.3 Settings](../ultimate-guide.md#33-settings--permissions).
+A permission mode for exploration and preparing a plan before source edits. It can update its own plan file and has documented command and approval exceptions. It is not a general filesystem sandbox. See [§3.3 Settings](../ultimate-guide.md#33-settings--permissions).
 
 ### Plugin
 
 A bundle of skills, hooks, subagents, and MCP servers packaged as a single installable unit. Plugin skills are namespaced as `plugin-name:skill-name` so multiple plugins coexist without conflicts. Distribute plugins across teams via a marketplace. See [§5 Skills](../ultimate-guide.md#5-skills).
+
+### Progressive disclosure
+
+Exposing concise discovery information first and loading detailed instructions or content only when needed. Skills, deferred tools, and retrieval can implement it in different ways. See [Progressive disclosure reference](https://code.claude.com/docs/en/skills).
 
 ### Project trust
 
@@ -207,23 +275,23 @@ A dialog that accepts a directory before Claude Code loads its configuration. Ac
 
 ### Prompt injection
 
-Hostile instructions embedded in a file, web page, or tool result that attempt to redirect Claude toward actions you never requested. Claude Code's defenses include the permission system, command blocklists, and trust verification. Auto mode adds a server-side classifier that never sees tool results, so injected text cannot influence its approval decisions. See [Security Hardening](../security/security-hardening.md).
+Instructions embedded in untrusted content, such as a file, webpage, or tool result, that try to redirect the agent. Permissions, sandboxing, trust checks, and classifiers provide distinct defenses, with limits that depend on the active configuration. See [Security Hardening](../security/security-hardening.md). See [auto mode configuration and limits](https://code.claude.com/docs/en/auto-mode).
 
 ---
 
 ## R
 
-### Repository harness
-
-The project-specific layer that makes an agent run repeatably inside a repository: instructions, environment setup, durable state, test commands, verification gates, and recovery conventions. It grounds and checks a runtime harness but does not replace the runtime's model-tool loop. See [§9.25 Repository Harness Engineering](../ultimate-guide.md#925-harness-engineering) and [Four Layers, Four Responsibilities](./agent-harness.md#0-four-layers-four-responsibilities).
-
 ### Remote Control
 
 A way to continue a local Claude Code session from your phone or browser via claude.ai. Your code stays on your machine; only the UI is remote. Different from Claude Code on the web, which runs in a cloud sandbox. See [§9.22 Remote Control](../ultimate-guide.md#922-remote-control-mobile-access).
 
+### Repository harness
+
+The project-specific layer that makes an agent run repeatably inside a repository: instructions, environment setup, durable state, test commands, verification gates, and recovery conventions. It grounds and checks a runtime harness but does not replace the runtime's model-tool loop. See [§9.25 Repository Harness Engineering](../ultimate-guide.md#925-harness-engineering) and [Four Layers, Four Responsibilities](./agent-harness.md#0-four-layers-four-responsibilities).
+
 ### Rules
 
-Modular instruction files in `.claude/rules/` that load alongside CLAUDE.md. A rule can be path-scoped with YAML `paths:` frontmatter so it only loads when Claude reads a matching file, keeping context lean until relevant. See [§3.1 Memory Files](../ultimate-guide.md#31-memory-files-claudemd).
+Modular instruction files in `.claude/rules/` that load alongside `CLAUDE.md`. A rule can be path-scoped with YAML `paths:` frontmatter so it only loads when Claude reads a matching file, keeping context lean until relevant. See [§3.1 Memory Files](../ultimate-guide.md#31-memory-files-claudemd).
 
 ---
 
@@ -243,11 +311,19 @@ A conversation tied to your current directory, with its own independent context 
 
 ### Settings layers
 
-The hierarchy Claude Code reads configuration from, in precedence order from highest to lowest: managed policy, command-line arguments, local settings at `.claude/settings.local.json`, project settings at `.claude/settings.json`, then user settings at `~/.claude/settings.json`. Arrays merge across layers; scalars at a higher layer override lower ones. See [§3.3 Settings](../ultimate-guide.md#33-settings--permissions).
+Enforced JSON configuration scopes, ordered from managed settings through applicable command-line, local, project, and user values. Merge rules depend on the setting: some arrays combine, while keys such as `fallbackModel` replace the lower-precedence value. See [§3.3 Settings](../ultimate-guide.md#33-settings--permissions).
 
 ### Skill
 
 A `SKILL.md` file containing instructions, knowledge, or a workflow that Claude adds to its toolkit. Invoke directly with `/skill-name`. Skills follow the Agent Skills open standard; Claude Code extends it with invocation control and subagent execution. Skills are the recommended successor to custom commands: `.claude/commands/` files continue to work, but `.claude/skills/` is the preferred location. See [§5 Skills](../ultimate-guide.md#5-skills).
+
+### Strict tool use
+
+API validation of tool names and inputs against supported JSON Schema constraints, enabled with `strict: true` on a tool. Distinct from JSON response schemas and from `tool_choice`, which controls tool selection. See [Strict tool use reference](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use).
+
+### Structured outputs
+
+Schema-constrained API responses. JSON outputs use `output_config.format`, while strict tool use constrains tool inputs. Handle documented errors and assess factual correctness separately from schema conformance. See [Structured outputs reference](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
 
 ### Subagent
 
@@ -255,7 +331,7 @@ A specialized AI assistant that runs in its own context window with a custom sys
 
 ### Surface
 
-Any place you access Claude Code: the CLI, VS Code, JetBrains, Desktop, or claude.ai. All surfaces share the same engine, so your CLAUDE.md, settings, and skills work identically across them. Slack and the Chrome extension are integrations that connect to a surface rather than surfaces themselves.
+An interface through which you use Claude Code, such as CLI, IDE, Desktop, or the web. They share agent technology, but available features, configuration sources, credentials, and execution environments can differ.
 
 ---
 
@@ -269,9 +345,21 @@ A command (`/teleport`) that pulls a cloud Claude Code session into your local t
 
 An action Claude can take: read a file, edit code, run a shell command, search the web, spawn a subagent. Tools are what make Claude Code agentic. Without them, Claude can only respond with text. Each tool use returns a result that informs Claude's next decision in the agentic loop. See [Built-in tools reference](./tools-reference.md#all-built-in-tools).
 
+### Tool poisoning
+
+Malicious instructions placed in a tool’s metadata or description. A form of indirect prompt injection when untrusted content tries to redirect the agent, distinct from compromising the package or server itself. See [Tool poisoning reference](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks).
+
 ### Turn
 
 One complete response from Claude within a session. A turn begins when you send a message and ends when Claude finishes responding, with any number of tool calls in between. Stop hooks fire at the end of each turn. See [§7 Hooks](../ultimate-guide.md#7-hooks).
+
+---
+
+## U
+
+### Ultracode
+
+A Claude Code setting that lets Claude orchestrate dynamic workflows for substantive tasks. It is separate from the model’s effort level. Some CLI and SDK shortcuts enable it while also selecting xhigh effort. See [Ultracode reference](https://code.claude.com/docs/en/model-config).
 
 ---
 
@@ -287,7 +375,7 @@ A session pattern where you give Claude a check it can run (a test suite, a buil
 
 ### Worktree isolation
 
-An isolation mode that runs Claude in a separate git worktree under `.claude/worktrees/`, enabled with the `-w` flag or `isolation: worktree` in subagent config. Changes stay on a separate branch and directory, so parallel agents cannot overwrite each other's files. See [§4 Agents](../ultimate-guide.md#4-agents).
+Running work in a separate Git working directory and branch. This separates ordinary project edits but does not enforce filesystem, network, or credential isolation. Use execution controls for those boundaries. See [§4 Agents](../ultimate-guide.md#4-agents).
 
 ---
 

@@ -2,11 +2,12 @@
 title: "Leading a Team in the Age of AI"
 subtitle: "Metrics, adoption, and governance for engineering managers"
 author: "Florian Bruniaux"
-date: "2026-10-06"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.4.0"
+wp-version: "1.4.1"
+wp-number: "11"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -276,7 +277,7 @@ For a stochastic agent workflow, pass^k asks whether all k independent execution
 
 # Product metrics
 
-Engineering metrics measure how code is built. Product metrics measure whether the code actually solves the right problems. Most engineering teams track the former and leave the latter entirely to product managers. That creates a blind spot where a team can ship fast, with strong DORA scores, while the product drifts away from user needs.
+Engineering metrics measure how code is built. Product metrics measure whether the code solves the right problems. Most engineering teams track the former and leave the latter entirely to product managers. That creates a blind spot where a team can ship fast, with strong DORA scores, while the product drifts away from user needs.
 
 ## Time-to-value
 
@@ -286,7 +287,7 @@ Track this as a median across user cohorts, and watch for regressions after majo
 
 ## Feature adoption rate
 
-Among users who could use feature X, what percentage actually uses it within 14 days of release? A feature delivered on time with strong DORA metrics but that nobody uses is still a failed feature.
+Among users who could use feature X, what percentage uses it within 14 days of release? A feature delivered on time with strong DORA metrics but that nobody uses is still a failed feature.
 
 Segment by user cohort (new versus existing users, different pricing tiers) to distinguish adoption problems from discoverability problems.
 
@@ -321,7 +322,7 @@ Different team sizes have different tolerances for measurement overhead. A 5-per
 **Tooling**: GitHub Insights plus a shared spreadsheet. No need for a dedicated dashboard at this size; the overhead isn't worth it. What matters is the discipline of reviewing these numbers in a monthly retrospective, not the precision of tooling.
 
 ::: {.callout-note title="The 'we're too small' trap"}
-The instinct at this size is often to skip metrics entirely ("we're too small, we know each other, we talk every day"). Resist that. The value of metrics at 5 people is the discipline, not the visibility. Naming a north star metric and checking it every month forces conversations that daily standups don't naturally trigger.
+The instinct at this size is often to skip metrics entirely ("we're too small, we know each other, we talk every day"). Resist that. At 5 people, metrics are worth more for the discipline they impose than for the visibility they give. Naming a north star metric and checking it every month forces conversations that daily standups don't naturally trigger.
 :::
 
 ## 25-person team
@@ -342,7 +343,7 @@ The instinct at this size is often to skip metrics entirely ("we're too small, w
 **Tooling**: LinearB or Faros.ai for DORA automation, GitHub Analytics for AI contribution data, PostHog or Amplitude for product metrics.
 
 ::: {.callout-warning title="Avoid global averages"}
-At 25 people, global averages hide squad-level problems. A team with 3 squads where 80% of incidents come from one squad will show a "Medium" global CFR and miss the signal entirely. Track DORA by squad, not just by organization.
+At 25 people, global averages hide squad-level problems. A team with 3 squads where 80% of incidents come from one squad will show a "Medium" global CFR and miss the signal. Track DORA by squad, not just by organization.
 
 PR review time is particularly revealing at this scale. When the review median exceeds 24 hours, it creates context-switching overhead: developers move to other tasks while waiting, then have to reload context when the review comes back. That reload cost doesn't show up in any standard metric, but it accumulates across dozens of PRs per week.
 :::
@@ -358,7 +359,7 @@ PR review time is particularly revealing at this scale. When the review median e
 | Story points | Throughput (features delivered) | Points are defined relative to the team's own baseline and are manipulable by repointing. Throughput counts actual deliverables. |
 | Code coverage rate | Mutation testing score + Bug Escape Rate | Coverage tells you tests exist. Mutation testing tells you whether those tests would catch real bugs. |
 
-**Note on story points in an AI context**: if AI generates boilerplate and scaffolding automatically, the effort to implement a "3-point story" has dropped considerably. Teams that haven't recalibrated their pointing will see velocity increases that reflect tool efficiency, not team capacity.
+**Note on story points in an AI context**: if AI generates boilerplate and scaffolding automatically, the effort to implement a "3-point story" has dropped. Teams that haven't recalibrated their pointing will see velocity increases that reflect tool efficiency, not team capacity.
 
 # The 4-question test
 
@@ -421,14 +422,14 @@ The starter table above covers what most teams reach for first. The 2026 market 
 
 ## AI-Generated board narratives
 
-In 2026, some of these platforms now generate a written narrative from the metrics they already compute, rather than leaving that translation to a human, a genuinely new capability. Two concrete examples.
+In 2026, some of these platforms now generate a written narrative from the metrics they already compute, rather than leaving that translation to a human. Two examples follow.
 
 **LinearB** generates an AI iteration summary from Jira, Git, PR, and deployment data, structured around three axes: what went well, what didn't, and what could improve. It's delivered automatically to Slack or Microsoft Teams at sprint end, replacing the manual retro write-up a tech lead would otherwise produce.
 
 **Jellyfish's "AI Executive Report"** translates AI-tool adoption data (Copilot, Windsurf, and similar) into three dimensions built for a non-technical executive audience: adoption, output, and impact, the last framed as time saved, money saved, and risk reduced.
 
 ::: {.callout-note title="What the AI is actually doing"}
-In both cases, the generative AI's role is explanation and prioritization of what the underlying analytics already computed, not the computation itself. The pass rate, the cycle time, the CFR split: those numbers come from the same instrumentation covered throughout this whitepaper. The LLM's job is turning a table into three paragraphs a stakeholder will actually read, not producing new statistical insight.
+In both cases, the generative AI's role is explanation and prioritization of what the underlying analytics already computed, not the computation itself. The pass rate, the cycle time, the CFR split: those numbers come from the same instrumentation covered throughout this whitepaper. The LLM's job is turning a table into three paragraphs a stakeholder will read, not producing new statistical insight.
 :::
 
 # Probabilistic delivery forecasting
@@ -486,14 +487,14 @@ Everything above this section assumes the audience is your own team or your engi
 When a board starts doubting a team's delivery capacity after past estimates have slipped, adding more delivery dashboards rarely fixes it on its own. The board's doubt is almost always about trust and visibility, about what caused the slip and whether it will happen again. It is much less often about the data itself: board members generally don't disbelieve the velocity number on the screen, they disbelieve the story that number is supposed to support.
 
 ::: {.callout-warning title="An evidence gap, stated plainly"}
-This whitepaper does not establish whether delivery-intelligence tooling repairs executive trust. That's a gap in the field, not a gap in this whitepaper. Nothing here, and none of the tools covered earlier, comes with proof that it fixes a board's confidence. What follows reframes the conversation into one a board can act on, not a guaranteed remedy.
+This whitepaper does not establish whether delivery-intelligence tooling repairs executive trust. What follows reframes the conversation into one a board can act on, not a guaranteed remedy.
 :::
 
 ## Bring scenarios, not a velocity chart
 
 A single velocity number invites a single question, whether the team can go faster. That's rarely the question worth answering, and it's an easy one to lose regardless of the real numbers behind it.
 
-Bring 2 to 3 named delivery scenarios instead, each with a concrete timeline, a rework or cost estimate if sequencing gets compressed, and the business impact of picking that option. "Ship the full scope in Q3 at current pace" versus "compress two workstreams into Q2 at an estimated higher defect rate and additional engineer-weeks of rework" versus "cut scope and ship on the original date" is a decision a board can actually make. "Can the team go faster" is not.
+Bring 2 to 3 named delivery scenarios instead, each with a concrete timeline, a rework or cost estimate if sequencing gets compressed, and the business impact of picking that option. "Ship the full scope in Q3 at current pace" versus "compress two workstreams into Q2 at an estimated higher defect rate and additional engineer-weeks of rework" versus "cut scope and ship on the original date" is a decision a board can make. "Can the team go faster" is not.
 
 ## Cap strategic objectives, don't roadmap every feature
 
@@ -505,17 +506,17 @@ Cap the number of board-level strategic objectives instead: a small, named set, 
 
 Draw an explicit line between what the team commits to and what it will attempt on a best-effort basis. Then track, over time, how often committed scope actually ships as committed.
 
-That hit-rate track record becomes the trust-rebuilding metric in its own right. A board that sees "when this team commits, it delivers" repeated release after release cares about that pattern more than it cares about any single throughput or velocity number. Trust rebuilds through a track record, not through a chart.
+That hit-rate track record becomes the trust-rebuilding metric in its own right. A board that sees "when this team commits, it delivers" repeated release after release cares about that pattern more than it cares about any single throughput or velocity number.
 
 ## Align stakeholders before the room, not in it
 
-A plenary board meeting is a poor venue for first-time alignment on a contentious delivery question. Before walking in with scenarios and numbers, talk to board members individually and understand what's actually driving each one's doubt: comparison to other teams in the portfolio, external business pressure unrelated to engineering, or a specific past miss they haven't let go of. Those three causes call for different framing, and a plenary meeting doesn't give you the space to diagnose which one you're dealing with in the room.
+A plenary board meeting is a poor venue for first-time alignment on a contentious delivery question. Before walking in with scenarios and numbers, talk to board members individually and understand what's driving each one's doubt: comparison to other teams in the portfolio, external business pressure unrelated to engineering, or a specific past miss they haven't let go of. Those three causes call for different framing, and a plenary meeting doesn't give you the space to diagnose which one you're dealing with in the room.
 
 ## Where forecasting and AI narratives fit, and where they don't
 
 The probabilistic forecasting tools covered earlier in this whitepaper give you the honest range behind each scenario above: "80% confidence between these two dates" is a more defensible number to bring into the room than a single point estimate, provided your delivery system is stable enough for the forecast to mean something. The AI-generated board narratives from tools like LinearB and Jellyfish reduce the manual effort of translating sprint data into a written summary a non-technical board member can read.
 
-Neither substitutes for the harder work above. A better forecast and a better-written summary still won't cap your roadmap, separate committed from best-effort scope, or have the individual conversations that surface what a specific board member actually doubts. Those three remain a management job, not a tooling job.
+Neither substitutes for the harder work above. A better forecast and a better-written summary still won't cap your roadmap, separate committed from best-effort scope, or have the individual conversations that surface what a specific board member doubts. Those three remain management work.
 
 # Summary: The complete stack
 

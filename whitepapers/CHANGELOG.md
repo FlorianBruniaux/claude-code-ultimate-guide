@@ -11,6 +11,15 @@ Suivi des versions des ebooks, indépendamment de la version du guide.
 
 ---
 
+## [2026-12-12] Accents des éditions françaises et interligne des titres
+
+- WP09 FR : accents rétablis dans presque tout le corps du livre (texte, tableaux, encadrés, schémas, exemples de prompts). Trois coquilles corrigées : « façonné », « pairés », « PR acceptée ».
+- WP01 et WP03 FR : accents rétablis dans les encadrés et plusieurs paragraphes. WP02, WP08 et WP10 FR : quelques mots. Les encadrés « Memo » de WP01, WP02, WP03, WP05, WP06 et WP07 deviennent « Mémo ».
+- Aucun chiffre, date, URL ni source modifié : hors coquilles citées, chaque ligne est identique à l'ancienne une fois les accents retirés.
+- Gabarit PDF (26 livres et deux guides complets) : interligne des titres de couverture, de chapitre, de section et de fiche récap. Sur deux lignes, les accents touchaient la ligne voisine. Le titre d'un encadré reste avec son contenu : dix titres étaient isolés en bas de page.
+- Fiche T08 FR : « Édition manuelle » (1.0.1 à 1.0.2).
+- Versions FR : WP01 1.3.9 à 1.3.10 ; WP02 1.5.8 à 1.5.9 ; WP03 1.4.9 à 1.4.10 ; WP05 1.7.5 à 1.7.6 ; WP06 1.3.5 à 1.3.6 ; WP07 1.5.4 à 1.5.5 ; WP08 1.7.3 à 1.7.4 ; WP09 1.2.6 à 1.2.7 ; WP10 1.3.2 à 1.3.3.
+
 ## [2026-12-01] Claude Code 2.1.318 à 2.1.333
 
 Sources : documentation officielle et changelog officiel de Claude Code. Le champ `version` du guide reste inchangé.

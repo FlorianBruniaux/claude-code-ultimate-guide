@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-02",
-  "measured_at_commit": "ffddb74a26692cffe2d940d9ef175e329cc8d5af",
+  "checked_at": "2026-12-11",
+  "measured_at_commit": "bac05ee655297fba857b5bff07712e83f7ca2d93",
   "official_scope": "Maintained by the Claude Code Ultimate Guide project; not official Anthropic documentation.",
   "policy": {
     "canonical_language": "en",
@@ -21,10 +21,10 @@
     "maintainer": "Florian Bruniaux",
     "status": "official",
     "version": "3.47.0",
-    "sha256": "f3a5e915968cf0510516885e0aa1830599228933e94bad78b58f66d91c4f56a7",
+    "sha256": "bf563b23f96dfcd405b249569986cb9bef6dcbdd9387d4377355372da14c7a57",
     "source": {
-      "commit": "5a442a9de85a4875a2fad07549101c4ba01f404b",
-      "sha256": "f3a5e915968cf0510516885e0aa1830599228933e94bad78b58f66d91c4f56a7",
+      "commit": "8221af7f02a0ecf31fe30dbb8699bb18d66d9f18",
+      "sha256": "bf563b23f96dfcd405b249569986cb9bef6dcbdd9387d4377355372da14c7a57",
       "commit_evidence": "latest_commit_touching_canonical_guide"
     },
     "coverage": {
@@ -48,29 +48,29 @@
       "status": "official",
       "official": true,
       "version": "3.47.0",
-      "last_checked_at": "2026-12-02",
-      "last_full_refresh_at": "2026-12-02",
+      "last_checked_at": "2026-12-11",
+      "last_full_refresh_at": "2026-12-11",
       "sync_state": "current",
       "translated_from": {
         "version": "3.47.0",
-        "commit": "ffddb74a26692cffe2d940d9ef175e329cc8d5af",
-        "sha256": "f3a5e915968cf0510516885e0aa1830599228933e94bad78b58f66d91c4f56a7"
+        "commit": "bac05ee655297fba857b5bff07712e83f7ca2d93",
+        "sha256": "bf563b23f96dfcd405b249569986cb9bef6dcbdd9387d4377355372da14c7a57"
       },
       "artifact": {
-        "sha256": "9750fd44ba9c0dd1632f6ab03ce9d2d0e3eb12fa8d8e41f281c643fdb514305d",
-        "last_change_commit": "eb93ab7891a6a2b69cd9517b898532dcd5991d60"
+        "sha256": "976c6095e1486dbdf1acf30ec6292ed722323374197142e809c8b98b5ad96b7b",
+        "last_change_commit": "8221af7f02a0ecf31fe30dbb8699bb18d66d9f18"
       },
       "coverage": {
         "type": "full_guide",
         "status": "complete_at_recorded_source",
-        "note": "The 3.44.1 refresh reconciles all semantic English deltas since the recorded source, including models, MCP, measured token-tool claims, paused programmatic billing, and brownfield/Bun guidance. See docs/audits/2026-10-06-bilingual-publications.md for scope and evidence limits. The 3.45.2 delta (2026-11-01) carries over the sibling-site links, the Ultra/Max plan lineup, the active monthly API credits, the October 2026 subagent evidence section and the subagent model-order note, and removes prose em dashes; it was reviewed against the full English diff since commit dec46882.",
+        "note": "The 3.44.1 refresh reconciles all semantic English deltas since the recorded source, including models, MCP, measured token-tool claims, paused programmatic billing, and brownfield/Bun guidance. See docs/audits/2026-10-06-bilingual-publications.md for scope and evidence limits. The 3.45.2 delta (2026-11-01) carries over the sibling-site links, the Ultra/Max plan lineup, the active monthly API credits, the October 2026 subagent evidence section and the subagent model-order note, and removes prose em dashes; it was reviewed against the full English diff since commit dec46882. December 7, 2026: the DevFest skill-distribution and MCP-authorization additions were reconciled in English and French. This partial update does not establish a full-guide refresh against the new canonical source.",
         "semantic_review": "codex_full_review_2026-09-26_and_delta_reconciliation_2026-10-06; not_human_editorial_signoff; delta_reconciliation_2026-11-01_claude_opus_5_5; not_human_editorial_signoff"
       },
       "known_lag": {
         "status": "current",
         "canonical_guide_commits": 0,
         "canonical_repo_commits": 0,
-        "version_delta": "same guide version (3.46.0); canonical source changed; French remains based on its recorded source"
+        "version_delta": "same guide version (3.47.0); canonical source changed; partial DevFest additions reconciled; full refresh not asserted"
       }
     },
     {
@@ -111,8 +111,8 @@
       },
       "known_lag": {
         "status": "stale",
-        "canonical_guide_commits": 90,
-        "canonical_repo_commits": 702,
+        "canonical_guide_commits": 92,
+        "canonical_repo_commits": 727,
         "version_delta": "3.41.0 to 3.43.0"
       },
       "official": false
@@ -187,8 +187,8 @@
       },
       "known_lag": {
         "status": "stale",
-        "canonical_guide_commits": 174,
-        "canonical_repo_commits": 970,
+        "canonical_guide_commits": 176,
+        "canonical_repo_commits": 995,
         "version_delta": "3.32.2 to 3.43.0"
       },
       "official": false

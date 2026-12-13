@@ -24,6 +24,10 @@ Files optimized for LLM/AI consumption. Numeric sizes are rounded from current f
 
 Root-level `llms.txt` and `llms-full.txt` cover the same AI-indexation role for crawlers. Keep root `llms.txt`, `machine-readable/llms.txt`, and `mcp-server/content/llms.txt` byte-identical.
 
+### DevFest field evidence and contract-first work
+
+Use the [DevFest evaluation](../docs/resource-evaluations/devfest-toulouse-2026.md) for source coverage and operator-claim limits. The [contract-first workflow](../guide/workflows/contract-first-agent-development.md) separates deterministic generation, simulated scenarios and provider verification; its [local teaching example](../examples/workflows/contract-first-demo.py) has eight checks and no provider connection.
+
 ## Usage
 
 ### Look up a topic without loading the whole guide

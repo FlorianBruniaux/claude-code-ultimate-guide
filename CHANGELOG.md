@@ -6,6 +6,135 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Claude API costs
+
+- Add reproducible Sonnet 5.5 and Opus 5.5 prompt-cache cost examples and link them from the local-versus-cloud decision framework. Suggested by @MartinCampbell1 in #140.
+
+### Guide hubs and implementation references
+
+- Distinguish the context-tools implementation reference from the public tool-selection hub, with a descriptive link between the two reading steps.
+- Present the Claude in 2026 guide as the dated source reference behind the setup decisions and checklist. Preserve its snapshot date, tables, measurements and verification limits.
+
+### Full guides: personal-brand layout and emailed downloads
+
+- Render the English and French full guides (`whitepapers/guide-export*.qmd`) with the personal-brand Typst template of the whitepapers: the root `whitepapers/_extensions/whitepaper/` extension now carries the same template, fonts and assets, plus a `paper-label` cover field ("Full guide", "Guide complet") and drawn equivalents for the extra pictographs of the guide. Every rebuilt PDF embeds Barlow Condensed and IBM Plex only, except a CJK fallback for the three Chinese characters of the Wenyan entry.
+- Bump both full-guide editions to 1.3.0, guide 3.47.0, dated 2026-12-11 (EN 543 pages, FR 577 pages). Use French typography in the French subtitle.
+- Record the French full-guide translation as current: the English delta since the recorded source (two DevFest sections and the MCP package pin) was already reconciled in French.
+- Publish the full guides behind the landing's email form: PDFs on the portfolio under the stable IDs `ultimate-guide.en` and `ultimate-guide.fr`, EPUBs on the landing. The GitHub release assets remain available.
+- Update `machine-readable/publications.json` for the 26 restyled whitepapers and the two full guides: URLs, SHA-256 checksums, sizes and page counts.
+- Document the full-guide template and the font requirements in `docs/workflows/whitepaper-build.md`.
+
+### French whitepapers: accents, and title spacing in the PDFs
+
+- Restore the missing accents of the French whitepapers: most of whitepaper 09, the callouts and several paragraphs of 01 and 03, and a few words in 02, 08 and 10. "Memo" callouts become "Mémo". Every edited line equals the previous one once accents are removed, except three typos fixed in whitepaper 09.
+- Loosen the line spacing of two-line chapter, section and recap-sheet titles in the whitepaper and full-guide PDF template. The spacing was set in `em`, which Typst resolved against the body size, so accents touched the line above.
+- Keep a callout title with its content in those PDFs. Ten callouts left their title alone at the bottom of a page.
+- Raise the edition (PATCH) of the nine French whitepapers whose text changed. See `whitepapers/CHANGELOG.md`.
+
+### Release exports and recap card T08
+
+- Install `fonts-wqy-microhei` in the guide export build. The GitHub release PDFs printed the Chinese name of the Wenyan mode as empty boxes. Drop the Inter and JetBrains Mono downloads, unused since the brand fonts ship with the Typst extensions.
+- Restore a missing accent on the French recap card T08 (edition 1.0.2).
+
+### Recap cards: balanced columns and larger text
+
+- Split each two-column card where both columns end at the closest height, with a preference for a section start. Before, 59 of the 116 cards filled less than a quarter of their second column.
+- Enlarge the content of a card by up to 25% when the page has room. The new `max-zoom` front-matter field lowers that limit; cards T03 and C08 set it to 1 because their narrow table cells hold long words.
+- Wording is unchanged and every card still fits one page. Nine cards no longer repeat a table header, because the table is no longer cut between columns.
+
+### EPUB editions: personal-brand layout
+
+- Restyle the 28 EPUB editions (26 whitepapers and the two full guides) to match the PDFs: large orange chapter numbers, Barlow Condensed titles, IBM Plex Sans body, IBM Plex Mono code, ruled tables, one callout style, and a table of contents in the text colour with hanging section numbers.
+- Keep `whitepapers/epub-styles.css` readable on light and dark pages. Apple Books in dark mode forces the text colour and clears every background, so accents no longer rely on fills. The page background stays with the reading app.
+- Embed the four brand TTF files from `_extensions/whitepaper/fonts/` in every EPUB. The previous stylesheet pointed at `fonts/` relative to `EPUB/styles/`, a path absent from the built archives, and its WOFF2 files were not tracked, so a clean checkout embedded nothing. `whitepapers/{fr,en}/_quarto.yml` are now tracked, and the full-guide wrappers list the fonts themselves.
+- Restore the recap sheet of 11 French whitepapers, an empty section in their EPUB because the component is raw Typst. The new `whitepapers/epub.lua` filter converts it, and replaces English curly quotes with guillemets in French editions.
+- Fix the MCP chapter of both full-guide EPUBs, malformed XHTML because a `<details>` block wrapped several headings. The filter unfolds these blocks and sets their summary in bold.
+- Give every EPUB the cover of its PDF (series label, number, title, edition, guide version, date) instead of the generic logo. `scripts/render-publications.py` compiles the cover page of the Typst template to PNG from the front matter of each source.
+- Loosen the line spacing of two-line titles on the whitepaper and full-guide cover template, where accents and descenders touched the neighbouring line.
+- `scripts/render-publications.py` counts the stylesheet, the filter and `_quarto.yml` as EPUB inputs only, so an EPUB edit no longer invalidates the PDFs.
+
+### Recap cards and cheatsheets: personal-brand layout
+
+- Render the 116 recap cards with the personal-brand layout of the whitepapers: charcoal header band with the card number, ivory page, orange accent, Barlow Condensed and IBM Plex embedded from `whitepapers/_extensions/recap-card/fonts/`. Every card still fits one A4 page. The previous renders fell back to a serif font for code, because Inter and JetBrains Mono were missing on the build machine.
+- Render the English and French cheatsheets with the same layout (4 and 5 pages, previously 5 and 6). The two `cheatsheet` extension copies are now identical: the Golden Rules title and the Do/Don't labels follow the document language.
+- Publish the new cards and series ZIPs on the portfolio, point the landing card links and email ZIPs to them, and replace the landing cheatsheet PDFs. `machine-readable/publications.json` records the new URLs, checksums, sizes and page counts, and lists only the four brand fonts.
+
+### Claude Code releases 2.1.341 and 2.1.345
+
+- **Claude Code Releases**: tracking updated from v2.1.340 to v2.1.345 in [release history](guide/core/claude-code-releases.md), the YAML registry and its MCP mirror. Dates come from npm publication metadata; 2.1.342 to 2.1.344 have no upstream changelog entry and are skipped.
+  - v2.1.345: resume a failed or stopped workflow with `p` in `/workflows`, Shift-click selection in fullscreen, `/release-notes` renamed `/changelog`, auto mode ignores approvals from hooks of skills, commands and agents and no longer auto-approves sandboxed Bash
+  - v2.1.341: `customHeadersHelper` for gateways that need a short-lived token, compaction without a draft, sandboxed commands no longer read saved SSH and cloud logins by default
+- **MCP package 1.3.10** (still not published): bundled release registry and `llms.txt` updated, product manifest regenerated.
+
+### Whitepapers: personal-brand layout and editorial pass
+
+- Restyle the 26 whitepaper PDFs (13 FR, 13 EN) with the personal-brand Typst template already used by the Claude Cowork Guide whitepapers: charcoal cover numbered from the new `wp-number` front-matter field, ivory pages with a parquet pattern, charcoal header and footer bands, Barlow Condensed headings, IBM Plex Sans and Mono body text, an "About the author" page before the contents, and a restyled FR "Fiche récap" card.
+- Embed the Barlow Condensed, IBM Plex Sans and IBM Plex Mono fonts (OFL licences included) in `whitepapers/{fr,en}/_extensions/whitepaper/fonts/`. Every rebuilt PDF embeds these four faces only: template rules draw the emoji and geometric symbols that the fonts lack, and the sources keep their characters.
+- Keep native Typst syntax highlighting, remove Quarto's grey box inside code cards, let long code blocks break across pages, keep headings with the following block, and keep table rows on one page.
+- Remove duplicated manual numbers from 18 H2 headings (WP01 and WP03, FR and EN) and 37 manual page breaks placed for the former layout.
+- Apply an anti-AI editorial pass to the 26 sources. A per-file fingerprint shows no change to front matter (before the version bump), code blocks, URLs or numbers.
+- Bump each whitepaper edition by one patch and date it 2026-12-11. The guide version printed on the covers stays 3.44.1.
+- The two full-guide exports and the recap cards keep their current templates.
+
+### Local inference: agent host and inference server
+
+- Add a caption-backed review of IndyDevDan's December 7 Mac Studio demonstration to the [local-vs-cloud inference guide](guide/ecosystem/local-vs-cloud-inference.md). Keep the reported ten-agent capacity, slowdown and projected payback separate from measured task success and tail latency.
+- Add a proposed smaller Mac agent host plus LAN-connected CUDA/vLLM server comparison, with model-quality gates, KV-cache and offload budgets, cold/warm caches, p95 TTFT, accepted-task throughput and actual displaced API spend. No hardware benchmark or ROI advantage is claimed.
+- Record the source assessment in [resource evaluations](docs/resource-evaluations/indydevdan-mac-studio-local-inference.md).
+
+### Claude in 2026: year in review
+
+- Add [Claude in 2026: year in review](guide/core/claude-2026-year-in-review.md), a dated review checked against primary sources on 2026-12-10. It covers:
+  - model releases from Opus 4.6 to Fable 5.2, including the June 12 to July 1 export-control suspension of Fable 5, and eight model retirements;
+  - Claude Code milestones from v2.1.32 to v2.1.341, with the release cadence tracked by this guide and the April 23 quality postmortem;
+  - Code Review, Claude Ship, Claude Tag, cloud sessions and the MCP 2026-07-28 specification;
+  - plan and limit changes;
+  - security incidents and policy: the npm source-map leak, FakeGit, the tampered Cursor-marketplace extension, the "Yes Mode" auto mode injection, Fable retention and the December 8 cryptanalysis rule;
+  - Anthropic research measurements and the November signals for early 2027;
+  - a setup checklist, and the claims from the source report that failed verification.
+- Index the page in the machine-readable reference and its MCP mirror, `navigation.json` (Updates group), the README navigation block and `guide/README.md`. Regenerate the MCP product manifest and chapter ranges.
+- Point the `navigation.json` entry and the README navigation block to the landing's styled page at https://cc.bruniaux.com/claude-2026/, which presents the same verified data with a month-by-month model timeline, a release cadence chart and a "New" marker in the Resources menu.
+- Correct the release cadence after an independent fact-check against the npm registry. The page now counts 297 stable versions published in 2026, from 2.0.77 (January 6) to 2.1.341 (December 9), instead of 282 entries from this guide's release tracking starting at 2.0.71, which npm dates to December 16, 2025. The monthly table follows npm, and the note explains that some tracked dates differ from npm by one to three days.
+- Rename "model launches" to "model announcements", because Mythos Preview has no general availability. Add the plan and beta qualifiers stated by the sources for self-hosted environments, cloud sessions, skills from MCP servers, computer use, Claude Ship and the weekly limits. Note that Fable 5.2 zero data retention lasts until Enterprise Frontier Safeguards is in place, cite the v2.1.207 changelog for the Opus 4.8 default, give the npm publication time of 2.1.88, and switch the MCP blog link to HTTPS.
+- Add the Cyber Verification Program to the policy table: the October 6 expansion to Defense, Red Team and Specialized Access, which absorbs Project Glasswing, the November 18 plan restriction, and the phishing-resistant MFA requirement announced for Defense Access from December 15. Refresh the program note in [Security hardening](guide/security/security-hardening.md) with the same plan and MFA details.
+- Complete the year in review from a second research pass, keeping only what was re-read at the source on 2026-12-10. Add five Claude Code milestones (`--worktree`, `/goal` and agent view, artifacts, `blockWritesOutsideWorkingDirectories`, `denyInsteadOfPrompting`), the 23 Claude Code security advisories of 2026 with the eight high-severity ones, an API and SDKs section (API version 2026-10-21, SDK majors moving to Apache 2.0, Python SDK 1.0, Workload Identity Federation, ramp limits, the Start, Build and Scale tiers, AWS and Google Cloud availability), and an open-source ecosystem section with twenty projects, their stars, downloads, community-first features and published advisories. Legal events and status-page counts are listed as not covered because their sources could not be read. Index the new sections in both reference copies and regenerate the MCP product manifest.
+
+### MCP translation metadata
+
+- Synchronize the bundled translation registry with the canonical December 9 provenance record after the Claude Code 2.1.340 update. Preserve the French edition's declared stale status.
+
+### Claude Code releases
+
+- **Claude Code Releases**: tracking updated from v2.1.333 to v2.1.340 in [release history](guide/core/claude-code-releases.md), the YAML registry and its MCP mirror. Dates come from npm publication metadata; 2.1.338 has no upstream changelog entry and is skipped.
+  - v2.1.340: `lockedEffortLevel` managed setting, background computer use on macOS 15+, accept edits mode asks before every `mv`, 64 KB frontmatter limit
+  - v2.1.339: prompt before a conversation continues on another account or organization, with a "don't ask again" choice and `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1`; ahead-of-time binaries; Remote Control asks before turning on by default
+  - v2.1.337: `/plugin install` from a git address, skills in the background, `claude -p` exits 1 when auto mode could not check an action
+  - v2.1.336: Enterprise Admin Console hooks, status line and base URLs; status line percentages count against the auto-compact window
+  - v2.1.335: `claude mcp add --web`, `Interrupt` hook event, click-to-view files in fullscreen
+  - v2.1.334: folder-level REVIEW.md in `/code-review`, auto-compact near 400K on most 1M models (rolling out)
+- **MCP package 1.3.10 prepared** (not published): bundled release registry and `llms.txt` updated, manifest, registry metadata and install pins regenerated.
+
+### Glossary accuracy and discovery
+
+- Refresh the MCP product manifest after adding 17 glossary index entries, keeping its runtime contract aligned with the bundled reference.
+- Correct permission modes and configuration keys, hook handlers, agent boundaries, compaction, command behavior, structured outputs, batch processing, caching and research claims. Keep glossary definitions and the community reference aligned.
+- Add sourced definitions for Agent SDK, AGENTS.md, Code Mode, dynamic workflows, Ultracode, evaluation cases and judges, MCP roles, execution controls and contract-first development. Refresh machine-readable discovery and synchronize the landing glossary, aliases and generated pages.
+
+### Inference privacy and canary monitoring
+
+- Index the canary-monitoring subsection in the machine-readable reference and MCP mirror, and refresh the derived MCP metadata and landing search entries.
+- Add [inference intermediaries and canary monitoring](guide/security/data-privacy.md#inference-intermediaries-and-canary-monitoring) after reversible tokenization, with a synthetic procedure, scanner false positives, ZDR scope, and attribution limits. Link it from the market snapshot and record the challenged [Dragos evaluation](docs/resource-evaluations/dragos-ai-supply-chain-canaries.md) (3/5 to 4/5). Documentation review only; no live canary experiment or provider breach independently reproduced.
+
+### DevFest Toulouse: qualification and team workflows
+
+- Align the analytics template documentation and report with collection-only behavior. Emit JSON nulls for unmeasured execution fields, replace the report's unsupported safety verdict with lexical-warning scope, and run synthetic collector/report and contract-first checks in Index Integrity without external services.
+- Refresh the README update date and clarify that the analytics collector records lexical warnings without measuring query execution.
+- Add attributed Botify, Clever Cloud, OpenAirlines and GroupBees cases, presentation-variation evaluation checks, and MCP visibility versus server-authorization boundaries. Keep operator claims separate from audited outcomes and update the corresponding English/French full-guide passages.
+- Correct the TDD test-protection claim and remove generated-SQL execution from the evaluation example. Keep the analytics template collection-only and label lexical warnings as distinct from database access control.
+- Replace unsupported design-to-code headline gains with an acceptance contract and add keyboard, focus and state-feedback checks. Add the contract-first workflow and a local deterministic teaching example, with simulated checks distinguished from real provider integration.
+- Refresh discovery indexes and MCP mirrors. Record committed canonical provenance and the observed French artifact bytes, preserving its earlier source baseline and explicit stale status after the partial bilingual update.
+- Record the December 8 coverage follow-up: 48 analyses, distinguishing 47 YouTube-caption transcripts from the local speech-recognition transcript for Highway to DMX. Preserve the scope of the initial 47-analysis review.
+
 ### Companion projects
 
 - Add Deterministic Playbook Runner to the guide's companion resources and feature its existing canonical project entry on the landing homepage, project catalog and ecosystem links. Keep its experimental macOS/local-file scope explicit.
@@ -638,7 +767,7 @@ The French full guide remains at its recorded v3.43.0 source revision and is dec
 ## [3.43.0] - 2026-09-01
 
 <!-- mcp-product:start -->
-- **MCP product documentation, registry metadata, and aggregate release gate** (`machine-readable/mcp-product.json`, `mcp-server/server.json`, deterministic renderers, package and guide documentation): rendered current package 1.3.9 capabilities into marker-delimited surfaces, corrected Claude Code and Codex install commands plus project `.mcp.json` configuration, documented bundled versus network and local-write behavior including `get_digest`, and published only the 5 companion command files that exist. The canonical technical guide records the public npm package, observed runtime, and repository candidate as separate evidence states when their versions differ, and documents installation, architecture, privacy, offline behavior, troubleshooting, and dated metrics. The renderers validate every target before writing. The manual release workflow checks the live JSON-RPC contract, a clean consumer install of the exact packed archive, manifest, generated documentation, registry metadata, tests, and dry-run package contents through `npm run release:check`. It prepares checksum-pinned Registry validation before approval and an approval-gated publication sequence for `io.github.FlorianBruniaux/claude-code-guide`. npm trusted-publisher binding remains an external prerequisite, and a required reviewer on the `mcp-production` environment remains an external prerequisite; repository code does not verify either setting. The reproducible monthly npm, GSC, and GA4 dashboard limits Google queries to the two MCP page URLs and aggregate metrics; missing Google access remains unavailable rather than zero. The separate npm public-runtime snapshot command starts the exact version returned by npm and writes sanitized capability names and counts to machine-readable/mcp-public-runtime.json; it excludes descriptions, resource URIs, prompt arguments, call arguments, results, user content, local paths, and user and request identifiers. Dependency security: @modelcontextprotocol/sdk 1.32.2; `npm audit --omit=dev` reported one production vulnerability on 2026-11-06; one low-severity development-only esbuild advisory remains in the full audit.
+- **MCP product documentation, registry metadata, and aggregate release gate** (`machine-readable/mcp-product.json`, `mcp-server/server.json`, deterministic renderers, package and guide documentation): rendered current package 1.3.10 capabilities into marker-delimited surfaces, corrected Claude Code and Codex install commands plus project `.mcp.json` configuration, documented bundled versus network and local-write behavior including `get_digest`, and published only the 5 companion command files that exist. The canonical technical guide records the public npm package, observed runtime, and repository candidate as separate evidence states when their versions differ, and documents installation, architecture, privacy, offline behavior, troubleshooting, and dated metrics. The renderers validate every target before writing. The manual release workflow checks the live JSON-RPC contract, a clean consumer install of the exact packed archive, manifest, generated documentation, registry metadata, tests, and dry-run package contents through `npm run release:check`. It prepares checksum-pinned Registry validation before approval and an approval-gated publication sequence for `io.github.FlorianBruniaux/claude-code-guide`. npm trusted-publisher binding remains an external prerequisite, and a required reviewer on the `mcp-production` environment remains an external prerequisite; repository code does not verify either setting. The reproducible monthly npm, GSC, and GA4 dashboard limits Google queries to the two MCP page URLs and aggregate metrics; missing Google access remains unavailable rather than zero. The separate npm public-runtime snapshot command starts the exact version returned by npm and writes sanitized capability names and counts to machine-readable/mcp-public-runtime.json; it excludes descriptions, resource URIs, prompt arguments, call arguments, results, user content, local paths, and user and request identifiers. Dependency security: @modelcontextprotocol/sdk 1.32.2; `npm audit --omit=dev` reported one production vulnerability on 2026-11-06; one low-severity development-only esbuild advisory remains in the full audit.
 
 <!-- mcp-stats:start -->
 - **MCP public statistics snapshot** (`machine-readable/mcp-stats.json`): snapshot `2026-12-02T14:26:29Z` for npm 1.3.9; since launch 2026-02-28 through 2026-12-01: 15,656 downloads; year to date 2026-01-01 through 2026-12-01: 15,656 downloads; trailing 30 complete UTC days 2026-11-02 through 2026-12-01: 2,076 downloads; trailing 7 complete UTC days 2026-11-25 through 2026-12-01: 472 downloads. The package is published. Download counts are not users, active installations, sessions, or executions.

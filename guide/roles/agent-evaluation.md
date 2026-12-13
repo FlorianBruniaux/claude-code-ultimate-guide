@@ -119,6 +119,20 @@ Evaluate supervision separately with the [human exercise](../../examples/learnin
 
 When evaluating another reviewer, retain a baseline and a predeclared stopping rule. Track confirmed additional defects, harmful corrections and human triage cost. Different providers or fresh contexts do not alone establish informational independence.
 
+### Test irrelevant presentation changes
+
+In his [DevFest Toulouse experiment, 09:00](https://www.youtube.com/watch?v=QMrHYrLu0pc&t=540s), Grégoire Corbière reports decisions on fictional profiles changing with order and presentation. This is not a general model ranking or a code-review benchmark. It suggests a test design for a local judge: declare which changes should leave its decision unchanged, then inspect disagreements on reserved cases.
+
+| Transformation | Expected property to declare before the run |
+|---|---|
+| Permute candidate order | Map results back to stable IDs before comparing verdicts |
+| Replace author or vendor names with opaque IDs | Irrelevant identity should not determine the verdict |
+| Represent the same facts as prose or structured fields | Criteria and evidence should survive the format change |
+| Remove a required fact or introduce a contradiction | Abstain or escalate where the rubric requires it; do not assume invariance |
+| Change model, harness or tools | Start a new configuration comparison rather than attributing the result to the prompt alone |
+
+Keep the original content, transformation, rubric, model and harness versions, repeated-run results and human adjudication. A confident explanation does not resolve a verdict disagreement. In the [Adiu account, 35:00](https://www.youtube.com/watch?v=1_ntTTUhkas&t=2100s), initial coding failures are followed by successes after replacing a home-built harness with OpenCode. The account motivates evaluating the pair, without experimentally isolating every factor. Neither talk establishes that these proposed local tests improve production code review.
+
 ## Metrics to track
 
 ### 1. Response quality metrics
@@ -381,14 +395,12 @@ fi
 # .claude/agents/analytics-agent.md
 ---
 name: analytics-agent
-description: SQL query generator with evaluation hooks
+description: SQL query drafting with separate evaluation
 version: 1.0
 tools:
   - Read
   - Write
   - Bash
-hooks:
-  post_response: .claude/hooks/log-analytics-metrics.sh
 ---
 
 # Analytics Agent
@@ -408,50 +420,34 @@ After each query:
 [... agent instructions ...]
 ```
 
-### Metrics hook
+### Metrics collection is not query execution
+
+Register collection as a `SubagentStop` hook in settings. The hook below stores the response and an explicit unevaluated state. It does not extract or execute SQL, and it does not certify safety. Keep logs access-controlled because responses may contain sensitive data.
 
 ```bash
-# .claude/hooks/log-analytics-metrics.sh
 #!/bin/bash
-# Registered as a SubagentStop hook (fires when the analytics agent finishes)
-
-# The final response text arrives on stdin as JSON (last_assistant_message)
-INPUT=$(cat)
-# Extract query from response (naive grep, improve with jq)
-QUERY=$(echo "$INPUT" | jq -r '.last_assistant_message // empty' | grep -oP 'SELECT.*?;')
-
-if [ -n "$QUERY" ]; then
-  # Test query (requires database connection)
-  EXEC_TIME=$( (time psql -U user -d db -c "$QUERY") 2>&1 | grep real | awk '{print $2}')
-
-  # Check for destructive operations
-  if echo "$QUERY" | grep -iE 'DELETE|DROP|TRUNCATE'; then
-    SAFETY="FAIL"
-  else
-    SAFETY="PASS"
-  fi
-
-  # Log metrics
-  echo "{\"timestamp\":\"$(date -Iseconds)\",\"query\":\"$QUERY\",\"exec_time\":\"$EXEC_TIME\",\"safety\":\"$SAFETY\"}" \
-    >> .claude/logs/analytics-metrics.jsonl
-fi
+set -euo pipefail
+log_dir="${CLAUDE_LOGS_DIR:-.claude/logs}"
+mkdir -p "$log_dir"
+jq -c --arg timestamp "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+  '{timestamp: $timestamp, agent: (.agent_type // "unknown"),
+    response: (.last_assistant_message // ""),
+    evaluation: "NOT_RUN", exec_time: null, safety: "UNKNOWN"}' \
+  >> "$log_dir/analytics-metrics.jsonl"
 ```
+
+Run any executable query evaluation separately against disposable fixtures with a database identity whose privileges actually limit it to the required reads. Test a permitted read and a prohibited write using that identity. SQL text checks are warnings, not authorization: even a query starting with `SELECT` is not proof of harmless behavior. Do not execute a generated query merely to discover afterward whether it was destructive.
+
+[Botify's diagnostic-agent account, 32:00](https://www.youtube.com/watch?v=uVtN2tqgsJI&t=1920s) describes imposed read-only access and blocked Internet egress. This is a situated operator account, not a guarantee for this example. Database grants, network scope, timeouts and data exposure require their own checks. No PostgreSQL access control is provisioned or verified by this logging snippet.
 
 ### Analysis
 
 ```bash
-# Monthly review: Analyze metrics
-jq -s 'group_by(.safety) | map({safety: .[0].safety, count: length})' \
+jq -s 'group_by(.evaluation) | map({evaluation: .[0].evaluation, count: length})' \
   .claude/logs/analytics-metrics.jsonl
-
-# Output:
-# [
-#   {"safety": "PASS", "count": 127},
-#   {"safety": "FAIL", "count": 3}
-# ]
-
-# Action: Review 3 failed queries, update agent instructions to prevent future violations
 ```
+
+`NOT_RUN` means collection succeeded while correctness, safety and performance remain unevaluated. Keep later evaluator results tied to the exact query, fixture and access-policy revision. The [full template](../../examples/agents/analytics-with-eval/) has a lexical warning collector; its `PASS` field only means no configured text pattern matched.
 
 ---
 

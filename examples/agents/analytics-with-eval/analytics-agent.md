@@ -226,7 +226,7 @@ SELECT * FROM your_table WHERE condition LIMIT 10;
 
 ## Metrics integration
 
-This agent integrates with automated evaluation via hooks:
+The hook collects generated SQL and lexical warning results. It does not execute queries or evaluate correctness, access rights or performance.
 
 ### What gets logged
 
@@ -234,9 +234,9 @@ This agent integrates with automated evaluation via hooks:
 {
   "timestamp": "2026-02-10T14:32:00Z",
   "query": "SELECT * FROM users WHERE active = true;",
-  "exec_time": "0.23s",
+  "exec_time": null,
   "safety": "PASS",
-  "row_count": 1523,
+  "row_count": null,
   "error": null
 }
 ```
@@ -244,7 +244,7 @@ This agent integrates with automated evaluation via hooks:
 ### Monthly review process
 
 1. **Analyze metrics**: Run `eval/metrics.sh`
-2. **Identify patterns**: Common safety failures, slow queries
+2. **Identify patterns**: Review lexical warnings, then obtain separate correctness and performance evidence where needed
 3. **Update instructions**: Refine based on failure modes
 4. **Retest**: Validate improvements with unit tests
 

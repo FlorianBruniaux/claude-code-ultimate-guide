@@ -6,6 +6,10 @@
 > Standard llms.txt: https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/llms.txt
 > Machine-readable index: https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/machine-readable/reference.yaml
 
+## DevFest Toulouse field evidence
+
+Selected operator accounts add factory adoption changes, distribution versus behavioral evaluation, protected acceptance tests, MCP server authorization and presentation-variation checks. See `docs/resource-evaluations/devfest-toulouse-2026.md`. `guide/workflows/contract-first-agent-development.md` includes a local deterministic teaching example; simulated results do not verify a real provider.
+
 ## Metadata
 
 - Title: Claude Code Ultimate Guide

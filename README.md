@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Guide-v3.47.0-brightgreen?style=flat-square" alt="Guide version 3.47.0" /></a>
-  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Updated-Dec_1,_2026_·_v3.47.0-brightgreen?style=flat-square" alt="Updated Dec 1, 2026, guide version 3.47.0" /></a>
+  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Updated-Dec_11,_2026_·_v3.47.0-brightgreen?style=flat-square" alt="Updated Dec 11, 2026, guide version 3.47.0" /></a>
   <a href="https://creativecommons.org/licenses/by-sa/4.0/"><img src="https://img.shields.io/badge/Guide-CC_BY--SA_4.0-blue?style=flat-square" alt="Guide license: CC BY-SA 4.0" /></a>
   <a href="https://cc.bruniaux.com/mcp/"><img src="https://img.shields.io/badge/MCP-npx_ready-blueviolet?style=flat-square" alt="MCP server available through npx" /></a>
   <a href="https://deepwiki.com/FlorianBruniaux/claude-code-ultimate-guide"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki" /></a>
@@ -40,7 +40,7 @@ The table below is generated from [`machine-readable/navigation.json`](./machine
 | **Build** | [Agent Harness Engineering](https://cc.bruniaux.com/guide/agent-harness/) · [Loop & Graph Engineering](https://cc.bruniaux.com/guide/loop-graph-engineering/) · [AI Design Patterns](https://cc.bruniaux.com/ai-design-patterns/) · [Context Engineering](https://cc.bruniaux.com/context-engineering/) · [Memory Systems](https://cc.bruniaux.com/memory-systems/) · [Workflows](https://cc.bruniaux.com/guide/workflows/) · [Methodologies](https://cc.bruniaux.com/methodologies/) · [MCP or CLI?](https://cc.bruniaux.com/mcp-or-cli/) · [Examples](https://cc.bruniaux.com/examples/) |
 | **Scale** | [Security](https://cc.bruniaux.com/security/) · [Enterprise Governance](https://cc.bruniaux.com/guide/enterprise-governance/) · [Observability](https://cc.bruniaux.com/guide/observability/) · [Team Metrics](https://cc.bruniaux.com/team-metrics/) · [Team Adoption](https://cc.bruniaux.com/guide/adoption-approaches/) · [AI FinOps](https://cc.bruniaux.com/finops/) · [LLM Market Snapshot](https://cc.bruniaux.com/guide/llm-market-snapshot/) · [Subscription Strategy](https://cc.bruniaux.com/guide/subscription-strategy/) · [AI Unit Economics](https://cc.bruniaux.com/guide/ai-unit-economics/) · [Team Knowledge](https://cc.bruniaux.com/guide/team-knowledge-base/) · [API Gateway](https://cc.bruniaux.com/guide/api-gateway/) |
 | **Resources** | [Resource Hub](https://cc.bruniaux.com/resources/) · [Downloads](https://cc.bruniaux.com/downloads/) · [Cheat Sheets](https://cc.bruniaux.com/cheatsheets/) · [Ebooks](https://cc.bruniaux.com/whitepapers/) · [Diagrams](https://cc.bruniaux.com/diagrams/) · [Ecosystem](https://cc.bruniaux.com/ecosystem/) · [Compare](https://cc.bruniaux.com/compare/) · [Glossary](https://cc.bruniaux.com/guide/glossary/) · [FAQ](https://cc.bruniaux.com/faq/) · [Guide MCP Server](https://cc.bruniaux.com/mcp/) · [Related Projects](https://cc.bruniaux.com/projects/) |
-| **Updates** | [Guide Changelog](https://cc.bruniaux.com/changelog/) · [Claude Code Releases](https://cc.bruniaux.com/releases/) · [RSS Feed](https://cc.bruniaux.com/rss.xml) |
+| **Updates** | [Guide Changelog](https://cc.bruniaux.com/changelog/) · [Claude Code Releases](https://cc.bruniaux.com/releases/) · [Claude in 2026](https://cc.bruniaux.com/claude-2026/) · [RSS Feed](https://cc.bruniaux.com/rss.xml) |
 <!-- END GENERATED INTENT NAVIGATION -->
 
 ## Why this guide exists
@@ -171,6 +171,7 @@ Context quality affects every tool call and decision. Start with project instruc
 | Goal | Workflow |
 |---|---|
 | Implement with tests first | [TDD with Claude](./guide/workflows/tdd-with-claude.md) |
+| Generate clients and test without a live backend | [Contract-first agent development](./guide/workflows/contract-first-agent-development.md) |
 | Define behavior before implementation | [Spec-First Development](./guide/workflows/spec-first.md) |
 | Separate planning from execution | [Plan-Driven Development](./guide/workflows/plan-driven.md) |
 | Compare independent candidates | [Best-of-N](./guide/workflows/best-of-n.md) |
@@ -261,8 +262,8 @@ The economics pages separate observed costs from estimates and scenarios. Recalc
 Install the guide as a stdio MCP server and query it from Claude Code, Codex, Cursor, VS Code, or another MCP client.
 
 ```bash
-claude mcp add --scope user claude-code-guide -- npx -y claude-code-ultimate-guide-mcp@1.3.9
-codex mcp add claude-code-guide -- npx -y claude-code-ultimate-guide-mcp@1.3.9
+claude mcp add --scope user claude-code-guide -- npx -y claude-code-ultimate-guide-mcp@1.3.10
+codex mcp add claude-code-guide -- npx -y claude-code-ultimate-guide-mcp@1.3.10
 ```
 
 Project-scoped Claude Code configuration belongs in `.mcp.json`:
@@ -273,7 +274,7 @@ Project-scoped Claude Code configuration belongs in `.mcp.json`:
     "claude-code-guide": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "claude-code-ultimate-guide-mcp@1.3.9"]
+      "args": ["-y", "claude-code-ultimate-guide-mcp@1.3.10"]
     }
   }
 }
@@ -425,4 +426,4 @@ Watch [GitHub Releases](https://github.com/FlorianBruniaux/claude-code-ultimate-
 
 ---
 
-*Version 3.47.0 | Updated daily · Dec 1, 2026*
+*Version 3.47.0 | Updated daily · Dec 11, 2026*

@@ -59,10 +59,12 @@ whitepapers/*
 !whitepapers/nocite.lua
 !whitepapers/fix-lists.lua
 !whitepapers/epub-styles.css
+!whitepapers/epub.lua
 !whitepapers/fr/
 whitepapers/fr/*
 !whitepapers/fr/[0-9][0-9]-*.qmd
 !whitepapers/fr/cheatsheet.qmd
+!whitepapers/fr/_quarto.yml
 !whitepapers/fr/fiches/
 whitepapers/fr/fiches/*
 !whitepapers/fr/fiches/fiche-*.qmd
@@ -72,6 +74,7 @@ whitepapers/fr/fiches/*
 whitepapers/en/*
 !whitepapers/en/[0-9][0-9]-*.qmd
 !whitepapers/en/cheatsheet.qmd
+!whitepapers/en/_quarto.yml
 !whitepapers/en/_extensions/
 !whitepapers/en/_extensions/**
 !whitepapers/recap-cards/

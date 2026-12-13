@@ -83,6 +83,26 @@ output: 20,000 / 1,000,000 x $10  = $0.200
 
 The same illustrative attempt on Opus 5.5 lands near $0.69, about 2 times more at public token rates. The token counts above are hypothetical and do not establish a typical PR cost. They show how to price one attempt before retries, review, rework, or acceptance.
 
+### Pricing a Claude API session with prompt caching
+
+For each Messages API response, charge `usage.input_tokens`, `usage.cache_read_input_tokens`, `usage.cache_creation_input_tokens`, and `usage.output_tokens` at their respective rates. Total input is uncached input plus cache reads and writes. If you mix 5-minute and 1-hour cache writes, use the TTL breakdown under `usage.cache_creation` to price the writes. [Anthropic prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#tracking-cache-performance)
+
+Standard interactive Claude API rates in USD per million tokens, checked 2026-12-12. Subscription plans, Batch API, Fast mode, and server-side tool fees are outside this calculation. [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+
+| Model | Uncached input | Cache read | 5-minute cache write | Output |
+|-------|---------------:|-----------:|---------------------:|-------:|
+| Sonnet 5.5 | $2.00 | $0.10 | $2.50 | $10.00 |
+| Opus 5.5 | $4.00 | $0.20 | $5.00 | $20.00 |
+
+Both examples use 1 million input tokens and 100,000 output tokens **across requests**. Apply the rate to each bucket, then sum the charges.
+
+| Illustrative session | Uncached input | Cache reads | 5-minute writes | Sonnet 5.5 | Opus 5.5 |
+|----------------------|---------------:|------------:|----------------:|-----------:|---------:|
+| Warm cache | 100,000 | 900,000 | 0 | $1.29 | $2.58 |
+| Warm cache with new writes | 30,000 | 900,000 | 70,000 | $1.325 | $2.65 |
+
+For Sonnet in the second row, `0.03 × $2 + 0.9 × $0.10 + 0.07 × $2.50 + 0.1 × $10 = $1.325`. Use the actual usage counters to include first writes and any writes after expiry. For Haiku 5.5, apply the 100,000-input-token pricing threshold per request, counting both cache reads and cache writes. [Anthropic long-context pricing](https://platform.claude.com/docs/en/about-claude/pricing#long-context-pricing)
+
 ### A minimal cost function
 
 Expressed as pseudo-code, the per-task cost is a sum over turns and sub-agents:

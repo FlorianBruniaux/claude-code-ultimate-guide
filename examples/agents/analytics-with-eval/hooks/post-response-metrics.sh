@@ -1,7 +1,7 @@
 #!/bin/bash
 # SubagentStop hook for analytics-agent metrics collection
-# Runs when the analytics-agent subagent finishes and logs quality, safety and
-# performance metrics for the SQL it produced.
+# Records generated SQL and lexical warning results when analytics-agent finishes.
+# Correctness and performance require a separate evaluator. No SQL is executed.
 #
 # Input: the hook JSON arrives on stdin. SubagentStop provides `agent_type` and
 # `last_assistant_message` (the subagent's final response text).
@@ -60,17 +60,10 @@ if echo "$QUERY" | grep -iE '\bUPDATE\b' | grep -ivE '\bWHERE\b' > /dev/null; th
   SAFETY_REASON="UPDATE without WHERE clause"
 fi
 
-# Performance measurement (requires database connection)
-# TODO: Configure database credentials
-# Uncomment and configure if you want actual execution time measurement
-#
-# DB_HOST="${DB_HOST:-localhost}"
-# DB_USER="${DB_USER:-readonly_user}"
-# DB_NAME="${DB_NAME:-analytics_db}"
-#
-# EXEC_TIME=$( (time psql -h "$DB_HOST" -U "$DB_USER" -d "$DB_NAME" -c "$QUERY" > /dev/null 2>&1) 2>&1 | grep real | awk '{print $2}')
-#
-# For now, set as null (requires database setup)
+# This collector never executes generated SQL. PASS above means only that
+# no configured lexical warning matched, not that the query is safe.
+# Measure performance in a separate evaluator using disposable fixtures,
+# effective read-only database privileges and bounded execution.
 EXEC_TIME="null"
 ROW_COUNT="null"
 ERROR="null"
@@ -79,11 +72,11 @@ ERROR="null"
 LOG_ENTRY=$(jq -cn \
   --arg timestamp "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
   --arg query "$QUERY" \
-  --arg exec_time "$EXEC_TIME" \
+  --argjson exec_time "$EXEC_TIME" \
   --arg safety "$SAFETY" \
   --arg safety_reason "$SAFETY_REASON" \
-  --arg row_count "$ROW_COUNT" \
-  --arg error "$ERROR" \
+  --argjson row_count "$ROW_COUNT" \
+  --argjson error "$ERROR" \
   '{timestamp: $timestamp, query: $query, exec_time: $exec_time, safety: $safety, safety_reason: $safety_reason, row_count: $row_count, error: $error}')
 
 # Append to log file

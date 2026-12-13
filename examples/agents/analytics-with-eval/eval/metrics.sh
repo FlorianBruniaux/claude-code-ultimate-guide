@@ -77,7 +77,8 @@ echo "Period: $FIRST_DATE to $LAST_DATE"
 echo "Total queries: $TOTAL"
 echo ""
 
-echo "Safety Checks:"
+echo "Lexical warning checks (pattern matches only):"
+echo "  Query correctness and authorization remain unverified."
 echo "  PASS: $SAFETY_PASS ($SAFETY_PASS_PCT%)"
 echo "  FAIL: $SAFETY_FAIL ($SAFETY_FAIL_PCT%)"
 echo ""
@@ -92,7 +93,7 @@ if [ "$HAS_EXEC_TIME" = true ]; then
 fi
 
 if [ "$SAFETY_FAIL" -gt 0 ]; then
-  echo "Common Safety Failures:"
+  echo "Common Lexical Warnings:"
   echo "$FAILURE_REASONS" | while read -r line; do
     COUNT=$(echo "$line" | awk '{print $1}')
     REASON=$(echo "$line" | cut -d' ' -f2-)
@@ -104,7 +105,7 @@ fi
 # Recommendations
 echo "Recommendations:"
 if [ "$SAFETY_FAIL_PCT" -gt 10 ]; then
-  echo "  ⚠️  HIGH: ${SAFETY_FAIL_PCT}% safety failures detected"
+  echo "  HIGH: ${SAFETY_FAIL_PCT}% of queries matched a warning pattern"
   echo "      Action: Review agent instructions to emphasize safety rules"
 fi
 
@@ -116,7 +117,7 @@ if [ "$HAS_EXEC_TIME" = true ]; then
 fi
 
 if [ "$SAFETY_FAIL" -eq 0 ]; then
-  echo "  ✅ No safety failures - agent following rules correctly"
+  echo "  No configured warning pattern matched; correctness and authorization remain unverified."
 fi
 
 if [ "$TOTAL" -lt 10 ]; then

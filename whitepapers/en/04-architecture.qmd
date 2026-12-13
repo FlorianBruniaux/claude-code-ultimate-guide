@@ -2,11 +2,12 @@
 title: "Architecture Demystified"
 subtitle: "The agent loop, tools, context and execution controls"
 author: "Florian BRUNIAUX"
-date: "2026-12-01"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.6.3"
+wp-version: "1.6.4"
+wp-number: "04"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -39,7 +40,7 @@ lang: en
 - Model-dependent context budgets: inspect consumption before optimizing
 :::
 
-> **In 5 lines:** Understanding Claude Code's internal architecture changes how you use it. This whitepaper exposes the master loop (the fundamental reaction-action-observation cycle), the 9 native tools with their trade-offs, and the mechanics of model-dependent context budgets. With this mental model, you anticipate behaviors instead of reacting to them.
+> **In 5 lines:** Understanding Claude Code's internal architecture changes how you use it. This whitepaper exposes the master loop (the fundamental reaction-action-observation cycle), the 9 native tools with their trade-offs, and the mechanics of model-dependent context budgets. With this mental model, you anticipate behaviors.
 
 # Philosophy: Less scaffolding, more model
 
@@ -146,15 +147,12 @@ The loop can include planning and delegation. Proposed calls pass through the ap
 
 ## What this means
 
-The model itself decides:
-- **When** to call a tool
-- **Which** tool to call
-- **When** it's done
+The model itself decides **when** to call a tool, **which** tool to call and **when** it's done.
 
 The model proposes actions within the tools and controls supplied by the runtime.
 
-::: {.callout-note title="Illustrative scenario: Marc, senior dev at a logistics SMB"}
-Marc asks "add Zod validation to the shipping form". Claude enters the master loop: (1) Glob to find `ShippingForm.tsx`, (2) Read to understand the structure, (3) Grep to identify existing Zod imports, (4) Edit to add the validation schema, (5) Bash to run tests. This illustrative sequence contains five tool calls; it does not establish an exact count of inference requests.
+::: {.callout-note title="Illustrative scenario: a senior dev at a logistics SMB"}
+The dev asks "add Zod validation to the shipping form". Claude enters the master loop: (1) Glob to find `ShippingForm.tsx`, (2) Read to understand the structure, (3) Grep to identify existing Zod imports, (4) Edit to add the validation schema, (5) Bash to run tests. This illustrative sequence contains five tool calls; it does not establish an exact count of inference requests.
 :::
 
 > 📖 **Read more:** [Architecture Internals](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/architecture.md): master loop, tool arsenal, sub-agent architecture, edit tool internals
@@ -187,7 +185,7 @@ The master loop decides when to act; native tools are what it acts with. Each to
 
 ## Full Arsenal (9 main tools)
 
-These 9 tools form the interface between the model's reasoning and the local filesystem. Each is specialized for a precise task, letting the model pick the most efficient tool rather than routing everything through Bash. The most recent addition (LSP Tool) was added to address a gap identified by the community in production usage; the batch-replace use case is covered by Edit's `replace_all: true` option, and multi-file operations go through the Agent tool (formerly Task) or scripted Bash.
+These 9 tools form the interface between the model's reasoning and the local filesystem. Each is specialized for a precise task, letting the model pick the most efficient tool rather than routing everything through Bash. The most recent tool (LSP Tool) was added to address a gap identified by the community in production usage; the batch-replace use case is covered by Edit's `replace_all: true` option, and multi-file operations go through the Agent tool (formerly Task) or scripted Bash.
 
 | Tool | Purpose | Key Behavior |
 |------|---------|--------------|
@@ -227,7 +225,7 @@ The model learns these patterns during training. For dangerous patterns (rm -rf,
 
 ## Token cost per tool
 
-Every tool call consumes tokens from the context budget, in input (the request to the tool) and output (the result returned). These costs accumulate with each master loop iteration, making tool selection directly tied to session economics. A poorly targeted Read on a large file can consume as much as a dozen targeted Grep calls.
+Every tool call consumes tokens from the context budget, in input (the request to the tool) and output (the result returned). These costs accumulate with each master loop iteration, so tool selection is directly tied to session economics. A poorly targeted Read on a large file can consume as much as a dozen targeted Grep calls.
 
 Tool costs depend on argument length, result size, prior context, caching and retries. Measure actual usage for a representative task rather than assigning a fixed token cost to Read, Edit or Agent. Targeted reads often reduce unnecessary context, but the result must still contain enough evidence to complete the task.
 
@@ -411,7 +409,7 @@ cc-sessions search "auth" --since 7d --branch main
 cc-sessions resume 8d472d
 ```
 
-**Architectural principle**: Claude Code externalizes persistence as JSONL rather than a database; this deliberate choice allows tools like cc-sessions to index, filter, and compose session history with zero dependencies. That's Layer 3 made toolable.
+**Architectural principle**: Claude Code externalizes persistence as JSONL rather than a database; this deliberate choice allows tools like cc-sessions to index, filter, and compose session history with zero dependencies, which makes Layer 3 usable by tools.
 
 → **Download**: [examples/scripts/cc-sessions.py](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/examples/scripts/cc-sessions.py)
 
@@ -498,8 +496,8 @@ Since v2.1.172 (June 2026), a sub-agent can spawn its own sub-agents; v2.1.172 i
 | Risky exploration | Exploration stays separate; verify returned findings |
 | Specialized analysis | Different "mindset" per task |
 
-::: {.callout-note title="Illustrative scenario: Leila, lead dev at a fintech"}
-Leila is debugging a performance issue on the payment API. Rather than reading all 12 involved files in the main context, she launches three sub-agents in parallel: one explores Express routes, one analyzes Prisma queries, one checks authentication middleware. Each sub-agent returns a 500-token summary. Result: 1500 tokens in the main context instead of ~30K if she had read everything directly.
+::: {.callout-note title="Illustrative scenario: a lead dev at a fintech"}
+A lead dev is debugging a performance issue on the payment API. Rather than reading all 12 involved files in the main context, they launch three sub-agents in parallel: one explores Express routes, one analyzes Prisma queries, one checks authentication middleware. Each sub-agent returns a 500-token summary. Result: 1500 tokens in the main context instead of ~30K if they had read everything directly.
 :::
 
 {{< pagebreak >}}
@@ -508,7 +506,7 @@ Leila is debugging a performance issue on the payment API. Rather than reading a
 
 **Status**: Experimental (v2.1.32+, models selected per teammate)
 
-Sub-agents can run in the foreground or background. For tasks requiring real coordination between multiple autonomous agents (each with its own 1M-token context window), Agent Teams represent the next step.
+Sub-agents can run in the foreground or background. For tasks requiring real coordination between multiple autonomous agents (each with its own 1M-token context window), Agent Teams are the next step.
 
 ## Lead-teammate architecture
 
@@ -681,7 +679,7 @@ The model treats MCP tools exactly like native tools: it proposes calls through 
 
 ## Key MCP facts
 
-The MCP protocol rests on a few simple principles that shape how it works in practice. The MCP server only receives call parameters, not the full conversation context, but that protocol boundary is not filesystem or process isolation. A local server may be able to access files or network services using its own credentials.
+The MCP server only receives call parameters, not the full conversation context, but that protocol boundary is not filesystem or process isolation. A local server may be able to access files or network services using its own credentials.
 
 | Aspect | Behavior |
 |--------|----------|
@@ -725,7 +723,7 @@ Since v2.1.118, hooks can invoke MCP tools directly via `type: "mcp_tool"` in ho
 }
 ```
 
-Impact: hooks become an integration bus between Claude Code and the MCP ecosystem, enabling real-time observability, automated auditing, and cross-tool validation.
+Impact: hooks become an integration bus between Claude Code and the MCP ecosystem, usable for real-time observability, automated auditing, and cross-tool validation.
 :::
 
 > 📖 **Read more:** [§8 MCP Servers](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md#8-mcp-servers): configuration, selection, security | [MCP Ecosystem](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ecosystem/mcp-servers-ecosystem.md)
@@ -734,7 +732,7 @@ Impact: hooks become an integration bus between Claude Code and the MCP ecosyste
 
 # The security model
 
-The model-driven loop runs within a configurable execution environment. On the contrary, the permission model is structured in 4 progressive layers, from the simplest user interaction to full filesystem isolation.
+The model-driven loop runs within a configurable execution environment, and the permission model is structured in 4 progressive layers, from the simplest user interaction to full filesystem isolation.
 
 ## The 4 permission layers
 
@@ -770,8 +768,6 @@ The model learns to recognize destructive commands during training, but that alo
 | `git push --force` | History destruction | Depends on active controls |
 | `DROP TABLE` | Data destruction | Depends on active controls |
 
-These patterns are detected via model training AND explicit rules in the system prompt.
-
 ::: {.callout-tip title="📋 Memo: Quick Security Reference"}
 **What**: 4 permission layers (prompts, rules, hooks, sandbox).
 
@@ -805,8 +801,8 @@ Edit replaces specified text in an existing file. Supply current content and eno
 | "Multiple matches" | old_string not unique | Uses more context |
 | "File not found" | Wrong path | Searches for correct path |
 
-::: {.callout-note title="Illustrative scenario: Antoine, junior dev at a SaaS startup"}
-Antoine notices that Claude fails to edit a file with "old_string not found". Reading the logs, he realizes another tool (Bash with prettier) reformatted the file between the Read and the Edit. The content changed, the exact match fails. Solution: in his CLAUDE.md, Antoine adds a rule "always re-read a file before editing it if more than 2 tool calls separate the Read from the Edit".
+::: {.callout-note title="Illustrative scenario: a junior dev at a SaaS startup"}
+A junior dev notices that Claude fails to edit a file with "old_string not found". Reading the logs, they realize another tool (Bash with prettier) reformatted the file between the Read and the Edit. The content changed, the exact match fails. Solution: in their CLAUDE.md, they add a rule "always re-read a file before editing it if more than 2 tool calls separate the Read from the Edit".
 :::
 
 {{< pagebreak >}}
@@ -832,7 +828,6 @@ Comparing products only by model or interface hides the responsibility that matt
 
 An orchestrator can launch several harnesses without becoming their runtime. Conversely, a repository can strengthen its instructions and controls without changing runtime. The distinction localizes a failure: loop and permissions at the runtime layer, change contract at the repository layer, coordination at the orchestrator layer. See also [Agent Harness Engineering](https://cc.bruniaux.com/guide/agent-harness/) and the [glossary](https://cc.bruniaux.com/guide/glossary/).
 
-{{< pagebreak >}}
 
 ## Verify acceptance and recovery separately
 
@@ -844,7 +839,7 @@ Interrupt a disposable run at a defined boundary, resume it, and check for lost 
 
 ## What we DON'T know
 
-Despite Anthropic's growing transparency, several internal aspects of Claude Code remain publicly undocumented. These blind spots do not prevent effective use of Claude Code, but they limit the ability to fine-tune sessions or predict certain behaviors.
+Several internal aspects of Claude Code remain publicly undocumented. These blind spots do not prevent effective use of Claude Code; they limit the ability to fine-tune sessions or predict certain behaviors.
 
 | Topic | Status |
 |-------|--------|
@@ -868,7 +863,7 @@ Despite Anthropic's growing transparency, several internal aspects of Claude Cod
 
 ## Official sources
 
-Anthropic's official documentation is the primary source for implementation details. The links below point to the most useful pages for deepening your understanding of Claude Code's architecture and configuration.
+Anthropic's official documentation is the primary source for implementation details.
 
 | Source | URL |
 |--------|-----|
@@ -880,7 +875,7 @@ Anthropic's official documentation is the primary source for implementation deta
 
 ## Recommended path
 
-Each whitepaper in the series is self-contained, but they complement each other. Depending on your immediate priority (securing a deployment, onboarding a team, or refining your prompts), here are the most relevant next reads.
+Each whitepaper in the series is self-contained. The table suggests the next read depending on your immediate priority (securing a deployment, onboarding a team, refining your prompts).
 
 | After this whitepaper | Read next |
 |-----------------------|-----------|

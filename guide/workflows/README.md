@@ -53,6 +53,12 @@ Test-Driven Development workflow: write tests first, implement after.
 
 **When to use**: Critical functionality, regression prevention, API design
 
+### [Contract-first agent development](./contract-first-agent-development.md)
+
+Generate repeatable artifacts from contracts and exercise simulated scenarios before real provider verification.
+
+**When to use**: Frontend work before backend availability, contract-generated clients and deterministic transformations. Includes a local Python teaching example.
+
 ### [Spec-First Development](./spec-first.md)
 
 Write specifications before code for better requirements clarity.

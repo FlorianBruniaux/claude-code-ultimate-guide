@@ -10,6 +10,7 @@ author: "Florian BRUNIAUX"
 version: "3.44.1"
 date: "2026-12-01"
 layout: "two-col"
+max-zoom: 1
 lang: en
 format:
   recap-card-typst: default
