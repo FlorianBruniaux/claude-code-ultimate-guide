@@ -123,8 +123,10 @@ DATABASE_URL="postgresql://user:pass@localhost:5432/db?schema=<schema-name>"
 ```
 
 **Run migrations in schema:**
+
+For Prisma 7, complete the [guarded target setup](#prisma-7-verify-disposable-migration-targets) first. Check this schema and a separate disposable shadow target in that configuration before deploying.
 ```bash
-npx prisma migrate deploy
+pnpm exec prisma migrate deploy --config prisma.branch.config.ts
 ```
 
 **Cleanup:**
@@ -312,8 +314,8 @@ neonctl branches create --name feature-subscriptions --parent main
 - [ ] Database branch created (if provider supports it)
 - [ ] Application `.env` is separate from the guarded migration config
 - [ ] Disposable migration and shadow targets independently checked before any mutation
-- [ ] Connection tested (`npx prisma db execute --stdin <<< "SELECT 1;"`)
-- [ ] Migrations applied (`npx prisma migrate dev`)
+- [ ] Connection and exact target checked (`pnpm exec prisma migrate status --config prisma.branch.config.ts`), with the empty-history caveat above
+- [ ] Migrations applied (`pnpm exec prisma migrate dev --config prisma.branch.config.ts`)
 
 ### After PR merge:
 - [ ] Git worktree removed
@@ -347,11 +349,12 @@ neonctl branches delete <branch-name> --force
 
 ### Issue: Migration failed
 ```bash
-# Reset DB branch to clean state
-neonctl branches reset <branch-name> --parent main
+# Provider reset is destructive and does not use the Prisma config guard.
+# Verify the disposable branch and approved non-production parent separately.
+neonctl branches reset <branch-name> --parent development
 
 # Re-apply migrations
-npx prisma migrate deploy
+pnpm exec prisma migrate deploy --config prisma.branch.config.ts
 ```
 
 ---
