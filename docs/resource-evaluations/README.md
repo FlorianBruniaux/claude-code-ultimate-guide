@@ -80,6 +80,7 @@ Les documents de travail bruts (prompts Perplexity, audits clients) restent dans
 | **Claude Code current product surface** | - | **5/5** | ✅ Intégré depuis la documentation officielle du 31 août 2026 | [claude-code-current-surface-2026-08.md](./claude-code-current-surface-2026-08.md) |
 | **Best-of-N and verification evidence** | - | **4/5** | ✅ Intégré avec protocole, skill et proof log | [best-of-n-verification-evidence.md](./best-of-n-verification-evidence.md) |
 | **Anthropic Releases** (Jan 16-23, 2026) | - | - | ✅ Suivi régulier | [anthropic-releases-jan16-23-2026.md](./anthropic-releases-jan16-23-2026.md) |
+| **ColdMemory v0.7.2** | 3/5 | **3/5** | Selective mention: tagged read defaults, decision ledger and provider/privacy boundaries; source review only | [coldmemory-tagged-source.md](./coldmemory-tagged-source.md) |
 | **Caliber** (rely-ai-org/caliber) | 3/5 | 3/5 | ✅ Intégré: Configuration Quality | [caliber-config-quality-tool.md](./caliber-config-quality-tool.md) |
 | **AST-grep** (Flavien Métivier) | 3/5 | **4/5** | ✅ Intégrer workflow | [astgrep-flavien-metivier.md](./astgrep-flavien-metivier.md) |
 | **MCP Apps** (SEP-1865) | 3/5 | **4/5** | ✅ Intégré (architecture + guide) | [mcp-apps-announcement.md](./mcp-apps-announcement.md) |
@@ -98,6 +99,7 @@ Les documents de travail bruts (prompts Perplexity, audits clients) restent dans
 | **System Prompts** (Official vs Community) | 4/5 | **2/5** | ⚠️ Watch only (official sources exist) | [system-prompts-official-vs-community.md](./system-prompts-official-vs-community.md) |
 | **Worktrunk** | 4/5 | **4/5** | ✅ Intégré (workflow) | [worktrunk-evaluation.md](./worktrunk-evaluation.md) |
 | **Pat Cullen** (Multi-Agent PR Review) | 5/5 | **5/5** | ✅ Intégré (review-pr, code-reviewer, guide) | [017-pat-cullen-final-review.md](./017-pat-cullen-final-review.md) |
+| **airgap v0.3.2** | 3/5 | **3/5** | Selective cloud-section entry: setup/data-flow boundaries and heuristic limits; static review only | [airgap-tagged-source.md](./airgap-tagged-source.md) |
 | **Docker Sandboxes** (Isolation Landscape) | 4/5 | **4/5** | ✅ Intégré (guide + notice) | [docker-sandboxes-isolation.md](./docker-sandboxes-isolation.md) |
 | **dclaude** (Dockerized Claude Code) | 2/5 | **2/5** | ⚠️ Footnote (sandbox-isolation.md) | [dclaude-docker-wrapper.md](./dclaude-docker-wrapper.md) |
 | **10 Tips from Inside the Claude Code Team** (paddo.dev) | 4/5 | **4/5** | ✅ Intégré (4 sections) | [paddo-team-tips-eval.md](./paddo-team-tips-eval.md) |
