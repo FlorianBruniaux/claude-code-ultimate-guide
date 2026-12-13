@@ -1,0 +1,14 @@
+examples/workflows/database-branch-setup.md
+  h_07916ece6468dd 261-262,332,335
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "852de2e900ba8c160dbc189397f3a0419d992e08",
+  "prompts": {},
+  "humans": {
+    "h_07916ece6468dd": {
+      "author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
