@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Database branch workflow
 
-- Drop `--skip-seed` from the two `prisma migrate reset` steps in `examples/workflows/database-branch-setup.md`. Prisma 7 removed the flag and stops with `unknown or unexpected option: --skip-seed`; a comment says where Prisma 6 users still need it.
+- Correct the Prisma 7 reset examples with an explicit config for independently checked disposable migration/shadow targets. Both examples select and preflight the target before the first migration, remove the unsupported `--skip-seed` flag and separate reset from seeding and production deployment. Preserve the warning that a copied worktree `.env` can still point to the old database. Suggested in #144.
 
 ### Claude API costs
 
