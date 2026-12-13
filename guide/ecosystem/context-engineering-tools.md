@@ -1,16 +1,16 @@
 ---
-title: "Context Engineering: Tools & Ecosystem"
-description: "A practical map of the tools that compress, optimize, route, and observe LLM context, from CLI output filters to AI gateways to LLMOps platforms"
+title: "Context Engineering Tools: Implementation"
+description: "Configure and evaluate context engineering tools: CLI filters, compression, retrieval, memory and gateways, with examples and source links."
 tags: [context, tokens, optimization, ecosystem, tools, advanced]
 ---
 
-# Context engineering: Tools & ecosystem
+# Context engineering tools: implementation reference
 
 > **Confidence**: Tier 1/2. Core concepts based on published research and production data. Third-party tool details based on public documentation, GitHub API star counts verified 2026-07-07.
 >
 > **Related**: [Context Engineering (configuration guide)](../core/context-engineering.md) | [Third-Party Tools](./third-party-tools.md) | [MCP Servers Ecosystem](./mcp-servers-ecosystem.md) | [a map of the context-engineering tool landscape](https://www.florian.bruniaux.com/blog/articles/context-engineering-tools-map/) (four layers, not a ranking)
 
-This page maps the ecosystem of tools that help you manage what enters the context window and what doesn't. It complements the [configuration-focused context engineering guide](../core/context-engineering.md), which covers CLAUDE.md structure and path-scoping. Here the focus is on the broader tooling landscape: output compression, prompt compression, AI gateways, RAG optimization, observability, and inference infrastructure.
+Use this implementation reference to configure and evaluate context tools, from CLI output filters to memory, retrieval and gateways. If you are still choosing a category, start with the [context tools comparison and selection hub](https://cc.bruniaux.com/context-engineering/). The [configuration-focused context engineering guide](../core/context-engineering.md) covers CLAUDE.md structure and path-scoping; the sections below provide tool examples, trade-offs and source links.
 
 ---
 

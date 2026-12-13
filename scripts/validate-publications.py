@@ -74,6 +74,12 @@ def check_epub(path, row):
         spine = package.findall(".//{*}spine/{*}itemref")
         if not spine or any(item.attrib["idref"] not in ids for item in spine):
             raise ValueError("EPUB spine has missing document references")
+        for name in archive.namelist():
+            if name.endswith(".xhtml"):
+                try:
+                    ET.fromstring(archive.read(name))
+                except ET.ParseError as error:
+                    raise ValueError(f"malformed XHTML in {name}: {error}") from error
         return {"language": language, "spine_documents": len(spine), "zip_integrity": "pass"}
 
 

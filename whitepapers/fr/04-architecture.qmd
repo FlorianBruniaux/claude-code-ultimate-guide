@@ -2,11 +2,12 @@
 title: "L'Architecture Démystifiée"
 subtitle: "Pas de RAG, pas de magie noire - juste une boucle"
 author: "Florian BRUNIAUX"
-date: "2026-12-01"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.6.3"
+wp-version: "1.6.4"
+wp-number: "04"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -39,7 +40,7 @@ lang: fr
 - Budget de contexte selon modèle : comprendre la consommation pour optimiser
 :::
 
-> **En 5 lignes :** Comprendre l'architecture interne de Claude Code change la façon dont vous l'utilisez. Cet ebook expose le master loop (le cycle fondamental réaction-action-observation), les 9 outils natifs avec leurs trade-offs, et la répartition du contexte selon le modèle. Avec ce modèle mental, vous anticipez les comportements au lieu de les subir.
+> **En 5 lignes :** Comprendre l'architecture interne de Claude Code change la façon dont vous l'utilisez. Cet ebook expose le master loop (le cycle fondamental réaction-action-observation), les 9 outils natifs avec leurs trade-offs, et la répartition du contexte selon le modèle. Avec ce modèle mental, vous anticipez les comportements.
 
 # Philosophie : Less scaffolding, more model
 
@@ -121,7 +122,7 @@ Source : postmortem officiel Anthropic + Boris Cherny HN, avril 2026.
 
 ## Le Cœur de Claude Code
 
-À son essence, Claude Code est une boucle `while` simple :
+Claude Code repose sur une boucle `while` simple :
 
 ```
 while (claude_response.has_tool_call):
@@ -151,16 +152,12 @@ Ce schéma simplifie l’exécution. Les décisions d’outils restent soumises 
 
 ## Ce que cela signifie
 
-Le modèle lui-même décide :
-
-- **Quand** appeler un outil
-- **Quel** outil appeler
-- **Quand** il a terminé
+Le modèle lui-même décide **quand** appeler un outil, **quel** outil appeler et **quand** il a terminé.
 
 Le choix proposé par le modèle ne dispense pas le runtime de vérifier qu’une action est autorisée.
 
-::: {.callout-note title="Scénario : Marc, dev senior dans une PME logistique"}
-Marc demande "ajoute la validation Zod au formulaire d'expédition". Claude entre dans le master loop : (1) Glob pour trouver `ShippingForm.tsx`, (2) Read pour comprendre la structure, (3) Grep pour identifier les imports Zod existants, (4) Edit pour ajouter le schéma de validation, (5) Bash pour lancer les tests. Cinq itérations de boucle, sans routeur ni orchestrateur ; le modèle a décidé seul de l'enchaînement.
+::: {.callout-note title="Scénario : un dev senior dans une PME logistique"}
+Le dev demande "ajoute la validation Zod au formulaire d'expédition". Claude entre dans le master loop : (1) Glob pour trouver `ShippingForm.tsx`, (2) Read pour comprendre la structure, (3) Grep pour identifier les imports Zod existants, (4) Edit pour ajouter le schéma de validation, (5) Bash pour lancer les tests. Cinq itérations de boucle, sans routeur ni orchestrateur ; le modèle a décidé seul de l'enchaînement.
 :::
 
 > 📖 **Pour aller plus loin :** [Architecture Internals](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/architecture.md) (master loop, tool arsenal, sub-agent architecture, edit tool internals)
@@ -181,7 +178,7 @@ Du moment où vous tapez une commande jusqu'à l'affichage du résultat, voici l
 9. Claude Code CLI → Utilisateur      : Affiche résultat
 ```
 
-Chaque aller-retour vers l'API Claude consomme des tokens (input + output). Un task complexe avec 8 itérations de boucle génère 8 appels API distincts, ce qui explique pourquoi les sessions longues peuvent être coûteuses.
+Chaque aller-retour vers l'API Claude consomme des tokens (input + output). Une tâche complexe avec 8 itérations de boucle génère 8 appels API distincts, ce qui explique pourquoi les sessions longues peuvent être coûteuses.
 
 {{< pagebreak >}}
 
@@ -207,7 +204,7 @@ Ces 9 outils constituent l'interface entre le raisonnement du modèle et le syst
 
 ## Bash : L'Adaptateur universel
 
-Parmi tous les outils natifs, Bash occupe une place à part : il est l'interface entre Claude et l'ensemble de l'écosystème Unix. Le modèle a été entraîné sur d'énormes quantités de données shell, ce qui le rend particulièrement efficace pour composer des commandes complexes.
+Parmi tous les outils natifs, Bash occupe une place à part : il est l'interface entre Claude et l'ensemble de l'écosystème Unix. Le modèle a été entraîné sur d'énormes quantités de données shell, ce qui le rend efficace pour composer des commandes complexes.
 
 **Insight clé** : Bash est le couteau suisse de Claude. Il peut :
 
@@ -215,8 +212,6 @@ Parmi tous les outils natifs, Bash occupe une place à part : il est l'interface
 - Lancer des scripts
 - Chaîner des commandes avec pipes
 - Accéder à l'état système
-
-Le modèle a été entraîné sur d'énormes quantités de données shell, le rendant très efficace pour utiliser Bash comme adaptateur universel.
 
 ## Sélection d'Outil (Model-Driven)
 
@@ -231,7 +226,7 @@ La sélection d'outil est entièrement pilotée par le raisonnement du modèle, 
 "Track my progress"      → TodoWrite tool
 ```
 
-Le modèle apprend ces patterns pendant l'entraînement. Pour les patterns dangereux (rm -rf, sudo, etc.), des règles explicites dans le system prompt complètent l'entraînement (voir section Sécurité).
+Pour les patterns dangereux (rm -rf, sudo, etc.), des règles explicites dans le system prompt complètent l'apprentissage du modèle (voir section Sécurité).
 
 ## Coût Token par Outil
 
@@ -390,7 +385,7 @@ cc-sessions search "auth" --since 7d --branch main
 cc-sessions resume 8d472d
 ```
 
-**Principe architectural** : Claude Code externalise la persistance en JSONL plutôt qu'en base de données. Ce choix délibéré permet à des outils comme cc-sessions d'indexer, filtrer et composer la session history sans dépendances. C'est la Couche 3 rendue toolable.
+**Principe architectural** : Claude Code externalise la persistance en JSONL plutôt qu'en base de données. Ce choix délibéré permet à des outils comme cc-sessions d'indexer, filtrer et composer la session history sans dépendances, ce qui rend la Couche 3 exploitable par des outils.
 
 → **Télécharger** : [examples/scripts/cc-sessions.py](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/examples/scripts/cc-sessions.py)
 
@@ -471,8 +466,8 @@ Depuis la v2.1.172 (juin 2026), un sub-agent peut spawner ses propres sub-agents
 | Exploration risquée | Erreurs ne polluent pas contexte main |
 | Analyse spécialisée | "Mindset" différent par tâche |
 
-::: {.callout-note title="Scénario : Leïla, lead dev dans une fintech"}
-Leïla debug un problème de performance sur l'API de paiement. Plutôt que lire les 12 fichiers impliqués dans le contexte principal, elle lance trois sub-agents en parallèle : un explore les routes Express, un analyse les queries Prisma, un vérifie les middlewares d'authentification. Chaque sub-agent renvoie un résumé de 500 tokens. Résultat : 1500 tokens dans le contexte principal au lieu de ~30K si elle avait tout lu directement.
+::: {.callout-note title="Scénario : un lead dev dans une fintech"}
+Un lead dev debug un problème de performance sur l'API de paiement. Plutôt que lire les 12 fichiers impliqués dans le contexte principal, il lance trois sub-agents en parallèle : un explore les routes Express, un analyse les queries Prisma, un vérifie les middlewares d'authentification. Chaque sub-agent renvoie un résumé de 500 tokens. Résultat : 1500 tokens dans le contexte principal au lieu de ~30K s'il avait tout lu directement.
 :::
 
 {{< pagebreak >}}
@@ -481,7 +476,7 @@ Leïla debug un problème de performance sur l'API de paiement. Plutôt que lire
 
 **Status** : Expérimental (v2.1.32+, modèles choisis par coéquipier)
 
-Les sub-agents résolvent le problème de l'isolation contexte, peuvent fonctionner au premier plan ou en arrière-plan, avec une profondeur configurée. Pour les tâches nécessitant une coordination réelle entre plusieurs agents autonomes (chacun avec une fenêtre de contexte selon le modèle), les Agent Teams représentent l'étape suivante.
+Les sub-agents résolvent le problème de l'isolation contexte, peuvent fonctionner au premier plan ou en arrière-plan, avec une profondeur configurée. Pour les tâches nécessitant une coordination réelle entre plusieurs agents autonomes (chacun avec une fenêtre de contexte selon le modèle), les Agent Teams sont l'étape suivante.
 
 ## Architecture lead-teammate
 
@@ -688,7 +683,7 @@ Depuis v2.1.118, les hooks peuvent invoquer directement des outils MCP via `type
 }
 ```
 
-Impact : les hooks deviennent un bus d'intégration entre Claude Code et l'écosystème MCP, ouvrant la voie à l'observabilité en temps réel, l'audit automatique et la validation cross-outils.
+Impact : les hooks deviennent un bus d'intégration entre Claude Code et l'écosystème MCP, utilisable pour l'observabilité en temps réel, l'audit automatique et la validation cross-outils.
 :::
 
 > 📖 **Pour aller plus loin :** [§8 MCP Servers](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md#8-mcp-servers) (configuration, sélection, sécurité) | [MCP Ecosystem](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ecosystem/mcp-servers-ecosystem.md)
@@ -697,7 +692,7 @@ Impact : les hooks deviennent un bus d'intégration entre Claude Code et l'écos
 
 # Le Modèle de Sécurité
 
-La boucle agentique est encadrée par plusieurs contrôles de sécurité. Au contraire, le modèle de permission est structuré en 4 couches progressives, de l'interaction utilisateur la plus simple jusqu'à l'isolation filesystem complète.
+La boucle agentique est encadrée par un modèle de permission structuré en 4 couches progressives, de l'interaction utilisateur la plus simple jusqu'à l'isolation filesystem complète.
 
 ## Les 4 Couches de Permission
 
@@ -745,8 +740,8 @@ L’outil Edit remplace une chaîne dans un fichier. Pour diagnostiquer un éche
 | "Multiple matches" | old_string pas unique | Utilise plus de contexte |
 | "File not found" | Mauvais chemin | Cherche bon chemin |
 
-::: {.callout-note title="Scénario : Antoine, dev junior dans une startup SaaS"}
-Antoine constate que Claude échoue à éditer un fichier avec "old_string not found". En lisant les logs, il réalise qu'un autre outil (Bash avec prettier) a reformaté le fichier entre le Read et l'Edit. Le contenu a changé, le match exact échoue. Solution : dans son CLAUDE.md, Antoine ajoute une règle "toujours re-lire un fichier avant de l'éditer si plus de 2 tool calls séparent le Read du Edit".
+::: {.callout-note title="Scénario : un dev junior dans une startup SaaS"}
+Un dev junior constate que Claude échoue à éditer un fichier avec "old_string not found". En lisant les logs, il réalise qu'un autre outil (Bash avec prettier) a reformaté le fichier entre le Read et l'Edit. Le contenu a changé, le match exact échoue. Solution : dans son CLAUDE.md, il ajoute une règle "toujours re-lire un fichier avant de l'éditer si plus de 2 tool calls séparent le Read du Edit".
 :::
 
 {{< pagebreak >}}
@@ -779,7 +774,6 @@ Comparer deux produits uniquement par leur modèle ou leur interface masque la r
 
 Un orchestrateur peut lancer plusieurs harnesses sans devenir leur runtime. Inversement, un dépôt peut renforcer ses instructions et ses contrôles sans changer de runtime. Cette distinction permet de localiser une défaillance: boucle et permissions côté runtime, contrat de changement côté dépôt, coordination côté orchestrateur. Voir aussi [Agent Harness Engineering](https://cc.bruniaux.com/guide/agent-harness/) et le [glossaire](https://cc.bruniaux.com/guide/glossary/).
 
-{{< pagebreak >}}
 
 ## Vérifier séparément l'acceptation et la reprise
 
@@ -791,7 +785,7 @@ Interrompez un essai jetable à une frontière définie, reprenez-le et cherchez
 
 ## Ce Qu'On NE sait PAS
 
-Malgré la transparence croissante d'Anthropic, plusieurs aspects internes de Claude Code restent non documentés publiquement. Ces zones d'ombre n'empêchent pas l'utilisation efficace de Claude Code, mais elles limitent la capacité à optimiser finement les sessions ou à prédire certains comportements.
+Plusieurs aspects internes de Claude Code restent non documentés publiquement. Ces zones d'ombre n'empêchent pas l'utilisation efficace de Claude Code ; elles limitent la capacité à optimiser finement les sessions ou à prédire certains comportements.
 
 | Sujet | État |
 |-------|------|
@@ -815,7 +809,7 @@ Malgré la transparence croissante d'Anthropic, plusieurs aspects internes de Cl
 
 ## Sources officielles
 
-La documentation officielle d'Anthropic est la source primaire pour les détails d'implémentation. Les liens ci-dessous pointent vers les pages les plus utiles pour approfondir l'architecture et la configuration de Claude Code.
+La documentation officielle d'Anthropic est la source primaire pour les détails d'implémentation.
 
 | Ressource | Contenu | Lien |
 |-----------|---------|------|
@@ -830,7 +824,7 @@ La documentation officielle d'Anthropic est la source primaire pour les détails
 
 ## Parcours recommandé
 
-Chaque whitepaper de la série est autonome, mais ils se complètent mutuellement. Selon votre priorité immédiate (sécuriser un déploiement, onboarder une équipe, ou affiner vos prompts), voici les lectures suivantes les plus pertinentes.
+Chaque whitepaper de la série est autonome. Le tableau propose la lecture suivante selon votre priorité immédiate (sécuriser un déploiement, onboarder une équipe, affiner vos prompts).
 
 | Après ce whitepaper | Lire ensuite |
 |---------------------|--------------|

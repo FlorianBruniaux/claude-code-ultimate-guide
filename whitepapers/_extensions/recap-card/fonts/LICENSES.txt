@@ -1,0 +1,15 @@
+ibm-plex-mono-400.ttf
+Copyright 2017 IBM Corp. All rights reserved.
+http://scripts.sil.org/OFL
+
+ibm-plex-sans-600.ttf
+Copyright 2019 IBM Corp. All rights reserved.
+http://scripts.sil.org/OFL
+
+barlow-condensed-700.ttf
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+http://scripts.sil.org/OFL
+
+ibm-plex-sans-400.ttf
+Copyright 2019 IBM Corp. All rights reserved.
+http://scripts.sil.org/OFL

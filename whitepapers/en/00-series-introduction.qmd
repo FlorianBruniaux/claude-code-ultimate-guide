@@ -2,11 +2,12 @@
 title: "Claude Code: From Zero to Productive"
 subtitle: "The fundamentals to get started effectively"
 author: "Florian BRUNIAUX"
-date: "2026-12-01"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.5.6"
+wp-version: "1.5.7"
+wp-number: "00"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -39,7 +40,7 @@ lang: en
 - CLAUDE.md is the project's persistent memory; create it first
 :::
 
-> **In 5 lines:** Claude Code is not a chat assistant with superpowers. It's an autonomous agent that reads your files, executes your commands, and modifies your code directly. The structural difference from previous tools (Copilot, ChatGPT) is that Claude Code acts; it doesn't suggest. This guide explains how to turn that potential into measurable productivity, from first session to team-wide adoption.
+> **In 5 lines:** Claude Code is not a chat assistant with superpowers. It's an autonomous agent that reads your files, executes your commands, and modifies your code directly. The structural difference from previous tools (Copilot, ChatGPT) is that Claude Code acts; it doesn't suggest. This guide follows the path from the first session to team-wide adoption.
 
 # What is Claude Code
 
@@ -134,7 +135,7 @@ You describe -> Claude analyzes -> Claude proposes -> You approve -> Claude exec
 
 ## Concrete example
 
-Here is what a typical interaction looks like. Notice how Claude breaks the task into visible steps and waits for your approval before applying any change.
+In a typical interaction, Claude breaks the task into visible steps and waits for your approval before applying any change.
 
 ```
 > Add email validation to the login form
@@ -206,7 +207,7 @@ Simple rule: if you are not in an isolated sandbox, keep manual approval on.
 
 > **"Stop treating it like a chatbot. Give it structured context. Changes everything."** (Robin Lorenz)
 
-Claude Code is not a fancy chatbot; it's a **4-layer context system**. Each layer represents a level of persistent memory that you build progressively: the first (CLAUDE.md) takes minutes to set up, while the others are added over weeks as you identify recurring patterns in your workflow.
+Claude Code works as a **4-layer context system**. Each layer represents a level of persistent memory that you build progressively: the first (CLAUDE.md) takes minutes to set up, while the others are added over weeks as you identify recurring patterns in your workflow.
 
 | Layer | Mechanism | Setup |
 |-------|-----------|-------|
@@ -219,8 +220,8 @@ Claude Code is not a fancy chatbot; it's a **4-layer context system**. Each laye
 
 > **Auto Dream** consolidates project memory in the background when enabled. Open `/memory` to see the available settings.
 
-::: {.callout-note title="Illustrative scenario: Antoine, full-stack dev at a tech consultancy"}
-Antoine starts with a basic `CLAUDE.md` listing his stack (Next.js, Prisma, PostgreSQL). In the first week, he notices Claude follows his conventions without needing reminders. In week 2, he adds a "REST API conventions" Skill that encodes his validation patterns. In week 3, a pre-commit hook automatically checks that Prisma migrations are generated. Result: his prompts go from 4 lines of context to a single instruction, and Claude produces compliant code on the first try.
+::: {.callout-note title="Illustrative scenario: a full-stack dev at a tech consultancy"}
+The developer starts with a basic `CLAUDE.md` listing the stack (Next.js, Prisma, PostgreSQL). In the first week, they notice Claude follows his conventions without needing reminders. In week 2, they add a "REST API conventions" Skill that encodes their validation patterns. In week 3, a pre-commit hook automatically checks that Prisma migrations are generated. Result: their prompts go from 4 lines of context to a single instruction, and Claude produces compliant code on the first try.
 :::
 
 ## The WHAT/WHERE/HOW/VERIFY formula
@@ -274,9 +275,7 @@ The March 2026 peak-hour announcement is historical, not a current quota guarant
 
 # The whitepaper series
 
-The foundations are set: you know how to install Claude Code, structure your requests, and manage your context. Each whitepaper that follows dives deeper into a specific aspect, from writing effective prompts to multi-agent orchestration. You don't need to read them all: the paths table at the end of this section will guide you based on your profile.
-
-This introduction is part of a series of 13 technical whitepapers.
+This introduction opens a series of 13 technical whitepapers, from writing effective prompts to multi-agent orchestration. You don't need to read them all: the paths table in the next section guides you based on your profile.
 
 ## #1: Prompts That Work (~15 min)
 
@@ -288,8 +287,8 @@ This introduction is part of a series of 13 technical whitepapers.
 - Structure your prompts so Claude understands context without re-reading
 - Identify anti-patterns (vague prompts, overly broad requests) and fix them
 
-::: {.callout-note title="Illustrative scenario: Lea, junior developer at a SaaS startup"}
-Lea asks "refactor the code" and gets inconsistent changes across 12 files. After reading WP #1, she reformulates: "Extract validation logic from `OrderService.ts` into a `validators/order.ts` module, keep existing tests green." Result: a targeted diff, accepted on the first try.
+::: {.callout-note title="Illustrative scenario: a junior developer at a SaaS startup"}
+The developer asks "refactor the code" and gets inconsistent changes across 12 files. After reading WP #1, they reformulate: "Extract validation logic from `OrderService.ts` into a `validators/order.ts` module, keep existing tests green." Result: a targeted diff, accepted on the first try.
 :::
 
 ## #2: Customizing Claude (~20 min)
@@ -302,8 +301,6 @@ Lea asks "refactor the code" and gets inconsistent changes across 12 files. Afte
 - Configure reusable specialized Agents (test, review, documentation)
 - Connect Skills for persistent business knowledge across sessions
 
-Customization is the lever that transforms Claude Code from a generic tool into a teammate that knows your conventions. A well-crafted `CLAUDE.md` eliminates repetitive reminders and reduces noise in every interaction.
-
 ## #3: Security in Production (~25 min)
 
 → See **#3 Security in Production** (`03-security.qmd`)
@@ -314,8 +311,8 @@ Customization is the lever that transforms Claude Code from a generic tool into 
 - Implement pre/post-execution validation hooks for auditability
 - Protect secrets and API keys from inadvertent leakage into context
 
-::: {.callout-note title="Scenario: Karim, DevSecOps at a fintech (50 devs)"}
-Karim discovers that a developer inadvertently loaded a `.env` containing Stripe keys into Claude's context. After reading WP #3, he deploys a `pre-tool-use` hook that automatically blocks reading any file matching `*.env*` or `*secret*`. Result: keys no longer leave the workstation, and the audit team maintains compliance evidence.
+::: {.callout-note title="Illustrative scenario: a DevSecOps engineer at a fintech (50 devs)"}
+The engineer discovers that a developer inadvertently loaded a `.env` containing Stripe keys into Claude's context. After reading WP #3, they deploy a `pre-tool-use` hook that automatically blocks reading any file matching `*.env*` or `*secret*`. Result: keys no longer leave the workstation, and the audit team maintains compliance evidence.
 :::
 
 ## #4: Architecture Demystified (~20 min)
@@ -328,7 +325,7 @@ Karim discovers that a developer inadvertently loaded a `.env` containing Stripe
 - Know why Claude "forgets" between sessions and how to compensate with CLAUDE.md
 - Identify system limits to calibrate your expectations and prompts
 
-Understanding the internal architecture is not an academic exercise: knowing that Claude operates in an agentic loop (rather than simple request-response) changes how you structure your requests and manage long-running tasks.
+Claude operates in an agentic loop rather than simple request-response, which changes how you structure requests and manage long-running tasks.
 
 ## #5: Deploying Across Teams (~20 min)
 
@@ -340,8 +337,8 @@ Understanding the internal architecture is not an academic exercise: knowing tha
 - Connect Claude Code to your CI/CD pipeline for automated reviews and checks
 - Measure adoption and impact with available observability tools
 
-::: {.callout-note title="Scenario: Sophie, Tech Lead at an e-commerce SMB (12 devs)"}
-Sophie notices each developer uses Claude Code differently: inconsistent naming conventions, tests sometimes skipped. After WP #5, she sets up a shared `CLAUDE.md` in the monorepo with team conventions, and a `reviewer` agent in the CI pipeline. Result: Claude-generated PRs meet standards on the first submission.
+::: {.callout-note title="Illustrative scenario: a Tech Lead at an e-commerce SMB (12 devs)"}
+The lead notices each developer uses Claude Code differently: inconsistent naming conventions, tests sometimes skipped. After WP #5, they set up a shared `CLAUDE.md` in the monorepo with team conventions, and a `reviewer` agent in the CI pipeline. Result: Claude-generated PRs meet standards on the first submission.
 :::
 
 ## #6: Privacy & Compliance (~15 min)
@@ -354,7 +351,7 @@ Sophie notices each developer uses Claude Code differently: inconsistent naming 
 - Configure available retention rules and opt-outs for your organization
 - Assess GDPR compliance and hosting options based on your sector
 
-This is often the first question asked by management before any adoption: "what data leaves our servers?". This whitepaper provides factual answers to unblock internal validations.
+This is often the first question asked by management before any adoption: "what data leaves our servers?".
 
 ## #7: The Reference Guide (~2h)
 
@@ -366,7 +363,6 @@ This is often the first question asked by management before any adoption: "what 
 - Access the 5 exclusive chapters (Migration, IDE, Git, Patterns, Methodologies)
 - Use as a daily reference: complete index with line numbers
 
-{{< pagebreak >}}
 
 ::: {.callout-tip title="Memo: Choose your path in 30 seconds"}
 **Solo dev getting started**: #0 then #1 is enough to be productive. Add #2 when you want to customize.
@@ -378,7 +374,7 @@ This is often the first question asked by management before any adoption: "what 
 
 # Recommended paths
 
-There is no single right reading order: the best path depends on your role, your experience level with Claude Code, and your most pressing constraint (security, team adoption, compliance). The decision tree below provides a quick orientation, followed by a summary table organized by profile.
+There is no single right reading order: the best path depends on your role, your experience level with Claude Code, and your most pressing constraint (security, team adoption, compliance).
 
 ```
 I want to use Claude Code
@@ -412,7 +408,7 @@ The **#8 Agent Teams** covers experimental multi-agent orchestration (v2.1.32+).
 
 ## Solo vs team vs enterprise
 
-Configuration and governance needs scale with team size. A solo developer can get by with a project-level `CLAUDE.md`, while a team of 20+ will need centralized permissions, security hooks, and compliance rules. This table summarizes the key differences to help you gauge your initial investment.
+Configuration and governance needs scale with team size. A solo developer can get by with a project-level `CLAUDE.md`, while a team of 20+ will need centralized permissions, security hooks, and compliance rules.
 
 | Dimension | Solo dev | Team (2-20) | Enterprise (20+) |
 |-----------|----------|-------------|------------------|

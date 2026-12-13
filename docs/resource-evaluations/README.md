@@ -37,6 +37,7 @@ Les documents de travail bruts (prompts Perplexity, audits clients) restent dans
 
 | Ressource | Score Initial | Score Final | Décision | Fichier |
 |-----------|---------------|-------------|----------|---------|
+| **IndyDevDan: 512 GB Mac Studio** (December 7, 2026) | 3/5 | **3/5** | Caption-backed capacity and ownership case, proposed Mac host plus CUDA inference benchmark. No controlled task-success result, reproduced hardware performance or ROI advantage claimed. | [indydevdan-mac-studio-local-inference.md](./indydevdan-mac-studio-local-inference.md) |
 | **Dragos: inference supply chain and canaries** (HD Moore, November 19, 2026) | 3/5 | **4/5** | Selective integration in data privacy, linked from the market snapshot. Technical challenge retained the detection method and strengthened scanner false-positive, ZDR-scope, and attribution limits. Documentation review only; no live experiment. | [dragos-ai-supply-chain-canaries.md](./dragos-ai-supply-chain-canaries.md) |
 | **DevFest Toulouse 2026** (47 transcript-based analyses of 48 selected replays) | 3/5 | **3/5** | Selective operator cases, qualification boundaries, judge transformations and contract-first development. Analyses read, not all raw transcripts or videos; reported company results are not audited benchmarks. | [devfest-toulouse-2026.md](./devfest-toulouse-2026.md) |
 | **A Visual Guide to Agent Harnesses** (Maarten Grootendorst, November 30, 2026) | 3/5 | **3/5** | Selective integration: secondary anatomy of Pi, OpenCode, Hermes and OpenClaw, no performance measurements; two mechanisms read in pinned code, nothing run: OpenClaw's pre-compaction memory flush is supported with conditions, the stated Hermes skill-review trigger does not match the code, and its default skill writes need no human approval | [grootendorst-visual-guide-agent-harnesses.md](./grootendorst-visual-guide-agent-harnesses.md) |
@@ -143,4 +144,4 @@ Ressources surveillées mais pas encore intégrées : [watch-list.md](./watch-li
 
 ---
 
-**Last updated**: 2026-12-07 (221 Markdown files on disk, 98 index rows above; the disk/index gap remains a separate maintenance backlog)
+**Last updated**: 2026-12-10 (223 Markdown files on disk, 100 index rows above; the disk/index gap remains a separate maintenance backlog)

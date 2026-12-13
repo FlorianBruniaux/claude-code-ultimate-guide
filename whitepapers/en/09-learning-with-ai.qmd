@@ -2,11 +2,12 @@
 title: "Whitepaper 09: Learning with AI"
 subtitle: "The UVAL Protocol and Comprehension Debt"
 author: "Florian BRUNIAUX"
-date: "2026-11-23"
+date: "2026-12-11"
 date-format: "MMMM YYYY"
 version: "3.44.1"
 guide-version: "3.44.1"
-wp-version: "1.3.4"
+wp-version: "1.3.5"
+wp-number: "09"
 series: "Claude Code Ultimate Guide"
 format:
   whitepaper-typst:
@@ -51,7 +52,7 @@ Three weeks later, a colleague asked me why we refreshed tokens on every request
 
 The code was correct. The understanding was gone.
 
-This scenario has a name now. And there's a protocol to prevent it.
+This scenario has a name, comprehension debt, and a protocol exists to prevent it.
 
 This whitepaper covers the **UVAL protocol** (Understand, Verify, Apply, Learn), a four-step system for using AI without losing mastery of your code. It also covers academic research on AI productivity (some of it counterintuitive), the three developer patterns when facing AI tools, and a concrete 30-day plan to reach the "augmented" level.
 
@@ -76,9 +77,9 @@ This whitepaper covers the **UVAL protocol** (Understand, Verify, Apply, Learn),
 
 For a long time, I thought my inability to explain code I'd shipped was a discipline issue. A me problem. Then two researchers gave it actual names.
 
-**Jeremy Twei** coined the term **comprehension debt**: code that works, code you've shipped, code that lives in your codebase, but code you don't actually understand. Addy Osmani (Google Chrome team) picked it up in January 2026 and built it into a framework for thinking about AI-assisted development. The framing is precise: comprehension debt is distinct from technical debt, where you know the code is suboptimal and have a plan. Comprehension debt is invisible. You don't know you have it until someone asks you to explain your own system, and you can't.
+**Jeremy Twei** coined the term **comprehension debt**: code that works, code you've shipped, code that lives in your codebase, but code you don't actually understand. Addy Osmani (Google Chrome team) picked it up in January 2026 and built it into a framework for thinking about AI-assisted development. In this framing, comprehension debt is distinct from technical debt, where you know the code is suboptimal and have a plan. Comprehension debt is invisible. You don't know you have it until someone asks you to explain your own system, and you can't.
 
-**Margaret-Anne Storey** (Canada Research Chair, University of Victoria) expanded the idea to teams with **cognitive debt**: the loss of shared mental models across a codebase and the people maintaining it. Her framing is precise: "Cognitive debt tends not to announce itself through failing builds or subtle bugs after deployment, but rather shows up through a silent loss of shared theory."
+**Margaret-Anne Storey** (Canada Research Chair, University of Victoria) expanded the idea to teams with **cognitive debt**: the loss of shared mental models across a codebase and the people maintaining it. She puts it this way: "Cognitive debt tends not to announce itself through failing builds or subtle bugs after deployment, but rather shows up through a silent loss of shared theory."
 
 ```
 TECHNICAL DEBT        COMPREHENSION DEBT        COGNITIVE DEBT
@@ -146,7 +147,7 @@ The critical difference: in the "right way" flow, you arrive at the conversation
 
 ## The three-phase curve
 
-Before optimizing your learning approach, understand what productivity research actually shows about AI. It's more nuanced than the marketing suggests.
+Research on AI productivity is more nuanced than the marketing suggests.
 
 Adoption may involve initial experimentation, task-specific gains and a stable working pattern. This is a heuristic, not a validated timeline or a universal productivity curve. Measure accepted work, review, rework and learning on your own tasks; experience alone does not determine the benefit.
 
@@ -171,7 +172,7 @@ Sources: [arXiv:2601.20245](https://arxiv.org/abs/2601.20245) | [arXiv:2507.0908
 | Codebase onboarding | Security-critical code |
 | CRUD operations | Novel algorithm design |
 
-The pattern: **AI excels at well-defined, repeatable tasks**. It struggles with ambiguous problems requiring deep context or creative judgment.
+**AI excels at well-defined, repeatable tasks.** It struggles with ambiguous problems requiring deep context or creative judgment.
 
 ::: {.callout-tip title="AI Fatigue: Time-Boxing and Limits"}
 Nondeterministic outputs (identical prompts → varying results) create cognitive anxiety distinct from traditional debugging. This variability can trigger "AI fatigue", mental exhaustion from unpredictable tool behavior.
@@ -208,7 +209,7 @@ Answer honestly before continuing:
 | **3-4 yes** | On track: room for optimization | Balanced plan (S5 + UVAL) |
 | **5 yes** | Augmented: using AI correctly | Advanced optimization (S6 Pattern 3) |
 
-Be honest. This guide only helps if you acknowledge where you actually are.
+This guide only helps if you acknowledge where you are.
 
 ## The three patterns
 
@@ -220,20 +221,20 @@ These three illustrative patterns can help reflect on habits; they are not a val
 | **Avoidant** | Rejects assistance without testing it | Which bounded tasks would make a useful comparison? |
 | **Augmented** | Reviews output and tests assumptions | Do review, rework and learning measures support the benefit? |
 
-::: {.callout-note title="Persona: Marc (junior, 8 months experience)"}
-Marc has used Claude Code from day one. He ships fast, his PRs are clean. But when his tech lead asks him to explain his architecture choices in code review, he says "I followed AI's suggestion." In technical interviews, he freezes on basic algorithms he's implemented dozens of times, via AI.
+::: {.callout-note title="Typical profile: junior developer, 8 months experience"}
+This developer has used Claude Code from day one. They ship fast, their PRs are clean. But when their tech lead asks them to explain their architecture choices in code review, they say "I followed AI's suggestion." In technical interviews, they freeze on basic algorithms they've implemented dozens of times, via AI.
 
 **Pattern**: Dependent | **Risk**: Missing foundations | **Action**: Week 1 cold turkey plan
 :::
 
-::: {.callout-note title="Persona: Sophie (senior, 7 years experience)"}
-Sophie categorically refuses AI. "I want to know what I'm doing." Her solutions are clean, maintained, well-documented, but she takes three times longer than peers on boilerplate tasks. Her team is going AI-first. She's slowing them down.
+::: {.callout-note title="Typical profile: senior developer, 7 years experience"}
+This developer categorically refuses AI. "I want to know what I'm doing." Their solutions are clean, maintained, well-documented, but they take three times longer than peers on boilerplate tasks. Their team is going AI-first. They're slowing the team down.
 
 **Pattern**: Avoidant | **Risk**: Progressive detachment | **Action**: Low-risk introduction (docs, tests, boilerplate)
 :::
 
-::: {.callout-note title="Persona: Karim (mid-level, 3 years experience)"}
-Karim uses AI as a tool. Before asking, he spends 15 minutes formulating the problem. He never pastes directly: he renames, restructures, extends. When AI is wrong, he catches it. In interviews, he can explain every line.
+::: {.callout-note title="Typical profile: mid-level developer, 3 years experience"}
+This developer uses AI as a tool. Before asking, they spend 15 minutes formulating the problem. They never paste directly: they rename, restructure, extend. When AI is wrong, they catch it. In interviews, they can explain every line.
 
 **Pattern**: Augmented | **Advantage**: Productivity + understanding | **Action**: Advanced optimization (Predictive Prompting, Teaching Mode)
 :::
@@ -258,7 +259,7 @@ The value of this scale is practical: it lets you set a concrete progression tar
 
 ## Overview
 
-UVAL is an acronym, but the logic isn't complicated: understanding should come before using, not after shipping.
+Understanding should come before using, not after shipping.
 
 | Step | Action | Why It Matters |
 |------|--------|----------------|
@@ -267,13 +268,13 @@ UVAL is an acronym, but the logic isn't complicated: understanding should come b
 | **A** | Apply | Transforming knowledge into skill through modification |
 | **L** | Learn | Capturing insights for long-term retention |
 
-I formalized UVAL in the learning-with-ai section of the Claude Code Ultimate Guide. The name is an acronym, but the logic isn't complicated: understanding should come before using, not after shipping. The temptation to skip U is the whole problem.
+I formalized UVAL in the learning-with-ai section of the Claude Code Ultimate Guide. The temptation to skip U is the whole problem.
 
 ## U: Understand first (the 15-minute rule)
 
 For months, my first move when hitting a problem was to open a new chat and describe it. The results were correct but opaque. What I wasn't doing was arriving at the conversation with context that would make the AI's response useful to me specifically, with my specific codebase, specific constraints, and specific things I already understood.
 
-The 15-minute rule isn't "think for 15 minutes." It's a specific four-substep protocol.
+The 15-minute rule is a specific four-substep protocol, not an instruction to think for 15 minutes.
 
 ::: {.callout-tip title="Before/After: The Quality of the Question"}
 **Before the 15-minute rule:**
@@ -309,7 +310,7 @@ Right: "The login form doesn't show validation errors
        when the email field is empty on first submit"
 ```
 
-The difference isn't stylistic. The first produces a vague answer. The second produces an actionable one. And if you can't write the second, you haven't defined the problem yet. That moment of being stuck is itself informative.
+The first phrasing produces a vague answer, the second an actionable one. If you can't write the second, you haven't defined the problem yet, and being stuck there is itself informative.
 
 ### Step 2: List 3 Approaches (5 min)
 
@@ -321,7 +322,7 @@ List three possible approaches, even if you're not sure they'll work:
 3. Add server-side validation and return errors
 ```
 
-Having to name them makes you realize how much of the problem space you actually already understand.
+Having to name them makes you realize how much of the problem space you already understand.
 
 ### Step 2.5: Recognize fatigue signals (30 sec)
 
@@ -348,7 +349,7 @@ What specifically do you NOT know?
 
 Only now. Your question is ten times better.
 
-The 15 minutes isn't slowness. It's the difference between delegating a problem and collaborating on one. The hardest part, honestly, is the first sentence. It sounds trivial. It's not.
+The 15 minutes separate delegating a problem from collaborating on one. The hardest part is the first sentence: it sounds trivial and isn't.
 
 ## V: Verify (explain it back)
 
@@ -360,7 +361,7 @@ When I first tried talking the code out loud (the Rubber Duck approach from Hunt
 
 I got stuck on the third line.
 
-That's where the actual work happens. The places where I can describe what the code does but not why it's structured that way are the gaps. Finding them is the whole point.
+The places where I can describe what the code does but not why it's structured that way are the gaps, and finding them is the whole point.
 
 After AI generates code:
 
@@ -392,8 +393,6 @@ Your explanation:
 
 → Now ask AI specifically about `refine` instead of just copying the whole thing.
 
-If you can't explain the code to a colleague, you haven't understood it. That's the test.
-
 ## A: Apply (transform, don't copy)
 
 **The rule**: Never copy-paste AI code directly. Always modify something.
@@ -402,7 +401,7 @@ The modification can be minimal. Rename variables to match your project's conven
 
 Explaining, adapting and testing a solution makes your understanding observable. Editing names alone does not establish learning; check whether you can reconstruct the reasoning later without the generated answer.
 
-This is exactly how comprehension debt builds: not through laziness but through accumulated small acts of bypassing the one moment of engagement that makes understanding stick.
+Comprehension debt builds this way, through accumulated small acts of bypassing the one moment of engagement that makes understanding stick, not through laziness.
 
 ### Cognitive load by modification type
 
@@ -613,7 +612,7 @@ Thursday  : Learn testing approach       (minimal AI)
 Friday    : Apply + ship                 (full AI assistance)
 ```
 
-The key: don't use AI heavily when learning NEW concepts. Use it heavily when applying concepts you already understand.
+In practice, keep AI use light when learning NEW concepts and heavy when applying concepts you already understand.
 
 Sebastien Deleuze (Spring Framework committer, IFTTD ep 349) recommends going further: deliberately alternate AI-assisted and manual coding sessions, not just by task type but as a standing habit, to preserve deep system understanding over time. The 70/30 split gives you the ratio; alternating sessions gives you the rhythm that keeps it from decaying into passive acceptance.
 
@@ -728,7 +727,7 @@ A useful learning exercise is to ask for a test designed to fail on a specific r
 
 ### The job is now the spec
 
-A reframing that redefines what mastery means: the developer's job is no longer writing code, it's writing specs clear enough that Claude can implement them correctly. This reframing (Larridin/Kanitkar, "Building AI-Native Engineering Teams") turns the developer into a **producer** rather than an implementer, a director who knows exactly what they want and can evaluate what they get.
+According to this reframing (Larridin/Kanitkar, "Building AI-Native Engineering Teams"), the developer's job is no longer writing code but writing specs clear enough that Claude can implement them correctly. The developer becomes a **producer** rather than an implementer, a director who knows exactly what they want and can evaluate what they get.
 
 Assess both specification quality and your ability to evaluate and explain the implementation. A precise spec does not guarantee first-attempt correctness. Review the produced code and check its behavior.
 
@@ -774,9 +773,7 @@ After each feature, summarize:
 
 ## Methode Aristote: The model
 
-What works best for learning with AI? Research and successful implementations point to the same pattern.
-
-**Methode Aristote** is a French educational platform (middle/high school) that applies these principles at scale: dedicated human tutor + AI-powered exercises.
+**Methode Aristote** is a French educational platform (middle/high school) that combines, at scale, a dedicated human tutor with AI-powered exercises.
 
 | Component | Purpose | Without It |
 |-----------|---------|------------|
@@ -784,7 +781,7 @@ What works best for learning with AI? Research and successful implementations po
 | **AI assistance** | Immediate feedback, infinite patience, practice repetition | Slower iteration, less practice |
 | **Progressive autonomy** | Decreasing supervision as skill grows | Never become independent |
 
-The key insight: AI excels at **practice and feedback**, humans excel at **motivation and critical evaluation**.
+In this model, AI excels at **practice and feedback**, humans at **motivation and critical evaluation**.
 
 ::: {.callout-note title="Rigor, Kindness, Equity"}
 Aristote's philosophy: *"Exigence, bienveillance, equite"* (Rigor, kindness, equity).
@@ -816,7 +813,7 @@ You probably don't have a dedicated tutor, but you can create the structure:
 | **Structured practice** | Deliberate exercises, not just project work |
 | **Progress tracking** | Learning journal, skill assessment |
 
-The combination of **human accountability + AI practice** beats either alone. This mirrors what research shows about successful teams: clear guidelines, code review standards, and mentorship structures.
+The combination of **human accountability + AI practice** beats either alone. Successful teams also have clear guidelines, code review standards and mentorship structures.
 
 # 30-day progression plan
 
@@ -905,7 +902,7 @@ If you're faster but not smarter, you're building dependency.
 
 UVAL addresses your comprehension: your ability to explain your own code three weeks later, your capacity to onboard someone onto logic you built months ago. The four steps are checkpoints that force engagement precisely at the moments when it's easiest to skip.
 
-For Storey's cognitive debt (the team version), UVAL is a starting point, not a solution. A team where everyone uses it individually still needs shared decision logs, architecture records, PRs with "why" sections. Neither replaces the other.
+For Storey's cognitive debt (the team version), UVAL is a starting point, not a solution. A team where everyone uses it individually still needs shared decision logs, architecture records, PRs with "why" sections.
 
 ::: {.callout-note title="From Individual Debt to Collective Debt"}
 Individual comprehension debt (Twei/Osmani) becomes collective cognitive debt (Storey) when:
