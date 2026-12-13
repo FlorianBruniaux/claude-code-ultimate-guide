@@ -260,6 +260,9 @@ pnpm exec prisma migrate reset --config prisma.branch.config.ts
 pnpm exec prisma migrate deploy --config prisma.branch.config.ts
 # Prisma 7 does not generate the client automatically.
 pnpm exec prisma generate --config prisma.branch.config.ts
+# Configure the app/test datasource separately; the CLI config does not retarget it.
+export DATABASE_URL="$PRISMA_BRANCH_URL"
+# Also check any application-specific datasource overrides before database-using tests.
 pnpm test
 
 # 6. Review and merge the application changes if the checks pass.
