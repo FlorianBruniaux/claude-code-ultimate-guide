@@ -1,0 +1,7 @@
+format:
+  epub:
+    epub-fonts:
+      - _extensions/whitepaper/fonts/barlow-condensed-700.ttf
+      - _extensions/whitepaper/fonts/ibm-plex-sans-400.ttf
+      - _extensions/whitepaper/fonts/ibm-plex-sans-600.ttf
+      - _extensions/whitepaper/fonts/ibm-plex-mono-400.ttf

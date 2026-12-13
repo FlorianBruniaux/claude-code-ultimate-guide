@@ -29,6 +29,9 @@ $endif$
 $if(lang)$
   lang: "$lang$",
 $endif$
+$if(max-zoom)$
+  max-zoom: $max-zoom$,
+$endif$
 $if(layout)$
   layout: "$layout$",
 $endif$

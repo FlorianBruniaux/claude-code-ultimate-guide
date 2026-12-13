@@ -1,7 +1,8 @@
 // typst-show.typ - Bridge Quarto metadata to whitepaper template
 
 // Import cheatsheet components so they're available in whitepaper-typst documents
-#import "_extensions/whitepaper/cheatsheet-template.typ": context-bar, do-dont, golden-rules, fiche-recap
+// fiche-recap is defined in typst-template.typ with the brand palette
+#import "_extensions/whitepaper/cheatsheet-template.typ": context-bar, do-dont, golden-rules
 
 #show: doc => whitepaper(
   title: "$title$",
@@ -57,6 +58,9 @@
   $endif$
   $if(series)$
   series: "$series$",
+  $endif$
+  $if(wp-number)$
+  wp-number: "$wp-number$",
   $endif$
   cols: $if(columns)$$columns$$else$1$endif$,
   doc,

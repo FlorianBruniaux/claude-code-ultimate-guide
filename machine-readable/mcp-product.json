@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package": {
     "name": "claude-code-ultimate-guide",
-    "version": "1.3.9",
+    "version": "1.3.10",
     "registry_name": "claude-code-ultimate-guide-mcp",
     "mcp_registry_name": "io.github.FlorianBruniaux/claude-code-guide",
     "node_engine": ">=18.14.1",
@@ -13,8 +13,8 @@
   "guide": {
     "version": "3.47.0",
     "line_count": 26235,
-    "index_entries": 2076,
-    "claude_code_releases": 298
+    "index_entries": 2084,
+    "claude_code_releases": 306
   },
   "runtime": {
     "tools": [
@@ -491,5 +491,5 @@
       ]
     }
   },
-  "source_digest": "sha256:9b187c7313669fc40359b75fed9ca2413eadffa06d6812ad81ed3158f31b9794"
+  "source_digest": "sha256:139c45ab1796a1aa78246124b0b81d615a4b32970453100b5e78b7fcd7f4a521"
 }
