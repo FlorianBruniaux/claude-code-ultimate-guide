@@ -258,6 +258,8 @@ pnpm exec prisma migrate dev --config prisma.branch.config.ts --name step3_add_c
 # Read the interactive confirmation; all rows in that target will be deleted.
 pnpm exec prisma migrate reset --config prisma.branch.config.ts
 pnpm exec prisma migrate deploy --config prisma.branch.config.ts
+# Prisma 7 does not generate the client automatically.
+pnpm exec prisma generate --config prisma.branch.config.ts
 pnpm test
 
 # 6. Review and merge the application changes if the checks pass.
@@ -327,10 +329,10 @@ neonctl branches create --name feature-subscriptions --parent main
 ## Troubleshooting
 
 ### Issue: "Database not found" in worktree
-**Fix:** Check `.env` was copied, verify `.worktreeinclude` setup
+**Fix:** Check the application environment separately. For the migration examples, set both `PRISMA_BRANCH_*` and `PRISMA_SHADOW_*` variables and rerun the explicit-config preflight.
 
 ### Issue: Migrations affect main database
-**Fix:** Verify `DATABASE_URL` points to branch, not main
+**Fix:** Stop mutations. Recheck the independently approved migration/shadow identities and use `--config prisma.branch.config.ts`; a copied application `DATABASE_URL` does not select these guarded targets.
 
 ### Issue: Can't create Neon branch - "not authenticated"
 **Fix:** Run `neonctl auth` to log in
