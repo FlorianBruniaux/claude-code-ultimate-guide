@@ -72,7 +72,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Claude Code Releases**: tracking updated from v2.1.340 to v2.1.345 in [release history](guide/core/claude-code-releases.md), the YAML registry and its MCP mirror. Dates come from npm publication metadata; 2.1.342 to 2.1.344 have no upstream changelog entry and are skipped.
   - v2.1.345: resume a failed or stopped workflow with `p` in `/workflows`, Shift-click selection in fullscreen, `/release-notes` renamed `/changelog`, auto mode ignores approvals from hooks of skills, commands and agents and no longer auto-approves sandboxed Bash
   - v2.1.341: `customHeadersHelper` for gateways that need a short-lived token, compaction without a draft, sandboxed commands no longer read saved SSH and cloud logins by default
-- **MCP package 1.3.10** (still not published): bundled release registry and `llms.txt` updated, product manifest regenerated.
+- **MCP package 1.3.10** (published on npm and in the MCP Registry on 2026-12-13): bundled release registry and `llms.txt` updated, product manifest regenerated.
 
 ### Whitepapers: personal-brand layout and editorial pass
 
@@ -120,7 +120,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - v2.1.336: Enterprise Admin Console hooks, status line and base URLs; status line percentages count against the auto-compact window
   - v2.1.335: `claude mcp add --web`, `Interrupt` hook event, click-to-view files in fullscreen
   - v2.1.334: folder-level REVIEW.md in `/code-review`, auto-compact near 400K on most 1M models (rolling out)
-- **MCP package 1.3.10 prepared** (not published): bundled release registry and `llms.txt` updated, manifest, registry metadata and install pins regenerated.
+- **MCP package 1.3.10 prepared** (published on 2026-12-13): bundled release registry and `llms.txt` updated, manifest, registry metadata and install pins regenerated.
 
 ### Glossary accuracy and discovery
 
