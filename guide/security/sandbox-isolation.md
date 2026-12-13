@@ -21,7 +21,6 @@ tags: [security, sandbox, devops, guide]
 | **Native CC sandbox** | Process (Seatbelt/bubblewrap) | Local | Lightweight daily dev, trusted code |
 | **Fly.io Sprites** | Firecracker microVM | Cloud | API-driven agent workflows |
 | **E2B** | Firecracker microVM | Cloud | Multi-framework AI apps |
-| **airgap (MCP)** | Cloud microVM (GMI AgentBox / E2B) | Cloud (+ local Docker trial) | Pre-execution prompt-injection scanning, manifest audits, secret scrubbing, and untrusted PR verification |
 | **Vercel Sandboxes** | Firecracker microVM | Cloud | Next.js / Vercel ecosystem |
 | **Cloudflare Sandbox SDK** | Container | Cloud | Workers-based serverless |
 | **agentOS** (Rivet) | V8 isolate + WASM sandbox, no hypervisor | In-process, no cloud account | Node-embedded agents, no provider dependency |
@@ -466,18 +465,14 @@ Open-source sandbox platform for AI agents and LLM applications.
 - **Deployment**: Cloud-hosted, BYOC (AWS/GCP/Azure), self-hosted on-premises/VPC
 - **Pricing**: Free tier ($100 credits, 1h max), Pro from $150/month (24h max)
 
-### airgap (MCP server + cloud microVMs)
+### airgap (MCP execution router)
 
-> **Source**: [useairgap.dev](https://www.useairgap.dev) · [github.com/dhruvil-codes/airgap](https://github.com/dhruvil-codes/airgap)
+[airgap v0.3.2](https://github.com/dhruvil-codes/airgap/tree/9ef0df825bfdba7274d06b71f5358797b01fff7a) is a Rust MCP server that sends selected code and commands to GMI Cloud AgentBox (default) or E2B sandboxes. Its optional local Docker backend shares the host kernel.
 
-Open-source (MIT / Apache-2.0) Rust MCP server that routes Claude Code, Cursor, VS Code, and Factory Droid installs, builds, tests, and GitHub PR checks into disposable cloud microVMs instead of running them on the host laptop.
+- **Setup effects**: Claude Code setup adds the broad `mcp__airgap__*` allow rule and, unless disabled, `PreToolUse` (`Bash|PowerShell|Read`) and `PostToolUse` (`*`) hooks. It preserves the permission mode by default. The command-matching host hook is not a security boundary and routing instructions cannot force remote execution. [Pinned setup contract](https://github.com/dhruvil-codes/airgap/blob/9ef0df825bfdba7274d06b71f5358797b01fff7a/docs/setup.md#claude-code-hook).
+- **Data flow**: Snapshots are uploaded unchanged to the selected compute provider; returned logs receive local heuristic redaction. Standalone text scans support local heuristics with optional GMI MaaS classification. `airgap_verify_pr` requires GMI MaaS for redacted PR title/body, audits changed manifests locally, then checks out the selected commit and runs tests in the chosen sandbox. Generic sandbox execution does not automatically run those scans. [Pinned security model](https://github.com/dhruvil-codes/airgap/blob/9ef0df825bfdba7274d06b71f5358797b01fff7a/docs/security-model.md).
+- **Limits**: Scanners and manifest audits are heuristics. Hostile code can forge test output and exit codes, so `verified` is insufficient to make a PR safe. The project documents outbound networking; the reviewed AgentBox/E2B creation requests set no egress policy. Provider isolation, network enforcement and retention are separate dependencies. This is static source evidence, not a backend/network test. The maintainer [reports a GMI HTTP 403 limitation for patch verification](https://github.com/dhruvil-codes/airgap/blob/9ef0df825bfdba7274d06b71f5358797b01fff7a/docs/validation.md#live-gmi-checks).
 
-- **Isolation**: Single-use remote Linux microVMs on GMI Cloud AgentBox v2 or Firecracker-backed E2B (`AIRGAP_SANDBOX_BACKEND=e2b`), plus a `$0` local Docker trial mode (shares host kernel)
-- **Pre-execution gates**: Local prompt-injection heuristics (`airgap_scan_injection`, optional LLM classifier) and dependency manifest auditing (`airgap_audit_supply` for `package.json`, `requirements.txt`, `Cargo.toml`, with `allow_install_scripts: false` by default on `airgap_verify_pr`)
-- **Secret protection**: Local regex + Shannon entropy redaction (`airgap_redact_secrets`) on returned logs, plus optional canary honeytokens (`~/.airgap/canary.env`)
-- **Setup**: `npx -y airgap-mcp setup --yes` (registers MCP config and routing rules)
-- **Pricing**: `$0` open-source software and local scanners; compute billed directly by GMI Cloud AgentBox (from `$0.0861/hr`, `$0.17/hr` default Medium) or E2B (`$100` free Hobby credit)
-- **Caveats**: Not physically air-gapped — cloud sandboxes have outbound internet for package managers and uploaded files leave your machine; pair with client permission rules that gate host shell tools
 
 ### Native Claude Code sandbox mode
 
