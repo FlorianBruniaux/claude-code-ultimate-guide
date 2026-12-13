@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### ColdMemory source-qualified mention
+
+- Place a short ColdMemory v0.7.2 entry beside Basic Memory in Memory Systems, with pinned plugin defaults, decision-ledger behavior and explicit retrieval/privacy boundaries. Omit unverified token-count and blanket citation guarantees. Suggested in #142.
+
 ### Claude API costs
 
 - Add reproducible Sonnet 5.5 and Opus 5.5 prompt-cache cost examples and link them from the local-versus-cloud decision framework. Suggested by @MartinCampbell1 in #140.

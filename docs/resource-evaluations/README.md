@@ -80,6 +80,7 @@ Les documents de travail bruts (prompts Perplexity, audits clients) restent dans
 | **Claude Code current product surface** | - | **5/5** | ✅ Intégré depuis la documentation officielle du 31 août 2026 | [claude-code-current-surface-2026-08.md](./claude-code-current-surface-2026-08.md) |
 | **Best-of-N and verification evidence** | - | **4/5** | ✅ Intégré avec protocole, skill et proof log | [best-of-n-verification-evidence.md](./best-of-n-verification-evidence.md) |
 | **Anthropic Releases** (Jan 16-23, 2026) | - | - | ✅ Suivi régulier | [anthropic-releases-jan16-23-2026.md](./anthropic-releases-jan16-23-2026.md) |
+| **ColdMemory v0.7.2** | 3/5 | **3/5** | Selective mention: tagged read defaults, decision ledger and provider/privacy boundaries; source review only | [coldmemory-tagged-source.md](./coldmemory-tagged-source.md) |
 | **Caliber** (rely-ai-org/caliber) | 3/5 | 3/5 | ✅ Intégré: Configuration Quality | [caliber-config-quality-tool.md](./caliber-config-quality-tool.md) |
 | **AST-grep** (Flavien Métivier) | 3/5 | **4/5** | ✅ Intégrer workflow | [astgrep-flavien-metivier.md](./astgrep-flavien-metivier.md) |
 | **MCP Apps** (SEP-1865) | 3/5 | **4/5** | ✅ Intégré (architecture + guide) | [mcp-apps-announcement.md](./mcp-apps-announcement.md) |
