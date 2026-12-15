@@ -820,6 +820,10 @@ Three tools designed specifically for multi-user scenarios, all released in 2026
 
 Memlord has the clearest multi-user model from available information. Artel targets agent fleet coordination most directly. Neither is ready for production CC use without personal evaluation.
 
+**ClickHouse Loom** ([v1.4.2](https://github.com/ClickHouse/loom/tree/v1.4.2), Apache-2.0) is a self-hosted memory server shared by a team's coding agents, stored in ClickHouse; the [installer](https://github.com/ClickHouse/loom/blob/v1.4.2/README.md) runs it with Docker Compose in `~/.loom`. [Namespaces](https://github.com/ClickHouse/loom/blob/v1.4.2/docs/features/namespaces-and-sharing.md) are its unit of isolation and sharing, and every call carries a JWT that fixes the caller, the org and the namespaces it may read; a signed-in person can create delegated tokens for agents ([tokens and grants](https://github.com/ClickHouse/loom/blob/v1.4.2/docs/guides/tokens-and-grants.md)). A memory that names a function, class or file in a repository Loom indexes is linked to that code. On each indexed commit a link reads `fresh`, `moved`, `changed`, `unresolved` or `missing`, and reads that serve a lesson say when its code changed or is gone ([memory linked to code](https://github.com/ClickHouse/loom/blob/v1.4.2/docs/use-cases/memory-linked-to-code.md)). The linking depends on Loom's own code index of the repository, so it covers only indexed repositories.
+
+Its [telemetry page](https://github.com/ClickHouse/loom/blob/v1.4.2/docs/features/observability/telemetry.md#self-hosted-adoption) states that adoption telemetry is on by default and reports contact email domains, not full addresses; `LOOM_ADOPTION_TELEMETRY_ENABLED=false` on every server and worker replica turns it off. Source and documentation review only, at the v1.4.2 tag; ClickHouse Loom was not installed or run for this entry. The contributor works at ClickHouse.
+
 ---
 
 ### 4.7 Why the team gap is structural
