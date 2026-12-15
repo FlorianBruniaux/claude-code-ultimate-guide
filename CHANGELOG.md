@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### ClickHouse Loom source-qualified mention
+
+- Add a short ClickHouse Loom v1.4.2 entry under Team-native tools in Memory Systems, with pinned links for namespaces, delegated tokens, code-linked memory states and the default-on telemetry switch. Source review only; the contributor works at ClickHouse.
+
 ### airgap source-qualified cloud entry
 
 - Add a version-pinned airgap v0.3.2 entry under cloud sandboxes, distinguishing setup permissions/hooks, compute uploads, classifier data flow and heuristic checks. Keep it out of the quick-pick table and omit install/pricing claims. Suggested in #143.
