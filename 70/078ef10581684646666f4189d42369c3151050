@@ -1,0 +1,33 @@
+CHANGELOG.md
+  s_e0da21c58d0af8::t_f7ed7f059fdd77 9-12
+docs/resource-evaluations/README.md
+  s_e0da21c58d0af8::t_287dbaf72d1b8e 40
+docs/resource-evaluations/sciara-software-factory.md
+  s_d34b7cf75106da::t_f6f20c86f91442 1-14
+guide/workflows/agentic-software-factories.md
+  s_e0da21c58d0af8::t_b260763420caca 40-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "70078ef10581684646666f4189d42369c3151050",
+  "prompts": {},
+  "sessions": {
+    "s_d34b7cf75106da": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "85c2cff1-a0cd-437d-8ad0-b5fa6b698a77",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_e0da21c58d0af8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27dae-d551-7451-9dea-3cfb117fcd60",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
