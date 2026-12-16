@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Software factory qualification
+
+- Add a two-request smoke test for shared intake, workload identity, recovery and an independent merge gate. Use Emmanuel Sciara's Dev With AI talk to clarify the boundary between a harness, a workflow and the controls that apply across runs.
+
 ### airgap source-qualified cloud entry
 
 - Add a version-pinned airgap v0.3.2 entry under cloud sandboxes, distinguishing setup permissions/hooks, compute uploads, classifier data flow and heuristic checks. Keep it out of the quick-pick table and omit install/pricing claims. Suggested in #143.
