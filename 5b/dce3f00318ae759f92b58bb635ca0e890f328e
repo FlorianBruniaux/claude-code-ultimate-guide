@@ -1,0 +1,21 @@
+mcp-server/test/registry-metadata.test.mjs
+  s_5afdbd947f75fb::t_d21b459aaafd48 60-61
+scripts/test-collect-mcp-dashboard.py
+  s_5afdbd947f75fb::t_a2689e6f1c852f 166
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5bdce3f00318ae759f92b58bb635ca0e890f328e",
+  "prompts": {},
+  "sessions": {
+    "s_5afdbd947f75fb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bec-4cae-73d0-83f3-d7906c69eb47",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
