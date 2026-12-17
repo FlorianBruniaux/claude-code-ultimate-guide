@@ -1,0 +1,25 @@
+CHANGELOG.md
+  s_7a379c84b57c05::t_7e53a30ed04c16 11
+llms.txt
+  s_7a379c84b57c05::t_e926bbf6030b3d 31
+machine-readable/mcp-product.json
+  s_7a379c84b57c05::t_f5c639d5becbfe 16,494
+mcp-server/src/lib/chapter-ranges.generated.json
+  s_7a379c84b57c05::t_548948e1c52fe7 2-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9b98e6d73c1e81b7c11ceb1809a6a8a33fc593d1",
+  "prompts": {},
+  "sessions": {
+    "s_7a379c84b57c05": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a279d0-30e4-75e3-af1a-06dc3ef160c8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
