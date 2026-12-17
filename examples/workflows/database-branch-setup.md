@@ -19,8 +19,9 @@ Complete guide for isolated feature development with database branches.
 /git-worktree feature/auth
 cd .worktrees/feature-auth
 neonctl branches create --name feature-auth --parent main
-# Copy DATABASE_URL from output to .env
-pnpm prisma migrate dev
+# Create a separate disposable shadow branch, then complete the guarded
+# Prisma 7 setup below before the first migration. A copied .env is insufficient.
+pnpm exec prisma migrate dev --config prisma.branch.config.ts
 ```
 
 Done. Skip to [workflow examples](#workflow-examples).
@@ -60,7 +61,7 @@ neonctl branches delete <branch-name>
 **Strengths:**
 - Instant branch creation (~1s)
 - True copy-on-write (efficient storage)
-- Branch resets without data loss
+- Resetting a disposable branch leaves its parent unchanged, but can discard data written only to that branch
 - Excellent CLI
 
 **Limitations:**
@@ -122,8 +123,10 @@ DATABASE_URL="postgresql://user:pass@localhost:5432/db?schema=<schema-name>"
 ```
 
 **Run migrations in schema:**
+
+For Prisma 7, complete the [guarded target setup](#prisma-7-verify-disposable-migration-targets) first. Check this schema and a separate disposable shadow target in that configuration before deploying.
 ```bash
-npx prisma migrate deploy
+pnpm exec prisma migrate deploy --config prisma.branch.config.ts
 ```
 
 **Cleanup:**
@@ -167,33 +170,103 @@ Does feature touch database schema?
 
 ---
 
+## Prisma 7: verify disposable migration targets
+
+The PostgreSQL migration examples below target **Prisma 7**. Use two disposable databases in an approved non-production project: one for migrations/reset and a distinct one for Prisma's shadow database. Confirm their identities and allowed data in the provider console before continuing. A Git worktree does not change a database connection.
+
+From the worktree root, make a dedicated `prisma.branch.config.ts` using the configuration below. Keep the project's schema and migrations paths if they differ. This config reads explicit process variables and deliberately does not load the application's `.env` or use its `DATABASE_URL`; Prisma 7 does not load `.env` automatically. See [Prisma 7 environment variables](https://www.prisma.io/docs/guides/upgrade-prisma-orm/v7#environment-variables).
+
+In a Bash terminal dedicated to this worktree, enter the URLs without putting credentials in shell history. Obtain the expected identities independently from the approved branch records, not by deriving them from a potentially stale URL. Each target has the form `host:port/database?schema=name`, for example `127.0.0.1:5432/feature_roles?schema=public`.
+
+```bash
+read -rs -p "Disposable migration database URL (hidden): " PRISMA_BRANCH_URL
+printf '\n'
+read -r -p "Checked migration target (host:port/database?schema=name): " PRISMA_BRANCH_TARGET
+read -rs -p "Disposable shadow database URL (hidden): " PRISMA_SHADOW_URL
+printf '\n'
+read -r -p "Checked shadow target (host:port/database?schema=name): " PRISMA_SHADOW_TARGET
+export PRISMA_BRANCH_URL PRISMA_BRANCH_TARGET PRISMA_SHADOW_URL PRISMA_SHADOW_TARGET
+```
+
+```typescript
+import { defineConfig, env } from "prisma/config";
+
+function checkedTarget(prefix: string) {
+  const url = env(`${prefix}_URL`);
+  const parsed = new URL(url);
+  if (!["postgresql:", "postgres:"].includes(parsed.protocol)) {
+    throw new Error(`${prefix}: PostgreSQL branch URL required`);
+  }
+  const id = `${parsed.hostname}:${parsed.port || "5432"}${parsed.pathname}?schema=${parsed.searchParams.get("schema") || "public"}`;
+  if (id !== env(`${prefix}_TARGET`)) {
+    throw new Error(`${prefix}: target mismatch; check the disposable branch`);
+  }
+  console.error(`${prefix} target: ${id}`); // No username, password or other URL parameters.
+  return { url, id };
+}
+
+const branch = checkedTarget("PRISMA_BRANCH");
+const shadow = checkedTarget("PRISMA_SHADOW");
+if (branch.id === shadow.id) {
+  throw new Error("Branch and shadow must be distinct disposable targets");
+}
+
+export default defineConfig({
+  schema: "prisma/schema.prisma",
+  migrations: { path: "prisma/migrations" },
+  datasource: { url: branch.url, shadowDatabaseUrl: shadow.url },
+});
+```
+
+Before the first mutation in **each** worktree, run this preflight with the same explicit config that all migration commands will use:
+
+```bash
+pnpm exec prisma migrate status --config prisma.branch.config.ts
+```
+
+The config reports only host, port, database and schema, never credentials or unrelated URL parameters. Check that the datasource header names the approved disposable target. An empty database without a migration history may make `migrate status` exit nonzero; a missing variable, target mismatch or identical shadow target must be corrected before any mutation. The guard catches stale URLs, not a mistake where both the URL and expected identity were selected from the wrong provider branch.
+
+`migrate reset` destroys the selected target's rows and reapplies migrations. Confirm only for the disposable target after preflight. Prisma 7 removed `--skip-seed` and does not seed automatically; run `prisma db seed --config prisma.branch.config.ts` explicitly only if your project defines a seed command. Prisma 6 has different seeding behavior, so do not apply this v7 recipe unchanged. Prisma may also refuse an AI-invoked reset until the user explicitly consents to that destructive command. Preserve that gate and stop for consent instead of treating a general implementation request as reset approval. [Prisma 7 seeding changes](https://www.prisma.io/docs/guides/upgrade-prisma-orm/v7#seeding-changes).
+
+---
+
 ## Workflow examples
 
 ### Example 1: Schema migration feature
 
+The example parent `development` must already be an approved non-production branch. Replace it with your approved parent, not an assumed production `main`.
+
 ```bash
-# 1. Create worktree + DB branch
+# 1. Create worktree
 /git-worktree feature/add-user-roles
 cd .worktrees/feature-add-user-roles
 
-# 2. Create Neon branch
-neonctl branches create --name feature-add-user-roles --parent main
+# 2. Create disposable migration and shadow branches
+neonctl branches create --name feature-add-user-roles --parent development
+neonctl branches create --name feature-add-user-roles-shadow --parent development
 
-# 3. Update .env with new DATABASE_URL
-# (Copy from neonctl output)
+# 3. Complete the guarded Prisma 7 setup above in this worktree.
+# Set and check BOTH branch and shadow identities before the first mutation.
+pnpm exec prisma migrate status --config prisma.branch.config.ts
 
-# 4. Create migration in steps
-npx prisma migrate dev --name step1_add_role_column
-npx prisma migrate dev --name step2_migrate_existing_users
-npx prisma migrate dev --name step3_add_constraints
+# 4. Edit the schema for each step, then create its migration.
+pnpm exec prisma migrate dev --config prisma.branch.config.ts --name step1_add_role_column
+pnpm exec prisma migrate dev --config prisma.branch.config.ts --name step2_migrate_existing_users
+pnpm exec prisma migrate dev --config prisma.branch.config.ts --name step3_add_constraints
 
-# 5. Test entire migration sequence
-pnpm prisma migrate reset --skip-seed
-pnpm prisma migrate deploy
+# 5. Reset ONLY the verified disposable branch, then verify the sequence.
+# Read the interactive confirmation; all rows in that target will be deleted.
+pnpm exec prisma migrate reset --config prisma.branch.config.ts
+pnpm exec prisma migrate deploy --config prisma.branch.config.ts
+# Prisma 7 does not generate the client automatically.
+pnpm exec prisma generate --config prisma.branch.config.ts
+# Configure the app/test datasource separately; the CLI config does not retarget it.
+export DATABASE_URL="$PRISMA_BRANCH_URL"
+# Also check any application-specific datasource overrides before database-using tests.
 pnpm test
 
-# 6. If successful, merge PR
-# 7. Apply to main DB after deploy
+# 6. Review and merge the application changes if the checks pass.
+# Production deployment is a separate procedure, never this reset command.
 ```
 
 ---
@@ -244,9 +317,10 @@ neonctl branches create --name feature-subscriptions --parent main
 ### Before starting work in worktree with DB changes:
 - [ ] `.worktreeinclude` contains `.env`
 - [ ] Database branch created (if provider supports it)
-- [ ] `.env` in worktree updated with new `DATABASE_URL`
-- [ ] Connection tested (`npx prisma db execute --stdin <<< "SELECT 1;"`)
-- [ ] Migrations applied (`npx prisma migrate dev`)
+- [ ] Application `.env` is separate from the guarded migration config
+- [ ] Disposable migration and shadow targets independently checked before any mutation
+- [ ] Connection and exact target checked (`pnpm exec prisma migrate status --config prisma.branch.config.ts`), with the empty-history caveat above
+- [ ] Migrations applied (`pnpm exec prisma migrate dev --config prisma.branch.config.ts`)
 
 ### After PR merge:
 - [ ] Git worktree removed
@@ -258,10 +332,10 @@ neonctl branches create --name feature-subscriptions --parent main
 ## Troubleshooting
 
 ### Issue: "Database not found" in worktree
-**Fix:** Check `.env` was copied, verify `.worktreeinclude` setup
+**Fix:** Check the application environment separately. For the migration examples, set both `PRISMA_BRANCH_*` and `PRISMA_SHADOW_*` variables and rerun the explicit-config preflight.
 
 ### Issue: Migrations affect main database
-**Fix:** Verify `DATABASE_URL` points to branch, not main
+**Fix:** Stop mutations. Recheck the independently approved migration/shadow identities and use `--config prisma.branch.config.ts`; a copied application `DATABASE_URL` does not select these guarded targets.
 
 ### Issue: Can't create Neon branch - "not authenticated"
 **Fix:** Run `neonctl auth` to log in
@@ -280,11 +354,12 @@ neonctl branches delete <branch-name> --force
 
 ### Issue: Migration failed
 ```bash
-# Reset DB branch to clean state
-neonctl branches reset <branch-name> --parent main
+# Provider reset is destructive and does not use the Prisma config guard.
+# Verify the disposable branch and approved non-production parent separately.
+neonctl branches reset <branch-name> --parent development
 
 # Re-apply migrations
-npx prisma migrate deploy
+pnpm exec prisma migrate deploy --config prisma.branch.config.ts
 ```
 
 ---
@@ -292,7 +367,7 @@ npx prisma migrate deploy
 ## Security notes
 
 ⚠️ **Remember:**
-- Database branches are NOT in `.gitignore` by default
+- Database branches do not protect credentials copied into local files; ignore `.env` and other private environment files
 - Add `.env` to `.worktreeinclude` so credentials are copied
 - Never commit `DATABASE_URL` with real credentials
 - Use different credentials per environment
@@ -305,7 +380,7 @@ npx prisma migrate deploy
 .env.development
 
 # Each worktree gets copy of credentials
-# But each points to different DB branch
+# A copied file can still point to the old DB. Set migration and shadow targets separately.
 ```
 
 ---
@@ -315,21 +390,26 @@ npx prisma migrate deploy
 ### Pattern: Progressive schema migration
 
 ```bash
-# 1. Create worktree + DB branch
+# 1. Create a new worktree AND new disposable migration/shadow branches.
 /git-worktree migration/split-user-table
 cd .worktrees/migration-split-user-table
+neonctl branches create --name migration-split-user-table --parent development
+neonctl branches create --name migration-split-user-table-shadow --parent development
 
-# 2. Create migration in steps
-npx prisma migrate dev --name step1_add_new_columns
-npx prisma migrate dev --name step2_migrate_data
-npx prisma migrate dev --name step3_drop_old_columns
+# 2. Repeat the guarded Prisma 7 setup in THIS worktree.
+# Check the approved non-production parent and both fresh target identities.
+pnpm exec prisma migrate status --config prisma.branch.config.ts
 
-# 3. Test entire migration sequence
-pnpm prisma migrate reset --skip-seed
-pnpm prisma migrate deploy
+# 3. Edit the schema between steps, then create the migrations.
+pnpm exec prisma migrate dev --config prisma.branch.config.ts --name step1_add_new_columns
+pnpm exec prisma migrate dev --config prisma.branch.config.ts --name step2_migrate_data
+pnpm exec prisma migrate dev --config prisma.branch.config.ts --name step3_drop_old_columns
 
-# 4. If successful, merge PR
-# 5. Apply to main DB after deploy
+# 4. Reset only this verified disposable target, never a shared/main database.
+pnpm exec prisma migrate reset --config prisma.branch.config.ts
+pnpm exec prisma migrate deploy --config prisma.branch.config.ts
+
+# 5. Review and merge if the checks pass. Production deployment is separate.
 ```
 
 ### Pattern: Performance benchmarking

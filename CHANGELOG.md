@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Database branch workflow
+
+- Correct the Prisma 7 reset examples with an explicit config for independently checked disposable migration/shadow targets. Both examples select and preflight the target before the first migration, remove the unsupported `--skip-seed` flag and separate reset from seeding and production deployment. Preserve the warning that a copied worktree `.env` can still point to the old database. Suggested in #144.
+
 ### Software factory qualification
 
 - Add a two-request smoke test for shared intake, workload identity, recovery and an independent merge gate. Use Emmanuel Sciara's Dev With AI talk to clarify the boundary between a harness, a workflow and the controls that apply across runs.
