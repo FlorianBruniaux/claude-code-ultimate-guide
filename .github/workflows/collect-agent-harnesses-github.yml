@@ -19,16 +19,16 @@ jobs:
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
       - name: Restore the latest checksum-compatible ETag sidecar
         id: restore-sidecar
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/agent-harnesses-github-previous.json
           key: agent-harnesses-github-${{ runner.os }}-${{ hashFiles('machine-readable/agent-harnesses.json') }}-${{ github.run_id }}
@@ -52,13 +52,13 @@ jobs:
             "$RUNNER_TEMP/agent-harnesses-github-previous.json"
 
       - name: Save the verified ETag sidecar for the next run
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/agent-harnesses-github-previous.json
           key: agent-harnesses-github-${{ runner.os }}-${{ hashFiles('machine-readable/agent-harnesses.json') }}-${{ github.run_id }}
 
       - name: Upload candidate sidecar for manual promotion
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: agent-harnesses-github-${{ github.run_id }}
           path: ${{ runner.temp }}/agent-harnesses-github.json

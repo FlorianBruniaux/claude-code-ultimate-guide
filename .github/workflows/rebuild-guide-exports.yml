@@ -11,7 +11,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -25,7 +25,7 @@ jobs:
 
       - name: Update GitHub Release
         if: github.event_name == 'workflow_dispatch' && steps.exports.outputs.languages == 'all'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           tag_name: guide-export-v${{ steps.version.outputs.version }}
           name: "Claude Code Ultimate Guide: EN/FR PDF & EPUB v${{ steps.version.outputs.version }}"

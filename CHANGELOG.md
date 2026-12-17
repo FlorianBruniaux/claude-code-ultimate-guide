@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### GitHub Actions runtime
+
+- Pin actions that still use Node.js 20 to Node.js 24 releases across index checks, metadata collection, link checks, guide exports and MCP publishing.
+
 ### Clay Map and review decisions
 
 - Sync the root llms.txt, MCP manifest and chapter checksums with the Clay Map additions.
