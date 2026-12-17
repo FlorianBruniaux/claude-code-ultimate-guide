@@ -7,6 +7,18 @@
   ],
   "upstream_project_overrides": [
     {
+      "id": "brandonhimpfen/awesome-ai-agents",
+      "repository_url": "https://github.com/awelist/awesome-ai-agents"
+    },
+    {
+      "id": "dylanneve1/talon",
+      "repository_url": "https://github.com/thefalconry/talon"
+    },
+    {
+      "id": "SciPhi-AI/R2R",
+      "repository_url": "https://github.com/ehl-markets/R2R"
+    },
+    {
       "id": "HarnessLab/claw-code-agent",
       "interfaces": ["cli", "web"],
       "source_commit": "167571da895b2a1a9e36ecfae2876984cef65e0d",

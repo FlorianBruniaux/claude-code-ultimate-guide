@@ -1038,6 +1038,41 @@ class BuilderTests(unittest.TestCase):
         )
         self.assertEqual(expected, build_catalog(source, overrides))
 
+    def test_upstream_repository_move_keeps_snapshot_evidence(self):
+        """Break caught: a canonical URL update rewrites upstream identity or evidence."""
+        source = json.loads(
+            (ROOT / "machine-readable/sources/best-of-agent-harnesses-ece314654d2c.json").read_text(encoding="utf-8")
+        )
+        overrides = json.loads(
+            (ROOT / "machine-readable/agent-harnesses-overrides.json").read_text(encoding="utf-8")
+        )
+        project_id = "brandonhimpfen/awesome-ai-agents"
+        expected_url = "https://github.com/awelist/awesome-ai-agents"
+        def project_in(catalog):
+            return next(
+                record for record in catalog["sets"]["upstream_snapshot"]["projects"]
+                if record["id"] == project_id
+            )
+
+        before_overrides = copy.deepcopy(overrides)
+        before_overrides["upstream_project_overrides"] = [
+            item for item in before_overrides["upstream_project_overrides"]
+            if item["id"] != project_id
+        ]
+        before = project_in(build_catalog(source, before_overrides))
+        after = project_in(build_catalog(source, overrides))
+        self.assertEqual(f"https://github.com/{project_id}", before["repository_url"])
+        self.assertEqual(
+            {**before, "project_url": expected_url, "repository_url": expected_url}, after
+        )
+
+        override = next(
+            item for item in overrides["upstream_project_overrides"] if item["id"] == project_id
+        )
+        override["repository_url"] = f"{expected_url}?redirect=1"
+        with self.assertRaisesRegex(ValueError, "canonical GitHub HTTPS URL"):
+            build_catalog(source, overrides)
+
     def test_builder_rejects_silent_snapshot_stat_drift(self):
         source = json.loads(
             (ROOT / "machine-readable/sources/best-of-agent-harnesses-ece314654d2c.json").read_text(encoding="utf-8")

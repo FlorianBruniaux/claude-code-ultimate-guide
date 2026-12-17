@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "dataset_sha256": "d6e1fd2babc30e75ff4c6360c6481601aa7b212bf4bcab4d39560839bd7094b7",
+    "dataset_sha256": "cc33982739dc7e2e7af792f24334ee9deff3f5b73e01aab626c0a120b9d78982",
     "generated_at": "2026-09-09T00:00:00Z",
     "license": "CC-BY-SA-4.0 for upstream-derived records; project metadata retains its source terms",
     "provenance": {
@@ -4107,7 +4107,7 @@
           "license_signal": "unknown",
           "name": "Community-curated agent lists",
           "owns_loop": "unknown",
-          "project_url": "https://github.com/brandonhimpfen/awesome-ai-agents",
+          "project_url": "https://github.com/awelist/awesome-ai-agents",
           "provenance": [
             {
               "checked_at": "2026-08-23",
@@ -4118,7 +4118,7 @@
           ],
           "provider_strategy": "unknown",
           "recovery": "not_applicable",
-          "repository_url": "https://github.com/brandonhimpfen/awesome-ai-agents",
+          "repository_url": "https://github.com/awelist/awesome-ai-agents",
           "stars": 15,
           "stars_captured_at": "2026-08-23",
           "summary": "Broader directories: e.g. [brandonhimpfen/awesome-ai-agents](https://github.com/brandonhimpfen/awesome-ai-agents), [axioma-ai-labs/awesome-ai-agent-frameworks](https://github.com/axioma-ai-labs/awesome-ai-agent-frameworks), [mb-mal/awesome-ai-agents-frameworks](https://github.com/mb-mal/awesome-ai-agents-frameworks)—differ by scope and update cadence.",
@@ -5132,7 +5132,7 @@
           "license_signal": "open_source",
           "name": "Talon",
           "owns_loop": "unknown",
-          "project_url": "https://github.com/dylanneve1/talon",
+          "project_url": "https://github.com/thefalconry/talon",
           "provenance": [
             {
               "checked_at": "2026-08-23",
@@ -5143,7 +5143,7 @@
           ],
           "provider_strategy": "unknown",
           "recovery": "resumable",
-          "repository_url": "https://github.com/dylanneve1/talon",
+          "repository_url": "https://github.com/thefalconry/talon",
           "stars": 71,
           "stars_captured_at": "2026-08-23",
           "summary": "Multi-platform personal agent living in Telegram, Discord, Teams, and the terminal. The **harness** is a pluggable-backend loop (Claude, Kilo, OpenCode, Codex, OpenAI Agents) with full MCP tool access and persistent background agents (Goals, Heartbeat, Dream); the chat apps are shells.",
@@ -12051,7 +12051,7 @@
           "license_signal": "open_source",
           "name": "R2R",
           "owns_loop": "unknown",
-          "project_url": "https://github.com/SciPhi-AI/R2R",
+          "project_url": "https://github.com/ehl-markets/R2R",
           "provenance": [
             {
               "checked_at": "2026-08-23",
@@ -12062,7 +12062,7 @@
           ],
           "provider_strategy": "unknown",
           "recovery": "retry",
-          "repository_url": "https://github.com/SciPhi-AI/R2R",
+          "repository_url": "https://github.com/ehl-markets/R2R",
           "stars": 7973,
           "stars_captured_at": "2026-08-23",
           "summary": "RAG-first: hybrid search, knowledge graphs, multimodal; the framework for \"production RAG\" when you care more about retrieval than chat UI.",

@@ -608,12 +608,19 @@ def _normalize_upstream_project(project: dict[str, Any], captured_at: str) -> di
 def _apply_upstream_project_override(
     record: dict[str, Any], override: dict[str, Any]
 ) -> dict[str, Any]:
+    if override.get("id") != record["id"]:
+        raise ValueError("upstream project override id mismatch")
+    if set(override) == {"id", "repository_url"}:
+        url = override["repository_url"]
+        if not isinstance(url, str) or not re.fullmatch(
+            r"https://github\.com/[A-Za-z0-9-]+/(?!\.{1,2}$)[A-Za-z0-9_.-]+", url
+        ):
+            raise ValueError("upstream repository override must be a canonical GitHub HTTPS URL")
+        return {**record, "project_url": url, "repository_url": url}
     allowed = {"id", "interfaces", "source_commit", "source_type", "evidence_url", "checked_at"}
     extra = sorted(set(override) - allowed)
     if extra:
         raise ValueError(f"upstream project override has unknown fields: {', '.join(extra)}")
-    if override.get("id") != record["id"]:
-        raise ValueError("upstream project override id mismatch")
     interfaces = override.get("interfaces")
     if not isinstance(interfaces, list) or not interfaces:
         raise ValueError("upstream project override interfaces must be a non-empty array")

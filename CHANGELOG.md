@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Agent Harness catalog
 
 - Update Spettro's canonical repository to [eyed-labs/spettro](https://github.com/eyed-labs/spettro) and keep the existing commit-pinned evidence.
+- Update the canonical GitHub links for Awesome AI Agents, Talon and R2R while preserving their upstream snapshot records.
 
 ### GitHub Actions runtime
 
