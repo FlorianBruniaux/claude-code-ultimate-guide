@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - Correct the Prisma 7 reset examples with an explicit config for independently checked disposable migration/shadow targets. Both examples select and preflight the target before the first migration, remove the unsupported `--skip-seed` flag and separate reset from seeding and production deployment. Preserve the warning that a copied worktree `.env` can still point to the old database. Suggested in #144.
 
+### Software factory qualification
+
+- Add a two-request smoke test for shared intake, workload identity, recovery and an independent merge gate. Use Emmanuel Sciara's Dev With AI talk to clarify the boundary between a harness, a workflow and the controls that apply across runs.
+
 ### airgap source-qualified cloud entry
 
 - Add a version-pinned airgap v0.3.2 entry under cloud sandboxes, distinguishing setup permissions/hooks, compute uploads, classifier data flow and heuristic checks. Keep it out of the quick-pick table and omit install/pricing claims. Suggested in #143.
@@ -76,7 +80,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Claude Code Releases**: tracking updated from v2.1.340 to v2.1.345 in [release history](guide/core/claude-code-releases.md), the YAML registry and its MCP mirror. Dates come from npm publication metadata; 2.1.342 to 2.1.344 have no upstream changelog entry and are skipped.
   - v2.1.345: resume a failed or stopped workflow with `p` in `/workflows`, Shift-click selection in fullscreen, `/release-notes` renamed `/changelog`, auto mode ignores approvals from hooks of skills, commands and agents and no longer auto-approves sandboxed Bash
   - v2.1.341: `customHeadersHelper` for gateways that need a short-lived token, compaction without a draft, sandboxed commands no longer read saved SSH and cloud logins by default
-- **MCP package 1.3.10** (still not published): bundled release registry and `llms.txt` updated, product manifest regenerated.
+- **MCP package 1.3.10** (published on npm and in the MCP Registry on 2026-12-13): bundled release registry and `llms.txt` updated, product manifest regenerated.
 
 ### Whitepapers: personal-brand layout and editorial pass
 
@@ -124,7 +128,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - v2.1.336: Enterprise Admin Console hooks, status line and base URLs; status line percentages count against the auto-compact window
   - v2.1.335: `claude mcp add --web`, `Interrupt` hook event, click-to-view files in fullscreen
   - v2.1.334: folder-level REVIEW.md in `/code-review`, auto-compact near 400K on most 1M models (rolling out)
-- **MCP package 1.3.10 prepared** (not published): bundled release registry and `llms.txt` updated, manifest, registry metadata and install pins regenerated.
+- **MCP package 1.3.10 prepared** (published on 2026-12-13): bundled release registry and `llms.txt` updated, manifest, registry metadata and install pins regenerated.
 
 ### Glossary accuracy and discovery
 
@@ -782,7 +786,7 @@ The French full guide remains at its recorded v3.43.0 source revision and is dec
 - **MCP product documentation, registry metadata, and aggregate release gate** (`machine-readable/mcp-product.json`, `mcp-server/server.json`, deterministic renderers, package and guide documentation): rendered current package 1.3.10 capabilities into marker-delimited surfaces, corrected Claude Code and Codex install commands plus project `.mcp.json` configuration, documented bundled versus network and local-write behavior including `get_digest`, and published only the 5 companion command files that exist. The canonical technical guide records the public npm package, observed runtime, and repository candidate as separate evidence states when their versions differ, and documents installation, architecture, privacy, offline behavior, troubleshooting, and dated metrics. The renderers validate every target before writing. The manual release workflow checks the live JSON-RPC contract, a clean consumer install of the exact packed archive, manifest, generated documentation, registry metadata, tests, and dry-run package contents through `npm run release:check`. It prepares checksum-pinned Registry validation before approval and an approval-gated publication sequence for `io.github.FlorianBruniaux/claude-code-guide`. npm trusted-publisher binding remains an external prerequisite, and a required reviewer on the `mcp-production` environment remains an external prerequisite; repository code does not verify either setting. The reproducible monthly npm, GSC, and GA4 dashboard limits Google queries to the two MCP page URLs and aggregate metrics; missing Google access remains unavailable rather than zero. The separate npm public-runtime snapshot command starts the exact version returned by npm and writes sanitized capability names and counts to machine-readable/mcp-public-runtime.json; it excludes descriptions, resource URIs, prompt arguments, call arguments, results, user content, local paths, and user and request identifiers. Dependency security: @modelcontextprotocol/sdk 1.32.2; `npm audit --omit=dev` reported one production vulnerability on 2026-11-06; one low-severity development-only esbuild advisory remains in the full audit.
 
 <!-- mcp-stats:start -->
-- **MCP public statistics snapshot** (`machine-readable/mcp-stats.json`): snapshot `2026-12-02T14:26:29Z` for npm 1.3.9; since launch 2026-02-28 through 2026-12-01: 15,656 downloads; year to date 2026-01-01 through 2026-12-01: 15,656 downloads; trailing 30 complete UTC days 2026-11-02 through 2026-12-01: 2,076 downloads; trailing 7 complete UTC days 2026-11-25 through 2026-12-01: 472 downloads. The package is published. Download counts are not users, active installations, sessions, or executions.
+- **MCP public statistics snapshot** (`machine-readable/mcp-stats.json`): snapshot `2026-12-13T19:27:28Z` for npm 1.3.10; since launch 2026-02-28 through 2026-12-12: 17,163 downloads; year to date 2026-01-01 through 2026-12-12: 17,163 downloads; trailing 30 complete UTC days 2026-11-13 through 2026-12-12: 2,940 downloads; trailing 7 complete UTC days 2026-12-06 through 2026-12-12: 584 downloads. The package is published. Download counts are not users, active installations, sessions, or executions.
 <!-- mcp-stats:end -->
 <!-- mcp-product:end -->
 
