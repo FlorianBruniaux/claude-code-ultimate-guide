@@ -1,0 +1,43 @@
+CHANGELOG.md
+  s_7a379c84b57c05::t_e17907dd6d0d8c 9-13
+README.md
+  s_7a379c84b57c05::t_2baaf2e58e3e3c 54
+docs/resource-evaluations/README.md
+  s_7a379c84b57c05::t_ce10a4435e02ef 40
+docs/resource-evaluations/clay-map.md
+  s_7a379c84b57c05::t_faa54828e98b6b 1-19
+guide/README.md
+  s_7a379c84b57c05::t_140cc71df52755 46
+guide/core/methodologies.md
+  s_7a379c84b57c05::t_d99a4507268b3d 9,11,13,29,49-50,111-136,292,294-296,307,309-311
+guide/roles/learning-with-ai.md
+  s_7a379c84b57c05::t_4ed12ba803efe6 321,357-361,366-367,369,371-375,377,379-381,1181
+guide/ultimate-guide.fr.md
+  s_7a379c84b57c05::t_53368413a9b451 18827,18837,18845,18853,18860,18866,18874-18875,18877,18880
+guide/ultimate-guide.md
+  s_7a379c84b57c05::t_aa09f5881f95ce 18614,18624,18632,18640,18647,18653,18661-18662,18664,18667
+machine-readable/llms.txt
+  s_7a379c84b57c05::t_f4bfa9bd1afcdf 31
+machine-readable/reference.yaml
+  s_7a379c84b57c05::t_fabf163abf9ccd 7,616-617
+mcp-server/content/llms.txt
+  s_7a379c84b57c05::t_d7ad51043e7a96 31
+mcp-server/content/reference.yaml
+  s_7a379c84b57c05::t_42276424355068 7,616-617
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bc9018f4c7448e20db55f4f715a4988b61e76ba5",
+  "prompts": {},
+  "sessions": {
+    "s_7a379c84b57c05": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a279d0-30e4-75e3-af1a-06dc3ef160c8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
