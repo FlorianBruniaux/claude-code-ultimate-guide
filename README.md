@@ -51,7 +51,7 @@ Claude Code documentation explains the product. This guide connects product beha
 |---|---|
 | Understand Claude Code internals | [Architecture](./guide/core/architecture.md) and [Tools Reference](./guide/core/tools-reference.md) |
 | Design agent systems | [Agent Harness Engineering](./guide/core/agent-harness.md), [Loop & Graph Engineering](./guide/core/loop-graph-engineering.md) and [AI Design Patterns](./guide/core/ai-design-patterns.md) |
-| Structure AI-assisted delivery | [Methodologies](./guide/core/methodologies.md) and [Workflow Guides](./guide/workflows/) |
+| Structure AI-assisted delivery | [Methodologies](./guide/core/methodologies.md) · [Clay Map trial](./guide/core/methodologies.md#clay-map) · [Workflow Guides](./guide/workflows/) |
 | Establish a security boundary | [Security Hardening](./guide/security/security-hardening.md) and [Sandbox Isolation](./guide/security/sandbox-isolation.md) |
 | Validate understanding | [Knowledge Quiz](https://cc.bruniaux.com/quiz/) and [Recap Cards](https://cc.bruniaux.com/cheatsheets/) |
 

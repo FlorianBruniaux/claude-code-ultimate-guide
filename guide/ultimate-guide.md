@@ -18611,7 +18611,7 @@ Six levers control LLM costs. Some are directly accessible within Claude Code; o
 
 > **Full reference**: [methodologies.md](./core/methodologies.md) | **Hands-on workflows**: [workflows/](./workflows/)
 
-15 structured development methodologies have emerged for AI-assisted development (2025-2026).
+These 15 methods cover planning, implementation and verification. For team review, see [Clay Map](./core/methodologies.md#clay-map), an experimental way to track who has validated a business rule and its implementation.
 
 ### Quick Decision Tree
 
@@ -18621,7 +18621,7 @@ Six levers control LLM costs. Some are directly accessible within Claude Code; o
 ├─ "I need to plan architecture" ────→ workflows/plan-driven.md
 ├─ "I'm iterating on something" ─────→ workflows/iterative-refinement.md
 ├─ "Feasibility is unknown" ─────────→ workflows/rpi.md
-└─ "I need methodology theory" ──────→ methodologies.md
+└─ "Who needs to recheck this rule?" → Clay Map (methodologies.md)
 ```
 
 ### The 4 Core Workflows for Claude Code
@@ -18629,7 +18629,7 @@ Six levers control LLM costs. Some are directly accessible within Claude Code; o
 | Workflow | When to Use | Key Prompt Pattern |
 |----------|-------------|-------------------|
 | **TDD** | Quality-critical code | "Write FAILING tests first, then implement" |
-| **Spec-First** | New features, APIs | Define in CLAUDE.md before asking |
+| **Spec-First** | New features, APIs | Agree on expected behavior and examples before coding |
 | **Plan-Driven** | Multi-file changes | Use `/plan` mode |
 | **Iterative** | Refinement | Specific feedback: "Change X because Y" |
 
@@ -18637,20 +18637,20 @@ Six levers control LLM costs. Some are directly accessible within Claude Code; o
 
 | Tier | Methodologies | Claude Fit |
 |------|--------------|------------|
-| Orchestration | BMAD | ⭐⭐ High-complexity governance |
+| Orchestration | BMAD | ⭐⭐ Scale planning to the change |
 | Specification | SDD, Doc-Driven, Req-Driven, DDD | ⭐⭐⭐ Core patterns |
 | Behavior | BDD, ATDD, CDD | ⭐⭐⭐ Testing focus |
 | Delivery | FDD, Context Engineering | ⭐⭐ Process |
 | Implementation | TDD, Eval-Driven, Multi-Agent | ⭐⭐⭐ Core workflows |
 | Optimization | Iterative Loops, Prompt Engineering | ⭐⭐⭐ Foundation |
 
-→ Full descriptions with examples: [methodologies.md](./core/methodologies.md)
+[BMAD](./core/methodologies.md#tier-1-strategic-orchestration) can take a clear, small change straight to `bmad-build`. Add a plan when the decision is hard to reverse or other teams depend on it.
 
 ### SDD Tools (External)
 
 | Tool | Use Case | Integration |
 |------|----------|-------------|
-| **Spec Kit** | Greenfield projects | `/speckit.*` slash commands |
+| **Spec Kit** | New and existing projects | `/speckit.*` slash commands |
 | **OpenSpec** | Brownfield/existing | `/openspec:*` slash commands |
 | **Specmatic** | API contract testing | MCP agent available |
 
@@ -18658,13 +18658,13 @@ Six levers control LLM costs. Some are directly accessible within Claude Code; o
 
 ### Combination Patterns
 
-| Situation | Recommended Stack |
-|-----------|-------------------|
+| Situation | Starting combination |
+|-----------|----------------------|
 | Solo MVP | SDD + TDD |
-| Team 5-10, greenfield | Spec Kit + TDD + BDD |
+| Recurring requirement misunderstandings | Spec Kit + BDD + TDD |
 | Microservices | CDD + Specmatic |
 | Existing SaaS | OpenSpec + BDD |
-| High-complexity / compliance | BMAD + Spec Kit |
+| Complex changes across services | BMAD for planning + Specmatic to check API contracts |
 | LLM-native product | Eval-Driven + Multi-Agent |
 
 ---

@@ -4,7 +4,7 @@
 # Purpose: Condensed index for LLMs to quickly answer user questions about Claude Code
 
 version: "3.47.0"
-updated: "2026-12-07"
+updated: "2026-12-16"
 
 # ════════════════════════════════════════════════════════════════
 # DEEP DIVE - Line numbers in guide/ultimate-guide.md
@@ -613,6 +613,8 @@ deep_dive:
   review_admission_control: "guide/core/loop-graph-engineering.md#limit-admission-to-verification-capacity"
   lean_ai_flow_adaptation: "guide/core/loop-graph-engineering.md#limit-admission-to-verification-capacity"  # Just-in-Time flow and jidoka stop-and-improve analogy, not a measured outcome
   lean_software_method_comparison: "guide/core/methodologies.md#lean-software-engineering-as-a-delivery-lens"  # Lean questions across BMAD, SDD, Kanban and verification methods
+  clay_map: "guide/core/methodologies.md#clay-map"  # Experimental functional and technical maps, explain-back, review capacity and revalidation
+  clay_map_evaluation: "docs/resource-evaluations/clay-map.md"
   lean_skill_pack_comparison: "guide/core/methodologies.md#skill-packs-useful-controls-not-a-lean-result"  # gstack, Matt Pocock and evidence limits
   review_control_simulation: "examples/workflows/review-control-demo.py"
   review_control_simulation_scope: "13 local tests with a simulated destination; not a deployed GitHub merge gate"

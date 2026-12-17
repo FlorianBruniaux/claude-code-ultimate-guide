@@ -318,7 +318,7 @@ If I skip these, remind me to think first.
 
 ### V: Verify (explain it back)
 
-**The rule**: If you can't explain the code to a colleague, you haven't learned it.
+Use an explanation to find gaps in your understanding. A correct explanation alone cannot establish what you will remember or whether the change meets the requirement.
 
 An explanation also needs a behavioral check. [Necessary or Sufficient?](https://arxiv.org/html/2609.05385v1) found that models’ cited top three did not reliably identify the highest-scoring features under the tested input interventions in two synthetic decision tasks. It does not test human learning or validate UVAL. As a local exercise, predict a boundary case, change the input, and compare the actual result with the explanation.
 
@@ -354,26 +354,31 @@ Your explanation:
 
 #### Claude Code implementation
 
-Create a custom slash command `/explain-back`:
+Use explain-back at two different points. **Before approval**, describe the intent, risk and evidence in your own words. If you cannot justify a consequential rule, [pause approval](../diagrams/10-adoption-and-learning.md#approve-only-what-you-can-explain) and ask the person who owns it. The [Clay Map example](../core/methodologies.md#clay-map) shows when a later change warrants another review.
+
+**After acceptance**, try a different case without hints to see what you can still predict. Record any help you needed. This is a learning exercise. A newly discovered discrepancy goes back to the reviewer.
+
+Here is a template for a custom `/explain-back` command.
 
 ```markdown
 # Explain Back
 
-After I accept generated code, help me verify understanding.
+Ask whether I am reviewing a change or practicing recall.
+Ask one question at a time. Wait for my answer before giving hints.
 
-## Instructions
+## Before approval
 
-1. Show the code I just accepted
-2. Ask me to explain what each major section does
-3. Correct any misunderstandings
-4. If I can't explain it, break it down further
+1. Ask me to explain the rule, its source and what could go wrong.
+2. Ask for my prediction on a boundary case and the evidence I checked.
+3. Compare my account with the requirement, code and test results.
+4. Flag missing evidence or conflicting decisions for the owner.
+   Leave approval to the authorized reviewer.
 
-## Example Prompt
+## After acceptance
 
-"You just accepted this code. Can you explain:
-1. What problem does it solve?
-2. Why was this approach chosen?
-3. What would break if we removed line X?"
+1. Give me a new case that exercises the same rule.
+2. Ask me to predict the result and explain how I would check it.
+3. Compare my answer with the agreed rule. Record any hints I needed.
 ```
 
 See [/learn-quiz skill](../../examples/skills/learn-quiz/SKILL.md) for a more comprehensive version.
@@ -1173,7 +1178,7 @@ Warning signs you're becoming dependent, and what to do:
 | Red Flag | What's Happening | Immediate Action |
 |----------|-----------------|------------------|
 | Can't start without AI | Outsourced problem decomposition | Code 30 min daily without AI |
-| Don't understand AI's code | Copying without learning | Use `/explain-back` on EVERYTHING |
+| Can't explain a change | The rule or evidence is unclear | Use `/explain-back` before approval and revisit a new case later |
 | Can't debug AI errors | Never learned debugging | Deliberately break code, fix manually |
 | Reported anxiety or difficulty working unaided | Cause not established by this signal | Discuss the experience and adapt the exercise or seek appropriate support |
 | Rejected in interviews | Fundamentals atrophied | Practice whiteboard problems without AI |

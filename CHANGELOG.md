@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Clay Map and review decisions
+
+- Add [Clay Map](guide/core/methodologies.md#clay-map) as an experimental team practice. Follow one leave rule through a change that calls for renewed functional and technical review.
+- Align BMAD planning and API contract guidance in the English and French guides. Show how an acceptance scenario can leave a decision open and distinguish explain-back before approval from later recall practice.
+
 ### Database branch workflow
 
 - Correct the Prisma 7 reset examples with an explicit config for independently checked disposable migration/shadow targets. Both examples select and preflight the target before the first migration, remove the unsupported `--skip-seed` flag and separate reset from seeding and production deployment. Preserve the warning that a copied worktree `.env` can still point to the old database. Suggested in #144.

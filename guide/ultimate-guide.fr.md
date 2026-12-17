@@ -18824,7 +18824,7 @@ Six leviers permettent de contrôler les coûts des LLM. Certains sont directeme
 
 > **Référence complète** : [methodologies.md](./core/methodologies.md) | **Workflows pratiques** : [workflows/](./workflows/)
 
-15 méthodologies de développement structurées ont émergé pour le développement assisté par IA (2025-2026). Cette section fournit une navigation rapide ; les workflows détaillés se trouvent dans des fichiers dédiés.
+Ces 15 méthodes couvrent la planification, la réalisation et la vérification. Pour la revue en équipe, [Clay Map](./core/methodologies.md#clay-map) propose une méthode expérimentale pour suivre qui a validé une règle métier et son implémentation.
 
 ### Arbre de décision rapide
 
@@ -18834,7 +18834,7 @@ Six leviers permettent de contrôler les coûts des LLM. Certains sont directeme
 ├─ "Je dois planifier l'architecture" ───→ workflows/plan-driven.md
 ├─ "J'itère sur quelque chose" ──────────→ workflows/iterative-refinement.md
 ├─ "La faisabilité est inconnue" ────────→ workflows/rpi.md
-└─ "J'ai besoin de théorie sur les méthodologies" → methodologies.md
+└─ "Qui doit revérifier cette règle ?" ─→ Clay Map (methodologies.md)
 ```
 
 ### Les 4 workflows fondamentaux pour Claude Code
@@ -18842,7 +18842,7 @@ Six leviers permettent de contrôler les coûts des LLM. Certains sont directeme
 | Workflow | Quand l'utiliser | Schéma de prompt clé |
 |----------|-----------------|----------------------|
 | **TDD** | Code critique pour la qualité | "Write FAILING tests first, then implement" |
-| **Spec-First** | Nouvelles fonctionnalités, APIs | Définir dans CLAUDE.md avant de demander |
+| **Spec-First** | Nouvelles fonctionnalités, API | Convenir du comportement attendu et des exemples avant de coder |
 | **Plan-Driven** | Modifications multi-fichiers | Utiliser le mode `/plan` |
 | **Iterative** | Affinement | Retour précis : "Change X because Y" |
 
@@ -18850,20 +18850,20 @@ Six leviers permettent de contrôler les coûts des LLM. Certains sont directeme
 
 | Niveau | Méthodologies | Adéquation avec Claude |
 |--------|--------------|------------------------|
-| Orchestration | BMAD | ⭐⭐ Gouvernance haute complexité |
+| Orchestration | BMAD | ⭐⭐ Adapter la planification au changement |
 | Spécification | SDD, Doc-Driven, Req-Driven, DDD | ⭐⭐⭐ Schémas fondamentaux |
 | Comportement | BDD, ATDD, CDD | ⭐⭐⭐ Axé sur les tests |
 | Livraison | FDD, Context Engineering | ⭐⭐ Processus |
 | Implémentation | TDD, Eval-Driven, Multi-Agent | ⭐⭐⭐ Workflows fondamentaux |
 | Optimisation | Iterative Loops, Prompt Engineering | ⭐⭐⭐ Fondation |
 
-→ Descriptions complètes avec exemples : [methodologies.md](./core/methodologies.md)
+[BMAD](./core/methodologies.md#tier-1-strategic-orchestration) permet de lancer directement `bmad-build` pour une petite modification bien définie. Ajoutez un plan si la décision est difficile à inverser ou si d’autres équipes en dépendent.
 
 ### Outils SDD (externes)
 
 | Outil | Cas d'usage | Intégration |
 |-------|------------|-------------|
-| **Spec Kit** | Projets greenfield | Slash commands `/speckit.*` |
+| **Spec Kit** | Projets nouveaux ou existants | Slash commands `/speckit.*` |
 | **OpenSpec** | Brownfield/existant | Slash commands `/openspec:*` |
 | **Specmatic** | Tests de contrat API | Agent MCP disponible |
 
@@ -18871,13 +18871,13 @@ Six leviers permettent de contrôler les coûts des LLM. Certains sont directeme
 
 ### Schémas de combinaison
 
-| Situation | Stack recommandé |
-|-----------|-----------------|
+| Situation | Combinaison de départ |
+|-----------|-----------------------|
 | MVP solo | SDD + TDD |
-| Équipe 5-10, greenfield | Spec Kit + TDD + BDD |
+| Malentendus récurrents sur les besoins | Spec Kit + BDD + TDD |
 | Microservices | CDD + Specmatic |
 | SaaS existant | OpenSpec + BDD |
-| Haute complexité / conformité | BMAD + Spec Kit |
+| Changements complexes entre services | BMAD pour planifier + Specmatic pour vérifier les contrats d’API |
 | Produit natif LLM | Eval-Driven + Multi-Agent |
 
 ---

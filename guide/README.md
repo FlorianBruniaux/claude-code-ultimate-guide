@@ -43,7 +43,7 @@ Core documentation for mastering Claude Code, organized by topic.
 | [core/tools-reference.md](./core/tools-reference.md) | **Complete tools reference**: built-in tools, permission rule formats, per-tool behaviors (Bash timeouts, Edit read-before-edit, Glob cap, WebFetch lossy), and how-to for Monitor, Workflow, agent teams, Cron, Tasks API | 20 min |
 | [core/hooks-events-reference.md](./core/hooks-events-reference.md) | **Complete hooks reference**: all 34 hook events, matcher fields, input schemas, decision control formats, and timeout defaults, with copy-paste JSON examples | 15 min |
 | [core/settings-reference.md](./core/settings-reference.md) | **Complete settings.json reference**: every confirmed setting and environment variable | 15 min |
-| [core/methodologies.md](./core/methodologies.md) | 15 development methodologies reference (TDD, SDD, BDD, etc.) | 20 min |
+| [core/methodologies.md](./core/methodologies.md) | 15 development methods and an experimental [Clay Map](./core/methodologies.md#clay-map) review example | 20 min |
 | [core/visual-reference.md](./core/visual-reference.md) | Visual cheatsheet: ASCII diagrams for key concepts | 5 min |
 | [core/claude-code-releases.md](./core/claude-code-releases.md) | Official release history (condensed) | 10 min |
 | [core/claude-2026-year-in-review.md](./core/claude-2026-year-in-review.md) | **Claude in 2026**: dated, source-checked review of model releases and retirements, Claude Code milestones, surfaces, plans, security incidents and early-2027 signals | 15 min |

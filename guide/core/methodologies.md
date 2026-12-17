@@ -6,11 +6,11 @@ tags: [reference, tdd, design-patterns, workflows]
 
 # Development methodologies reference
 
-> **Confidence**: Tier 2, validated by multiple production reports and official documentation.
+> **Evidence**: The reference draws on documentation and practitioner reports. The Clay Map trial below is experimental.
 >
-> **Last updated**: October 2026
+> **Last updated**: December 2026
 
-This is a quick reference for 15 structured development methodologies that have emerged for AI-assisted development in 2025-2026. For hands-on practical workflows, see [workflows/](../workflows/).
+This reference covers 15 development methods used with coding agents. The Lean section also examines how a team can decide what it has capacity to verify. For hands-on practical workflows, see [workflows/](../workflows/).
 
 ---
 
@@ -26,6 +26,7 @@ Use [Agent Harness Engineering](./agent-harness.md) for that model and the [Agen
 
 1. [Decision Tree](#decision-tree-what-do-you-need)
 2. [Lean software engineering as a delivery lens](#lean-software-engineering-as-a-delivery-lens)
+   - [Clay Map](#clay-map) · When to revisit a human validation
 3. [The 15 Methodologies](#the-15-methodologies)
 4. [SDD Tools Reference](#sdd-tools-reference)
 5. [Writing Effective Specs](#writing-effective-specs)
@@ -44,6 +45,8 @@ Use [Agent Harness Engineering](./agent-harness.md) for that model and the [Agen
 ├─ "I need to plan architecture" ────→ workflows/plan-driven.md
 │
 ├─ "I'm iterating on something" ─────→ workflows/iterative-refinement.md
+│
+├─ "Who needs to recheck this rule?" → Clay Map
 │
 └─ "I need methodology theory" ──────→ Continue reading below
 ```
@@ -104,6 +107,32 @@ Apply the same test to the methodology itself. A spec that prevents one wrong im
 A workflow also depends on the repository it enters. [Factory's Agent Readiness model](https://docs.factory.com/agent-readiness/overview) checks whether instructions, builds, tests and operational signals make agent work verifiable. This complements SDD or BMAD specifications and TDD checks; it does not replace the Lean question of whether a completed change reaches a user. Fix a repeated repository failure before increasing agent parallelism, then compare the same task type and downstream queue. See the [agent workflow example](loop-graph-engineering.md#limit-admission-to-verification-capacity).
 
 Two repositories expose narrower mechanisms. [RaiSE](https://github.com/humansys/raise) describes persistent workflow state and deterministic checks at phase boundaries. [Andon](https://github.com/PrimeFoldTools/andon) records recurring agent defects and proposed countermeasures. Their repositories make design choices inspectable; neither supplies independent evidence of improved customer outcomes. For a worked AI-assisted request map and its evidence limits, use the [Lean and AI reading path](https://cc.bruniaux.com/lean-ai/) and the [team-metrics chapter](../ops/team-metrics.md).
+
+### Clay Map
+
+When an agent changes a shared calculation, who needs to revisit a decision they made last week? [François Zaninotto and Marmelab](https://marmelab.com/blog/2026/12/14/clay-map-a-software-method-where-agents-draft-and-people-shape.html) propose two [comprehension maps](https://github.com/marmelab/clay-map/blob/4d19e9f41c9af28332f50072636fff4bb2cba08b/spec/06-comprehension-map.md) to answer that question. **Clay Map is experimental.** The published example is fictional. The [sources reviewed here](../../docs/resource-evaluations/clay-map.md) give no comparative evidence that teams ship sooner or experience less fatigue.
+
+The product engineer owns a **functional map** of journeys and business rules. The developer owns a **technical map** of components. Both mark zones as *to validate*, *under review* or *validated*. Review depth depends on the cost of a mistake. Owners sample light changes. For standard and deep reviews they explain the behavior or implementation from memory, then an agent compares the account with the code, tests and decisions. The human decides whether to vouch for the zone.
+
+A feature is ready for [client acceptance](https://github.com/marmelab/clay-map/blob/4d19e9f41c9af28332f50072636fff4bb2cba08b/spec/05-process.md#ready-state) when its functional validation and all required technical validations still hold. The Product Owner can reject individual features during acceptance. A change to a zone or dependency prompts its owner to check the impact. A small diff can change a rule, and a large refactor can preserve it. Check the behavior before deciding whether to reopen the review.
+
+#### Try one rule across two revisions
+
+This guide adapts [Marmelab's leave example](https://github.com/marmelab/clay-map/blob/4d19e9f41c9af28332f50072636fff4bb2cba08b/spec/03-example.md). Use the existing issue and tests for a first trial. Before showing the draft to the Product Owner, ask for examples that distinguish the intended rule from a plausible alternative.
+
+| Decision | Functional map | Technical map |
+|---|---|---|
+| HR reviews leave **longer than five days** | The Product Owner expects no HR review at four or five days and a review at six. The product engineer predicts each result and tries the workflow. | The developer checks the duration calculation and routing at all three values. Tests at four and six alone would miss a change from `> 5` to `>= 5`. |
+| A shared calendar starts counting half days | Reopen the affected rule. Ask whether five and a half days trigger review or whether the business rounds first. | Identify callers that round the duration. Record the last checked revision and the change that raised the question. |
+| The Product Owner confirms that half days count without rounding | The product engineer checks that five days bypass HR and five and a half require review. Record the decision and who confirmed it. | Add the fractional case, rerun the boundary cases on the candidate revision and link the results. Reassess dependent features before marking them ready. |
+
+Use [UVAL](../roles/learning-with-ai.md#the-uval-protocol) to check understanding and [ATDD](#tier-3-behavior--acceptance) to capture the expected outcome independently. On an existing system, also [characterize current behavior](../workflows/tdd-with-claude.md#tdd-with-legacy-code). A person can explain the implementation accurately while sharing its mistaken assumption.
+
+#### Plan around review capacity
+
+Marmelab drafts a whole cycle, then checks whether each owner can review the scope. It groups questions into [decision windows](https://github.com/marmelab/clay-map/blob/4d19e9f41c9af28332f50072636fff4bb2cba08b/spec/07-coordination.md#protecting-attention) to limit interruptions. Assign each open question to a person and count blocked work while awaiting their answer. If the Product Owner still has a batch to accept when the next arrives, reduce the next scope.
+
+For a smaller trial, [reserve review capacity](./loop-graph-engineering.md#limit-admission-to-verification-capacity) before generating another change. Keep existing pull requests and release checks. Compare late corrections, waiting and review effort on similar changes. Track [actual use](../ops/team-metrics.md#day-7-review-after-a-business-trial) separately. The [forecast](https://github.com/marmelab/clay-map/blob/4d19e9f41c9af28332f50072636fff4bb2cba08b/spec/08-progress-and-forecasting.md) weights zones by review depth. Splitting one zone can change the percentage without any new evidence, so count ready features separately and avoid individual targets.
 
 ### Skill packs: useful controls, not a Lean result
 
@@ -260,11 +289,11 @@ Feature: Order Management
 
 **ATDD (Acceptance Test-Driven Development)**: Acceptance criteria defined BEFORE coding, collaboratively ("Three Amigos": Business, Dev, Test).
 
-In agentic development, ATDD is particularly effective because agents need unambiguous success conditions. The flow maps cleanly to agent tasks:
+Agree on examples with the people who own the rule before the agent writes code.
 
-1. **Define acceptance criteria** in Gherkin (human-readable, machine-executable)
-2. **Agent writes failing tests** based on scenarios (not implementation)
-3. **Agent implements** until tests pass
+1. Define acceptance criteria in Gherkin and connect the steps to executable checks.
+2. Ask the agent to write a failing test for each agreed example.
+3. Implement the change and run the tests.
 
 ```gherkin
 Feature: Password Reset
@@ -275,9 +304,11 @@ Feature: Password Reset
     And the reset link expires after 24 hours
 ```
 
-This Gherkin scenario is the contract between intent and implementation. The agent cannot misinterpret scope because done is defined before a line of code is written.
+This scenario leaves one decision open. If the user requests a second link, should the first link still work? Both implementations could pass the example. Ask the rule owner, then add a scenario that distinguishes the two outcomes.
 
-> **Applied to agents**: Pass the Gherkin file to Claude Code before implementing. "Write failing tests for this feature file, then implement until they pass." The scenario writer role (human or agent) forces explicit scope before execution starts.
+> **Prompt for Claude Code**
+>
+> Identify any behavior the scenarios leave undecided. Ask me before choosing an expected result. Write a failing test for each agreed example, then implement the change and report which cases you ran.
 
 **CDD (Contract-Driven Development)**: API contracts (OpenAPI specs) as executable interface between teams. Patterns: Contract as Test, Contract as Stub.
 
