@@ -1,0 +1,37 @@
+CHANGELOG.md
+  s_88c456cd690340::t_018d572cbc269e 13-16,83,131,789
+docs/resource-evaluations/README.md
+  s_5afdbd947f75fb::t_51891c766fc627 40
+docs/resource-evaluations/sciara-software-factory.md
+  s_5afdbd947f75fb::t_b17af572e0017b 1-14
+guide/workflows/agentic-software-factories.md
+  s_5afdbd947f75fb::t_4329f66821766d 40-53
+machine-readable/mcp-public-runtime.json
+  s_5afdbd947f75fb::t_07b701e13b238f 3,6,10
+machine-readable/mcp-stats.json
+  s_5afdbd947f75fb::t_6a84b300bfb863 3,5,7,11-12,16-17,20-22,25-27,30-31,33,36-37,1473,1498,1503,1715-1769
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "84aa0d1da2812971ff48b7c86140af3266a0f76f",
+  "prompts": {},
+  "sessions": {
+    "s_5afdbd947f75fb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bec-4cae-73d0-83f3-d7906c69eb47",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_88c456cd690340": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c039-0bcc-7fd1-b112-3a3fb7d379f1",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
