@@ -1125,6 +1125,23 @@ The repository describes itself as open source, but its licence adds restriction
 
 ---
 
+### 4.10 zeroshot
+
+Directed cyclic graph-based meta-factory for building any software factory as code, running on top of your Claude subscription.
+
+| Attribute | Details |
+|-----------|---------|
+| **GitHub** | [the-open-engine/zeroshot](https://github.com/the-open-engine/zeroshot) |
+| **Stars** | 2,400 (2026-12-17), 226 forks |
+| **License** | MIT |
+| **Language** | Rust |
+| **Created** | December 25, 2025 |
+| **Latest release** | [v18.3.2](https://github.com/the-open-engine/zeroshot/releases/tag/v18.3.2), 2026-12-17 |
+| **Install** | `npm install -g @the-open-engine-company/zeroshot` |
+| **Works with** | Claude Code, Codex, Copilot CLI, Pi, Antigravity, OpenCode, Hermes |
+
+---
+
 ## Section 5: Decision framework
 
 ### Full comparison matrix

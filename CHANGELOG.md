@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Agentic tools
+
+- Add [zeroshot](guide/ecosystem/agentic-tools.md#410-zeroshot) as §4.10 in Agent orchestration tools.
+
 ### Agent Harness catalog
 
 - Update Spettro's canonical repository to [eyed-labs/spettro](https://github.com/eyed-labs/spettro) and keep the existing commit-pinned evidence.
