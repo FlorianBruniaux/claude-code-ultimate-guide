@@ -1,0 +1,31 @@
+CHANGELOG.md
+  s_5afdbd947f75fb::t_2781851671c6d0 12
+guide/ecosystem/agent-harness-landscape.md
+  s_5afdbd947f75fb::t_d3f9faa3a82ec1 352,367,438
+machine-readable/agent-harnesses-overrides.json
+  s_5afdbd947f75fb::t_78f156d9af7bb1 9-20
+machine-readable/agent-harnesses.json
+  s_5afdbd947f75fb::t_6d4b2bf118a03c 3,4110,4121,5135,5146,12054,12065
+mcp-server/content/agent-harnesses.json
+  s_5afdbd947f75fb::t_f623101580fb7a 3,4110,4121,5135,5146,12054,12065
+scripts/lib/agent_harnesses.py
+  s_5afdbd947f75fb::t_b4719083938db1 611-619
+scripts/test-agent-harnesses.py
+  s_5afdbd947f75fb::t_2d8cec91834ff2 1041-1075
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e403971f36c78cac1e22ce270be03865b9492c96",
+  "prompts": {},
+  "sessions": {
+    "s_5afdbd947f75fb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bec-4cae-73d0-83f3-d7906c69eb47",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
