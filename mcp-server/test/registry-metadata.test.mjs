@@ -57,8 +57,8 @@ function expectedServer(packageJson) {
 const actionPins = {
   'actions/checkout': { sha: 'd23441a48e516b6c34aea4fa41551a30e30af803', version: 'v6' },
   'actions/setup-node': { sha: '249970729cb0ef3589644e2896645e5dc5ba9c38', version: 'v6' },
-  'actions/upload-artifact': { sha: 'ea165f8d65b6e75b540449e92b4886f43607fa02', version: 'v4' },
-  'actions/download-artifact': { sha: 'd3f86a106a0bac45b974a628896c90dbdf5c8093', version: 'v4' },
+  'actions/upload-artifact': { sha: 'cf430e030ddbb5b0abf93d22962f4752f3646cd9', version: 'v7.0.2' },
+  'actions/download-artifact': { sha: '9000827ccba6bdab643e8b6fd33ac0654aef8333', version: 'v8.0.2' },
 }
 
 function step(job, name) {

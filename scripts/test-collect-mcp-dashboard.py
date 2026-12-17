@@ -163,7 +163,7 @@ class DashboardContractTests(unittest.TestCase):
         self.assertTrue(WORKFLOW.exists(), "collect-mcp-dashboard.yml must exist")
         source = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("d23441a48e516b6c34aea4fa41551a30e30af803", source)
-        self.assertIn("c200f3691d83b41bf9bbd8638997a462592937ed", source)
+        self.assertIn("google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093", source)
         self.assertIn("collect-public-only:", source)
         self.assertIn("collect-with-google:", source)
         public_job = source.split("collect-public-only:", 1)[1].split("collect-with-google:", 1)[0]
