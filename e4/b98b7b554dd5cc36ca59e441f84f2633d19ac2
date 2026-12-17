@@ -1,0 +1,35 @@
+.github/actions/render-guide-exports/action.yml
+  s_5afdbd947f75fb::t_09e5a38bb208a3 47
+.github/workflows/collect-agent-harnesses-github.yml
+  s_5afdbd947f75fb::t_12fd3917da4c8b 22,25,31,55,61
+.github/workflows/collect-mcp-dashboard.yml
+  s_5afdbd947f75fb::t_4f1e2a01ee47c4 52
+.github/workflows/index-integrity.yml
+  s_5afdbd947f75fb::t_a7f6a8bf2dc34c 51
+.github/workflows/link-check.yml
+  s_5afdbd947f75fb::t_f8804c76a8e321 18,64,95
+.github/workflows/publish-mcp.yml
+  s_5afdbd947f75fb::t_321a46d5978809 100,108,134,140
+.github/workflows/rebuild-guide-exports.yml
+  s_5afdbd947f75fb::t_161fe331623a9a 14,28
+.github/workflows/validate-guide-exports.yml
+  s_5afdbd947f75fb::t_1cfd7b9d6b4201 16
+CHANGELOG.md
+  s_5afdbd947f75fb::t_8f653890f4fdf9 9-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e4b98b7b554dd5cc36ca59e441f84f2633d19ac2",
+  "prompts": {},
+  "sessions": {
+    "s_5afdbd947f75fb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bec-4cae-73d0-83f3-d7906c69eb47",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
