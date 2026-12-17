@@ -922,7 +922,7 @@ class CatalogTests(unittest.TestCase):
                 "1jehuang/jcode",
                 "AgentBoardTT/openharness",
                 "codejunkie99/agentic-harness",
-                "Aploide/spettro",
+                "eyed-labs/spettro",
                 "MohitGoyal09/AgentForge",
                 "samarailly51-pixel/opencode-harness",
                 "GantisStorm/autonomous-coding-harness",

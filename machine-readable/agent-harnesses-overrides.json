@@ -292,10 +292,10 @@
       "override_reason": "Loop-owning candidate absent from the upstream snapshot."
     },
     {
-      "id": "Aploide/spettro",
+      "id": "eyed-labs/spettro",
       "name": "Spettro",
-      "project_url": "https://github.com/Aploide/spettro",
-      "repository_url": "https://github.com/Aploide/spettro",
+      "project_url": "https://github.com/eyed-labs/spettro",
+      "repository_url": "https://github.com/eyed-labs/spettro",
       "summary": "The README documents autonomous goal runs, native tool calls, subagent workflows, and verification loops.",
       "owns_loop": "confirmed",
       "stars": 33,
@@ -308,7 +308,7 @@
       "evidence_status": "confirmed",
       "source_type": "readme",
       "checked_at": "2026-09-05",
-      "evidence_url": "https://github.com/Aploide/spettro/blob/f7b5ce0266fcb1d97640b40d24ad045ef168bc59/README.md",
+      "evidence_url": "https://github.com/eyed-labs/spettro/blob/f7b5ce0266fcb1d97640b40d24ad045ef168bc59/README.md",
       "override_reason": "Loop-owning candidate absent from the upstream snapshot."
     },
     {
@@ -638,7 +638,7 @@
     {"id": "jcode", "project_ref": "1jehuang/jcode", "source_set": "upstream_snapshot", "owns_loop": "confirmed", "evidence_status": "confirmed", "evidence_url": "https://github.com/1jehuang/jcode/blob/a5f17d2f8e33bf7469fc72d6f2a8e57aa647bc5f/README.md", "source_type": "readme"},
     {"id": "openharness-agentboard", "project_ref": "AgentBoardTT/openharness", "source_set": "guide_supplement", "owns_loop": "confirmed", "evidence_status": "confirmed", "evidence_url": "https://github.com/AgentBoardTT/openharness/blob/85c54682a209ca7c3fc8b1ab2e820b6724dc3028/README.md", "source_type": "readme"},
     {"id": "agentic-harness-codejunkie", "project_ref": "codejunkie99/agentic-harness", "source_set": "guide_supplement", "owns_loop": "confirmed", "evidence_status": "confirmed", "evidence_url": "https://github.com/codejunkie99/agentic-harness/blob/78e47d7b1bda08415dc144c00a3730d61395ff58/README.md", "source_type": "readme"},
-    {"id": "spettro", "project_ref": "Aploide/spettro", "source_set": "guide_supplement", "owns_loop": "confirmed", "evidence_status": "confirmed", "evidence_url": "https://github.com/Aploide/spettro/blob/f7b5ce0266fcb1d97640b40d24ad045ef168bc59/README.md", "source_type": "readme"},
+    {"id": "spettro", "project_ref": "eyed-labs/spettro", "source_set": "guide_supplement", "owns_loop": "confirmed", "evidence_status": "confirmed", "evidence_url": "https://github.com/eyed-labs/spettro/blob/f7b5ce0266fcb1d97640b40d24ad045ef168bc59/README.md", "source_type": "readme"},
     {"id": "agentforge", "project_ref": "MohitGoyal09/AgentForge", "source_set": "guide_supplement", "owns_loop": "confirmed", "evidence_status": "confirmed", "evidence_url": "https://github.com/MohitGoyal09/AgentForge/blob/3f513b36b8cd5f7c4c3303506dcbdec949f9e23c/README.MD", "source_type": "readme"},
     {"id": "opencode-harness", "project_ref": "samarailly51-pixel/opencode-harness", "source_set": "guide_supplement", "owns_loop": "confirmed", "evidence_status": "confirmed", "evidence_url": "https://github.com/samarailly51-pixel/opencode-harness/blob/b4ba96a1093562f1022176feb33a2315f633169c/README.md", "source_type": "readme"},
     {"id": "autonomous-coding-harness", "project_ref": "GantisStorm/autonomous-coding-harness", "source_set": "guide_supplement", "owns_loop": "claimed", "evidence_status": "claimed", "evidence_url": "https://github.com/GantisStorm/autonomous-coding-harness/blob/7edcae9cc025867a9603de92ded89da4ce54639f/README.md", "source_type": "readme"}

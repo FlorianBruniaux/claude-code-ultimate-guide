@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "dataset_sha256": "78f7eb2d2fbecc4cb81dd29a012291989eb715a3165a4407523dc8279f9a16b0",
+    "dataset_sha256": "d6e1fd2babc30e75ff4c6360c6481601aa7b212bf4bcab4d39560839bd7094b7",
     "generated_at": "2026-09-09T00:00:00Z",
     "license": "CC-BY-SA-4.0 for upstream-derived records; project metadata retains its source terms",
     "provenance": {
@@ -473,43 +473,6 @@
       },
       {
         "adoption_surface": "unknown",
-        "archived": false,
-        "autonomy": "unknown",
-        "category": "coding-agent-products",
-        "features": {},
-        "freshness": {
-          "checked_at": "2026-09-05",
-          "source_commit": "f7b5ce0266fcb1d97640b40d24ad045ef168bc59"
-        },
-        "homepage_url": null,
-        "id": "Aploide/spettro",
-        "interfaces": [
-          "cli",
-          "tui"
-        ],
-        "language": "Go",
-        "license_signal": "unknown",
-        "name": "Spettro",
-        "owns_loop": "confirmed",
-        "project_url": "https://github.com/Aploide/spettro",
-        "provenance": [
-          {
-            "checked_at": "2026-09-05",
-            "source_type": "readme",
-            "status": "confirmed",
-            "url": "https://github.com/Aploide/spettro/blob/f7b5ce0266fcb1d97640b40d24ad045ef168bc59/README.md"
-          }
-        ],
-        "provider_strategy": "unknown",
-        "recovery": "unknown",
-        "repository_url": "https://github.com/Aploide/spettro",
-        "stars": 33,
-        "stars_captured_at": "2026-08-28",
-        "summary": "The README documents autonomous goal runs, native tool calls, subagent workflows, and verification loops.",
-        "tags": []
-      },
-      {
-        "adoption_surface": "unknown",
         "archived": true,
         "autonomy": "unknown",
         "category": "research-task",
@@ -839,6 +802,43 @@
         "stars": null,
         "stars_captured_at": null,
         "summary": "Devin Desktop, formerly Windsurf, combines an IDE with local and cloud coding agents.",
+        "tags": []
+      },
+      {
+        "adoption_surface": "unknown",
+        "archived": false,
+        "autonomy": "unknown",
+        "category": "coding-agent-products",
+        "features": {},
+        "freshness": {
+          "checked_at": "2026-09-05",
+          "source_commit": "f7b5ce0266fcb1d97640b40d24ad045ef168bc59"
+        },
+        "homepage_url": null,
+        "id": "eyed-labs/spettro",
+        "interfaces": [
+          "cli",
+          "tui"
+        ],
+        "language": "Go",
+        "license_signal": "unknown",
+        "name": "Spettro",
+        "owns_loop": "confirmed",
+        "project_url": "https://github.com/eyed-labs/spettro",
+        "provenance": [
+          {
+            "checked_at": "2026-09-05",
+            "source_type": "readme",
+            "status": "confirmed",
+            "url": "https://github.com/eyed-labs/spettro/blob/f7b5ce0266fcb1d97640b40d24ad045ef168bc59/README.md"
+          }
+        ],
+        "provider_strategy": "unknown",
+        "recovery": "unknown",
+        "repository_url": "https://github.com/eyed-labs/spettro",
+        "stars": 33,
+        "stars_captured_at": "2026-08-28",
+        "summary": "The README documents autonomous goal runs, native tool calls, subagent workflows, and verification loops.",
         "tags": []
       },
       {
@@ -2071,13 +2071,13 @@
             "checked_at": "2026-08-28",
             "source_type": "readme",
             "status": "confirmed",
-            "url": "https://github.com/Aploide/spettro/blob/f7b5ce0266fcb1d97640b40d24ad045ef168bc59/README.md"
+            "url": "https://github.com/eyed-labs/spettro/blob/f7b5ce0266fcb1d97640b40d24ad045ef168bc59/README.md"
           }
         ],
         "evidence_status": "confirmed",
         "id": "spettro",
         "owns_loop": "confirmed",
-        "project_ref": "Aploide/spettro",
+        "project_ref": "eyed-labs/spettro",
         "source_set": "guide_supplement"
       },
       {

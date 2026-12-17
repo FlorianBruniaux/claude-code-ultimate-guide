@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Agent Harness catalog
+
+- Update Spettro's canonical repository to [eyed-labs/spettro](https://github.com/eyed-labs/spettro) and keep the existing commit-pinned evidence.
+
 ### GitHub Actions runtime
 
 - Pin actions that still use Node.js 20 to Node.js 24 releases across index checks, metadata collection, link checks, guide exports and MCP publishing.
