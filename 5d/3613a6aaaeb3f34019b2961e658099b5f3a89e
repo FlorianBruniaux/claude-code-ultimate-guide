@@ -1,0 +1,21 @@
+machine-readable/translations.json
+  s_7a379c84b57c05::t_cfc3b4254f0f40 3-4,24,26-27,51,56-57,60-61,73,114-115,190-191
+mcp-server/content/translations.json
+  s_7a379c84b57c05::t_9c1b4535510a03 3-4,24,26-27,51,56-57,60-61,73,114-115,190-191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5d3613a6aaaeb3f34019b2961e658099b5f3a89e",
+  "prompts": {},
+  "sessions": {
+    "s_7a379c84b57c05": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a279d0-30e4-75e3-af1a-06dc3ef160c8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
