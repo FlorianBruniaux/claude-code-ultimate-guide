@@ -1,6 +1,6 @@
 # Raivana v0.3.1 source qualification
 
-Reviewed 2026-12-18. Decision: **3/5, selective mention** in Security Hardening §1.1, after the MCP vetting workflow. The score is an editorial judgment, not a measured ranking or security rating. This suggestion is authored by the Raivana maintainer.
+Reviewed 2026-12-18. Decision: **3/5, selective mention** in Security Hardening §1.1, after the MCP vetting workflow. The score is an editorial judgment, not a measured ranking or security rating. Suggestion #151 is authored by the Raivana maintainer.
 
 ## Retained evidence
 
