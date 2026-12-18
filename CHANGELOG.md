@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### MCP server composition check
+
+- Add "Check how configured servers combine" to Security Hardening §1.1: why per-server vetting misses the lethal trifecta across servers in one session, the three legs as MCP tools, and a source-qualified Raivana v0.3.1 mention with local and commit-pinned GitHub Action examples and stated limits. Resource evaluation: `docs/resource-evaluations/raivana-tagged-source.md`. Suggested in #151.
+
 ### Agent Harness catalog
 
 - Update Spettro's canonical repository to [eyed-labs/spettro](https://github.com/eyed-labs/spettro) and keep the existing commit-pinned evidence.
