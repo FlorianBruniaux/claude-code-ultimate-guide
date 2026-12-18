@@ -462,6 +462,46 @@ Before adding any MCP server, complete this checklist:
 - Use read-only database credentials
 - Minimize environment variables exposed
 
+#### Check how configured servers combine
+
+The audit above vets one server at a time. Claude Code loads user-level and project MCP servers into the same session, so servers that each pass on their own can together give the agent private data, untrusted input and a way to send data out: the [lethal trifecta](../core/agent-harness.md#3-the-lethal-trifecta-security-model). Re-check the combination whenever `.mcp.json` or `~/.claude.json` changes.
+
+| Leg | Typical MCP tools |
+|-----|-------------------|
+| Private data | File reads, database queries, pages in a logged-in browser |
+| Untrusted input | Web fetch, browser navigation, issue, email and chat readers |
+| Egress | HTTP requests, browser navigation and form fills, messages, pushes |
+
+One server can hold all three legs. A browser automation server can read a logged-in page, load attacker-written content and send data out with its next navigation.
+
+[Raivana](https://github.com/michaelcgood/raivana/tree/v0.3.1) (v0.3.1, Apache-2.0) runs this check from the config files. It does not start or connect to the servers and needs no API key. Known servers are classified from bundled capability manifests; other servers are classified from their tool and server names and reported under a separate heuristic rule.
+
+```bash
+# macOS/Linux/Windows (PowerShell), with uv installed
+uvx raivana@0.3.1 scan                 # user-level configs and the current project
+uvx raivana@0.3.1 scan .mcp.json       # only the files named
+```
+
+In CI, the [GitHub Action](https://github.com/michaelcgood/raivana/blob/v0.3.1/action.yml) scans the repository's MCP configs, uploads SARIF to code scanning and fails the check at a chosen severity:
+
+```yaml
+# .github/workflows/mcp-config.yml
+on: [pull_request]
+permissions:
+  contents: read
+  security-events: write   # SARIF upload to code scanning
+jobs:
+  mcp-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: michaelcgood/raivana@9b246423d7ae8fb92a43decb126bbbe9a8b38aa5  # v0.3.1
+        with:
+          fail-on: high   # default; "none" reports without failing
+```
+
+**Limits**: it reports risky combinations, not vulnerabilities. It does not detect tool poisoning, malicious packages or rug pulls, so keep the vetting workflow above. Name-based classification can both miss and over-report. A directory scan reads only the standard file names (`.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`); pass other config files explicitly.
+
 ### 1.2 Agent Skills supply chain risks
 
 Third-party Agent Skills (installed via `npx skills add` or plugin marketplaces) can contain instructions, scripts, dependencies, and tool grants. Treat the reviewed version as executable code even when the skill looks like documentation. A marketplace rating is one input, not a substitute for source review and local permission boundaries.
