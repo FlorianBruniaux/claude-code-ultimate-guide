@@ -22,6 +22,7 @@ Utility scripts for Claude Code power users.
 | `session-stats.sh` | Statistics about Claude Code sessions |
 | `bridge.py` | Bridge: Claude Code → doobidoo → LM Studio |
 | `bridge-plan-schema.json` | JSON Schema for bridge plan v1 format |
+| `battle-training-mcp.py` | Validate Claude Code HTTP MCP config and inspect `battle.training` tactical arena (read-only) |
 | `migrate-arguments-syntax.sh` | Migrate v1 → v2 slash command argument syntax (bash) |
 | `migrate-arguments-syntax.ps1` | Migrate v1 → v2 slash command argument syntax (PowerShell) |
 | `rtk-benchmark.sh` | Benchmark RTK token savings vs raw commands |
