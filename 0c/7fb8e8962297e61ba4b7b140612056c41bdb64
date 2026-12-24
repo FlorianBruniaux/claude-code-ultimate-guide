@@ -1,0 +1,31 @@
+CHANGELOG.md
+  s_e2e0a33fc15b09::t_ca4373f090192a 9-12
+docs/resource-evaluations/mistral-large-4.md
+  s_88c456cd690340::t_998256785377db 33,90
+examples/commands/resources/threat-db.yaml
+  s_88c456cd690340::t_405c6ed14c96f0 818,8366
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0c7fb8e8962297e61ba4b7b140612056c41bdb64",
+  "prompts": {},
+  "sessions": {
+    "s_88c456cd690340": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c039-0bcc-7fd1-b112-3a3fb7d379f1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_e2e0a33fc15b09": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27394-6899-7cf1-a896-612348129858",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
