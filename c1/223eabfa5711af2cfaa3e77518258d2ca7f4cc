@@ -1,0 +1,23 @@
+CHANGELOG.md
+  s_d58e438f223e0b::t_1fe8a2e981032b 9-12
+guide/ecosystem/practitioner-insights.md
+  s_d58e438f223e0b::t_3affa254e1102b 471
+guide/roles/ai-roles.md
+  s_d58e438f223e0b::t_5f08e038fdc34b 9,821-836
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c1223eabfa5711af2cfaa3e77518258d2ca7f4cc",
+  "prompts": {},
+  "sessions": {
+    "s_d58e438f223e0b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a282c1-8ffb-7fa3-9b62-8c73bdf9945f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
