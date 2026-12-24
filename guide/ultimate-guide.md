@@ -16786,7 +16786,7 @@ class UserManager {
 - Blame Claude for errors without reviewing your prompts
 - Work in isolation without checking community resources
 - Give up after first frustration
-- **Trust AI output without proportional verification** - AI code has 1.75× more logic errors than human-written code ([source](https://dl.acm.org/doi/10.1145/3716848)). Match verification effort to risk level (see [Section 1.7](#17-trust-calibration-when-and-how-much-to-verify))
+- **Trust AI output without proportional verification**. [Fu et al.](https://arxiv.org/abs/2310.02059) found security weaknesses in some Copilot-generated Python and JavaScript snippets in GitHub projects. Match verification effort to risk level (see [Section 1.7](#17-trust-calibration-when-and-how-much-to-verify)).
 
 **✅ Do:**
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17",
-  "measured_at_commit": "bc9018f4c7448e20db55f4f715a4988b61e76ba5",
+  "checked_at": "2026-12-24",
+  "measured_at_commit": "dec2362708a9fae4b71db9c19431e5efda11c972",
   "official_scope": "Maintained by the Claude Code Ultimate Guide project; not official Anthropic documentation.",
   "policy": {
     "canonical_language": "en",
@@ -21,10 +21,10 @@
     "maintainer": "Florian Bruniaux",
     "status": "official",
     "version": "3.47.0",
-    "sha256": "bb8d80611b357a8a20366e8c7930ff08f15fdfe525bb3141381a872e5cb75eb6",
+    "sha256": "024739e154e1a6044991f880602ccf7745a3eb0f216be6eb88c84e523c2ff509",
     "source": {
-      "commit": "bc9018f4c7448e20db55f4f715a4988b61e76ba5",
-      "sha256": "bb8d80611b357a8a20366e8c7930ff08f15fdfe525bb3141381a872e5cb75eb6",
+      "commit": "dec2362708a9fae4b71db9c19431e5efda11c972",
+      "sha256": "024739e154e1a6044991f880602ccf7745a3eb0f216be6eb88c84e523c2ff509",
       "commit_evidence": "latest_commit_touching_canonical_guide"
     },
     "coverage": {
@@ -48,17 +48,17 @@
       "status": "official",
       "official": true,
       "version": "3.47.0",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-24",
       "last_full_refresh_at": "2026-12-11",
       "sync_state": "current",
       "translated_from": {
-        "version": "3.47.0",
-        "commit": "bc9018f4c7448e20db55f4f715a4988b61e76ba5",
-        "sha256": "bb8d80611b357a8a20366e8c7930ff08f15fdfe525bb3141381a872e5cb75eb6"
+        "commit": "dec2362708a9fae4b71db9c19431e5efda11c972",
+        "sha256": "024739e154e1a6044991f880602ccf7745a3eb0f216be6eb88c84e523c2ff509",
+        "version": "3.47.0"
       },
       "artifact": {
-        "sha256": "062bd6fa52050cb5d69bea006b6763685e51fee5478bfaae8635acee0f601c03",
-        "last_change_commit": "bc9018f4c7448e20db55f4f715a4988b61e76ba5"
+        "sha256": "72cdc80661d5d11aa0ea9c42f9dcace071bf420e82d310e110fc44a19864d298",
+        "last_change_commit": "dec2362708a9fae4b71db9c19431e5efda11c972"
       },
       "coverage": {
         "type": "full_guide",
@@ -70,7 +70,7 @@
         "status": "current",
         "canonical_guide_commits": 0,
         "canonical_repo_commits": 0,
-        "version_delta": "Section 9.14 accounts for the complete English change since the previous French source. The French edition translates all ten changed lines. The last full refresh date is unchanged."
+        "version_delta": "The only change in the English guide since the previous source corrects the Copilot study citation. The French edition includes the same change. The last full refresh date is unchanged."
       }
     },
     {
@@ -111,8 +111,8 @@
       },
       "known_lag": {
         "status": "stale",
-        "canonical_guide_commits": 93,
-        "canonical_repo_commits": 750,
+        "canonical_guide_commits": 94,
+        "canonical_repo_commits": 765,
         "version_delta": "3.41.0 to 3.43.0"
       },
       "official": false
@@ -187,8 +187,8 @@
       },
       "known_lag": {
         "status": "stale",
-        "canonical_guide_commits": 177,
-        "canonical_repo_commits": 1018,
+        "canonical_guide_commits": 178,
+        "canonical_repo_commits": 1033,
         "version_delta": "3.32.2 to 3.43.0"
       },
       "official": false

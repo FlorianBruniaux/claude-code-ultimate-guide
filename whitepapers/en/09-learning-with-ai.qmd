@@ -964,7 +964,7 @@ The METR and Borg results cited here describe their 2025 tasks, tools and partic
 | **Shen & Tamkin (Anthropic Fellows, 2026)** | [arXiv:2601.20245](https://arxiv.org/abs/2601.20245) | Randomized study of learning an unfamiliar library; lower assessment performance with AI assistance in that setting |
 | **METR RCT (2025)** | [arXiv:2507.09089](https://arxiv.org/abs/2507.09089) | 16 exp. devs, 246 issues: -19% speed, 39-point perception gap |
 | **Borg et al. "Echoes of AI" (2025)** | [arXiv:2507.00788](https://arxiv.org/abs/2507.00788) | 151 participants: +30.7% median, AI code maintainability OK downstream |
-| **GitHub Copilot Impact Study (2024)** | [dl.acm.org](https://dl.acm.org/doi/10.1145/3613904.3642394) | Productivity gains + skill atrophy risks in junior developers |
+| **GitHub Copilot and developer productivity** | [Peng et al. (2023)](https://arxiv.org/abs/2302.06590) | Developers with Copilot completed a JavaScript HTTP server task faster. Long-term skill retention was outside the experiment’s scope. |
 | **Student Dependency Patterns (IACIS 2024)** | IACIS 2024 | "Learned helplessness" in over-reliant AI students |
 
 ### Industry and productivity

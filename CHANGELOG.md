@@ -10,6 +10,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - Add a short [local MLX section](guide/ecosystem/local-vs-cloud-inference.md#claude-code-against-a-local-mlx-server): Claude Code needs a server that accepts Anthropic Messages requests, and Rapid-MLX answers them directly on Apple Silicon. One smoke run with a 4B model is reported with its failure case; no throughput is claimed. Contributed by the Rapid-MLX maintainer.
 
+### Reference links
+
+- Corrected the Copilot study references in the learning guide, the English and French verification advice and the whitepaper sources. The cited studies address task time and security weaknesses.
+
+- Corrected the Chrome DevTools MCP package link to match the installation example. The npm registry check now covers standalone package links.
+
+- Updated the Semgrep MCP reference to the [official overview](https://docs.semgrep.dev/mcp/overview). The previous address now leads to a protocol endpoint.
+- Preserve the indexed contract-first Python demo and the original sync date when regenerating an unchanged examples catalog.
+
+### GitHub reading paths
+
+- The README now links directly to the first Claude Code task, the guide portal and agent harness engineering. The main badge, shortcuts, navigation table and ecosystem links identify their placements separately. The shared navigation manifest and website links remain untagged.
+
 ### External sources
 
 - Linked the original DryRun Security report and kept the dated AFP attribution for Mistral Large 4 after the syndicated article expired.

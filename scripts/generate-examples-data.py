@@ -165,6 +165,7 @@ CATEGORIES = [
         "description": "Advanced development workflow guides",
         "path": "workflows",
         "extensions": {".md", ".json"},
+        "include_files": {"contract-first-demo.py"},
         "exclude_names": {"README.md"},
         "mode": "flat_md",
     },
@@ -403,7 +404,7 @@ def scan_category(cat: dict) -> list[dict]:
             continue
         if f.name in excludes:
             continue
-        if f.suffix not in exts:
+        if f.suffix not in exts and f.relative_to(base).as_posix() not in cat.get("include_files", ()):
             continue
         rel = f.relative_to(EXAMPLES_DIR)
         path_str = str(rel).replace("\\", "/")
@@ -525,6 +526,18 @@ def load_existing_favorites_and_descriptions(existing_path: Path) -> dict:
     return data
 
 
+def stable_header(output: str, current: str) -> str:
+    """Keep the original sync date only when the entire catalogue is unchanged."""
+    header = re.compile(
+        r"^( \* Source of truth for indexed templates \(\d+ total; )"
+        r"(?:updated|auto-generated) (\d{4}-\d{2}-\d{2})\)\n \* Last synced: \2$",
+        re.MULTILINE,
+    )
+    if header.sub(r"\1", current, count=1) == header.sub(r"\1", output, count=1):
+        return current
+    return output
+
+
 def main():
     existing = load_existing_favorites_and_descriptions(OUTPUT_FILE)
     categories_data = []
@@ -557,6 +570,8 @@ def main():
         })
 
     output = build_ts(categories_data)
+    if OUTPUT_FILE.exists():
+        output = stable_header(output, OUTPUT_FILE.read_text(encoding="utf-8"))
 
     mode = "--check" if "--check" in sys.argv else ("--write" if "--write" in sys.argv else ("--diff" if "--diff" in sys.argv else "print"))
 

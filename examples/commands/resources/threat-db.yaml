@@ -8017,7 +8017,7 @@ scanning_tools:
     vendor: "Semgrep"
     type: "mcp-server"
     command: "semgrep mcp"
-    url: "https://semgrep.dev/docs/mcp"
+    url: "https://docs.semgrep.dev/mcp/overview"
     capabilities:
       - "MCP server integrating Semgrep security scanning directly into AI coding agent workflows"
       - "Scans every file generated or modified by the agent using Semgrep Code (SAST)"

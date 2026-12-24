@@ -16988,7 +16988,7 @@ class UserManager {
 - Blâmer Claude pour les erreurs sans revoir vos prompts
 - Travailler isolément sans consulter les ressources de la communauté
 - Abandonner après la première frustration
-- **Faire confiance aux sorties de l'IA sans vérification proportionnelle** : le code produit par l'IA contient 1,75× plus d'erreurs logiques que le code humain ([source](https://dl.acm.org/doi/10.1145/3716848)). Adaptez l'effort de vérification au niveau de risque (voir [Section 1.7](#17-trust-calibration-when-and-how-much-to-verify))
+- **Faire confiance au code généré sans adapter les vérifications au risque**. [Fu et ses collègues](https://arxiv.org/abs/2310.02059) ont relevé des faiblesses de sécurité dans certains extraits Python et JavaScript générés par Copilot et publiés sur GitHub. Adaptez vos contrôles au niveau de risque (voir la [section 1.7](#17-trust-calibration-when-and-how-much-to-verify)).
 
 **✅ À faire :**
 
