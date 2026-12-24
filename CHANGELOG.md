@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Claude Code against a local MLX server
+
+- Add a short [local MLX section](guide/ecosystem/local-vs-cloud-inference.md#claude-code-against-a-local-mlx-server): Claude Code needs a server that accepts Anthropic Messages requests, and Rapid-MLX answers them directly on Apple Silicon. One smoke run with a 4B model is reported with its failure case; no throughput is claimed. Contributed by the Rapid-MLX maintainer.
+
 ### Claude Code releases 2.1.346 to 2.1.358
 
 - **Claude Code Releases**: tracking updated from v2.1.345 to v2.1.358 in [release history](guide/core/claude-code-releases.md), the YAML registry and its MCP mirror. Dates come from npm publication metadata; 2.1.350, 2.1.351, 2.1.355, 2.1.356 and 2.1.357 are maintenance releases with no upstream detail.

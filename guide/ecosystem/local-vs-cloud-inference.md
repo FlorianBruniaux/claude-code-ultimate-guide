@@ -441,6 +441,28 @@ launchctl start local.mlx-llm
 
 `RunAtLoad` starts the server at login; `KeepAlive` with `SuccessfulExit: false` restarts it if the process crashes. Swap the `ProgramArguments` for `llama-server` or `mlx-openai-server launch` to run a different runtime under the same supervision pattern. Point your coding agent's OpenAI-compatible base URL at `http://127.0.0.1:8080/v1`.
 
+### Claude Code against a local MLX server
+
+Claude Code itself sends Anthropic Messages requests (`/v1/messages`), so the server behind `ANTHROPIC_BASE_URL` must accept that format; an OpenAI-only endpoint needs a translation proxy in between. [Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) (Apache-2.0) is an MLX-based server that answers both OpenAI-compatible (`/v1/chat/completions`, `/v1/responses`) and Anthropic Messages requests on one port, so Claude Code can use it directly. `pip install rapid-mlx` needs Python 3.12 or newer, and the server runs in the foreground, so start it in its own terminal:
+
+```bash
+# Terminal 1: install and serve (official builds send anonymous usage metadata;
+# --no-telemetry, placed before `serve`, turns that off for this run)
+pip install rapid-mlx
+rapid-mlx --no-telemetry serve qwen3.5-4b-4bit --port 8000
+```
+
+```bash
+# Terminal 2: point Claude Code at it
+export ANTHROPIC_BASE_URL=http://127.0.0.1:8000
+export ANTHROPIC_AUTH_TOKEN=local   # any value; the local server does not check it
+export ANTHROPIC_MODEL=qwen3.5-4b-4bit
+export ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen3.5-4b-4bit
+claude
+```
+
+`qwen3.5-4b-4bit` is a smoke-test model, not a recommendation. In one run by the Rapid-MLX maintainer (Claude Code 2.1.358, Mac Studio M3 Ultra, December 24, 2026), `claude -p` completed a `Write` tool call when the prompt gave an absolute path, but reported success without creating the file when it gave only a relative name. For agent work, serve one of the models from [model choice](#model-choice-one-moe-for-daily-use-one-dense-model-in-reserve) and replay your own loop before relying on it. No throughput figure is claimed here; measure with the [benchmark protocol](#benchmark-protocol-before-you-buy).
+
 ---
 
 ## Cloud GPU rental pricing
