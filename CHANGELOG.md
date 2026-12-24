@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### External sources
+
+- Linked the original DryRun Security report and kept the dated AFP attribution for Mistral Large 4 after the syndicated article expired.
+
 ### Agent harness comparison and MCP release checks
 
 - Added direct paths to compare coding agent runtimes and test a shortlist on the same repository task.
