@@ -979,7 +979,7 @@ Les résultats METR et Borg cités ici décrivent leurs tâches, outils et parti
 | **Shen & Tamkin (Anthropic Fellows, 2026)** | [arXiv:2601.20245](https://arxiv.org/abs/2601.20245) | RCT 52 devs : 17 points de pourcentage de moins au quiz avec IA (p=0.01, Cohen's d=0.738) |
 | **METR RCT (2025)** | [arXiv:2507.09089](https://arxiv.org/abs/2507.09089) | 16 devs exp., 246 issues : +19% de temps, 39 pts gap de perception |
 | **Borg et al. "Echoes of AI" (2025)** | [arXiv:2507.00788](https://arxiv.org/abs/2507.00788) | 151 participants : +30.7% médian, maintenabilité code IA OK downstream |
-| **GitHub Copilot Impact Study (2024)** | [dl.acm.org](https://dl.acm.org/doi/10.1145/3613904.3642394) | Gains productivité + risques atrophie compétences juniors |
+| **GitHub Copilot et productivité** | [Peng et al. (2023)](https://arxiv.org/abs/2302.06590) | Avec Copilot, les développeurs ont réalisé plus vite un serveur HTTP en JavaScript. L’étude ne mesure pas le maintien des compétences à long terme. |
 | **Student Dependency Patterns (IACIS 2024)** | IACIS 2024 | "Learned helplessness" chez étudiants sur-dépendants IA |
 
 ### Industrie et Productivité

@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Reference links
 
+- Corrected the Copilot study references in the learning guide, the English and French verification advice and the whitepaper sources. The cited studies address task time and security weaknesses.
+
 - Corrected the Chrome DevTools MCP package link to match the installation example. The npm registry check now covers standalone package links.
 
 - Updated the Semgrep MCP reference to the [official overview](https://docs.semgrep.dev/mcp/overview). The previous address now leads to a protocol endpoint.
