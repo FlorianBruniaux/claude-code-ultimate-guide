@@ -815,7 +815,7 @@ sources:
     url: "https://openai.com/index/codex-security-now-in-research-preview/"
     date: "2026-03-05"
   - name: "DryRun Security - AI coding agents introduce vulnerabilities in 87% of PRs"
-    url: "https://markets.businessinsider.com/news/stocks/new-dryrun-security-research-anthropic-s-claude-generates-the-most-unresolved-security-flaws-in-ai-built-applications-1035918593"
+    url: "https://www.dryrun.security/the-agentic-coding-security-report"
     date: "2026-03-11"
   - name: "The Hacker News - GhostClaw npm Package Deploys RAT"
     url: "https://thehackernews.com/2026/03/malicious-npm-package-posing-as.html"
@@ -8363,7 +8363,7 @@ defensive_resources:
     description: "Cycode's AI Governance module enforces MCP usage policies, tracks tool invocations, and provides AI Guardrails that intercept secrets in real time across IDE prompts, file reads, and MCP tool calls before they reach the LLM or external services. Part of broader SAST/SCA/secrets platform."
 
   - name: "DryRun Security AI Coding Agent Research"
-    url: "https://markets.businessinsider.com/news/stocks/new-dryrun-security-research-anthropic-s-claude-generates-the-most-unresolved-security-flaws-in-ai-built-applications-1035918593"
+    url: "https://www.dryrun.security/the-agentic-coding-security-report"
     type: "research"
     description: "March 2026 study by DryRun Security: 87% of AI coding agent PRs (26/30) introduced at least one vulnerability; 143 total security issues across Claude Sonnet 4.6, OpenAI Codex, and Google Gemini builds. Top recurring flaws: broken access control, unauthenticated endpoints on destructive operations, OAuth missing state parameter, WebSocket auth gaps. Takeaway: AI agents accelerate development but do not apply security by default — requires dedicated security review layer."
     stats:
