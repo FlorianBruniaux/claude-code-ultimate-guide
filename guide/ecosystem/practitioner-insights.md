@@ -468,7 +468,7 @@ This page selects material from IFTTD, Devoxx, Dev With AI, ByteByteGo, Stanford
 
 **A technically working interaction can fail the user's task.** Buendé recounts proposing a chatbot to field engineers accustomed to paper manuals. Their search-like usage did not supply the conversational context the system needed. The case motivates observing actual work before selecting an interface. It is not a general comparison of chat and search, and the account does not establish that this engagement happened at her current employer.
 
-*Léa Buendé (Forward-Deployed Engineer, Adobe), [IFTTD ep 373](https://www.ifttd.io/episodes/forward-deployed-engineer)*
+*Léa Buendé ([Forward-Deployed Engineer](https://cc.bruniaux.com/roles/forward-deployed-engineer/), Adobe), [IFTTD ep 373](https://www.ifttd.io/episodes/forward-deployed-engineer)*
 
 ---
 

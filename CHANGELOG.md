@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Forward-Deployed Engineer
+
+- Added a [Claude deployment exercise](guide/roles/ai-roles.md#practice-a-claude-deployment-with-a-support-team) with three synthetic shipping records and review criteria. Linked the career path from AI Roles and [Practitioner Insights](guide/ecosystem/practitioner-insights.md).
+
 ### Claude Code releases 2.1.346 to 2.1.358
 
 - **Claude Code Releases**: tracking updated from v2.1.345 to v2.1.358 in [release history](guide/core/claude-code-releases.md), the YAML registry and its MCP mirror. Dates come from npm publication metadata; 2.1.350, 2.1.351, 2.1.355, 2.1.356 and 2.1.357 are maintenance releases with no upstream detail.
