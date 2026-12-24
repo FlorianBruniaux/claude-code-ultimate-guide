@@ -10,7 +10,7 @@ This dated reference keeps the change tables, sources, verification method and r
 
 > **Reading time**: ≈20 minutes
 >
-> **Snapshot date**: 2026-12-10, updated 2026-12-24. Anthropic, press and researcher facts were read at their primary source on December 10. The December 24 update covers Claude Code releases through 2.1.357 (December 23), the Opus 5.6 and Sonnet 5.6 launch, and the Anthropic changelog and API release notes entries cited for them, read that day. Stars, downloads and advisory counts stay as read on December 10. Claude Code release counts come from the [npm registry](https://registry.npmjs.org/@anthropic-ai/claude-code) (UTC publication times); version dates in the milestones match it. The guide's [release tracking](./claude-code-releases.md) holds the condensed notes.
+> **Snapshot date**: 2026-12-10, updated 2026-12-24. Anthropic, press and researcher facts were read at their primary source on December 10. The December 24 update covers Claude Code releases through 2.1.358 (December 24), the Opus 5.6 and Sonnet 5.6 launch, and the Anthropic changelog and API release notes entries cited for them, read that day. Stars, downloads and advisory counts stay as read on December 10. Claude Code release counts come from the [npm registry](https://registry.npmjs.org/@anthropic-ai/claude-code) (UTC publication times); version dates in the milestones match it. The guide's [release tracking](./claude-code-releases.md) holds the condensed notes.
 >
 > **Purpose**: Show in one page what changed for Claude Code users during 2026, with a date and a source for each change. For version-by-version detail, use the [release history](./claude-code-releases.md). For current prices, use the [pricing table](../ultimate-guide.md#pricing-model-rates-checked-november-23-2026).
 
@@ -31,7 +31,7 @@ Three limits apply:
 ## The year in five points
 
 1. **Fourteen model announcements.** Opus 4.6 and Sonnet 4.6 (February), Opus 4.7 and 4.8 (spring), Fable 5, Sonnet 5 and Opus 5 (summer), the 5.5 line and Fable 5.2 (September to November), then Opus 5.6 and Sonnet 5.6 (December 21). The default Opus price fell from $5/$25 to $4/$20 per MTok with Opus 5.5 and stayed there with Opus 5.6.
-2. **310 Claude Code releases on npm.** npm lists 310 stable versions published in 2026 through December 23, from 2.0.77 (January 6) to 2.1.357 (December 23). One of them, 2.1.88, was later unpublished after the source map leak.
+2. **311 Claude Code releases on npm.** npm lists 311 stable versions published in 2026 through December 24, from 2.0.77 (January 6) to 2.1.358 (December 24). One of them, 2.1.88, was later unpublished after the source map leak.
 3. **Auto mode became the starting permission mode.** Subagents run in the background by default (v2.1.198, July 1), and auto mode became the starting permission mode in stages from August 14 to v2.1.284 (September 28).
 4. **Claude Code reached more surfaces.** Cloud sessions reached general availability (September 23), Code Review reached general availability (October 15), Claude Tag brought Claude into Slack channels (beta in June, generally available December 8), and self-hosted environments run sessions inside a customer network (public beta, August 6).
 5. **Three leak or supply-chain incidents.** The CLI source leaked through an npm source map (March 31), a tampered Claude Code extension was served in the Cursor extension marketplace (October 29), and campaigns used fake skills and MCP servers as malware lures (July). Anthropic tightened the sandbox again in v2.1.341, v2.1.346 and v2.1.349.
@@ -100,9 +100,9 @@ Fast mode churned too: Claude Code moved its fast mode default from Opus 4.6 to 
 | September | 27 |
 | October | 27 |
 | November | 16 |
-| December (to Dec 23) | 20 |
+| December (to Dec 24) | 21 |
 
-Counts are stable versions (no prerelease tag) in the [npm registry](https://registry.npmjs.org/@anthropic-ai/claude-code), by UTC publication month, read on 2026-12-24 for versions published through December 23 (2.1.358 followed on December 24). They include 2.1.88, later unpublished. The guide's release tracking condenses fewer entries and some of its dates differ from npm by one to three days; this page uses npm.
+Counts are stable versions (no prerelease tag) in the [npm registry](https://registry.npmjs.org/@anthropic-ai/claude-code), by UTC publication month, read on 2026-12-24 for versions published through December 24 (2.1.358). They include 2.1.88, later unpublished. The guide's release tracking condenses fewer entries and some of its dates differ from npm by one to three days; this page uses npm.
 
 ### Milestones
 

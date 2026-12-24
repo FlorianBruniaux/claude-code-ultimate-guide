@@ -17,12 +17,13 @@ keywords:
 > **Release dates**: UTC publication dates from the [official npm package metadata](https://registry.npmjs.org/@anthropic-ai%2Fclaude-code). Only versions with upstream changelog entries are included.
 > **Machine-readable**: [claude-code-releases.yaml](../../machine-readable/claude-code-releases.yaml)
 
-**Latest**: v2.1.357 | **Updated**: 2026-12-23
+**Latest**: v2.1.358 | **Updated**: 2026-12-24
 
 ---
 
 ## Quick jump
 
+- [v2.1.358](#v21358-2026-12-24): Windows auto mode checks `rm` in Git Bash when its target is not written out
 - [v2.1.357](#v21357-2026-12-23): maintenance release
 - [v2.1.356](#v21356-2026-12-22): maintenance release
 - [v2.1.355](#v21355-2026-12-22): maintenance release
@@ -138,6 +139,10 @@ The Max 20x plan is now called Ultra and Max 5x is now called Max (pages updated
 ---
 
 ## 2.1.x series (January-August 2026)
+
+### v2.1.358 (2026-12-24)
+
+- **Improved**: On Windows, auto mode checks an `rm` in Git Bash whose target isn't written out, such as `cd out && rm -rf *`, instead of asking or refusing.
 
 ### v2.1.357 (2026-12-23)
 
