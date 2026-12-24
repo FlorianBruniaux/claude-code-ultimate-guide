@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Reference links
+
+- Updated the Semgrep MCP reference to the [official overview](https://docs.semgrep.dev/mcp/overview). The previous address now leads to a protocol endpoint.
+- Preserve the indexed contract-first Python demo and the original sync date when regenerating an unchanged examples catalog.
+
 ### GitHub reading paths
 
 - The README now links directly to the first Claude Code task, the guide portal and agent harness engineering. The main badge, shortcuts, navigation table and ecosystem links identify their placements separately. The shared navigation manifest and website links remain untagged.
