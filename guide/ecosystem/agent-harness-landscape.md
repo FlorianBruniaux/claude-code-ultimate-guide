@@ -1,10 +1,14 @@
 ---
-title: "Agent Harness Landscape"
-description: "An evidence-backed map of coding-agent runtimes, repository harnesses, orchestrators, frameworks, sandboxes, memory, evaluation, and observability projects."
+title: "Agent Harness Landscape | Compare Coding Agent Runtimes"
+description: "Compare Claude Code, Codex, OpenCode and other agent harnesses. Check who runs tools, how permissions work and how to test recovery on your own repository."
 tags: [agents, harness, comparison, runtimes, orchestrators, agent-tools, deepseek-harness, codex, claude-code]
 ---
 
 # Agent harness landscape
+
+Choosing a harness for a coding agent? [Compare the runtimes](#core-coding-harnesses) to see which tools run the agent loop. If you already have a shortlist, [plan a trial](#how-to-test-drive-the-shortlist) with the same task and budget for each candidate.
+
+For example, ask each agent to fix a failing test in a disposable checkout. Deny a write outside the checkout, then interrupt the run. Can you tell what changed, who approved it and whether resuming repeats a completed action? Use the [selection checklist](#how-to-pick-a-harness) to record the differences before you give an agent access to a team repository.
 
 Use this map to separate four questions that product lists often merge: which model generates, which runtime owns the tool loop, which repository configuration controls local behavior, and which orchestrator coordinates multiple runs. A project can be valuable without being a runtime harness.
 
@@ -573,6 +577,8 @@ Record the following measurements for every task:
 | Repeated-run reliability | Success consistency, perturbation tolerance, predictable resource use, and bounded failure severity; see [Towards a Science of AI Agent Reliability](https://arxiv.org/abs/2602.16666) |
 
 Review the produced diff and tests, not the agent's self-report. A green test suite is necessary but may not cover every requirement. Simon Willison's [captured command-and-output workflow](https://www.youtube.com/watch?v=owmJyKVu5f8&t=461s) is one way to preserve a human-reviewable proof artifact, while Shachar Azriel's [executable-spec pattern](https://www.youtube.com/watch?v=aWrGSM5vVyc&t=861s) maps verification to individual requirements. Keep consequential actions behind a human or policy gate during the trial. Use the [Agent Evaluation](../roles/agent-evaluation.md) framework to define acceptance evidence, [Observability](../ops/observability.md) to capture traces and interventions, and [Security Hardening](../security/security-hardening.md) to test the execution boundary rather than trusting a product label. Apply the [Agentic Benchmark Checklist](https://arxiv.org/abs/2507.02825) before treating a score change as a product result: task setup and grader defects can exceed the claimed improvement.
+
+If you want to run the trial with your team, [see how I help set up a repository pilot](https://www.florian.bruniaux.com/services/agent-tooling/?utm_source=cc-guide&utm_medium=cta&utm_campaign=consulting&utm_content=harness-landscape).
 
 ## Machine-readable access
 

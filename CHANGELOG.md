@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Agent harness comparison and MCP release checks
+
+- Added direct paths to compare coding agent runtimes and test a shortlist on the same repository task.
+- Synced the MCP product manifest with the release registry. The expert prompt test now checks the registry count and flags a stale manifest with the command to refresh it.
+
 ### Forward-Deployed Engineer
 
 - Added a [Claude deployment exercise](guide/roles/ai-roles.md#practice-a-claude-deployment-with-a-support-team) with three synthetic shipping records and review criteria. Linked the career path from AI Roles and [Practitioner Insights](guide/ecosystem/practitioner-insights.md).
