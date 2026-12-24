@@ -8,6 +8,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -92,6 +93,18 @@ def load_and_validate() -> dict:
     return data
 
 
+def readme_link(url: str, placement: str) -> str:
+    # Attribution belongs to GitHub, never to the shared sitemap or reader.
+    parts = urlsplit(url)
+    query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
+             if not k.startswith("utm_")]
+    query.extend([
+        ("utm_source", "github.com"), ("utm_medium", "referral"),
+        ("utm_campaign", "cc-guide-readme"), ("utm_content", placement),
+    ])
+    return urlunsplit(parts._replace(query=urlencode(query)))
+
+
 def render_readme_table(data: dict) -> str:
     base = data["site_base_url"].rstrip("/")
     rows = ["| Intent | Browse online |", "|---|---|"]
@@ -99,6 +112,8 @@ def render_readme_table(data: dict) -> str:
         links = []
         for item in group["items"]:
             href = f"{base}{item['site_path']}"
+            if item["id"] in {"quick-start", "guide-portal", "agent-harness"}:
+                href = readme_link(href, "nav-" + item["id"])
             links.append(f"[{item['title']}]({href})")
         rows.append(f"| **{group['title']}** | {' · '.join(links)} |")
     return "\n".join(rows)

@@ -4,6 +4,10 @@ The website owns human browsing and discovery. The guide repository owns Markdow
 
 ## Ownership
 
+Only the root GitHub README tags outbound visits to the guide. Keep `utm_source=github.com` and `utm_medium=referral` so older GitHub referrals remain comparable. Filter by `utm_campaign=cc-guide-readme` and group by session manual ad content (`utm_content`) to compare placements. The homepage badge uses `badge-home`, the first row uses `start-*`, the generated table uses `nav-*` and the ecosystem row uses `ecosystem-guide-portal`.
+
+Run `python3 scripts/test-readme-attribution.py` after regenerating the table. Preserve the clean paths in `machine-readable/navigation.json` and the internal guide index. The tagged links measure arrivals. GitHub does not report how often readers saw each link.
+
 | Surface | Responsibility | Canonical location |
 |---|---|---|
 | Human navigation | Intent routes, search, rendered pages, downloads | `https://cc.bruniaux.com/` |

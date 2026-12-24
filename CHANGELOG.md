@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### GitHub reading paths
+
+- The README now links directly to the first Claude Code task, the guide portal and agent harness engineering. The main badge, shortcuts, navigation table and ecosystem links identify their placements separately. The shared navigation manifest and website links remain untagged.
+
 ### External sources
 
 - Linked the original DryRun Security report and kept the dated AFP attribution for Mistral Large 4 after the syndicated article expired.

@@ -14,7 +14,7 @@
 </table>
 
 <p align="center">
-  <a href="https://cc.bruniaux.com/"><img src="https://img.shields.io/badge/Interactive_Guide-cc.bruniaux.com-ff6b35?style=for-the-badge" alt="Open the interactive guide" /></a>
+  <a href="https://cc.bruniaux.com/?utm_source=github.com&amp;utm_medium=referral&amp;utm_campaign=cc-guide-readme&amp;utm_content=badge-home"><img src="https://img.shields.io/badge/Interactive_Guide-cc.bruniaux.com-ff6b35?style=for-the-badge" alt="Open the interactive guide" /></a>
 </p>
 
 <p align="center">
@@ -27,7 +27,9 @@
 
 Learn Claude Code, build reliable agents, and scale their use safely. The website is the primary reading and discovery interface. This repository contains the canonical Markdown sources, reusable files, machine-readable indexes, and contribution history.
 
-**Start here:** [complete a first task online](https://cc.bruniaux.com/guide/ultimate-guide/01-quick-start/) · [browse the guide portal](https://cc.bruniaux.com/guide/) · [open the complete sitemap](https://cc.bruniaux.com/sitemap/) · [read the Markdown source](./guide/ultimate-guide.md)
+**Start here** · [Run your first task](https://cc.bruniaux.com/guide/ultimate-guide/01-quick-start/?utm_source=github.com&utm_medium=referral&utm_campaign=cc-guide-readme&utm_content=start-quick-start) · [Browse the guide](https://cc.bruniaux.com/guide/?utm_source=github.com&utm_medium=referral&utm_campaign=cc-guide-readme&utm_content=start-guide-portal) · [Build an agent harness](https://cc.bruniaux.com/guide/agent-harness/?utm_source=github.com&utm_medium=referral&utm_campaign=cc-guide-readme&utm_content=start-agent-harness)
+
+[View the full sitemap](https://cc.bruniaux.com/sitemap/) · [Read the Markdown source](./guide/ultimate-guide.md)
 
 ## Choose your next step
 
@@ -36,8 +38,8 @@ The table below is generated from [`machine-readable/navigation.json`](./machine
 <!-- BEGIN GENERATED INTENT NAVIGATION -->
 | Intent | Browse online |
 |---|---|
-| **Start** | [Guide portal](https://cc.bruniaux.com/guide/) · [Quick Start](https://cc.bruniaux.com/guide/ultimate-guide/01-quick-start/) · [Learning Paths](https://cc.bruniaux.com/learning/) · [Quick Reference](https://cc.bruniaux.com/cheatsheet/) · [AI Roles](https://cc.bruniaux.com/roles/) |
-| **Build** | [Agent Harness Engineering](https://cc.bruniaux.com/guide/agent-harness/) · [Loop & Graph Engineering](https://cc.bruniaux.com/guide/loop-graph-engineering/) · [AI Design Patterns](https://cc.bruniaux.com/ai-design-patterns/) · [Context Engineering](https://cc.bruniaux.com/context-engineering/) · [Memory Systems](https://cc.bruniaux.com/memory-systems/) · [Workflows](https://cc.bruniaux.com/guide/workflows/) · [Methodologies](https://cc.bruniaux.com/methodologies/) · [MCP or CLI?](https://cc.bruniaux.com/mcp-or-cli/) · [Examples](https://cc.bruniaux.com/examples/) |
+| **Start** | [Guide portal](https://cc.bruniaux.com/guide/?utm_source=github.com&utm_medium=referral&utm_campaign=cc-guide-readme&utm_content=nav-guide-portal) · [Quick Start](https://cc.bruniaux.com/guide/ultimate-guide/01-quick-start/?utm_source=github.com&utm_medium=referral&utm_campaign=cc-guide-readme&utm_content=nav-quick-start) · [Learning Paths](https://cc.bruniaux.com/learning/) · [Quick Reference](https://cc.bruniaux.com/cheatsheet/) · [AI Roles](https://cc.bruniaux.com/roles/) |
+| **Build** | [Agent Harness Engineering](https://cc.bruniaux.com/guide/agent-harness/?utm_source=github.com&utm_medium=referral&utm_campaign=cc-guide-readme&utm_content=nav-agent-harness) · [Loop & Graph Engineering](https://cc.bruniaux.com/guide/loop-graph-engineering/) · [AI Design Patterns](https://cc.bruniaux.com/ai-design-patterns/) · [Context Engineering](https://cc.bruniaux.com/context-engineering/) · [Memory Systems](https://cc.bruniaux.com/memory-systems/) · [Workflows](https://cc.bruniaux.com/guide/workflows/) · [Methodologies](https://cc.bruniaux.com/methodologies/) · [MCP or CLI?](https://cc.bruniaux.com/mcp-or-cli/) · [Examples](https://cc.bruniaux.com/examples/) |
 | **Scale** | [Security](https://cc.bruniaux.com/security/) · [Enterprise Governance](https://cc.bruniaux.com/guide/enterprise-governance/) · [Observability](https://cc.bruniaux.com/guide/observability/) · [Team Metrics](https://cc.bruniaux.com/team-metrics/) · [Team Adoption](https://cc.bruniaux.com/guide/adoption-approaches/) · [AI FinOps](https://cc.bruniaux.com/finops/) · [LLM Market Snapshot](https://cc.bruniaux.com/guide/llm-market-snapshot/) · [Subscription Strategy](https://cc.bruniaux.com/guide/subscription-strategy/) · [AI Unit Economics](https://cc.bruniaux.com/guide/ai-unit-economics/) · [Team Knowledge](https://cc.bruniaux.com/guide/team-knowledge-base/) · [API Gateway](https://cc.bruniaux.com/guide/api-gateway/) |
 | **Resources** | [Resource Hub](https://cc.bruniaux.com/resources/) · [Downloads](https://cc.bruniaux.com/downloads/) · [Cheat Sheets](https://cc.bruniaux.com/cheatsheets/) · [Ebooks](https://cc.bruniaux.com/whitepapers/) · [Diagrams](https://cc.bruniaux.com/diagrams/) · [Ecosystem](https://cc.bruniaux.com/ecosystem/) · [Compare](https://cc.bruniaux.com/compare/) · [Glossary](https://cc.bruniaux.com/guide/glossary/) · [FAQ](https://cc.bruniaux.com/faq/) · [Guide MCP Server](https://cc.bruniaux.com/mcp/) · [Related Projects](https://cc.bruniaux.com/projects/) |
 | **Updates** | [Guide Changelog](https://cc.bruniaux.com/changelog/) · [Claude Code Releases](https://cc.bruniaux.com/releases/) · [Claude in 2026](https://cc.bruniaux.com/claude-2026/) · [RSS Feed](https://cc.bruniaux.com/rss.xml) |
@@ -313,7 +315,7 @@ No single repository needs to cover learning, installation, curation, reference 
 | Need | Resource | What it provides |
 |---|---|---|
 | Verify Claude Code behavior | [Official Claude Code documentation](https://code.claude.com/docs) | Primary product documentation |
-| Learn architecture, trade-offs, security, and workflows | [Claude Code Guide](https://cc.bruniaux.com/guide/) | Explanations, decision guides, operational checks, and examples |
+| Learn architecture, trade-offs, security, and workflows | [Claude Code Guide](https://cc.bruniaux.com/guide/?utm_source=github.com&utm_medium=referral&utm_campaign=cc-guide-readme&utm_content=ecosystem-guide-portal) | Explanations, decision guides, operational checks, and examples |
 | Discover community projects | [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | Curated links across the ecosystem |
 | Install a collection of configurations | [everything-claude-code](https://github.com/affaan-m/everything-claude-code) | Packaged agents, skills, hooks, and configurations |
 | Browse installable templates | [claude-code-templates](https://github.com/davila7/claude-code-templates) | Template catalog and CLI distribution |
