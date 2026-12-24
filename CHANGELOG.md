@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Claude Code releases 2.1.346 to 2.1.357
+
+- **Claude Code Releases**: tracking updated from v2.1.345 to v2.1.357 in [release history](guide/core/claude-code-releases.md), the YAML registry and its MCP mirror. Dates come from npm publication metadata; 2.1.350, 2.1.351, 2.1.355, 2.1.356 and 2.1.357 are maintenance releases with no upstream detail.
+  - v2.1.354: Claude Opus 5.6 and Sonnet 5.6 become the default Opus and Sonnet with 1M context, saved 5.5 picks move to 5.6 with effort reset to medium, connectors can send and receive local files, and `/usage` Stats totals are corrected
+  - v2.1.353: skills from MCP servers are generally available, auto mode is shown your block rules, and `x-api-key` with `ANTHROPIC_AUTH_TOKEN` and a custom base URL comes only from an explicit key or header
+  - v2.1.352: `/code-review --stack`, deny and ask rules on one MCP tool parameter, `pluginRedirects`, and some requests under `/v1/messages/` for sessions with custom TLS settings
+  - v2.1.349: MCP event subscriptions (beta), the Claude Platform docs plugin, 64 concurrent subagents by default and a sandbox network prompt that fails first and asks after the turn
+  - v2.1.348: `attachments` in `UserPromptSubmit` hooks, and `MEMORY.md` no longer presented to Claude as strict instructions
+  - v2.1.347: `/eval-builder`, an allow prompt after an auto mode block, an `rm` guard for home and system folders, and `~/.claude` instructions no longer loaded when `CLAUDE_CONFIG_DIR` is set
+  - v2.1.346: `sandbox.allowNewRepositories`, OpenTelemetry error status and system prompts, and secret values hidden by `claude mcp get`
+- **Claude in 2026**: [dated reference](guide/core/claude-2026-year-in-review.md) updated on December 24 with the releases through v2.1.357 and the Opus 5.6 and Sonnet 5.6 launch, each re-read at its source
+  - Fourteen model announcements, and 310 npm releases in 2026 through December 23 (December recounted at 20)
+  - Milestones for v2.1.347, 2.1.349, 2.1.352, 2.1.353 and 2.1.354, plus voice conversations in Claude Code, the self-hosted Agent Proxy beta, the Rust SDK beta and the 5.6 compatibility notes
+  - Opus 5.6 data retention in policy and in the setup checklist, with `MEMORY.md` and sandbox shell checks added
+  - Early 2027 signals: the advisor turning off and the `/v1/messages` proxy prefix (January 5), MCP skills on by default for Team and Enterprise (January 21), and server-side auto mode checks (February 16)
+  - Stars, downloads and advisory counts stay as read on December 10
+
 ### Agent Harness catalog
 
 - Update Spettro's canonical repository to [eyed-labs/spettro](https://github.com/eyed-labs/spettro) and keep the existing commit-pinned evidence.

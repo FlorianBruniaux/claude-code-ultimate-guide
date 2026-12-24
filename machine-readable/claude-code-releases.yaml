@@ -3,8 +3,8 @@
 # Purpose: Track Claude Code product releases for documentation sync
 # Maintained: Manual updates when new releases are announced
 
-latest: "2.1.345"
-updated: "2026-12-11"
+latest: "2.1.357"
+updated: "2026-12-23"
 
 # ════════════════════════════════════════════════════════════════
 # RELEASES (newest first, condensed highlights only)
@@ -14,6 +14,97 @@ releases:
   # ─────────────────────────────────────────────────────────────
   # 2.1.x Series (January-August 2026)
   # ─────────────────────────────────────────────────────────────
+
+  - version: "2.1.357"
+    date: "2026-12-23"
+    highlights:
+      - "Bug fixes and reliability improvements; upstream provides no further detail"
+
+  - version: "2.1.356"
+    date: "2026-12-22"
+    highlights:
+      - "Bug fixes and reliability improvements; upstream provides no further detail"
+
+  - version: "2.1.355"
+    date: "2026-12-22"
+    highlights:
+      - "Bug fixes and reliability improvements; upstream provides no further detail"
+
+  - version: "2.1.354"
+    date: "2026-12-21"
+    highlights:
+      - "⭐ Claude Opus 5.6 (`claude-opus-5-6`, $4/$20 per Mtok) and Sonnet 5.6 (`claude-sonnet-5-6`, $2/$10 per Mtok) become the default Opus and Sonnet on most plans and providers, both with 1M context; effort starts at medium on both"
+      - "Local files can go to connectors that support it and files they offer are saved in `connector-downloads`; Shift+Up/Down sets effort, `sandbox.filesystem.ask` prompts before sandboxed commands open listed paths, and a warning shows when `MEMORY.md` passes its 200-line or 25KB load limit"
+      - "`/goal` takes up to 8,000 characters, subagents resumed after a usage limit are told that files may have changed, and Code Review gains monthly spend limits per repository"
+      - "Fixed `/usage` Stats counting tokens two to three times too high, `claude -p` exiting before background subagents reported back, and `/code-review --base <branch>` reviewing that branch instead of your changes (regression in 2.1.349)"
+    breaking:
+      - "Saved Opus 5.5 and Sonnet 5.5 picks move to 5.6 (model IDs in settings stay; on Enterprise, once an admin turns 5.6 on), and effort levels or auto-compact windows saved for 5.5 don't carry over. The default Opus requires data retention unless your organization is confirmed for zero data retention with it. `sonnet` and `opusplan` become Sonnet 5.6 in most Bedrock regions and on Claude Platform on AWS, which turns the to-do list off (`CLAUDE_CODE_ENABLE_TODO_TOOLS=1` keeps it), and Sonnet 5.6 gives an error when `CLAUDE_CODE_EXTRA_BODY` sets thinking to `disabled` or `between_tools`. Without 5.6 quota on Google Cloud's Agent Platform or Bedrock, requests fail or hang: set `ANTHROPIC_DEFAULT_OPUS_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL`. Plugins installed from npm need npm 7 or later."
+
+  - version: "2.1.353"
+    date: "2026-12-18"
+    highlights:
+      - "⭐ Skills from MCP servers are generally available; `claude -p --output-format json` adds `earlier_results`, and `ctrl+x d` denies a blocked site or command and moves to the next prompt"
+      - "Auto mode shows Claude the block rules from your settings (`permissions.deny`, `autoMode.soft_deny`, `autoMode.hard_deny`) on every provider, and the folder trust dialog shows only the folder, one warning and a docs link"
+      - "Retirement warnings for Claude Opus 4.1 (retiring on Bedrock on January 8, 2027); self-hosted runners gain Claude Tag configurations and `--hide-token-from-sandbox`"
+      - "Fixed `find` with both `-prune` and `-delete` deleting files in the pruned folder (such commands are now refused), `/rewind` overwriting files that only the previous conversation edited, and an invalid managed `sandbox` value blocking all sites on macOS (regression in 2.1.352)"
+    breaking:
+      - "With `ANTHROPIC_AUTH_TOKEN` and a custom `ANTHROPIC_BASE_URL`, only `ANTHROPIC_API_KEY`, `apiKeyHelper` or a custom header sets `x-api-key`; set one if your proxy answers 401. `disableAllHooks`, `disableSkillShellExecution` and `\"skipWebFetchPreflight\": false` in user settings win over a project's `.claude/settings.json`, not over `settings.local.json`. `mcp_tool` hooks block their action in some cases when their server's connection is lost (`\"onFailure\": \"continue\"` lets it go ahead). `claude plugin disable --all` leaves default-on built-in plugins alone. From January 6, 2027, native installs stay on their version when a release channel moves back before 2.1.353. Self-hosted runner git reads without workspace trust fail on a split index and refuse to search submodules."
+
+  - version: "2.1.352"
+    date: "2026-12-17"
+    highlights:
+      - "⭐ `/code-review --stack` reviews a branch and those it is stacked on in one run, with findings grouped by branch; settings accept deny and ask rules on one MCP tool parameter, such as `mcp__github__create_pull_request(repo:acme*)`"
+      - "`pluginRedirects` managed setting moves users to a vetted plugin copy, `sandbox.network.allowLocalPorts` opens specific localhost ports on macOS, `OTEL_LOG_TOOL_NAMES` logs MCP, skill and plugin names, and `/diff` gains per-repository tabs"
+      - "Fixed headless, SDK and cloud sessions losing their earlier conversation on resume, workflow agents starting over after a usage limit reset, and removing a worktree deleting the files of a disk mounted inside it (Linux and WSL)"
+    breaking:
+      - "Auto mode blocks a flagged recursive delete even when an ask rule covers it. Commands over a minute old move to the background when a subagent has a message on Bedrock, Vertex and Foundry or with telemetry off, and `PostToolUse` hooks then see an empty success. Pro, Max and Ultra sessions with custom certificate or TLS settings send some requests to paths under `/v1/messages/`, as all paid subscriptions behind a proxy or custom CA will from January 5, 2027: proxy rules should match the `/v1/messages` prefix. Fullscreen scroll acceleration is off by default in Terminal.app, Ghostty and Rex. The experimental `CLAUDE_CODE_ENABLE_XAA` MCP sign-in is removed. Self-hosted runner log text and `EnterWorktree` rules change."
+
+  - version: "2.1.351"
+    date: "2026-12-16"
+    highlights:
+      - "Bug fixes and reliability improvements; upstream provides no further detail"
+
+  - version: "2.1.350"
+    date: "2026-12-16"
+    highlights:
+      - "Bug fixes and reliability improvements; upstream provides no further detail"
+
+  - version: "2.1.349"
+    date: "2026-12-16"
+    highlights:
+      - "Subscribing to events from MCP servers (opt-in beta on Pro, Max and Ultra), a built-in Claude Platform plugin that searches the Claude API docs as you build, and `CLAUDE_CODE_WEB_SEARCH_MODEL` to choose the web search model"
+      - "The default limit on subagents running at once rises from 20 to 64 (32 with 4 GB of memory or less), and commands with a long `sleep` run and move to the background at their timeout on every provider"
+      - "Fixed a resumed session running a command or edit again after a crash mid-reply, Claude Code turning written unicode escapes such as `\\u00e9` into characters, and OpenTelemetry `cost_usd` including earlier tries (each try now has its own event)"
+    breaking:
+      - "The sandbox's network prompt fails a command to an unallowed site at once and asks after the turn (`Ctrl+X O` allows it for the session, `Ctrl+X Y` always). Sandboxed sessions on macOS and Linux run shell startup files in an empty folder, so project-only aliases and functions don't load, and `allowRead` and `allowWrite` paths ending in a space match only that exact name. Claude's `git status`, `diff` and `log` ask first, outside auto mode, where you trust only a folder inside the repository. Interactive sessions stop loading uninstalled plugins from a project's `enabledPlugins` once its `extraKnownMarketplaces` are set up. `/design-login`, `/design consent` and `/design revoke` are removed now that standalone Claude Design has closed."
+
+  - version: "2.1.348"
+    date: "2026-12-15"
+    highlights:
+      - "`UserPromptSubmit` hooks receive `attachments` (images and documents, with a file path for each image), `Shift+Left` and `Ctrl+]` select text and open links in fullscreen, and `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` lets `claude -p` restore a damaged `~/.claude.json`"
+      - "Auto memory's `MEMORY.md` is no longer presented to Claude as instructions it must follow exactly (put strict rules in `CLAUDE.md`), and `/code-review` below max effort on Opus 5.5 and Fable hides minor findings (`--include-nits`, `--include-pre-existing`)"
+      - "Fixed Claude restarting background work you had stopped after a restart, plugin marketplace updates deleting unpushed changes in the marketplace folder, and Claude Code signing you out of the GitHub CLI (`gh` 2.103+)"
+    breaking:
+      - "VS Code and `claude -p` stop before a Claude plan's chat continues on a Console API key (`/fork`, `--fork-session` or `--allow-account-switch` goes on). OpenTelemetry cost, token and request data name third-party plugins and their skills (`OTEL_LOG_TOOL_DETAILS=0` keeps them out). Signing out in a container that mounts `.credentials.json` also signs out the host. In `claude -p` and piped runs, `!` shell lines in skills and commands that use piped arguments beyond one plain word are left for Claude to run. Self-hosted runner git reads without workspace trust skip most clone filters and change what a `git` wrapper must allow."
+
+  - version: "2.1.347"
+    date: "2026-12-14"
+    highlights:
+      - "⭐ `/eval-builder` (beta on paid plans) tests `/code-review` on your past pull requests, and a prompt allows an action that auto mode blocked (`ctrl+x y` always, `ctrl+x o` once)"
+      - "A check on macOS, Linux and WSL refuses to `rm` your home folder, the whole disk or a top-level system folder, even in a script; company sign-in through device management with `inferenceIdpOidc` and `ANTHROPIC_BASE_URL`"
+      - "Skills from MCP servers (beta) on Bedrock, Vertex and Foundry once an admin sets `disableDirectMcpSkills` to `false`, and MCP tasks in forks and subagents"
+      - "Fixed Claude told to carry on and ask nothing after `/compact`, auto mode ignoring what you say when it decides what to allow, and subagents unable to write `.md` files whose names start with report, summary, findings or analysis"
+    breaking:
+      - "When `CLAUDE_CONFIG_DIR` is set, `~/.claude` instructions stop loading (add `@~/.claude/CLAUDE.md` to its `CLAUDE.md` and link its `rules`). TLS refuses trusted certificates not marked as a certificate authority or limited to another use. Bash allow rules such as `Bash(rm *)` no longer cover commands that `xargs` runs. Agent SDK apps and Claude Code GitHub Actions need permission or a `Bash` allow rule for read-only commands with shell syntax. `$N` in skills and commands is one digit (`$ARGUMENTS[10]` for later ones). Bedrock, Google Cloud and Claude apps gateway requests carry one more beta header (`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` drops them all), and the first-response wait on gateways and cloud providers ends at 5 minutes."
+
+  - version: "2.1.346"
+    date: "2026-12-11"
+    highlights:
+      - "`sandbox.allowNewRepositories` lets sandboxed commands on macOS clone or create git repositories inside the project, and `OTEL_LOG_SYSTEM_PROMPTS` puts custom and appended system prompts on trace spans"
+      - "OpenTelemetry spans gain `error.type`, request settings and tool names, failed turns get the error status, and `claude mcp get` hides secret header and environment values"
+      - "Fixed deleting a background session also deleting a worktree that another session uses, Grep missing matches at line ends in CRLF files, and commands with a `timeout` over 10 minutes stopped early in `claude -p`"
+    breaking:
+      - "`claude -p` with text or JSON output exits 1 when a skill or custom command can't build its prompt. Results of background MCP tools over 50,000 characters are saved to a file. The macOS and Linux sandbox keeps Claude Code's own program read-only: run `npm ci` or update outside the sandbox when the project installs Claude Code or the Agent SDK. On Linux, the sandbox starts the system's `bwrap` and `socat` even if others come first on `PATH`. Failed turns now carry the OpenTelemetry error status, so check dashboards and alerts that count it."
 
   - version: "2.1.345"
     date: "2026-12-10"
@@ -2609,10 +2700,18 @@ breaking_summary:
     - "npm installations deprecated - use native installer (v2.1.15)"
     - "Self-hosted runner on Windows requires an explicit `--base-dir`; no default checkout directory (v2.1.229)"
   models:
+    - "Opus 5.6 and Sonnet 5.6 become the default Opus and Sonnet on most plans and providers; saved 5.5 picks move to 5.6, while Enterprise, Bedrock Mantle, EU, Japan and Australia Bedrock regions and the Claude apps gateway stay on 5.5 for now (v2.1.354)"
     - "Fast mode for Opus 4.8 deprecated October 30, 2026 and scheduled for removal November 30, 2026, with no fallback to standard Opus 4.8 after removal; migrate to Opus 5.5 (v2.1.316)"
     - "Opus 4 and Opus 4.1 removed from Claude Code first-party API — auto-migrated to Opus 4.6 (v2.1.68)"
     - "Opus 4.7 removed from fast mode; `/fast` applies to Opus 5 and Opus 4.8 only (v2.1.219)"
   behavior:
+    - "Saved Opus 5.5 and Sonnet 5.5 picks move to 5.6 with effort at medium; the default Opus requires data retention without confirmed zero data retention; `sonnet` and `opusplan` become Sonnet 5.6 on most Bedrock regions and Claude Platform on AWS, turning the to-do list off; plugins from npm need npm 7 or later. (v2.1.354)"
+    - "`x-api-key` with `ANTHROPIC_AUTH_TOKEN` and a custom base URL comes only from `ANTHROPIC_API_KEY`, `apiKeyHelper` or a custom header; user-level `disableAllHooks`, `disableSkillShellExecution` and `\"skipWebFetchPreflight\": false` win over a project's `.claude/settings.json`; `mcp_tool` hooks can block when their server connection is lost. (v2.1.353)"
+    - "Auto mode blocks a flagged recursive delete even under an ask rule; commands over a minute old move to the background when a subagent has a message on cloud providers or with telemetry off; sessions with custom certificate or TLS settings send some requests under `/v1/messages/` (all paid subscriptions behind a proxy from January 5, 2027). (v2.1.352)"
+    - "The sandbox network prompt fails an unallowed site at once and asks after the turn; sandboxed shell startup files run in an empty folder, so project-only aliases don't load; Claude's `git status`, `diff` and `log` ask first outside auto mode when you trust only a folder inside the repository. (v2.1.349)"
+    - "`MEMORY.md` is no longer presented as strict instructions (put strict rules in `CLAUDE.md`); VS Code and `claude -p` stop before a Claude plan's chat continues on a Console API key; `!` shell lines with piped arguments beyond one plain word are left for Claude to run in `claude -p`. (v2.1.348)"
+    - "When `CLAUDE_CONFIG_DIR` is set, `~/.claude` instructions stop loading; TLS refuses certificates not marked as a certificate authority; `Bash(rm *)`-style allow rules no longer cover commands run through `xargs`; `$N` in skills and commands is one digit. (v2.1.347)"
+    - "`claude -p` exits 1 when a skill or custom command can't build its prompt; background MCP tool results over 50,000 characters go to a file; the sandbox keeps Claude Code's own program read-only; failed turns carry the OpenTelemetry error status. (v2.1.346)"
     - "Accept edits mode asks before every `mv` (unattended runs need `Bash(mv *)`), frontmatter over 64 KB stops a project or plugin skill, command or agent from loading, and Windows Bash treats backslashes as Git Bash does. (v2.1.340)"
     - "Ahead-of-time binaries ignore `BUN_INSPECT` and most `BUN_OPTIONS` and need a 540 KB stack limit; Remote Control asks before turning on by default; numeric env vars read `64k` as 64000. (v2.1.339)"
     - "`claude -p` and SDK runs exit 1 with `is_error: true` when auto mode could not check an action (`CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` opts out). (v2.1.337)"
@@ -2689,6 +2788,10 @@ breaking_summary:
 # MILESTONE FEATURES (quick reference)
 # ════════════════════════════════════════════════════════════════
 milestones:
+  "2.1.354": "Claude Opus 5.6 and Sonnet 5.6 become the default Opus and Sonnet models with 1M context ($4/$20 and $2/$10 per Mtok), and connectors can send and receive local files"
+  "2.1.353": "Skills from MCP servers become generally available, and auto mode is shown the block rules from your settings"
+  "2.1.352": "`/code-review --stack` reviews stacked branches in one run, and permission rules can target one MCP tool parameter"
+  "2.1.347": "`/eval-builder` tests `/code-review` on past pull requests, a prompt allows actions auto mode blocked, and `rm` refuses home, disk and top-level system folders"
   "2.1.339": "Prompt before a conversation continues on another account or organization (`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` turns it off), Haiku 5.5 on Bedrock, Vertex and Foundry, ahead-of-time compiled binaries"
   "2.1.335": "`claude mcp add --web` for claude.ai connectors, the `Interrupt` hook event and click-to-view files in fullscreen"
   "2.1.332": "Skills from MCP servers (beta) and the `PreSkillShellCommand` hook event"
