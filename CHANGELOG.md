@@ -17,6 +17,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### GitHub reading paths
 
+- Added placement IDs to the remaining README links to Guide pages, including both Learning Paths links, AI Roles and the sitemap. The original eight IDs, Downloads and RSS URLs are unchanged. CI checks the rendered navigation and placement names.
+
 - The README now links directly to the first Claude Code task, the guide portal and agent harness engineering. The main badge, shortcuts, navigation table and ecosystem links identify their placements separately. The shared navigation manifest and website links remain untagged.
 
 ### External sources
