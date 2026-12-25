@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "battle-training": {
+      "type": "http",
+      "url": "https://api.battle.training/mcp",
+      "comment": "Streamable HTTP MCP server for tactical coding-agent arena (read-only discovery works without auth)"
+    }
+  }
+}
