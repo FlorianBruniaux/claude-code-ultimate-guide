@@ -473,7 +473,7 @@ Hosted Linux microVMs that can run Claude Code cloud sessions through a [Claude 
 
 - **Isolation**: One microVM per sandbox, x86-64 or ARM64, with Docker available inside
 - **Data flow**: Claude Code and its tools run in the sandbox. Anthropic still provides the model and manages the conversation and session queue.
-- **Network**: Outbound access is unrestricted until an organization owner assigns a [network policy](https://depot.dev/docs/network-policies) (allow or deny by hostname, domain, IP or CIDR)
+- **Network**: Claude Code sessions have unrestricted outbound access until an organization owner assigns a [network policy](https://depot.dev/docs/network-policies) to the Claude Code connection (allow or deny by hostname, domain, IP or CIDR). The policy docs do not list an assignment for SDK sandboxes.
 - **Persistence**: Snapshots keep files, not running processes or memory. A stopped sandbox cannot be restarted.
 - **Limits**: 24-hour maximum lifetime for SDK sandboxes. The Claude Code route needs a Claude Team or Enterprise plan, where self-hosted environments are in public beta.
 - **Pricing**: Paid plans from $20/month with 2,000 shared sandbox minutes (counted at 2 vCPUs), then $0.00005 per vCPU-second. 7-day trial, no free tier.
