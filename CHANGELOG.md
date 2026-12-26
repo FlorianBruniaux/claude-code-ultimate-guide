@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Depot sandboxes entry
+
+- Add Depot under cloud sandboxes in the sandbox isolation guide, covering data flow, the unrestricted default network and the limits of snapshots. Not added to the quick-pick table or the comparison matrix.
+
 ### Reference links
 
 - Corrected the Copilot study references in the learning guide, the English and French verification advice and the whitepaper sources. The cited studies address task time and security weaknesses.
