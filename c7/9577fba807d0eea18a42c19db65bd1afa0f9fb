@@ -1,0 +1,21 @@
+CHANGELOG.md
+  s_550058a94af771::t_1542d18e892848 80-83
+guide/core/memory-systems.md
+  s_550058a94af771::t_f9e3fb574ebc1f 11,449,451,461,463,465,467,469,472,476-478,879,882,958,960,966,1264,1268-1269,1271
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c79577fba807d0eea18a42c19db65bd1afa0f9fb",
+  "prompts": {},
+  "sessions": {
+    "s_550058a94af771": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a255f8-3ac3-7692-a1c3-4f73c55ce53f",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
