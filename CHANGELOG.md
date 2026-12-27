@@ -77,6 +77,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - Add a two-request smoke test for shared intake, workload identity, recovery and an independent merge gate. Use Emmanuel Sciara's Dev With AI talk to clarify the boundary between a harness, a workflow and the controls that apply across runs.
 
+### AgentMemory source refresh
+
+- Refresh Memory Systems from AgentMemory v0.9.36 documentation: storage, capture and injection defaults, opt-in workspaces, task/job leases and source provenance. Separate historical any-hit scores from strict all-source retrieval recall and provide rollout checks.
+
 ### Prompt caching across parallel reviewers
 
 - Document shared diff prefixes and cache warmup using the Roblox and Cloudflare cases. Add Claude Code workflow cache boundaries, fork guidance, and a per-request verification procedure.
