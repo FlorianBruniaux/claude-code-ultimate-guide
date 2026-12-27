@@ -1,0 +1,55 @@
+CHANGELOG.md
+  s_550058a94af771::t_b5a49d14d09e79 80-85
+README.md
+  s_550058a94af771::t_57af05c381554b 22,431
+docs/resource-evaluations/README.md
+  s_550058a94af771::t_6f1e19b3f92303 42
+docs/resource-evaluations/parallel-review-prompt-caching.md
+  s_550058a94af771::t_e3df576f680538 1-29
+guide/core/context-engineering.md
+  s_550058a94af771::t_e0a334d97e3a03 1895
+guide/ops/ai-unit-economics.md
+  s_550058a94af771::t_69403a6ebeab55 208-209
+guide/roles/agent-evaluation.md
+  s_550058a94af771::t_7a80645df5ead9 90-97
+guide/ultimate-guide.fr.md
+  s_550058a94af771::t_e9a27d9426d697 2412,2414,2416-2417,2419,9127-9129,9136,24112,24116,24118,24120-24123,24131,24133,24140-24141,24143
+guide/ultimate-guide.md
+  s_550058a94af771::t_d08744f7df40da 2373,2375,2377-2378,2380,8971-8973,23608,23612,23614,23616-23619,23627,23629,23636-23637,23639
+guide/workflows/agentic-software-factories.md
+  s_550058a94af771::t_618636221c0b85 224-227
+guide/workflows/dynamic-workflows.md
+  s_550058a94af771::t_eebbc5420746a2 830-835
+guide/workflows/multi-provider-code-review.md
+  s_550058a94af771::t_0d45b105d07d9a 111-118
+llms.txt
+  s_550058a94af771::t_1ac18055033d28 27
+machine-readable/llms.txt
+  s_550058a94af771::t_5018ecb9e77991 27
+machine-readable/mcp-product.json
+  s_550058a94af771::t_b2ada5b85e8c4f 16,494
+machine-readable/reference.yaml
+  s_550058a94af771::t_aa463bac220772 107-108,281,2144
+mcp-server/content/llms.txt
+  s_550058a94af771::t_9fe3ce2a4e43a3 27
+mcp-server/content/reference.yaml
+  s_550058a94af771::t_3bb76976f614ca 107-108,281,2144
+mcp-server/src/lib/chapter-ranges.generated.json
+  s_550058a94af771::t_5251d313120acc 2-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4003c78dd22df18cf95fcdbe48ba31ef7ff770b2",
+  "prompts": {},
+  "sessions": {
+    "s_550058a94af771": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a255f8-3ac3-7692-a1c3-4f73c55ce53f",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
