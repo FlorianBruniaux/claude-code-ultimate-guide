@@ -1,0 +1,21 @@
+CHANGELOG.md
+  s_d58e438f223e0b::t_c3cae7b50d5409 11-12
+guide/ecosystem/local-vs-cloud-inference.md
+  s_d58e438f223e0b::t_983d70f6dcb7a9 858
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "02e41f31b7261445f9ddabcbf7955d606dd660f7",
+  "prompts": {},
+  "sessions": {
+    "s_d58e438f223e0b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a282c1-8ffb-7fa3-9b62-8c73bdf9945f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
