@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Reference links
 
+- Removed the unavailable AIEvals mirror from the local inference comparison. Vals' original Terminal-Bench 4.0 leaderboard supports all the cited scores, including GLM-5.3.
+
 - Corrected the Copilot study references in the learning guide, the English and French verification advice and the whitepaper sources. The cited studies address task time and security weaknesses.
 
 - Corrected the Chrome DevTools MCP package link to match the installation example. The npm registry check now covers standalone package links.
