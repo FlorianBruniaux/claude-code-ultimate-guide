@@ -104,6 +104,8 @@ deep_dive:
   multi_provider_code_review_summary: "Separate semantic review, executable invariants and cross-file investigation; binary AI output is not deterministic; bind acceptance to provider/run/revision/scope, integration state and effective policy; exercise recovery after incorrect acceptance"
   multi_provider_code_review_batched_workflow: "examples/github-actions/claude-code-review-batched.yml"
   multi_provider_code_review_batched_pattern: "check-size job counts changed files, above threshold splits diff into domain matrix (migrations/backend/api/frontend/tests), parallel review + final synthesis"
+  multi_provider_code_review_shared_prefix: "guide/workflows/multi-provider-code-review.md#shared-prefixes-for-parallel-reviewers"
+  parallel_review_prompt_cache_evidence: "docs/resource-evaluations/parallel-review-prompt-caching.md"
   multi_provider_code_review_greptile_templates: "examples/github-actions/.greptile/" # config.json, rules.md, files.json
   multi_provider_code_review_gitlab_flow: "guide/workflows/multi-provider-code-review.md#role-separation" # GitLab Code Review Flow: agentic MR review, approval not counted, change requests block only with a beta flag (docs read 2026-11-08)
   multi_provider_code_review_local_surfaces: "guide/workflows/multi-provider-code-review.md#local-review-surfaces-for-agent-written-changes" # diffo, glassbox, hunk, drift, ai-pr-review, guidedreview read 2026-11-08: none puts agent rationale in a column beside the diff; only diffo types feedback; only drift handles GitLab; ai-pr-review security caveat
@@ -276,6 +278,7 @@ deep_dive:
   agent_harness_frugality_evaluation: "docs/resource-evaluations/boucard-frugal-agent-harnesses.md"
   repository_harness_proportionality: "guide/ultimate-guide.md#size-the-repository-harness-to-the-task"
   context_cache_aware_state: "guide/ultimate-guide.md#cache-aware-working-state"
+  session_fork_prompt_cache: "guide/ultimate-guide.md#session-forking"
   agent_harness_control_tests: "guide/core/agent-harness.md#test-the-control-and-its-permitted-path"
   agent_harness_lean_countermeasure: "guide/core/agent-harness.md#lean-countermeasure-loop-for-a-repository-harness"
   context_engineering_lean_pull: "guide/core/context-engineering.md#pull-the-context-that-the-current-decision-needs"
@@ -2138,6 +2141,7 @@ deep_dive:
   dynamic_workflows_patterns: "guide/workflows/dynamic-workflows.md#6-common-patterns"
   dynamic_workflows_antipatterns: "guide/workflows/dynamic-workflows.md#8-when-not-to-use-workflows"
   dynamic_workflows_cost: "guide/workflows/dynamic-workflows.md#9-cost-and-performance-notes"
+  dynamic_workflows_prompt_caching: "guide/workflows/dynamic-workflows.md#prompt-caching-in-a-fan-out"
   dynamic_workflows_orchestrator_cost: "the JS script itself consumes zero tokens; all cost comes from the agent() calls it makes"
   dynamic_workflows_keyword_break: "trigger keyword renamed `workflow` to `ultracode` in v2.1.160 (breaking)"
   # ── Code Review feature (guide/workflows/code-review.md) — Teams/Enterprise research preview, launched 2026-03-09

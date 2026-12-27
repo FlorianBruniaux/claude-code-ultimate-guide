@@ -2409,14 +2409,14 @@ Sur l'ensemble des requêtes, divisez les tokens lus en cache par la somme de ce
 
 Conservez l'état durable de la tâche dans un registre détenu par le contrôleur, puis ajoutez un instantané courant lorsque c'est utile. Réécrire le premier message à chaque tour invalide le suffixe réutilisable. Ajouter l'instantané à la suite préserve les messages antérieurs, sous réserve des seuils, de la durée du cache et des points de rupture. Respectez les frontières de messages après les résultats d'outils requis, et vérifiez les déclarations d'état avant de les utiliser pour accepter le travail. L'[exemple de scratchpad](./core/context-engineering.md#scratchpad-pattern) montre l'assemblage des messages, sans démontrer une persistance ou un succès de cache mesuré.
 
-**Bugs de cache connus (v2.1.69+)**
+**Diagnostiquer les réécritures de cache**
 
-Deux bugs actifs cassent silencieusement la mise en cache sur v2.1.69+. Appliquez ces contournements immédiatement :
+Claude Code peut relire un préfixe identique à la reprise tant que son entrée de cache est valide. Pour diagnostiquer un échec, vérifiez la version installée et les compteurs de tokens.
 
-- **--resume/--continue** provoque une reconstruction complète du cache (ratio de succès 0 %) à chaque reprise car le JSONL de session supprime les enregistrements d'outils différés avant l'écriture. Contournement : évitez `--resume` jusqu'à correction.
-- **L'en-tête de facturation par session** injecte un hash unique comme premier bloc d'invite système, provoquant un échec à froid à chaque démarrage de session et appel de sous-agent. Contournement : `"CLAUDE_CODE_ATTRIBUTION_HEADER": "false"` dans `~/.claude/settings.json`.
+- **Versions antérieures :** la régression liée aux outils différés a été corrigée en v2.1.90 et celle liée aux pièces jointes en v2.1.97.
+- **Requêtes modifiées :** comparez le modèle, les définitions d'outils, le prompt système et la conversation enregistrée avant de modifier les réglages du client.
 
-Voir [Known Issues → Prompt Cache Bugs](core/known-issues.md) et exécutez `/check-cache-bugs` pour un audit complet.
+Voir les [notes historiques](core/known-issues.md) et la [bifurcation de session](#bifurcation-de-session) pour les cas documentés.
 
 > Documentation : [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 
@@ -9116,8 +9116,6 @@ Claude Code fournit environ 100 commandes intégrées. La liste complète par ca
 
 La bifurcation de session crée une nouvelle session indépendante qui démarre à partir d'un point existant de l'historique. Utilisez-la lorsque vous atteignez un point de décision et souhaitez explorer deux directions sans repartir de zéro.
 
-**Deux façons de bifurquer :**
-
 ```bash
 # From inside an active session
 /branch
@@ -9126,14 +9124,16 @@ La bifurcation de session crée une nouvelle session indépendante qui démarre 
 claude --resume <session-id> --fork-session
 ```
 
-`/branch` a été ajouté en v2.1.77, succédant à `/fork`. Les deux ont ensuite divergé : depuis v2.1.212, `/branch` vous place dans la copie, `/fork` copie la conversation dans une session distincte en arrière-plan qui fonctionne indépendamment, et `/subtask` confie une tâche annexe à un sous-agent issu d'un fork qui rapporte son résultat dans cette conversation.
+`/branch` vous place dans la copie. Si la vue des agents est activée, `/fork` lance une session distincte en arrière-plan. Si elle est désactivée, `/fork` lance un sous-agent forké. Si la vue des agents est activée, `/subtask` confie une tâche annexe à un sous-agent forké qui rapporte son résultat dans cette conversation. Voir la [référence des commandes](https://code.claude.com/docs/en/commands).
+
+Un sous-agent forké peut relire le cache encore valide du parent dès sa première requête, puisqu'il reprend le modèle, les outils, le prompt système et la conversation. Claude Code documente aussi la préservation du préfixe pour la copie en arrière-plan créée par `/fork`. Un sous-agent neuf construit son propre contexte et son cache. L'option CLI `--fork-session` crée un nouvel identifiant à la reprise. Si le coût compte, vérifiez les lectures du cache pour ce mode. Voir [sous-agents et cache](https://code.claude.com/docs/en/prompt-caching#subagents-and-the-cache), la [référence CLI](https://code.claude.com/docs/en/cli-reference) et le [partage du cache entre agents d'un workflow](./workflows/dynamic-workflows.md#prompt-caching-in-a-fan-out).
 
 **Quand bifurquer plutôt que redémarrer :**
 - Vous êtes dans un état fonctionnel et souhaitez explorer un refactoring risqué sans le perdre
 - Vous souhaitez essayer deux approches différentes du même problème en parallèle
 - Vous avez trouvé un bon point de contrôle en cours de session et souhaitez en partir pour tester une hypothèse
 
-**Après la bifurcation**, les deux branches sont indépendantes : les modifications dans l'une n'affectent pas l'autre. Reprenez l'une ou l'autre ultérieurement avec `claude --resume` et le sélecteur de session interactif.
+**Après la bifurcation**, les historiques divergent, mais les sessions peuvent encore partager les mêmes fichiers et ressources externes. Utilisez des worktrees distincts si les modifications doivent être isolées. Reprenez l'une ou l'autre conversation avec `claude --resume` et le sélecteur de session interactif.
 
 **Conseil** : exécutez `/rename` avant de bifurquer pour pouvoir distinguer les deux branches dans le sélecteur.
 
@@ -24109,18 +24109,18 @@ Format:
 Only include patterns with 2+ occurrences. Skip one-off corrections."
 ```
 
-Le champ confidence est important. Un pattern apparu deux fois sur deux sessions peut être une coïncidence ; un qui est apparu cinq fois sur des fichiers différents et des jours différents représente une lacune systématique dans votre contexte.
+Traitez la confiance proposée et la fréquence comme des pistes. Vérifiez les cas avant de conclure à un défaut récurrent ou à une instruction manquante.
 
 ### Ce qui est Promu vs. Ce qui est Écarté
 
-L'extraction produit des candidats. La promotion reste manuelle :
+Classez les candidats par fréquence et conséquence. Avant de promouvoir une règle, définissez son périmètre, conservez les exceptions valides et testez-la sur des cas réservés avec et sans défaut. Le [processus de Roblox](https://arxiv.org/html/2612.17494v1#S4.SS1) associe aux règles leurs raisons, exemples et exceptions, puis les teste sur des PR historiques avant leur déploiement.
 
-| Type de pattern | Action |
+| Signal | Que tester avant promotion |
 |---|---|
-| Récurrent 4+ fois, même type d'erreur | Promouvoir immédiatement en règle CLAUDE.md |
-| Récurrent 2-3 fois, lié à un type de fichier spécifique | Ajouter à une règle ciblée dans `.claude/rules/` |
-| Apparu une fois, très spécifique | Écarter : correction ponctuelle, pas un pattern |
-| Apparu une fois, coût élevé si répété | Ajouter à `.claude/rules/` avec une note |
+| Même défaut dans plusieurs contextes | Tester une règle de dépôt sur des cas concernés et valides |
+| Même défaut limité à un type de fichier ou à un chemin | Tester une règle avec un filtre de fichiers explicite |
+| Correction ponctuelle et ciblée | Conserver le cas s'il risque de se répéter et réunir d'autres preuves |
+| Défaut isolé aux conséquences graves | Écrire un cas de régression et tester un contrôle exécutable si l'invariant le permet |
 
 La règle doit encoder la *contrainte*, pas la *correction*. « Ne pas utiliser de tirets em dans les fichiers en prose » est une bonne règle. « Corriger le tiret em à la ligne 47 de guide.md » n'en est pas une.
 
@@ -24128,19 +24128,19 @@ La règle doit encoder la *contrainte*, pas la *correction*. « Ne pas utiliser 
 
 Le diff entre les tours 1 et 2 répond à une question différente de celle des commentaires eux-mêmes. Les commentaires vous disent ce qui était incorrect. Le diff vous dit si l'agent a compris la correction et l'a appliquée correctement.
 
-Si vous avez signalé un problème au tour 1 et que le diff montre qu'il a été traité, cette correction n'a peut-être pas besoin d'une règle : l'agent a compris et s'est adapté. Si vous avez signalé le même problème et que le diff ne montre aucun changement (ou un changement partiel), ce pattern appartient à CLAUDE.md. L'agent ne peut pas l'inférer de manière fiable depuis le contexte du prompt seul.
+Si le diff montre que le problème a été traité, vérifiez le comportement corrigé. Une correction répétée ou partielle mérite une enquête. Vérifiez si la cause tient à une règle absente, à un contexte manquant ou à un défaut qu'un test peut détecter.
 
-C'est l'étape de vérification qui distingue l'optimisation par révision de la simple capture par instinct. Vous n'observez pas seulement, vous testez si une instruction explicite était suffisante, et vous l'encodez comme règle permanente quand elle ne l'était pas.
+Le diff permet de vérifier la correction en cours. Un cas réservé permet de vérifier que la règle proposée s'applique à un nouveau changement.
 
 ### Mise en Place Pratique
 
 1. Installer crit : `brew install crit && crit install claude-code`
 2. Effectuer un cycle de révision après toute session Claude Code multi-itérations
 3. Après 3-5 sessions, exporter les fils de commentaires et lancer le prompt d'extraction ci-dessus
-4. Promouvoir 0-2 règles par semaine vers CLAUDE.md ou `.claude/rules/`
-5. Écarter le reste : les règles candidates qui n'ont pas atteint le seuil ont déjà rempli leur rôle
+4. Comparer la règle ou le contrôle sur des cas réservés avec et sans défaut
+5. Le promouvoir avec un responsable et un périmètre s'il respecte les critères prévus de détection et de faux positifs
 
-**L'effet de capitalisation** : chaque règle ajoutée à partir du retour de révision supprime une classe de corrections des sessions futures. Après quelques mois, les commentaires de révision passent de « vous avez fait X de manière incorrecte » à « c'est une question de conception », ce qui signale que les patterns mécaniques sont couverts et que les lacunes restantes requièrent du jugement.
+Suivez la récurrence des défauts et les fausses alertes après la promotion. Révisez ou retirez la règle si ses hypothèses changent ou si elle signale des changements valides.
 
 > **Outil** : [crit by tomasz-tomczyk](https://github.com/tomasz-tomczyk/crit), MIT, maintenance active, support natif `crit install claude-code`.
 

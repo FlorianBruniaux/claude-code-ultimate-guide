@@ -1892,7 +1892,7 @@ Measure each category at the rate for the actual model and billing path. With a 
 
 Team-level perspective: in a Slack community survey of Claude Code power users (May 2026), individual heavy users reported 300-430M tokens per day on complex agentic workflows; median team usage ran closer to 40K tokens per request across a mixed team (simple and complex tasks combined), with heavy users reaching 85K+.
 
-Sub-agents shift the math. Each sub-agent operates in a shorter, focused context window, so per-agent token cost is lower. Total cost across all agents in a complex workflow is typically higher than a single long session because you are spawning many agents. What improves is quality and parallelism, not raw token efficiency.
+Choose the context boundary according to the job. Continue in the parent when the work depends on its preceding decisions. Fork when the side task needs the same history and can reuse a warm prefix. Start a fresh subagent when a small brief is enough or the reviewer should form a judgment without the author's reasoning. Compare the delegate's input, output and coordination costs with the turns it saves the parent. [Saad et al.](https://arxiv.org/html/2612.02273v1) observed lower median API spending with delegates in their code-review configurations, mainly alongside shorter orchestrator trajectories. The study does not isolate cache effects or establish quality equivalence. See the [fork behavior](../ultimate-guide.md#session-forking) and the [parallel-review comparison](../workflows/multi-provider-code-review.md#shared-prefixes-for-parallel-reviewers).
 
 ### What counts as fixed context
 

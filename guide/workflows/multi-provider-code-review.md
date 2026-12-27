@@ -108,6 +108,14 @@ A single review pass over a 150-file PR either times out or spreads the model's 
 
 This keeps the same prompt file (`code-review.md`) as the source of truth for review criteria, only the scope changes per matrix job, via `append_system_prompt` restricting each batch to its domain's file globs. No duplicated review logic to maintain between the small-PR and large-PR paths.
 
+### Shared prefixes for parallel reviewers
+
+When several reviewers use the same material, price a shared prefix against targeted diffs. In [Roblox's December 2026 preprint, §7.3](https://arxiv.org/html/2612.17494v1#S7.SS3), a custom harness put the byte-identical full PR diff before each rule's instructions and enforced file scope outside the prompts. A small request wrote the common prefix before the harness launched the reviewers. Roblox reports that cache reads rose from 76% to 90% of the specialist agents' input tokens and that cost per input token fell by roughly 40%. The reported reduction of more than 86% in average cost per review also includes changes to the runtime and Git checkout.
+
+[Cloudflare's October 2026 account](https://blog.cloudflare.com/obsessive-inference-optimization/) describes a related schedule. The first reviewer made a normal request, and the next two waited up to 20 seconds for its response to start. Cloudflare estimates a saving of about $0.09 per reviewer from sharing the prefix. Across its broader rollout, a higher cache-read share initially coincided with higher cost per review as token volume and the model mix changed.
+
+Replay the same base and head revisions with scoped diffs and with a shared diff. Hold reviewer rules, model and effort constant within each comparison. Test a cold diff and a repeat within the cache lifetime. Count the warmup request, cache writes and reads, uncached input, output, retries and later turns. Compare total billed cost and p95 latency per PR alongside known serious defects found and false alarms on clean changes. Repeated reads of a large diff can outweigh the saving when each reviewer needs only a small slice. Cache reuse depends on request compatibility within a model and provider scope. Keep reviewer judgments separate when the job calls for an independent pass. See [Claude Code workflow fan-out](./dynamic-workflows.md#prompt-caching-in-a-fan-out) for the documented product behavior.
+
 ---
 
 ## Cutting redundant reviews: Delta-Review

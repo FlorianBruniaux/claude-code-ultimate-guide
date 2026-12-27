@@ -2370,14 +2370,14 @@ Across requests, divide cache-read tokens by the sum of those three categories t
 
 Keep durable task state in a controller-owned record, then append a current snapshot when needed. Rewriting the first message on every turn invalidates the reusable suffix. Appending preserves earlier messages, subject to cache eligibility, lifetime, and breakpoint placement. Append only at valid message boundaries after required tool results, and verify state claims before using them for acceptance. The [scratchpad example](./core/context-engineering.md#scratchpad-pattern) demonstrates message assembly, not persistence or a measured cache hit.
 
-**Known cache bugs (v2.1.69+)**
+**Diagnosing unexpected cache writes**
 
-Two active bugs silently break caching on v2.1.69+. Apply these workarounds immediately:
+Claude Code can reuse an unchanged prefix on resume while the cache entry is still valid. Diagnose a miss using your installed version and measured token counters.
 
-- **--resume/--continue** causes a full cache rebuild (0% hit ratio) on every resume because session JSONL strips deferred tool records before write. Workaround: avoid `--resume` until fixed.
-- **Per-session billing header** injects a unique hash as the first system prompt block, causing a cold miss on every session start and subagent call. Workaround: `"CLAUDE_CODE_ATTRIBUTION_HEADER": "false"` in `~/.claude/settings.json`.
+- **Older releases:** the deferred-tools resume regression was fixed in v2.1.90 and the attachment-related miss in v2.1.97.
+- **Changed requests:** compare the model, tool definitions, system prompt and saved conversation before changing client settings.
 
-See [Known Issues → Prompt Cache Bugs](core/known-issues.md) and run `/check-cache-bugs` for a full audit.
+See the [historical issue notes](core/known-issues.md) for prior reports and [session forking](#session-forking) for the documented cache boundaries.
 
 > Docs: [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 
@@ -8960,8 +8960,6 @@ Claude Code ships with roughly 100 built-in commands. The full categorized list 
 
 Session forking creates a new independent session that starts from an existing point in history. Use it when you hit a decision point and want to explore two directions without restarting from scratch.
 
-**Two ways to fork:**
-
 ```bash
 # From inside an active session
 /branch
@@ -8970,7 +8968,9 @@ Session forking creates a new independent session that starts from an existing p
 claude --resume <session-id> --fork-session
 ```
 
-`/branch` was added in v2.1.77, taking over from `/fork`. The two have since diverged: as of v2.1.212, `/branch` switches you into the copy, `/fork` copies the conversation into a separate background session that runs on its own, and `/subtask` hands a side task to a forked subagent whose result comes back into this conversation.
+`/branch` switches you into the copy. With agent view enabled, `/fork` starts a separate background session. With agent view off, `/fork` starts a forked subagent. With agent view enabled, `/subtask` hands a side task to a forked subagent whose result comes back into this conversation. See [Claude Code commands](https://code.claude.com/docs/en/commands).
+
+A forked subagent can read the parent's warm prompt cache on its first request because it inherits the model, tools, system prompt and conversation. Claude Code also documents prefix preservation for the background `/fork` copy. A fresh subagent builds its own context and cache. The CLI's `--fork-session` creates a new session ID on resume. Check actual cache reads for that path if cost matters. See [subagents and cache](https://code.claude.com/docs/en/prompt-caching#subagents-and-the-cache), the [CLI reference](https://code.claude.com/docs/en/cli-reference) and [cache sharing between workflow agents](./workflows/dynamic-workflows.md#prompt-caching-in-a-fan-out).
 
 **When to fork instead of restart:**
 - You're at a working state and want to explore a risky refactor without losing it
@@ -23605,18 +23605,18 @@ Format:
 Only include patterns with 2+ occurrences. Skip one-off corrections."
 ```
 
-The confidence field matters. A pattern that appeared twice across two sessions might be coincidence; one that appeared five times across different files and different days is a systematic gap in your context.
+Treat the proposed confidence and recurrence as leads. Check the underlying cases before inferring a recurring defect or finding an instruction gap.
 
 ### What Gets Promoted vs. What Gets Discarded
 
-The extraction produces candidates. The promotion stays manual:
+Prioritize candidates by recurrence and consequence. Before promotion, define where the rule applies, preserve legitimate exceptions, and try it on reserved positive and clean cases. [Roblox's exemplar process](https://arxiv.org/html/2612.17494v1#S4.SS1) pairs rules and rationale with examples and exceptions, then tests them on historical pull requests before rollout.
 
-| Pattern type | Action |
+| Signal | What to test before promotion |
 |---|---|
-| Recurs 4+ times, same type of mistake | Promote to CLAUDE.md rule immediately |
-| Recurs 2-3 times, related to a specific file type | Add to `.claude/rules/` scoped rule |
-| Appeared once, highly specific | Discard: one-off correction, not a pattern |
-| Appeared once, high cost if repeated | Add to `.claude/rules/` with a note |
+| Same defect in several contexts | Test a project-wide rule across affected and valid cases |
+| Same defect limited to a file type or path | Test a scoped rule with an explicit file filter |
+| One narrow correction | Record the case if it may recur and keep gathering evidence |
+| One high-consequence defect | Write a regression case and test an executable check if the invariant permits it |
 
 The rule should encode the *constraint*, not the *correction*. "Don't use em dashes in prose files" is a good rule. "Fix the em dash on line 47 of guide.md" is not.
 
@@ -23624,19 +23624,19 @@ The rule should encode the *constraint*, not the *correction*. "Don't use em das
 
 The diff between rounds 1 and 2 answers a different question than the comments themselves. Comments tell you what was wrong. The diff tells you whether the agent understood the correction and applied it correctly.
 
-If you flagged an issue in round 1 and the diff shows it was addressed, that correction may not need a rule: the agent understood and adapted. If you flagged the same issue and the diff shows no change (or a partial change), that pattern belongs in CLAUDE.md. The agent cannot reliably infer it from prompt context alone.
+If the diff shows the issue was addressed, verify the corrected behavior. A repeated or partial correction is a candidate for investigation. Check whether the cause was a missing rule, missing context or a defect that a test can catch.
 
-This is the verification step that distinguishes review-driven optimization from pure instinct capture. You're not just observing, you're testing whether an explicit instruction was sufficient, and encoding it as a permanent rule when it wasn't.
+The diff tests the current correction. A reserved case tests whether a proposed rule generalizes to a new change.
 
 ### Practical Setup
 
 1. Install crit: `brew install crit && crit install claude-code`
 2. Run a review cycle after any multi-iteration Claude Code session
 3. After 3-5 sessions, dump comment threads and run the extraction prompt above
-4. Promote 0-2 rules per week to CLAUDE.md or `.claude/rules/`
-5. Discard the rest: candidate rules that didn't reach threshold have already served their purpose
+4. Compare a candidate rule or check on reserved positive and clean cases
+5. Promote it with an owner and scope if it meets the agreed detection and false-alarm criteria
 
-**The compounding effect**: each rule added from review feedback removes a class of corrections from future sessions. After a few months, the review comments shift from "you did X wrong" to "this is a design question," which signals that the mechanical patterns are covered and the remaining gaps require judgment.
+Track recurrence and false alarms after promotion. Revise or remove a rule when its assumptions change or when it flags valid work.
 
 > **Tool**: [crit by tomasz-tomczyk](https://github.com/tomasz-tomczyk/crit), MIT, active maintenance, native `crit install claude-code` support.
 
