@@ -10,7 +10,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - Add Depot under cloud sandboxes in the sandbox isolation guide, covering data flow, the unrestricted default network and the limits of snapshots. Not added to the quick-pick table or the comparison matrix.
 
+### Reviewed full-guide downloads
+
+- Publish the verified English and French PDF/EPUB editions from the cache and review update. Refresh the four artifact URLs, hashes and build provenance; retain the other publication entries.
+
 ### Reference links
+
+- Removed the unavailable AIEvals mirror from the local inference comparison. Vals' original Terminal-Bench 4.0 leaderboard supports all the cited scores, including GLM-5.3.
 
 - Corrected the Copilot study references in the learning guide, the English and French verification advice and the whitepaper sources. The cited studies address task time and security weaknesses.
 
@@ -78,6 +84,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Software factory qualification
 
 - Add a two-request smoke test for shared intake, workload identity, recovery and an independent merge gate. Use Emmanuel Sciara's Dev With AI talk to clarify the boundary between a harness, a workflow and the controls that apply across runs.
+
+### AgentMemory source refresh
+
+- Refresh Memory Systems from AgentMemory v0.9.36 documentation: storage, capture and injection defaults, opt-in workspaces, task/job leases and source provenance. Separate historical any-hit scores from strict all-source retrieval recall and provide rollout checks.
+
+### Prompt caching across parallel reviewers
+
+- Document shared diff prefixes and cache warmup using the Roblox and Cloudflare cases. Add Claude Code workflow cache boundaries, fork guidance, and a per-request verification procedure.
+- Extend the comparison to delegation economics, review metrics and risk-gated delivery. Qualify how recurring review feedback becomes a tested repository rule in the English and French guides.
+- Provide protocols for request-compatibility probes and a held-out comparison of whole-review cost, latency, defect recall and false alarms.
+- Synchronize translation provenance and MCP exports for the reviewed English/French delta, preserving the earlier full-refresh date.
 
 ### airgap source-qualified cloud entry
 

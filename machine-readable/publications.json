@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "guide_version": "3.47.0",
-  "built_at": "2026-12-12T20:59:39Z",
-  "source_commit": "c7b96020ff043cb5ae5da838300ea7933aadc1e8",
+  "built_at": "2026-12-27T15:02:18.073723+00:00",
+  "source_commit": "c79577fba807d0eea18a42c19db65bd1afa0f9fb",
   "runtime": {
     "quarto": "1.11.9",
     "typst": "typst 0.15.1 (9dfd3a08)",
@@ -1198,39 +1198,47 @@
       "collection": "guides",
       "language": "en",
       "source": "whitepapers/guide-export.qmd",
-      "sha256": "8d3508bc390c53f1d64c71b001c23935b98d4b38caee4b23cc282d1ce236b877",
-      "bytes": 1166917,
+      "sha256": "da0004be382597c71ae3133bd4f2885d2127b74c5485a3a877f590c48fe7bfe2",
+      "bytes": 1167297,
       "format": "epub",
-      "url": "https://cc.bruniaux.com/ebooks/epub/en/ultimate-guide.epub"
+      "url": "https://cc.bruniaux.com/ebooks/epub/en/ultimate-guide.epub",
+      "source_commit": "c79577fba807d0eea18a42c19db65bd1afa0f9fb",
+      "built_at": "2026-12-27T15:02:18.073723+00:00"
     },
     {
       "collection": "guides",
       "language": "en",
       "source": "whitepapers/guide-export.qmd",
-      "sha256": "03dc6e079320de4a97096ecc32d69633be9297f25949d71bf3376137ad49e0df",
-      "bytes": 11233367,
+      "sha256": "70bcf3aaa5dae3717b1e90a2ed8e3be73ca98d3751cf5622d38c0cb02cdee91a",
+      "bytes": 11239723,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/ultimate-guide.en.v3.47.0.03dc6e079320.pdf",
-      "pages": 543
+      "url": "https://www.florian.bruniaux.com/guides/ultimate-guide.en.v3.47.0.70bcf3aaa5da.pdf",
+      "pages": 543,
+      "source_commit": "c79577fba807d0eea18a42c19db65bd1afa0f9fb",
+      "built_at": "2026-12-27T15:02:18.073723+00:00"
     },
     {
       "collection": "guides",
       "language": "fr",
       "source": "whitepapers/guide-export-fr.qmd",
-      "sha256": "f1361d0bfad6808d9e744109aa46d399c8f458c19d5fe23b1d4559d5fb1804db",
-      "bytes": 1234544,
+      "sha256": "36b070eea0c4357a1cf3d80169d273b67c97fcbf4a5cad856e127437f2cd0446",
+      "bytes": 1234910,
       "format": "epub",
-      "url": "https://cc.bruniaux.com/ebooks/epub/fr/ultimate-guide.epub"
+      "url": "https://cc.bruniaux.com/ebooks/epub/fr/ultimate-guide.epub",
+      "source_commit": "c79577fba807d0eea18a42c19db65bd1afa0f9fb",
+      "built_at": "2026-12-27T15:02:18.073723+00:00"
     },
     {
       "collection": "guides",
       "language": "fr",
       "source": "whitepapers/guide-export-fr.qmd",
-      "sha256": "c2a6baa66363535538148434930f80811c929f42189f08819cc5166353c413a5",
-      "bytes": 11736044,
+      "sha256": "0f3c1f8bba1a943dd3fbb14b609fea8a417f7b65c0db5ee2ce2d3f9dcc8c8a4c",
+      "bytes": 11744570,
       "format": "pdf",
-      "url": "https://florian.bruniaux.com/guides/ultimate-guide.fr.v3.47.0.c2a6baa66363.pdf",
-      "pages": 577
+      "url": "https://www.florian.bruniaux.com/guides/ultimate-guide.fr.v3.47.0.0f3c1f8bba1a.pdf",
+      "pages": 578,
+      "source_commit": "c79577fba807d0eea18a42c19db65bd1afa0f9fb",
+      "built_at": "2026-12-27T15:02:18.073723+00:00"
     },
     {
       "collection": "whitepapers",
@@ -1780,5 +1788,8 @@
       "bytes": 1007772,
       "items": 22
     }
+  ],
+  "build_scope": [
+    "guides"
   ]
 }
