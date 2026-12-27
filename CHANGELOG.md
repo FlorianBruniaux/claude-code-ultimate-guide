@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Reviewed full-guide downloads
+
+- Publish the verified English and French PDF/EPUB editions from the cache and review update. Refresh the four artifact URLs, hashes and build provenance; retain the other publication entries.
+
+
 ### Reference links
 
 - Removed the unavailable AIEvals mirror from the local inference comparison. Vals' original Terminal-Bench 4.0 leaderboard supports all the cited scores, including GLM-5.3.
