@@ -92,6 +92,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Extend the comparison to delegation economics, review metrics and risk-gated delivery. Qualify how recurring review feedback becomes a tested repository rule in the English and French guides.
 - Provide protocols for request-compatibility probes and a held-out comparison of whole-review cost, latency, defect recall and false alarms.
 - Synchronize translation provenance and MCP exports for the reviewed English/French delta, preserving the earlier full-refresh date.
+- Restore the French sentence stating that a session fork is neither a filesystem snapshot nor a sandbox, matching the English guide. The French PDF/EPUB downloads predate this sentence.
 
 ### airgap source-qualified cloud entry
 

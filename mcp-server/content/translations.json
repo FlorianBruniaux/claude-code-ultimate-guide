@@ -57,7 +57,7 @@
         "version": "3.47.0"
       },
       "artifact": {
-        "sha256": "54f9fcc95b774bbe8bb0c36032d5352eeb85b4c6d6b4325f9ccb5d416d2deb9b",
+        "sha256": "3caf6591be84e03eec7fcc65ba0e414f49c6187663735a068a6e11edbf7cc4da",
         "last_change_commit": "4003c78dd22df18cf95fcdbe48ba31ef7ff770b2"
       },
       "coverage": {

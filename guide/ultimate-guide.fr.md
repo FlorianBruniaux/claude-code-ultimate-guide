@@ -9133,7 +9133,7 @@ Un sous-agent forké peut relire le cache encore valide du parent dès sa premi�
 - Vous souhaitez essayer deux approches différentes du même problème en parallèle
 - Vous avez trouvé un bon point de contrôle en cours de session et souhaitez en partir pour tester une hypothèse
 
-**Après la bifurcation**, les historiques divergent, mais les sessions peuvent encore partager les mêmes fichiers et ressources externes. Utilisez des worktrees distincts si les modifications doivent être isolées. Reprenez l'une ou l'autre conversation avec `claude --resume` et le sélecteur de session interactif.
+**Après la bifurcation**, les historiques divergent, mais les sessions peuvent encore partager les mêmes fichiers et ressources externes. Une bifurcation n'est ni un instantané du système de fichiers ni une sandbox. Utilisez des worktrees distincts si les modifications doivent être isolées. Reprenez l'une ou l'autre conversation avec `claude --resume` et le sélecteur de session interactif.
 
 **Conseil** : exécutez `/rename` avant de bifurquer pour pouvoir distinguer les deux branches dans le sélecteur.
 
