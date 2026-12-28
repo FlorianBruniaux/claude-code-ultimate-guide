@@ -10,6 +10,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - Add v2.1.354 and v2.1.358 measurements of `Read(./.env)` and Bash to the [sandbox guide](guide/security/sandbox-native.md#3-filesystem-isolation): 6 of 41 shell commands still read the file with the rule, none with the rule and the sandbox. Note that the sandbox alone does not stop the Read tool, and add two commands to check both settings.
 
+### Guide navigation
+
+- **Changelog**: Keep the latest updates on the page and load older release notes when readers expand a version or follow its direct link.
+- **Search descriptions**: Clarify the choices covered by Memory Systems and the MCP Servers chapter.
+
 ### Claude Code against a local MLX server
 
 - Add a short [local MLX section](guide/ecosystem/local-vs-cloud-inference.md#claude-code-against-a-local-mlx-server): Claude Code needs a server that accepts Anthropic Messages requests, and Rapid-MLX answers them directly on Apple Silicon. One smoke run with a 4B model is reported with its failure case; no throughput is claimed. Contributed by the Rapid-MLX maintainer.

@@ -1,6 +1,6 @@
 ---
 title: "Memory Systems"
-description: "Complete guide to memory in Claude Code: native stack, cross-session tools, team sharing, multi-agent coordination, architecture patterns, risks, and decision frameworks. Canonical reference consolidating all fragmented memory content."
+description: "Compare CLAUDE.md, auto memory and MCP tools for Claude Code. Choose what to keep across sessions, what to share with your team and what to leave out."
 tags: [memory, claude-md, auto-memory, auto-dream, mcp, cross-session, team, multi-agent, architecture, security]
 ---
 
