@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### MCP server composition check
+
+- Add "Check how configured servers combine" to Security Hardening §1.1: why per-server vetting misses the lethal trifecta across servers in one session, the three legs as MCP tools, and how one browser automation server can hold all three. Suggested in #151.
+
 ### Claude Code against a local MLX server
 
 - Add a short [local MLX section](guide/ecosystem/local-vs-cloud-inference.md#claude-code-against-a-local-mlx-server): Claude Code needs a server that accepts Anthropic Messages requests, and Rapid-MLX answers them directly on Apple Silicon. One smoke run with a 4B model is reported with its failure case; no throughput is claimed. Contributed by the Rapid-MLX maintainer.
