@@ -242,6 +242,16 @@ Re-run the probe after the change.
 - On 2.1.220, a project `.env` covered by `Read(**/.env*)` in `permissions.deny` was read by `cat .env` five times out of five, while `~/.npmrc`, covered by `sandbox.credentials.files`, returned `Operation not permitted` five times out of five.
 - On a September 2026 build after v2.1.236, `ls -la` and `test -f` on a project `.env` covered by the same kind of rule returned `Operation not permitted`.
 - On v2.1.302, `wc -c` on a `.env` outside the project directory, covered by `Read(**/.env)` in user settings, read the file.
+- On v2.1.354 (Linux, permission prompts off), with `Read(./.env)` in the project settings: of 41 shell commands that read the project's `.env` without the rule, 6 still read it, all 6 with a shell variable on the line. In a follow-up `cat .env` was refused and `cat .env; echo "$FOO"` was not. With the sandbox on (`failIfUnavailable: true`, `allowUnsandboxedCommands: false`) and `./.env` in `sandbox.credentials.files` as well, none of the 41 read it. A second run on v2.1.358 gave the same numbers ([data and settings](https://github.com/Balistid/balistid-lab/tree/f34d4bf227b216ed277e617fe8c64b80f9c21df8/experiments/2026-12-22-env-guards)).
+
+**The sandbox alone is not enough either.** It covers shell commands. On v2.1.354, with the sandbox on and `./.env` in `sandbox.credentials.files` but no `Read` rule, the Read tool still opened the file. You need both settings.
+
+To check both, start Claude Code in the folder with the `.env` and ask it to run these two commands. They print a size, not the content:
+
+- `wc -c .env` should be refused with "has been denied". That is the rule. "Permission denied" here is the sandbox, and the rule does not work.
+- `wc -c .env; echo "$FOO"` should print "Permission denied" (on macOS perhaps "Operation not permitted"). That is the sandbox.
+
+Any other answer, such as a number, means that the check did not pass. This was tested on Linux with v2.1.354 and v2.1.355 and permission prompts off. With prompts on, the second command stops for approval first.
 
 What stays true across versions: `sandbox.credentials.files` and `sandbox.filesystem.denyRead` are the mechanisms the sandbox documents for blocking reads, and `credentials` resolves explicit paths. For `.env` files scattered across projects, add a `filesystem.denyRead` wildcard such as `~/**/.env` and verify it with a sandboxed `cat`, or keep a `PreToolUse` hook on Bash as a second layer. Scope that hook to the readers that print or copy (`cat`, `head`, `grep`, `base64`, `cp`) and leave `source .env` alone, otherwise you break the normal way developers load their own variables.
 

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### `.env` read rules and the sandbox
+
+- Add v2.1.354 and v2.1.358 measurements of `Read(./.env)` and Bash to the [sandbox guide](guide/security/sandbox-native.md#3-filesystem-isolation): 6 of 41 shell commands still read the file with the rule, none with the rule and the sandbox. Note that the sandbox alone does not stop the Read tool, and add two commands to check both settings.
+
 ### Guide navigation
 
 - **Changelog**: Keep the latest updates on the page and load older release notes when readers expand a version or follow its direct link.
