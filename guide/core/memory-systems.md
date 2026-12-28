@@ -810,13 +810,15 @@ This is Pattern B (Option 1) from the implementation patterns: no additional con
 
 ### 4.6 Team-native tools (2026)
 
-Three tools designed specifically for multi-user scenarios, all released in 2026. Insufficient community feedback for confident recommendations.
+Four tools designed specifically for multi-user scenarios, all recent. Insufficient community feedback for confident recommendations.
 
 **Memlord** (memlord.com): self-hosted, full user isolation, shared workspaces with invite links. Multi-user is a first-class architectural feature, not a configuration option. Stars unknown, recently launched.
 
 **Pindoc** (community listing, PulseMCP): "Code-pinned team memory for AI coding agents." Typed artifacts, MCP-native, self-hosting. Released April 2026. [UNVERIFIED: repo handle not independently confirmed]
 
 **Artel** (NicolasPrimeau): "Self-hosted shared memory and coordination mesh for AI agent fleets, with semantic search, task management, and async coordination." Released May 2026, 7 stars as of the 2026-07-27 check (originally listed at 210 stars at launch, a drop worth flagging: treat early-listing counts on brand-new repos with caution rather than as a stable adoption signal).
+
+**ClickHouse Loom** ([v1.4.2](https://github.com/ClickHouse/loom/tree/v1.4.2), Apache-2.0): self-hosted team memory server for coding agents, stored in ClickHouse. Every read is scoped to a [namespace](https://github.com/ClickHouse/loom/blob/v1.4.2/docs/features/namespaces-and-sharing.md), and every call carries one [JWT](https://github.com/ClickHouse/loom/blob/v1.4.2/docs/guides/tokens-and-grants.md) that fixes the caller, the org and the namespaces it may read. Adoption [telemetry](https://github.com/ClickHouse/loom/blob/v1.4.2/docs/features/observability/telemetry.md#self-hosted-adoption) is on by default and reports contact email domains, not full addresses; `LOOM_ADOPTION_TELEMETRY_ENABLED=false` on every replica turns it off. Docs reviewed at the v1.4.2 tag, not installed or run. The contributor works at ClickHouse.
 
 Memlord has the clearest multi-user model from available information. Artel targets agent fleet coordination most directly. Neither is ready for production CC use without personal evaluation.
 
