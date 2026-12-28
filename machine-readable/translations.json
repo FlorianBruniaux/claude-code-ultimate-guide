@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27",
-  "measured_at_commit": "4003c78dd22df18cf95fcdbe48ba31ef7ff770b2",
+  "checked_at": "2026-12-28",
+  "measured_at_commit": "272671563fe654fa088540c99d4a094c25ec6bba",
   "official_scope": "Maintained by the Claude Code Ultimate Guide project; not official Anthropic documentation.",
   "policy": {
     "canonical_language": "en",
@@ -21,10 +21,10 @@
     "maintainer": "Florian Bruniaux",
     "status": "official",
     "version": "3.47.0",
-    "sha256": "a382c4aa92bb52f5e829152874d48ac3124a8bdc27b6260ec47ddf64a6717c4d",
+    "sha256": "c8af746cb3ce5d55755743e18f611a06a8f2f36435679821cadd87d1c02a13fb",
     "source": {
-      "commit": "4003c78dd22df18cf95fcdbe48ba31ef7ff770b2",
-      "sha256": "a382c4aa92bb52f5e829152874d48ac3124a8bdc27b6260ec47ddf64a6717c4d",
+      "commit": "f3d8f2b05a8bf681dba22e8060fa3e6efc63a03a",
+      "sha256": "c8af746cb3ce5d55755743e18f611a06a8f2f36435679821cadd87d1c02a13fb",
       "commit_evidence": "latest_commit_touching_canonical_guide"
     },
     "coverage": {
@@ -48,16 +48,16 @@
       "status": "official",
       "official": true,
       "version": "3.47.0",
-      "last_checked_at": "2026-12-27",
-      "last_full_refresh_at": "2026-12-11",
+      "last_checked_at": "2026-12-28",
+      "last_full_refresh_at": "2026-12-28",
       "sync_state": "current",
       "translated_from": {
-        "commit": "4003c78dd22df18cf95fcdbe48ba31ef7ff770b2",
-        "sha256": "a382c4aa92bb52f5e829152874d48ac3124a8bdc27b6260ec47ddf64a6717c4d",
-        "version": "3.47.0"
+        "version": "3.47.0",
+        "commit": "272671563fe654fa088540c99d4a094c25ec6bba",
+        "sha256": "c8af746cb3ce5d55755743e18f611a06a8f2f36435679821cadd87d1c02a13fb"
       },
       "artifact": {
-        "sha256": "3caf6591be84e03eec7fcc65ba0e414f49c6187663735a068a6e11edbf7cc4da",
+        "sha256": "a38be716debd47da653dd77a6d2abd24b84a3cedddab9b0ddb40986db3f18d88",
         "last_change_commit": "4003c78dd22df18cf95fcdbe48ba31ef7ff770b2"
       },
       "coverage": {
@@ -111,8 +111,8 @@
       },
       "known_lag": {
         "status": "stale",
-        "canonical_guide_commits": 95,
-        "canonical_repo_commits": 770,
+        "canonical_guide_commits": 96,
+        "canonical_repo_commits": 785,
         "version_delta": "3.41.0 to 3.43.0"
       },
       "official": false
@@ -187,8 +187,8 @@
       },
       "known_lag": {
         "status": "stale",
-        "canonical_guide_commits": 179,
-        "canonical_repo_commits": 1038,
+        "canonical_guide_commits": 180,
+        "canonical_repo_commits": 1053,
         "version_delta": "3.32.2 to 3.43.0"
       },
       "official": false
