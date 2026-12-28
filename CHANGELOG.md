@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Claude Code against a local MLX server
+
+- Add a short [local MLX section](guide/ecosystem/local-vs-cloud-inference.md#claude-code-against-a-local-mlx-server): Claude Code needs a server that accepts Anthropic Messages requests, and Rapid-MLX answers them directly on Apple Silicon. One smoke run with a 4B model is reported with its failure case; no throughput is claimed. Contributed by the Rapid-MLX maintainer.
+
 ### Depot sandboxes entry
 
 - Add Depot under cloud sandboxes in the sandbox isolation guide, covering data flow, the unrestricted default network and the limits of snapshots. Not added to the quick-pick table or the comparison matrix.
