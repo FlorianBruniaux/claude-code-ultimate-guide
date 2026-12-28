@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reject npm package names in npx and npm install commands that are not published.
+"""Reject unpublished npm names in commands, MCP configs and npm package links.
 
 Readers copy these commands into their shells and MCP configs. A name nobody
 published can be registered later by anyone, and the next reader then runs that
@@ -40,6 +40,8 @@ WRONG_PUBLISHER = {
 }
 
 NAME = r'@?[A-Za-z0-9][\w.\-]*(?:/[\w.\-]+)?(?:@[\w.\-^~]+)?'
+PACKAGE_LINK = re.compile(
+    r'https?://(?:www\.)?npmjs\.com/package/(?P<pkg>(?:@[\w.-]+/)?[\w-]+(?:\.[\w-]+)*)')
 FLAGS = r'(?:(?:-y|--yes|-q|--quiet|-g|--global|-D|--save-dev|--no-install)\s+)*'
 COMMAND = re.compile(r'(?<![\w/-])(?:npx|npm\s+(?:install|i|exec)|pnpm\s+(?:add|dlx)|bunx)\s+'
                      + FLAGS + r'(?P<pkg>' + NAME + r')')
@@ -64,8 +66,12 @@ def is_candidate(name):
 
 
 def extract(text):
-    """Return {(name, line)} for every package a command or MCP config would fetch."""
+    """Return {(name, line)} for package references, including standalone links."""
     found = set()
+    for m in PACKAGE_LINK.finditer(text):
+        name = m.group('pkg')
+        if not PLACEHOLDER.search(name):
+            found.add((name, text.count('\n', 0, m.start()) + 1))
     for m in COMMAND.finditer(text):
         name = bare_name(m.group('pkg'))
         if is_candidate(name):
@@ -137,6 +143,10 @@ def main():
         expected = {'@shinzo-labs/hubspot-mcp', 'kubernetes-mcp-server', '@playwright/mcp',
                     '@google-cloud/gcloud-mcp'}
         assert names == expected, names
+        assert extract('[npm](https://www.npmjs.com/package/@vendor/tool-kit?activeTab=readme)\n'
+                       'https://npmjs.com/package/chrome-devtools-mcp.\n'
+                       'https://npmjs.com/package/@scope/placeholder') == {
+                           ('@vendor/tool-kit', 1), ('chrome-devtools-mcp', 2)}
         assert 'mcp-scan' in {n for n, _ in extract('npx mcp-scan ./skill-directory')}
         assert bare_name('@scope/pkg@1.2.3') == '@scope/pkg' and bare_name('pkg@latest') == 'pkg'
         print('npx package extractor self-test passed.')
@@ -162,7 +172,7 @@ def main():
               'credits. Replace each with the package its maintainer publishes, or with an explicit '
               '<placeholder>.', file=sys.stderr)
         return 1
-    print(f'All {len(statuses)} npm package names cited in npx and npm install commands are published.')
+    print(f'All {len(statuses)} npm package names in commands, MCP configs and package links are published.')
     return 0
 
 

@@ -1204,7 +1204,7 @@ Faster delivery and independent understanding are separate observations. Use an 
 
 ### Academic research
 
-- **GitHub Copilot Impact Study (2024)** ([dl.acm.org](https://dl.acm.org/doi/10.1145/3613904.3642394)): Found productivity gains but identified skill atrophy risks in junior developers
+- **[Peng et al. (2023), GitHub Copilot and developer productivity](https://arxiv.org/abs/2302.06590)**. In a controlled experiment, developers with Copilot completed a JavaScript HTTP server task faster. The experiment measured completion time. It did not assess long-term skill retention.
 - **Student Dependency Patterns in AI-Assisted Learning** (IACIS 2024): Documented "learned helplessness" in students over-reliant on AI
 - **Junior Developer Career Trajectories with AI Tools** (Software Engineering Institute): 3-year longitudinal study on skill development
 - **AI Impacts on Skill Formation (Shen & Tamkin, 2026)** ([arXiv:2601.20245](https://arxiv.org/abs/2601.20245)): Anthropic Fellows RCT (52 devs learning Python Trio with/without GPT-4o): AI group scored 17% lower on skills quiz (Cohen's d=0.738, p=0.01) with no significant speed gain. Identified 6 interaction patterns, 3 preserving learning (conceptual inquiry, hybrid explanation, generation-then-comprehension) via active cognitive engagement.

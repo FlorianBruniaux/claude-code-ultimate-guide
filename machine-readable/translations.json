@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17",
-  "measured_at_commit": "bc9018f4c7448e20db55f4f715a4988b61e76ba5",
+  "checked_at": "2026-12-27",
+  "measured_at_commit": "4003c78dd22df18cf95fcdbe48ba31ef7ff770b2",
   "official_scope": "Maintained by the Claude Code Ultimate Guide project; not official Anthropic documentation.",
   "policy": {
     "canonical_language": "en",
@@ -21,10 +21,10 @@
     "maintainer": "Florian Bruniaux",
     "status": "official",
     "version": "3.47.0",
-    "sha256": "bb8d80611b357a8a20366e8c7930ff08f15fdfe525bb3141381a872e5cb75eb6",
+    "sha256": "a382c4aa92bb52f5e829152874d48ac3124a8bdc27b6260ec47ddf64a6717c4d",
     "source": {
-      "commit": "bc9018f4c7448e20db55f4f715a4988b61e76ba5",
-      "sha256": "bb8d80611b357a8a20366e8c7930ff08f15fdfe525bb3141381a872e5cb75eb6",
+      "commit": "4003c78dd22df18cf95fcdbe48ba31ef7ff770b2",
+      "sha256": "a382c4aa92bb52f5e829152874d48ac3124a8bdc27b6260ec47ddf64a6717c4d",
       "commit_evidence": "latest_commit_touching_canonical_guide"
     },
     "coverage": {
@@ -48,29 +48,29 @@
       "status": "official",
       "official": true,
       "version": "3.47.0",
-      "last_checked_at": "2026-12-17",
+      "last_checked_at": "2026-12-27",
       "last_full_refresh_at": "2026-12-11",
       "sync_state": "current",
       "translated_from": {
-        "version": "3.47.0",
-        "commit": "bc9018f4c7448e20db55f4f715a4988b61e76ba5",
-        "sha256": "bb8d80611b357a8a20366e8c7930ff08f15fdfe525bb3141381a872e5cb75eb6"
+        "commit": "4003c78dd22df18cf95fcdbe48ba31ef7ff770b2",
+        "sha256": "a382c4aa92bb52f5e829152874d48ac3124a8bdc27b6260ec47ddf64a6717c4d",
+        "version": "3.47.0"
       },
       "artifact": {
-        "sha256": "062bd6fa52050cb5d69bea006b6763685e51fee5478bfaae8635acee0f601c03",
-        "last_change_commit": "bc9018f4c7448e20db55f4f715a4988b61e76ba5"
+        "sha256": "3caf6591be84e03eec7fcc65ba0e414f49c6187663735a068a6e11edbf7cc4da",
+        "last_change_commit": "4003c78dd22df18cf95fcdbe48ba31ef7ff770b2"
       },
       "coverage": {
         "type": "full_guide",
         "status": "complete_at_recorded_source",
-        "note": "The 3.44.1 refresh reconciles all semantic English deltas since the recorded source, including models, MCP, measured token-tool claims, paused programmatic billing, and brownfield/Bun guidance. See docs/audits/2026-10-06-bilingual-publications.md for scope and evidence limits. The 3.45.2 delta (2026-11-01) carries over the sibling-site links, the Ultra/Max plan lineup, the active monthly API credits, the October 2026 subagent evidence section and the subagent model-order note, and removes prose em dashes; it was reviewed against the full English diff since commit dec46882. December 7, 2026: the DevFest skill-distribution and MCP-authorization additions were reconciled in English and French. This partial update does not establish a full-guide refresh against the new canonical source.",
+        "note": "The 3.44.1 refresh reconciles all semantic English deltas since the recorded source, including models, MCP, measured token-tool claims, paused programmatic billing, and brownfield/Bun guidance. See docs/audits/2026-10-06-bilingual-publications.md for scope and evidence limits. The 3.45.2 delta (2026-11-01) carries over the sibling-site links, the Ultra/Max plan lineup, the active monthly API credits, the October 2026 subagent evidence section and the subagent model-order note, and removes prose em dashes; it was reviewed against the full English diff since commit dec46882. December 7, 2026: the DevFest skill-distribution and MCP-authorization additions were reconciled in English and French. This partial update does not establish a full-guide refresh against the new canonical source. December 27, 2026: cache, fork and review-feedback deltas were reconciled in English and French against the previously recorded canonical source. This is a partial update, not a new full-guide refresh.",
         "semantic_review": "codex_full_review_2026-09-26_and_delta_reconciliation_2026-10-06; not_human_editorial_signoff; delta_reconciliation_2026-11-01_claude_opus_5_5; not_human_editorial_signoff"
       },
       "known_lag": {
         "status": "current",
         "canonical_guide_commits": 0,
         "canonical_repo_commits": 0,
-        "version_delta": "Section 9.14 accounts for the complete English change since the previous French source. The French edition translates all ten changed lines. The last full refresh date is unchanged."
+        "version_delta": "Same guide version. Cache, fork and review deltas reconciled in both languages. No new full-guide refresh asserted."
       }
     },
     {
@@ -111,8 +111,8 @@
       },
       "known_lag": {
         "status": "stale",
-        "canonical_guide_commits": 93,
-        "canonical_repo_commits": 750,
+        "canonical_guide_commits": 95,
+        "canonical_repo_commits": 770,
         "version_delta": "3.41.0 to 3.43.0"
       },
       "official": false
@@ -187,8 +187,8 @@
       },
       "known_lag": {
         "status": "stale",
-        "canonical_guide_commits": 177,
-        "canonical_repo_commits": 1018,
+        "canonical_guide_commits": 179,
+        "canonical_repo_commits": 1038,
         "version_delta": "3.32.2 to 3.43.0"
       },
       "official": false

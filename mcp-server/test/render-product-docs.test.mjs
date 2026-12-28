@@ -187,7 +187,11 @@ test('expert prompt derives changing index and release facts from bundled conten
     const prompt = await client.getPrompt({ name: 'claude-code-expert', arguments: {} })
     const text = prompt.messages[0].content.text
     assert.match(text, new RegExp(`${manifest.guide.index_entries} indexed entries`))
-    assert.match(text, new RegExp(`${manifest.guide.claude_code_releases} tracked releases`))
+    const registry = parse(readFileSync(resolve(guideRoot, 'machine-readable/claude-code-releases.yaml'), 'utf8'))
+    assert.ok(Array.isArray(registry.releases) && registry.releases.length > 0, 'Release registry must contain releases')
+    assert.equal(manifest.guide.claude_code_releases, registry.releases.length,
+      'Release registry changed. Sync the bundled YAML and run npm run manifest in mcp-server.')
+    assert.match(text, new RegExp(`\\b${registry.releases.length} tracked releases\\b`))
     assert.match(text, /the complete guide reference/)
     assert.doesNotMatch(text, /\d[\d,]*\+? line reference|Main reference \(\d|20K\+|26,000\+/)
   } finally {

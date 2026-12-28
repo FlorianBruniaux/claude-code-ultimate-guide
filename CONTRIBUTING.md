@@ -35,6 +35,12 @@ Found something wrong or have a suggestion?
    - Your platform (macOS/Linux/Windows)
    - For Windows: PowerShell version
 
+### Suggesting a tool or product
+
+Use the [tool suggestion form](../../issues/new?template=tool_submission.yml), including for something you built. State your link to the tool, the version you describe, what it sends off the machine and its known limits.
+
+A tool is considered when it fills a gap you can point to in the guide, or when it has users beyond its author. Very recent projects are usually declined for now, and you can suggest them again once they have independent users. Pull requests that add a tool follow the same rules.
+
 ---
 
 ## Pull request process

@@ -506,7 +506,8 @@ npm install chrome-devtools-mcp
 - Performance overhead when profiling enabled
 
 **Resources**:
-- **npm**: https://www.npmjs.com/package/@modelcontextprotocol/server-chrome-devtools
+- [Chrome DevTools MCP on npm](https://www.npmjs.com/package/chrome-devtools-mcp)
+- [Official Chrome DevTools MCP repository](https://github.com/ChromeDevTools/chrome-devtools-mcp)
 - **Chrome DevTools Protocol**: https://chromedevtools.github.io/devtools-protocol/
 
 ---

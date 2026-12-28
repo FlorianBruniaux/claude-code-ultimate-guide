@@ -221,6 +221,10 @@ The first dated operator account of the other half comes from OpenAI, reported b
 
 The stated long-term goal is a per-change autonomous SRE, and autonomous mitigation of routine outages so nobody is woken outside working hours. The article is explicit that neither exists today and that on-call duty still does.
 
+### A second operator case: Roblox
+
+[Roblox's December 2026 preprint, §6](https://arxiv.org/html/2612.17494v1#S6) describes an opt-in path where repository owners set policy and the merge gate combines scope, required CI, unresolved findings, confidence and change risk. Risk covers reach, severity and recoverability. After merge, canary checks and promotion gates can hold or roll back a deployment. Monitoring brings in service owners when intervention is needed. The reported 15,000+ autonomous merges establish adoption within that policy. The paper does not report cohort-specific incident or rollback rates. Track merges, promotions, incidents and reversals separately when comparing such a rollout.
+
 ### 6.2 Three things worth taking, and what each costs
 
 **Risk classification as review routing, not as a label.** The interesting part is not that changes get a risk score, it is that the score picks the path: more reviewers, a mandated human, or nobody. This is the same question 1 from section 4 applied at the routing layer rather than the gate layer, and it is the only mechanism in the account that makes a human reviewer a scarce resource spent deliberately instead of a bottleneck applied uniformly. The cost is that your risk classifier becomes a security control. Misclassify a change as low-risk in an area that opted into auto-approval and it reaches production with no human having read it.

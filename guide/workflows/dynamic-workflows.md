@@ -827,6 +827,12 @@ Practical cost model for a typical workflow:
 
 Rule of thumb from the Anthropic community: "If you can sketch a non-trivial flowchart with parallel branches, loops, and data handoffs between stages, dynamic workflows are likely appropriate." The flowchart test keeps you from reaching for workflows on tasks that are genuinely simple.
 
+### Prompt caching in a fan-out
+
+Claude Code documents reuse of the tools and system-prompt prefix between workflow agents with matching model, effort, agent type, tools, output schema and working directory. It holds matching siblings until the first response starts, up to 5 seconds by default. `CLAUDE_CODE_WORKFLOW_PREFIX_STAGGER_MS` changes the cap. A value of `0` disables the wait. This affects model input billing during execution. Workflow resume replays completed calls from a separate stored-result mechanism. [Official fan-out documentation](https://code.claude.com/docs/en/workflows#prompt-caching-in-a-fan-out).
+
+To check whether your installed version also shares a diff placed inside the agent task, compare two fan-outs: one with identical task prefixes containing the diff, the other with an equally sized change early in each agent's task text. Keep the tools and system prefix identical and start each comparison with a cold diff. Compare cache reads and writes on the first request of agents after the first. Use [OpenTelemetry API-request events or spans](https://code.claude.com/docs/en/monitoring-usage) or gateway usage records. The `Prompt cache (main)` line in [`/usage`](https://code.claude.com/docs/en/costs#prompt-cache-statistics) covers the main conversation. The [code review case](./multi-provider-code-review.md#shared-prefixes-for-parallel-reviewers) gives a separate example from custom runtimes.
+
 ### Monitoring and debugging
 
 Open `/workflows` in any Claude Code session to see:

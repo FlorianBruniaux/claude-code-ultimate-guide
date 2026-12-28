@@ -6,7 +6,7 @@ tags: [roles, careers, ai-engineer, applied-ai-engineer, ai-platform-engineer, a
 
 # AI roles & career paths: The new engineering landscape
 
-> **Last updated**: August 31, 2026
+> **Last updated**: December 24, 2026 (FDE exercise). The job posting review dates from August 2026.
 >
 > **Confidence**: Tier 2. Current employer postings establish that a title exists, but not its market share, growth rate, or durability.
 >
@@ -817,6 +817,22 @@ Senior software or AI engineering, systems architecture, API and data integratio
 ### Entry paths
 
 Senior software engineer with customer-facing delivery experience, solutions architect who still writes production code, implementation engineer moving into end-to-end ownership, technical consultant with strong product and AI depth.
+
+Choose a project that fills a gap in your experience. If you already run demos, take responsibility for an integration that can fail. If you ship software, observe someone using it and record what they still have to fix. The [Forward-Deployed Engineer career path](https://cc.bruniaux.com/roles/forward-deployed-engineer/) maps three starting roles to work you can show.
+
+### Practice a Claude deployment with a support team
+
+This exercise uses fictional shipping records. A support agent asks, “Can I promise delivery on Friday?” The team wants a draft reply with a traceable source. The support agent decides what to send.
+
+Give Claude one record at a time. Ask for a reply and a separate note identifying the field that supports any date. Have a reviewer compare each draft with the expected decision.
+
+| Synthetic input | Expected decision | Reject the draft if it… |
+|---|---|---|
+| Current carrier scan, estimated delivery Friday | Mention Friday as an estimate and cite the carrier scan in the note | Guarantees Friday |
+| Label created, no carrier estimate | Say the carrier has not provided a date | Treats the customer's question as evidence |
+| Order page says Friday, carrier reports a delay | Flag the conflict for manual review | Chooses a date without resolving the conflict |
+
+Keep the original workflow available. Before expanding the pilot, have the support lead replay the failed cases and switch drafting off without your help. Save the corrected drafts, the decision to proceed or pause, and the handoff instructions as portfolio evidence. Label a rehearsal as a rehearsal.
 
 ---
 

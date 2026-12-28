@@ -169,6 +169,9 @@ jobs:
             --page guide/ecosystem/agent-harness-landscape.md \
             --check
 
+      - name: Check GitHub README campaign links and navigation
+        run: python3 scripts/test-readme-attribution.py
+
       - name: Check VERSION is in sync across docs
         run: |
           python3 scripts/test-sync-version.py

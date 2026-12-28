@@ -31,9 +31,9 @@
       "description": "Semantic memory with cross-session search (complements Serena)"
     },
     "kairn": {
-      "command": "python",
-      "args": ["-m", "kairn", "serve"],
-      "description": "Knowledge graph memory with biological decay — auto-expires stale info (complements doobidoo/Serena)"
+      "command": "kairn",
+      "args": ["serve", "--init"],
+      "description": "Knowledge graph memory where older entries rank lower over time (complements doobidoo/Serena). Install: pip install kairn-ai"
     }
   }
 }

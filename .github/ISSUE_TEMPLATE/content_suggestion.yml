@@ -8,6 +8,8 @@ body:
       value: |
         Thanks for helping improve the guide! Your suggestion matters.
 
+        Suggesting a tool, plugin or service? Please use the [tool suggestion form](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/issues/new?template=tool_submission.yml) instead.
+
   - type: dropdown
     id: type
     attributes:

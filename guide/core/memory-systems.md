@@ -8,7 +8,7 @@ tags: [memory, claude-md, auto-memory, auto-dream, mcp, cross-session, team, mul
 
 > **Confidence**: Tier 1 (native stack, well-documented tools) / Tier 2 (newer tools, vendor benchmarks) / Tier 3 (emerging patterns, unverified claims)
 >
-> **Last updated**: November 2026 (tool facts re-read at source and star counts verified 2026-11-03 via GitHub API; claude-mem v15.9.0 and agentmemory v0.9.31 read at their release tags)
+> **Last updated**: December 27, 2026 (AgentMemory v0.9.36 source review). The broader tool check and star counts are from November 2026.
 
 > **Related**: [Context Engineering](./context-engineering.md) | [Architecture](./architecture.md) | [Settings Reference](./settings-reference.md) | [Agent Teams](../workflows/agent-teams.md)
 
@@ -446,9 +446,9 @@ Layer 3: Details (full context)   → complete tool call + result
 
 ### 3.2 Agentmemory
 
-**Repo**: github.com/rohitg00/agentmemory | **Version**: v0.9.31 (2026-10-26) | **Stars**: 30,104 (2026-11-03, was 25,872 on 2026-07-27) | **License**: Apache 2.0 | **Language**: TypeScript
+**Repo**: [rohitg00/agentmemory](https://github.com/rohitg00/agentmemory) | **Version**: [v0.9.36](https://github.com/rohitg00/agentmemory/releases/tag/v0.9.36) (2026-12-13 UTC) | **License**: Apache 2.0 | **Language**: TypeScript
 
-Memory server with a REST API on port 3111 (bound to `127.0.0.1`) and a real-time viewer on port 3113. Storage is the in-house `iii engine` file-based store under `~/.agentmemory`, or Redis as an option; no SQLite was found in the v0.9.31 core. No Cloudflare, no Neo4j, no Docker.
+Self-hosted memory server with REST and MCP on `127.0.0.1:3111` and a viewer on port 3113. The CLI starts the pinned iii engine and its HTTP and state workers. The state worker defaults to a file-backed store in an OS-specific data directory and can use Redis. `--data-dir` selects the data location. [Installation runbook](https://github.com/rohitg00/agentmemory/blob/v0.9.36/INSTALL_FOR_AGENTS.md) · [Storage and capture policy](https://www.agent-memory.dev/privacy)
 
 **Installation**:
 
@@ -458,24 +458,24 @@ agentmemory
 agentmemory connect claude-code --with-hooks  # or install the Claude Code plugin
 ```
 
-**Hybrid search** (the key differentiator): BM25 + Vector + Graph fused via Reciprocal Rank Fusion (k=60). Vector search needs an embedding provider; without one, retrieval is BM25 only. The plugin (or `connect claude-code --with-hooks`) registers 12 hook events: SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, PostToolUseFailure, PreCompact, SubagentStart, SubagentStop, Notification, TaskCompleted, Stop and SessionEnd. This is the hook problem that ICM leaves unsolved.
+**Search and capture.** Keyword search works without a model key. Vector search needs an embedding provider, with local embeddings available. Smart search can also include graph matches when graph data exists. The Claude Code plugin registers 12 hook events, including `UserPromptSubmit`, `PostToolUse` and `Stop`. Hooks can collect prompts, tool inputs and outputs, and assistant replies. [Installation runbook](https://github.com/rohitg00/agentmemory/blob/v0.9.36/INSTALL_FOR_AGENTS.md) · [Capture policy](https://www.agent-memory.dev/privacy)
 
-**Defaults matter**: hooks capture only. Context injection is opt-in (`AGENTMEMORY_INJECT_CONTEXT=true`, `TOKEN_BUDGET` 2000 by default); otherwise the agent pulls memory through MCP tools such as `memory_recall`. LLM compression is off unless you configure a provider (zero-LLM BM25 mode). `mem::auto-forget` runs hourly (TTL expiry, a 0.9 contradiction threshold, low-value observations). Consolidation runs only when an LLM provider is configured.
+**Defaults matter.** Set `AGENTMEMORY_INJECT_CONTEXT=true` in the host agent’s environment to opt in to context injection. Otherwise, the agent can pull memory through MCP tools such as `memory_recall`. Keyword retrieval and rule-based compression work without a model key. LLM-written observation compression requires both an active provider and `AGENTMEMORY_AUTO_COMPRESS=true`. Configured remote model providers receive the selected excerpts they process. [Configuration](https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md#environment-variables) · [Data flows](https://www.agent-memory.dev/privacy)
 
-**Benchmarks** (reproducible via `eval/README.md`, published corpus `coding-agent-life-v1`):
+**Historical retrieval benchmark** on LongMemEval-S, as reported by the maintainers:
 
-| System | R@5 (LongMemEval-S) | R@10 | MRR |
+| System | Any-hit@5 | Any-hit@10 | MRR |
 |--------|---------------------|------|-----|
-| agentmemory | **95.2%** | 98.6% | 88.2% |
+| BM25 + vector | **95.2%** | 98.6% | 88.2% |
 | BM25-only | 86.2% | 94.6% | 71.5% |
 
-Both rows are self-reported by the tool's author. The mem0 (68.5%) and Letta (83.2%) rows shown here earlier are no longer in the README, which now labels them as LoCoMo figures, a different dataset. The v0.9.30 release note reports strict recall-all@5 rising from 65.74% to 84.68% on development data, explicitly not held-out. The eval README states that retrieval recall is separate from agent task success.
-
-**Token cost**: the README self-reports ~170K tokens/year (~$10) vs ~650K for LLM-summarized summaries. With the zero-LLM default the LLM cost can be zero; with a provider, it runs on your own API key.
+The October component evaluation used a different pipeline and required every gold session in the first five results. On LongMemEval-S, BM25 found all required sessions for 398/470 answerable questions (84.7%) and the grep baseline for 339/470 (72.1%). On the 15-question coding development fixture, BM25 scored 14/15 and grep 15/15. These measurements cover source retrieval. Agent answers and coding-task success require separate evaluation. [Historical hybrid report](https://github.com/rohitg00/agentmemory/blob/v0.9.36/benchmark/LONGMEMEVAL.md) · [October evaluation and receipts](https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/benchmarks/2026-10-28-retrieval-evaluation.md)
 
 **Multi-agent coordination**: MCP + REST + leases + signals. A lease locks an Action (a task), not a memory region; the default TTL is 10 minutes, the maximum 60 (`src/functions/leases.ts`). Signals let agents notify each other of state changes. Delivery guarantees for signals were not checked.
 
-**For team use**: team and agent scoping are documented (`TEAM_ID`, `USER_ID`, `memory_team_share`, and `AGENT_ID` with `AGENTMEMORY_AGENT_SCOPE` set to `shared`, the default, or `isolated`). Peer-to-peer sync needs `AGENTMEMORY_SECRET` on both peers. Since v0.9.30, REST bearer auth is on by default (secret in `~/.agentmemory/secret`, mode 0600), and each record carries its write origin since v0.9.29. Cross-agent leaks were fixed in v0.9.27 and v0.9.28.
+**For team use.** The v0.9.36 documentation describes opt-in private and team workspaces alongside the personal memory store. Give each client a workspace token and grant team permissions explicitly. Workspace records are scoped to a project and can carry the source passages and author needed to review a recalled decision. Workspace jobs are pulled by an already running worker or scheduler. Remote clients require HTTPS or a loopback tunnel. [Workspace setup and job lifecycle](https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/workspaces.md) · [Release notes](https://github.com/rohitg00/agentmemory/releases/tag/v0.9.36)
+
+Before a team rollout, check that an authorized reader can recall the intended team record, cannot write with a read-only token, and cannot retrieve it through a different private or project scope. Repeat the authorized read after a restart. Follow the [workspace setup and permission examples](https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/workspaces.md).
 
 **Agent support**: Claude Code (plugin, 12 hooks, MCP), Codex CLI (6 hooks + MCP), Cursor (plugin, 7 hooks), Devin (6 hooks), OpenCode, Gemini CLI, Claude Desktop, Windsurf, Cline, Goose, Roo Code (MCP), Aider (REST API).
 
@@ -535,23 +535,23 @@ icm memoir export -m "project-arch" -f ascii
 
 ### 3.4 Kairn
 
-**Repo**: github.com/primeline-ai/kairn (renamed from kairn-ai/kairn) | **Version**: v0.3.1 (2026-10-11, "pre-1.0") | **Stars**: 13 (2026-07-27) | **Contributors**: 2 | **License**: MIT | **Language**: Python
+**Repo**: github.com/primeline-ai/kairn (renamed from kairn-ai/kairn) | **Version**: v0.3.2 (2026-11-07, "pre-1.0") | **Stars**: 14 (2026-12-28) | **Contributors**: 2 | **License**: MIT | **Language**: Python
 
-Long-term project memory organized as a knowledge graph with automatic biological decay. Stale information expires on its own, preventing context pollution.
+Long-term project memory organized as a knowledge graph with automatic decay: older entries rank lower over time, but nothing is deleted until you run `kairn prune` or call the `kn_prune` tool.
 
 | Feature | doobidoo | Kairn |
 |---------|----------|-------|
 | Storage model | Semantic embeddings | Knowledge graph |
 | Memory decay | No | Yes (biological) |
 | Typed relationships | Tags only | `depends-on` / `resolves` / `causes` |
-| Auto-pruning stale info | No | Yes |
+| Auto-pruning stale info | No | No, manual (`kairn prune`) |
 
-Solutions persist ~200 days; workarounds persist ~50 days. 18 MCP tools covering graph ops, project tracking, experience management, and an intelligence layer (full-text search, confidence routing, cross-workspace patterns).
+By default, relevance halves after 120 days for solutions and 40 days for workarounds, faster for entries saved with medium or low confidence. 22 MCP tools covering graph ops, project tracking, experience management, and an intelligence layer (full-text search, confidence routing, cross-workspace patterns).
 
-**When Kairn makes sense**: long-running projects where workarounds from months ago become noise; when causality matters ("this breaks *because* of that"); teams wanting automatic knowledge hygiene without manual cleanup.
+**When Kairn makes sense**: long-running projects where workarounds from months ago become noise; when causality matters ("this breaks *because* of that"); projects that want old entries ranked lower without deleting them.
 
 ```bash
-pip install kairn
+pip install kairn-ai
 # or: git clone https://github.com/primeline-ai/kairn && pip install -e .
 ```
 
@@ -700,7 +700,7 @@ Its [security policy](https://github.com/ColdStack-dev/coldstack/blob/v0.7.2/SEC
 | **claude-mem** | SQLite + Chroma (on by default) | Semantic, Smart 3-step | Yes (9 events, injects at session start) | Paid TeamBrain, optional cloud sync | Claude subscription by default |
 | **agentmemory** | iii file store or Redis | BM25+Vec+Graph RRF | Yes (12 events, capture only; injection opt-in) | Team and agent scopes, auth on by default | Zero LLM by default; ~$10/yr self-reported with a provider |
 | **ICM** | SQLite | Vector + BM25 | Ships unwired | No (local only) | 20-50 t/call |
-| **Kairn** | Knowledge graph | Full-text + semantic | No | No | Low |
+| **Kairn** | Knowledge graph | Full-text, optional semantic reranking | No | No | Low |
 | **doobidoo** | SQLite-vec / CF D1 | Semantic | No | CF backend required | Low |
 | **OpenMemory MCP** | Local SQLite | Vector | No | No | Minimal |
 | **Supermemory** | Cloud API / self-host binary | Semantic (vector) | No (MCP tool calls only) | Container tags, cloud-only, no self-host multi-user | Free (MCP) or $19/mo+ (CC plugin) |
@@ -876,10 +876,10 @@ The reasoning layer is the key differentiator. When agent team B takes over from
 
 Beyond shared storage, agentmemory implements coordination primitives:
 
-- **Leases**: an agent can lock a memory region while working on it, preventing write conflicts with other agents on the same task.
+- **Leases**: an agent can claim a task for a limited time. Workspace jobs also use leases and are pulled by workers. [Workspace job lifecycle](https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/workspaces.md#scheduled-work-and-handoff)
 - **Signals**: agents can notify each other of state changes asynchronously, effectively pub/sub on top of the memory server.
 
-The architecture is a correct direction: distributed locks + pub/sub. Real concerns not yet documented: lease expiry policy when an agent crashes mid-lease, signal delivery guarantees (at-most-once vs. at-least-once), and behavior when agents run on different machines with clock skew. The primitives are sound; the implementation needs the same scrutiny a distributed-systems library would receive.
+Workspace jobs use the server clock. After a worker loses its lease, another worker can claim the job, so downstream actions need an idempotency key. Signal delivery guarantees need separate verification. [Workspace job lifecycle](https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/workspaces.md#scheduled-work-and-handoff)
 
 ---
 
@@ -955,15 +955,15 @@ The bitemporal model from data warehousing (Snodgrass, 1999) applied to agent me
 
 **Tools**: agentmemory (BM25 + Vector + Graph)
 
-Three indexes fused via Reciprocal Rank Fusion: `score = sum(1 / (k + rank_i))` across each retriever, sorted by fused score. The lift from BM25 + Vector + Graph over BM25-only: 9 percentage points R@5 (95.2% vs 86.2%) on reproducible benchmarks. That translates to a 65% reduction in retrieval misses.
+Reciprocal Rank Fusion combines rankings using `score = sum(1 / (k + rank_i))`. In AgentMemory's historical LongMemEval-S run, adding vectors to BM25 increased any-hit@5 from 86.2% to 95.2%. The run measured BM25 and vectors. The graph contribution remains unmeasured in that report. [Historical hybrid report](https://github.com/rohitg00/agentmemory/blob/v0.9.36/benchmark/LONGMEMEVAL.md)
 
-RRF is ~20 lines of code. The cost is maintaining three indexes in sync. Most tools optimized for install simplicity skip this. Pure vector search loses to hybrid in practice: the embedding smears exact-match signal (function names, error strings) across the vector space.
+Fusion requires keeping the participating indexes in sync. For coding queries with exact identifiers or error strings, compare keyword and hybrid retrieval against the same source records before choosing either.
 
 ---
 
 ### 6.6 What's missing architecturally
 
-No tool implements write-ahead conflict resolution for multi-writer scenarios. No tool implements memory provenance (which agent wrote this, based on what evidence, linked to which session). No tool implements causal consistency across distributed agents. The field is at "shared key-value with timestamps" sophistication.
+Check what provenance each layer exposes. AgentMemory workspaces associate saved batches with an authenticated author and return source passage and session identifiers. Those identifiers let a reader inspect the stored evidence. Coordinating writes across several storage workers and tracking causal order across agents are separate requirements. [Workspace source and correction model](https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/workspaces.md#follow-an-answer-back-to-the-source)
 
 The tools winning in 2026 (claude-mem, agentmemory) won because they solved lifecycle integration via hooks, not because they solved coordination. The next generation will solve coordination.
 
@@ -1261,16 +1261,14 @@ A penalty for using obsolete memory measures behavior, not deletion: it does not
 
 Supermemory illustrates this concretely: its own site publishes two different Recall@15 figures for the same benchmark (LongMemEval_s), 95% on its research page and 85.4% on a blog post comparing itself to Pinecone. Both are self-published, and neither has been reproduced by a third party.
 
-### Representative results (May 2026)
+### Historical retrieval results
 
 | System | R@5 (LongMemEval-S) | Source | Reproducible? |
 |--------|---------------------|--------|--------------|
-| agentmemory | 95.2% | Tool author, own harness | Yes (eval/README.md) |
-| BM25-only baseline | 86.2% | agentmemory harness | Yes |
+| AgentMemory BM25 + vector | 95.2% any-hit@5 | [Historical maintainer run](https://github.com/rohitg00/agentmemory/blob/v0.9.36/benchmark/LONGMEMEVAL.md) | Method published |
+| AgentMemory BM25-only baseline | 86.2% any-hit@5 | [Same maintainer run](https://github.com/rohitg00/agentmemory/blob/v0.9.36/benchmark/LONGMEMEVAL.md) | Method published |
 
-The Letta (83.2%) and mem0 (68.5%) rows previously listed here came from agentmemory's README, which now labels them as LoCoMo figures. They are removed from this LongMemEval-S table.
-| MemPalace | 96.6% | Vendor | [UNVERIFIED] |
-| mem0 (vendor-claimed) | >94% | Vendor | [APPROXIMATE] |
+Cross-tool comparisons require matching datasets, ingestion, retrieval budgets, and scoring. The historical AgentMemory report and the October strict-recall evaluation use different pipelines and answer different retrieval questions. [October evaluation](https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/benchmarks/2026-10-28-retrieval-evaluation.md)
 
 SimpleMem (arXiv:2601.02553) reports 43.24% F1 on LoCoMo with 30x fewer tokens. EvolveMem (arXiv:2605.13941) reports 54.3% F1 on LoCoMo via an evaluate-diagnose-propose-guard loop. Both IDs correspond to 2026; treat as recent preprints.
 

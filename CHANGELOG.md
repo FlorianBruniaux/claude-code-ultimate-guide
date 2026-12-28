@@ -6,6 +6,74 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Claude Code against a local MLX server
+
+- Add a short [local MLX section](guide/ecosystem/local-vs-cloud-inference.md#claude-code-against-a-local-mlx-server): Claude Code needs a server that accepts Anthropic Messages requests, and Rapid-MLX answers them directly on Apple Silicon. One smoke run with a 4B model is reported with its failure case; no throughput is claimed. Contributed by the Rapid-MLX maintainer.
+
+### Depot sandboxes entry
+
+- Add Depot under cloud sandboxes in the sandbox isolation guide, covering data flow, the unrestricted default network and the limits of snapshots. Not added to the quick-pick table or the comparison matrix.
+
+### Contributing
+
+- Added an issue form for tool and product suggestions. It asks for the submitter's link to the tool, the gap in the guide, independent evidence, data access and known limits. `CONTRIBUTING.md` states when a tool is considered.
+
+### Memory tools
+
+- Corrected the Kairn install command to `pip install kairn-ai` in the English and French guides. The previous command installed an unrelated PyPI package. Fixed the server command in `examples/config/mcp.json`, and updated the version, tool count, half-lives, manual pruning and optional semantic recall from v0.3.2. Reported by Robin (@PrimeLineDirekt) in #166.
+
+### Reviewed full-guide downloads
+
+- Publish the verified English and French PDF/EPUB editions from the cache and review update. Refresh the four artifact URLs, hashes and build provenance; retain the other publication entries.
+
+### Reference links
+
+- Removed the unavailable AIEvals mirror from the local inference comparison. Vals' original Terminal-Bench 4.0 leaderboard supports all the cited scores, including GLM-5.3.
+
+- Corrected the Copilot study references in the learning guide, the English and French verification advice and the whitepaper sources. The cited studies address task time and security weaknesses.
+
+- Corrected the Chrome DevTools MCP package link to match the installation example. The npm registry check now covers standalone package links.
+
+- Updated the Semgrep MCP reference to the [official overview](https://docs.semgrep.dev/mcp/overview). The previous address now leads to a protocol endpoint.
+- Preserve the indexed contract-first Python demo and the original sync date when regenerating an unchanged examples catalog.
+
+### GitHub reading paths
+
+- Added placement IDs to the remaining README links to Guide pages, including both Learning Paths links, AI Roles and the sitemap. The original eight IDs, Downloads and RSS URLs are unchanged. CI checks the rendered navigation and placement names.
+
+- The README now links directly to the first Claude Code task, the guide portal and agent harness engineering. The main badge, shortcuts, navigation table and ecosystem links identify their placements separately. The shared navigation manifest and website links remain untagged.
+
+### External sources
+
+- Linked the original DryRun Security report and kept the dated AFP attribution for Mistral Large 4 after the syndicated article expired.
+
+### Agent harness comparison and MCP release checks
+
+- Added direct paths to compare coding agent runtimes and test a shortlist on the same repository task.
+- Synced the MCP product manifest with the release registry. The expert prompt test now checks the registry count and flags a stale manifest with the command to refresh it.
+
+### Forward-Deployed Engineer
+
+- Added a [Claude deployment exercise](guide/roles/ai-roles.md#practice-a-claude-deployment-with-a-support-team) with three synthetic shipping records and review criteria. Linked the career path from AI Roles and [Practitioner Insights](guide/ecosystem/practitioner-insights.md).
+
+### Claude Code releases 2.1.346 to 2.1.358
+
+- **Claude Code Releases**: tracking updated from v2.1.345 to v2.1.358 in [release history](guide/core/claude-code-releases.md), the YAML registry and its MCP mirror. Dates come from npm publication metadata; 2.1.350, 2.1.351, 2.1.355, 2.1.356 and 2.1.357 are maintenance releases with no upstream detail.
+  - v2.1.358: on Windows, auto mode checks an `rm` in Git Bash whose target isn't written out, such as `cd out && rm -rf *`, instead of asking or refusing
+  - v2.1.354: Claude Opus 5.6 and Sonnet 5.6 become the default Opus and Sonnet with 1M context, saved 5.5 picks move to 5.6 with effort reset to medium, connectors can send and receive local files, and `/usage` Stats totals are corrected
+  - v2.1.353: skills from MCP servers are generally available, auto mode is shown your block rules, and `x-api-key` with `ANTHROPIC_AUTH_TOKEN` and a custom base URL comes only from an explicit key or header
+  - v2.1.352: `/code-review --stack`, deny and ask rules on one MCP tool parameter, `pluginRedirects`, and some requests under `/v1/messages/` for sessions with custom TLS settings
+  - v2.1.349: MCP event subscriptions (beta), the Claude Platform docs plugin, 64 concurrent subagents by default and a sandbox network prompt that fails first and asks after the turn
+  - v2.1.348: `attachments` in `UserPromptSubmit` hooks, and `MEMORY.md` no longer presented to Claude as strict instructions
+  - v2.1.347: `/eval-builder`, an allow prompt after an auto mode block, an `rm` guard for home and system folders, and `~/.claude` instructions no longer loaded when `CLAUDE_CONFIG_DIR` is set
+  - v2.1.346: `sandbox.allowNewRepositories`, OpenTelemetry error status and system prompts, and secret values hidden by `claude mcp get`
+- **Claude in 2026**: [dated reference](guide/core/claude-2026-year-in-review.md) updated on December 24 with the releases through v2.1.358 and the Opus 5.6 and Sonnet 5.6 launch, each re-read at its source
+  - Fourteen model announcements, and 311 npm releases in 2026 through December 24 (December recounted at 21)
+  - Milestones for v2.1.347, 2.1.349, 2.1.352, 2.1.353 and 2.1.354, plus voice conversations in Claude Code, the self-hosted Agent Proxy beta, the Rust SDK beta and the 5.6 compatibility notes
+  - Opus 5.6 data retention in policy and in the setup checklist, with `MEMORY.md` and sandbox shell checks added
+  - Early 2027 signals: the advisor turning off and the `/v1/messages` proxy prefix (January 5), MCP skills on by default for Team and Enterprise (January 21), and server-side auto mode checks (February 16)
+  - Stars, downloads and advisory counts stay as read on December 10
+
 ### Agent Harness catalog
 
 - Update Spettro's canonical repository to [eyed-labs/spettro](https://github.com/eyed-labs/spettro) and keep the existing commit-pinned evidence.
@@ -28,6 +96,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Software factory qualification
 
 - Add a two-request smoke test for shared intake, workload identity, recovery and an independent merge gate. Use Emmanuel Sciara's Dev With AI talk to clarify the boundary between a harness, a workflow and the controls that apply across runs.
+
+### AgentMemory source refresh
+
+- Refresh Memory Systems from AgentMemory v0.9.36 documentation: storage, capture and injection defaults, opt-in workspaces, task/job leases and source provenance. Separate historical any-hit scores from strict all-source retrieval recall and provide rollout checks.
+
+### Prompt caching across parallel reviewers
+
+- Document shared diff prefixes and cache warmup using the Roblox and Cloudflare cases. Add Claude Code workflow cache boundaries, fork guidance, and a per-request verification procedure.
+- Extend the comparison to delegation economics, review metrics and risk-gated delivery. Qualify how recurring review feedback becomes a tested repository rule in the English and French guides.
+- Provide protocols for request-compatibility probes and a held-out comparison of whole-review cost, latency, defect recall and false alarms.
+- Synchronize translation provenance and MCP exports for the reviewed English/French delta, preserving the earlier full-refresh date.
+- Restore the French sentence stating that a session fork is neither a filesystem snapshot nor a sandbox, matching the English guide. The French PDF/EPUB downloads predate this sentence.
 
 ### airgap source-qualified cloud entry
 

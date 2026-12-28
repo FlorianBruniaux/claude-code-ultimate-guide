@@ -441,6 +441,28 @@ launchctl start local.mlx-llm
 
 `RunAtLoad` starts the server at login; `KeepAlive` with `SuccessfulExit: false` restarts it if the process crashes. Swap the `ProgramArguments` for `llama-server` or `mlx-openai-server launch` to run a different runtime under the same supervision pattern. Point your coding agent's OpenAI-compatible base URL at `http://127.0.0.1:8080/v1`.
 
+### Claude Code against a local MLX server
+
+Claude Code itself sends Anthropic Messages requests (`/v1/messages`), so the server behind `ANTHROPIC_BASE_URL` must accept that format; an OpenAI-only endpoint needs a translation proxy in between. [Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) (Apache-2.0) is an MLX-based server that answers both OpenAI-compatible (`/v1/chat/completions`, `/v1/responses`) and Anthropic Messages requests on one port, so Claude Code can use it directly. `pip install rapid-mlx` needs Python 3.12 or newer, and the server runs in the foreground, so start it in its own terminal:
+
+```bash
+# Terminal 1: install and serve (official builds send anonymous usage metadata;
+# --no-telemetry, placed before `serve`, turns that off for this run)
+pip install rapid-mlx
+rapid-mlx --no-telemetry serve qwen3.5-4b-4bit --port 8000
+```
+
+```bash
+# Terminal 2: point Claude Code at it
+export ANTHROPIC_BASE_URL=http://127.0.0.1:8000
+export ANTHROPIC_AUTH_TOKEN=local   # any value; the local server does not check it
+export ANTHROPIC_MODEL=qwen3.5-4b-4bit
+export ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen3.5-4b-4bit
+claude
+```
+
+`qwen3.5-4b-4bit` is a smoke-test model, not a recommendation. In one run by the Rapid-MLX maintainer (Claude Code 2.1.358, Mac Studio M3 Ultra, December 24, 2026), `claude -p` completed a `Write` tool call when the prompt gave an absolute path, but reported success without creating the file when it gave only a relative name. For agent work, serve one of the models from [model choice](#model-choice-one-moe-for-daily-use-one-dense-model-in-reserve) and replay your own loop before relying on it. No throughput figure is claimed here; measure with the [benchmark protocol](#benchmark-protocol-before-you-buy).
+
 ---
 
 ## Cloud GPU rental pricing
@@ -855,7 +877,7 @@ The Dell, LDLC and Happy Mining listings were first read on October 22, 2026. De
 - **MacBook M5 Max (updated October 24, 2026):** with `Qwen3.6-35B-A3B-8bit` and an ≈8K shared prefix, `mlx-lm` reached 173.6 tok/s aggregate at five streams, about 40 per stream, while oMLX 0.6.4 stayed at 98.2 because of its block-aligned prefix cache on hybrid models ([details](#several-sessions-on-one-mac-the-throughput-is-shared)). A single session decodes at 131 tok/s at 1K of context and 104 at 32K on oMLX.
 - **Mac Studio M5 Ultra:** the October evidence was limited to single-session figures (76 tok/s for gpt-oss-120b, in the [bandwidth section](#memory-bandwidth-prefill-and-ecc); 32-75 tok/s in self-reported M5 Max posts from the same lead list). **December 10 update:** IndyDevDan now reports ten agents on a 512 GB Ultra, with slowdown under load. See the [capacity demonstration and its evidence limits](#a-512-gb-mac-studio-capacity-is-not-task-throughput). This does not establish task success or per-agent tail latency for the workload above.
 
-**Which open-weight model, as of October 22, 2026.** The only same-harness comparison I trust is Vals' Terminal-Bench 4.0 run, where every model gets the same minimal bash agent (Mini-SWE-agent, three passes): Claude Opus 5.5 65.15%, Sonnet 5.5 64.14%, GPT-6.1 Sol 55.05%, GPT-6 Sol 44.44%, then the best open-weight models, GLM-5.3 at 38.89% (753B, too large for any machine here), GLM-5.3-Flash 37.37% and DeepSeek-V4.1-Flash-1017 31.82% ([Vals, October 19, 2026](https://www.vals.ai/benchmarks/terminal-bench-4); GLM-5.3 from the [AIEvals mirror](https://aievals.app/benchmarks/terminal-bench-4)). The best open model that fits two GB10s sits about 28 points under Opus 5.5 on that board. The models that fit one GB10 comfortably are not on it, so only their vendors' scores exist:
+**Which open-weight model, as of October 22, 2026.** The only same-harness comparison I trust is Vals' Terminal-Bench 4.0 run, where every model gets the same minimal bash agent (Mini-SWE-agent, three passes): Claude Opus 5.5 65.15%, Sonnet 5.5 64.14%, GPT-6.1 Sol 55.05%, GPT-6 Sol 44.44%, then the best open-weight models, GLM-5.3 at 38.89% (753B, too large for any machine here), GLM-5.3-Flash 37.37% and DeepSeek-V4.1-Flash-1017 31.82% ([Vals, October 19, 2026](https://www.vals.ai/benchmarks/terminal-bench-4)). The best open model that fits two GB10s sits about 28 points under Opus 5.5 on that board. The models that fit one GB10 comfortably are not on it, so only their vendors' scores exist:
 
 | Model | Size | License | Fits | Agentic coding score |
 |---|---|---|---|---|
