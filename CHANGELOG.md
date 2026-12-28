@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Depot sandboxes entry
+
+- Add Depot under cloud sandboxes in the sandbox isolation guide, covering data flow, the unrestricted default network and the limits of snapshots. Not added to the quick-pick table or the comparison matrix.
+
 ### Contributing
 
 - Added an issue form for tool and product suggestions. It asks for the submitter's link to the tool, the gap in the guide, independent evidence, data access and known limits. `CONTRIBUTING.md` states when a tool is considered.
@@ -17,7 +21,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Reviewed full-guide downloads
 
 - Publish the verified English and French PDF/EPUB editions from the cache and review update. Refresh the four artifact URLs, hashes and build provenance; retain the other publication entries.
-
 
 ### Reference links
 
