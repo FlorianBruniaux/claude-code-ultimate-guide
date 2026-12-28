@@ -1220,7 +1220,7 @@ Faster delivery and independent understanding are separate observations. Use an 
 Sources for [§3 The Reality of AI Productivity](#the-reality-of-ai-productivity):
 
 - **GitHub Copilot Productivity Study (2024)** ([GitHub Blog](https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-in-the-enterprise-with-accenture/)): Enterprise productivity measurements with Accenture
-- **McKinsey Developer Productivity Report (2024)** ([mckinsey.com](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/unleashing-developer-productivity-with-generative-ai)): Comprehensive analysis of AI impact across dev workflows
+- [Unleashing developer productivity with generative AI](https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/unleashing-developer-productivity-with-generative-ai) (McKinsey, June 27, 2023).
 - **Stack Overflow 2024: AI Sentiment** ([stackoverflow.co](https://stackoverflow.co/labs/developer-sentiment-ai-ml/)): Developer attitudes toward AI tools, productivity perceptions
 - **Uplevel Engineering Intelligence (2024)**: Burnout and productivity metrics with AI coding tools
 - **METR Experienced Developer RCT (2025)** ([arXiv:2507.09089](https://arxiv.org/abs/2507.09089)): Randomized controlled trial (16 experienced devs, 246 issues, repos 1M+ lines): AI tools made developers 19% slower on familiar codebases, despite perceiving themselves 20% faster (39-point perception gap). A task-performance study, not a measurement of long-term skill atrophy.

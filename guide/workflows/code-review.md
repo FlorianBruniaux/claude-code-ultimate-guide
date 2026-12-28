@@ -51,11 +51,11 @@ When the review recorded its reasoning, the finding has a collapsed **Why this w
 
 ## Setup
 
-An **Owner** of the Claude organization turns on Code Review in [**Organization settings > Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review). Reviews run on Anthropic infrastructure, so no workflow files are added to repositories.
+A Claude organization **Owner** or **Claude Ship admin** turns on Code Review in [**Organization settings > Claude Ship**](https://claude.ai/admin-settings/claude-ship#code-review). Reviews run on Anthropic infrastructure, so no workflow files are added to repositories.
 
 Required access:
 
-- Owner role in the Claude organization, for every step on the admin page
+- Claude organization Owner role or Claude Ship Admin permission to enable Code Review and manage its settings
 - Owner of the GitHub organization, to install the Claude GitHub App and link it to the Claude organization
 - Write access to each repository you add, from the GitHub account connected to Claude
 
@@ -68,7 +68,7 @@ Steps:
 5. In **Choose what Claude does on these repositories**, keep **Code review** selected, clear **Steward** unless you also want PR Steward, then click **Turn on**. Closing the dialog another way turns nothing on
 6. Open a non-draft test PR and check that a **Claude Code Review** check run appears. In **Manual** mode, comment `@claude review` first
 
-These steps follow the [official setup page](https://code.claude.com/docs/en/code-review-setup), read on December 1, 2026.
+These steps follow the [official setup page](https://code.claude.com/docs/en/code-review-setup). The settings link and required Claude roles were checked on December 28, 2026.
 
 ### Set when reviews run
 
@@ -189,7 +189,7 @@ Code Review is billed on token usage through usage credits, **separately from yo
 - Treat **$15-25 per review** as dated. The [March 9, 2026 preview announcement](https://claude.com/resources/articles/code-review) gave that average, with reviews of about 20 minutes, and the [support article](https://support.claude.com/en/articles/14233555-set-up-code-review-for-claude-code) (dated October 20, 2026) still repeats both. The [October 15 general availability announcement](https://claude.com/resources/articles/code-review-is-now-generally-available) says most reviews now take 6 to 10 minutes and gives no new price. Measure your own cost with a spend limit in place
 - "After every push" multiplies cost by push count, and it is the starting setting for new repositories
 - Monthly spend limit: **Organization settings > Usage**, for the Claude Code Review service
-- Average cost per review per repository: in [**Organization settings > Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review), click **Edit** on a repository row and read **Cost**; analytics figures are estimated at list price and can differ from the invoice
+- Average cost per review per repository: in [**Organization settings > Claude Ship**](https://claude.ai/admin-settings/claude-ship#code-review), click **Edit** on a repository row and read **Cost**; analytics figures are estimated at list price and can differ from the invoice
 - Enterprise promotion at GA: eligible Claude Enterprise organizations can claim at least $10,000 in Code Review credits by January 15, 2027; credits expire 30 days after claiming ([terms in the GA announcement](https://claude.com/resources/articles/code-review-is-now-generally-available))
 
 ---

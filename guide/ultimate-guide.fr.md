@@ -12005,13 +12005,13 @@ Les MCP Apps permettent aux serveurs MCP de fournir des **interfaces interactive
 
 **Prochainement** : Salesforce (Agentforce 360), intégration Claude Cowork
 
-→ **Accès** : [claude.ai/directory](https://claude.ai/directory) (abonnements Pro/Max/Team/Enterprise)
+→ **Accès** : [Customize → Connectors → Discover](https://claude.ai/customize) (abonnements Pro/Max/Team/Enterprise)
 
 #### Support des plateformes
 
 | Plateforme | Support | Comment l'utiliser |
 |------------|---------|-------------------|
-| **Claude Desktop** | ✅ Maintenant | claude.ai/directory : connecter les outils interactifs |
+| **Claude Desktop** | ✅ Maintenant | Customize → Connectors → Discover : connecter les outils interactifs |
 | **Claude Cowork** | 🔄 À venir | Workflows agentiques avec accès aux fichiers/projets |
 | **VS Code** | ✅ Insiders | Installer la build Insiders, configurer les MCP Apps |
 | **ChatGPT** | 🔄 Déploiement | Semaine du 26 jan. 2026 |
@@ -20272,7 +20272,7 @@ New feature request
 
 **Discussions communautaires** :
 - [Boris Cherny sur Twitter/X : présentation de la configuration](https://twitter.com/bcherny)
-- [r/ClaudeAI : patterns multi-instances](https://reddit.com/r/ClaudeAI)
+- [r/ClaudeAI : patterns multi-instances](https://www.reddit.com/r/ClaudeAI/)
 
 ---
 

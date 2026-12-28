@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Guide navigation
 
+- Point Code Review to Claude Ship settings and show both supported admin roles. Update the connector directory and r/ClaudeAI links in English and French.
+- Update links to Defenders Initiative, Perplexity and DeepLearning.AI and correct the McKinsey study citation in Learning with AI.
 - **Changelog**: Keep the latest updates on the page and load older release notes when readers expand a version or follow its direct link.
 - **Search descriptions**: Clarify the choices covered by Memory Systems and the MCP Servers chapter.
 
