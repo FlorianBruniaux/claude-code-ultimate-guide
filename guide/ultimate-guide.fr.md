@@ -12807,20 +12807,20 @@ Documenté en production chez Pulumi (2026-03-03) sur 6 scénarios de test dans 
 
 > **⚠️ Statut : En cours de test.** Évalué fév. 2026. Licence MIT, Python.
 
-**Objectif** : Mémoire de projet à long terme sous forme de graphe de connaissances avec décroissance biologique automatique : les informations obsolètes expirent sans nettoyage manuel.
+**Objectif** : Mémoire de projet à long terme sous forme de graphe de connaissances avec décroissance automatique : les entrées anciennes perdent en rang et la suppression reste manuelle (`kairn prune`).
 
 | Fonctionnalité | Valeur |
 |----------------|--------|
 | Relations typées | `depends-on`, `resolves`, `causes` |
-| Modèle de décroissance | Solutions ~200 jours, contournements ~50 jours |
-| Outils | 18 outils MCP (opérations de graphe, recherche, motifs inter-espaces de travail) |
-| Installation | `pip install kairn` |
+| Modèle de décroissance | Demi-vie de 120 jours pour les solutions, 40 pour les contournements |
+| Outils | 22 outils MCP (opérations de graphe, recherche, motifs inter-espaces de travail) |
+| Installation | `pip install kairn-ai` |
 
-Utilisez Kairn quand la causalité est importante (« ceci se casse *à cause de* cela ») ou quand des projets de longue durée accumulent des contournements obsolètes qui nécessitent un élagage automatique.
+Utilisez Kairn quand la causalité est importante (« ceci se casse *à cause de* cela ») ou quand des projets de longue durée accumulent des contournements obsolètes qui doivent perdre en rang avec le temps.
 
 > **Couverture complète** : Voir [Memory Systems: Kairn](./core/memory-systems.md#34-kairn) pour la décomposition complète des fonctionnalités, les détails du modèle de décroissance et la comparaison avec doobidoo/ICM.
 
-> **Source** : [kairn-ai/kairn GitHub](https://github.com/kairn-ai/kairn) (MIT, Python)
+> **Source** : [primeline-ai/kairn GitHub](https://github.com/primeline-ai/kairn) (MIT, Python)
 
 ### ICM : Architecture de mémoire duale (binaire Rust, zéro dépendance)
 

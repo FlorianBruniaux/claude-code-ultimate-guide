@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Memory tools
+
+- Corrected the Kairn install command to `pip install kairn-ai` in the English and French guides. The previous command installed an unrelated PyPI package. Fixed the server command in `examples/config/mcp.json`, and updated the version, tool count, half-lives, manual pruning and optional semantic recall from v0.3.2. Reported by Robin (@PrimeLineDirekt) in #166.
+
 ### Reviewed full-guide downloads
 
 - Publish the verified English and French PDF/EPUB editions from the cache and review update. Refresh the four artifact URLs, hashes and build provenance; retain the other publication entries.

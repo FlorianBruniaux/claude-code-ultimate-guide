@@ -535,23 +535,23 @@ icm memoir export -m "project-arch" -f ascii
 
 ### 3.4 Kairn
 
-**Repo**: github.com/primeline-ai/kairn (renamed from kairn-ai/kairn) | **Version**: v0.3.1 (2026-10-11, "pre-1.0") | **Stars**: 13 (2026-07-27) | **Contributors**: 2 | **License**: MIT | **Language**: Python
+**Repo**: github.com/primeline-ai/kairn (renamed from kairn-ai/kairn) | **Version**: v0.3.2 (2026-11-07, "pre-1.0") | **Stars**: 14 (2026-12-28) | **Contributors**: 2 | **License**: MIT | **Language**: Python
 
-Long-term project memory organized as a knowledge graph with automatic biological decay. Stale information expires on its own, preventing context pollution.
+Long-term project memory organized as a knowledge graph with automatic decay: older entries rank lower over time, but nothing is deleted until you run `kairn prune` or call the `kn_prune` tool.
 
 | Feature | doobidoo | Kairn |
 |---------|----------|-------|
 | Storage model | Semantic embeddings | Knowledge graph |
 | Memory decay | No | Yes (biological) |
 | Typed relationships | Tags only | `depends-on` / `resolves` / `causes` |
-| Auto-pruning stale info | No | Yes |
+| Auto-pruning stale info | No | No, manual (`kairn prune`) |
 
-Solutions persist ~200 days; workarounds persist ~50 days. 18 MCP tools covering graph ops, project tracking, experience management, and an intelligence layer (full-text search, confidence routing, cross-workspace patterns).
+By default, relevance halves after 120 days for solutions and 40 days for workarounds, faster for entries saved with medium or low confidence. 22 MCP tools covering graph ops, project tracking, experience management, and an intelligence layer (full-text search, confidence routing, cross-workspace patterns).
 
-**When Kairn makes sense**: long-running projects where workarounds from months ago become noise; when causality matters ("this breaks *because* of that"); teams wanting automatic knowledge hygiene without manual cleanup.
+**When Kairn makes sense**: long-running projects where workarounds from months ago become noise; when causality matters ("this breaks *because* of that"); projects that want old entries ranked lower without deleting them.
 
 ```bash
-pip install kairn
+pip install kairn-ai
 # or: git clone https://github.com/primeline-ai/kairn && pip install -e .
 ```
 
@@ -700,7 +700,7 @@ Its [security policy](https://github.com/ColdStack-dev/coldstack/blob/v0.7.2/SEC
 | **claude-mem** | SQLite + Chroma (on by default) | Semantic, Smart 3-step | Yes (9 events, injects at session start) | Paid TeamBrain, optional cloud sync | Claude subscription by default |
 | **agentmemory** | iii file store or Redis | BM25+Vec+Graph RRF | Yes (12 events, capture only; injection opt-in) | Team and agent scopes, auth on by default | Zero LLM by default; ~$10/yr self-reported with a provider |
 | **ICM** | SQLite | Vector + BM25 | Ships unwired | No (local only) | 20-50 t/call |
-| **Kairn** | Knowledge graph | Full-text + semantic | No | No | Low |
+| **Kairn** | Knowledge graph | Full-text, optional semantic reranking | No | No | Low |
 | **doobidoo** | SQLite-vec / CF D1 | Semantic | No | CF backend required | Low |
 | **OpenMemory MCP** | Local SQLite | Vector | No | No | Minimal |
 | **Supermemory** | Cloud API / self-host binary | Semantic (vector) | No (MCP tool calls only) | Container tags, cloud-only, no self-host multi-user | Free (MCP) or $19/mo+ (CC plugin) |

@@ -12641,20 +12641,20 @@ Documented in production at Pulumi (2026-03-03) across 6 test scenarios on a rea
 
 > **⚠️ Status: Under Testing**, evaluated Feb 2026. MIT licensed, Python.
 
-**Purpose**: Long-term project memory as a knowledge graph with automatic biological decay, stale info expires without manual cleanup.
+**Purpose**: Long-term project memory as a knowledge graph with automatic decay: older entries rank lower, and deletion stays manual (`kairn prune`).
 
 | Feature | Value |
 |---------|-------|
 | Typed relationships | `depends-on`, `resolves`, `causes` |
-| Decay model | Solutions ~200 days, workarounds ~50 days |
-| Tools | 18 MCP tools (graph ops, search, cross-workspace patterns) |
-| Install | `pip install kairn` |
+| Decay model | Half-life of 120 days for solutions, 40 for workarounds |
+| Tools | 22 MCP tools (graph ops, search, cross-workspace patterns) |
+| Install | `pip install kairn-ai` |
 
-Use Kairn when causality matters ("this breaks *because* of that") or when long-running projects accumulate stale workarounds that need auto-pruning.
+Use Kairn when causality matters ("this breaks *because* of that") or when long-running projects accumulate stale workarounds that should rank lower over time.
 
 > **Full coverage**: See [Memory Systems: Kairn](./core/memory-systems.md#34-kairn) for full feature breakdown, decay model details, and comparison with doobidoo/ICM.
 
-> **Source**: [kairn-ai/kairn GitHub](https://github.com/kairn-ai/kairn) (MIT, Python)
+> **Source**: [primeline-ai/kairn GitHub](https://github.com/primeline-ai/kairn) (MIT, Python)
 
 ### ICM: Dual Memory Architecture (Rust Binary, Zero Dependencies)
 
