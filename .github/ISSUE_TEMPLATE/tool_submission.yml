@@ -1,0 +1,84 @@
+name: Tool or product suggestion
+description: Suggest a tool, plugin, MCP server or service, including one you built or work on
+title: "[Tool]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggestions from authors and vendors are welcome, as long as the link is stated. The guide is editorial: a complete form gets a review, not a guaranteed entry.
+
+        Usually declined: tools with no users beyond their author yet, products unrelated to Claude Code, paid services that readers cannot check, and promotional copy.
+
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and link
+      description: Name and source repository, or official page if there is no public source. No tracking parameters or referral links.
+      placeholder: "Example Tool, https://github.com/owner/repository"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Your link to this tool
+      options:
+        - I am its author or a maintainer
+        - I work for the company behind it, or I am paid to promote it
+        - Other link (explain below)
+        - No link, I only use it
+    validations:
+      required: true
+
+  - type: textarea
+    id: gap
+    attributes:
+      label: What the guide is missing
+      description: Name the page and section, and what a Claude Code user cannot do or learn from it today. Describe the gap before the tool.
+      placeholder: "guide/... , section ... : readers have no example of ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: status
+    attributes:
+      label: Version, age and price
+      description: Version this suggestion describes, date of the first public release, license, and what is paid or needs an account.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Independent evidence
+      description: Links to users, reviews or measurements that do not come from the project. Write "none yet" if there are none.
+    validations:
+      required: true
+
+  - type: textarea
+    id: data-access
+    attributes:
+      label: Data and permissions
+      description: What it reads and runs, what leaves the machine and where it goes, telemetry and automatic updates (on or off by default, and how to turn them off), hooks it installs, and whether it changes permission settings.
+    validations:
+      required: true
+
+  - type: textarea
+    id: limits
+    attributes:
+      label: Known limits
+      description: What it does not do, where it fails, and what you have not tested.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I stated any link I have to this tool
+          required: true
+        - label: Each claim above can be checked from a public source, or is marked as untested
+          required: true
+        - label: I understand that the entry may be declined, shortened or rewritten, and that its limits will be stated
+          required: true

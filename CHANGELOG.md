@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Contributing
+
+- Added an issue form for tool and product suggestions. It asks for the submitter's link to the tool, the gap in the guide, independent evidence, data access and known limits. `CONTRIBUTING.md` states when a tool is considered.
+
 ### Memory tools
 
 - Corrected the Kairn install command to `pip install kairn-ai` in the English and French guides. The previous command installed an unrelated PyPI package. Fixed the server command in `examples/config/mcp.json`, and updated the version, tool count, half-lives, manual pruning and optional semantic recall from v0.3.2. Reported by Robin (@PrimeLineDirekt) in #166.
