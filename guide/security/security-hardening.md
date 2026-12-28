@@ -462,6 +462,18 @@ Before adding any MCP server, complete this checklist:
 - Use read-only database credentials
 - Minimize environment variables exposed
 
+#### Check how configured servers combine
+
+The audit above vets one server at a time. Claude Code loads user-level and project MCP servers into the same session, so servers that each pass on their own can together give the agent private data, untrusted input and a way to send data out: the [lethal trifecta](../core/agent-harness.md#3-the-lethal-trifecta-security-model). Re-check the combination whenever `.mcp.json` or `~/.claude.json` changes.
+
+| Leg | Typical MCP tools |
+|-----|-------------------|
+| Private data | File reads, database queries, pages in a logged-in browser |
+| Untrusted input | Web fetch, browser navigation, issue, email and chat readers |
+| Egress | HTTP requests, browser navigation and form fills, messages, pushes |
+
+One server can hold all three legs. A browser automation server can read a logged-in page, load attacker-written content and send data out with its next navigation.
+
 ### 1.2 Agent Skills supply chain risks
 
 Third-party Agent Skills (installed via `npx skills add` or plugin marketplaces) can contain instructions, scripts, dependencies, and tool grants. Treat the reviewed version as executable code even when the skill looks like documentation. A marketplace rating is one input, not a substitute for source review and local permission boundaries.
