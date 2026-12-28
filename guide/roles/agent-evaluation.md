@@ -87,6 +87,14 @@ In [Building uReview, 05:11](https://www.youtube.com/watch?v=EL123UNokkI&t=311s)
 
 For your evaluation, record separately whether developers react, act on a finding, and produce a verified correction. Inspect unresolved findings and regressions introduced by accepted advice. Define each denominator and observation window: a popular comment, an edited line and a fixed defect measure different outcomes.
 
+[Roblox's report, §§2, 3 and 6](https://arxiv.org/html/2612.17494v1) illustrates how those denominators diverge:
+
+| Reported figure | What it counts | Evidence needed for the next question |
+|---|---|---|
+| 73% finding uptake | Findings followed by a code change | Adjudicate the finding and verify the resulting correction to measure correctness |
+| 91% clean-signoff alignment | Clean sign-offs without a later detected issue that required a code change | Build an independent set of known defects to estimate recall, including failures every reviewer may miss |
+| More than 15,000 autonomous merges | Pull requests merged under opt-in policies by December 7, 2026 | Track incidents and reverts over a defined window per eligible merge, with a comparable cohort |
+
 ### Freeze the oracle and the decision rule
 
 Before exposing reviewer outputs, freeze the change set, inclusion policy, acceptance criteria and independently established reference defects. Keep candidate code and reviewer instructions from modifying the evaluator or its hidden cases. New valid findings can justify a versioned reference amendment; they must not silently rewrite an earlier result.

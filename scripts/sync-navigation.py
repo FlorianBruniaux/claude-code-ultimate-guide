@@ -112,7 +112,8 @@ def render_readme_table(data: dict) -> str:
         links = []
         for item in group["items"]:
             href = f"{base}{item['site_path']}"
-            if item["id"] in {"quick-start", "guide-portal", "agent-harness"}:
+            # Keep feed URLs stable and Downloads unchanged during recrawl.
+            if item["site_path"] not in {"/downloads/", "/rss.xml"}:
                 href = readme_link(href, "nav-" + item["id"])
             links.append(f"[{item['title']}]({href})")
         rows.append(f"| **{group['title']}** | {' · '.join(links)} |")
