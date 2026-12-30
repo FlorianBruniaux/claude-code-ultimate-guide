@@ -166,6 +166,7 @@ jobs:
           python3 scripts/test-agent-harness-page.py
           python3 scripts/build-agent-harness-page.py \
             --catalog machine-readable/agent-harnesses.json \
+            --github-sidecar machine-readable/agent-harnesses-github.json \
             --page guide/ecosystem/agent-harness-landscape.md \
             --check
 

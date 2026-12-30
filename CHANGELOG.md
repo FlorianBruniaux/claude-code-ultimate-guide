@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Agent Harness catalog
 
 - Add the verified GitHub metadata snapshot for 177 repositories, collected on 2026-12-28 by the [scheduled run](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/actions/runs/52337668912), to the catalog and its MCP bundle.
+- Render Agent Harness Landscape with the reviewed GitHub star counts and archive status, and use that snapshot in the CI regeneration check.
 
 ### Guide navigation
 
