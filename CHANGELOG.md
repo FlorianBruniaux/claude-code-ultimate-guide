@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### External reference availability
+
+- Replace the unstable hosted DarkMoon demo link with an explicit HTTPS availability limitation. Retain the report-export requirement and the limits of the original review.
+
 ### Local and cloud inference
 
 - Document per-request data controls, a cloud-to-local coding pilot, and verification of the interface, tool host and inference endpoint. Refresh selected Mac and Spark configurations, model-fit evidence and GPUwerk pricing. Keep the October purchasing case as a dated comparison.
