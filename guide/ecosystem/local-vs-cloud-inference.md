@@ -28,6 +28,8 @@ tags: [ecosystem, hardware, local-llm, cloud, cost, benchmarks]
 - [Fourteen Comparable Hardware Configurations](#fourteen-comparable-hardware-configurations)
 - [French Hardware Prices on December 30, 2026](#french-hardware-prices-on-december-30-2026)
 - [Local and Cloud Costs at Five to Ten Sessions](#local-and-cloud-costs-at-five-to-ten-sessions)
+  - [DeepSeek Flash 1214 throughput](#deepseek-flash-1214-throughput)
+  - [Monthly savings needed for the expanded shortlist](#monthly-savings-needed-for-the-expanded-shortlist)
 - [Memory Bandwidth, Prefill and ECC](#memory-bandwidth-prefill-and-ecc)
 - [What Actually Fits: Named Models](#what-actually-fits-named-models)
 - [Which Local Machine for Which Usage](#which-local-machine-for-which-usage)
@@ -50,7 +52,7 @@ tags: [ecosystem, hardware, local-llm, cloud, cost, benchmarks]
 
 ## Data snapshot date
 
-The **December 30, 2026** update covers the hybrid workflow, selected model builds, Apple and NVIDIA configuration limits, the GPUwerk Spark rate, [French hardware prices excluding VAT](#french-hardware-prices-on-december-30-2026), and [estimated costs for five to ten coding sessions](#local-and-cloud-costs-at-five-to-ten-sessions). Earlier tables and the October worked example retain their original comparison dates.
+The **December 30, 2026** update covers the hybrid workflow, selected model builds, Apple and NVIDIA configuration limits, the GPUwerk Spark rate, [French hardware prices excluding VAT](#french-hardware-prices-on-december-30-2026), [estimated costs for five to ten coding sessions](#local-and-cloud-costs-at-five-to-ten-sessions), and [published DeepSeek Flash 1214 throughput](#deepseek-flash-1214-throughput). Earlier tables and the October worked example retain their original comparison dates.
 
 The historical price, specification, and throughput tables start from **August 2026**, with dated rechecks on **October 1, 2026** (Mac Studio, Strix Halo and Gorgon Halo rows, the bandwidth table, and the small-team section) or on **October 21, 2026** (DGX Spark and GB10 prices, the 64 GB GB10 variant, Strix Halo and Gorgon Halo listings, RTX Spark laptops, and the long-prompt measurements in the bandwidth section) or on **October 22, 2026** (the worked example at the end of the page) or on **October 24, 2026** (the multi-session Qwen3.6-35B-A3B figures in the MLX, small-team and worked-example sections, and the tool-call note under prefix caching) or on **November 3, 2026** (Mac Studio M5 Ultra 256 GB and 512 GB prices on Apple France, the GB10 and Mac Studio prices in the worked example, and the GLM-5.3-Flash and DeepSeek-V4.1-Flash-1017 rows) or on **November 4, 2026** (Nebius spot prices under cloud GPU rental, the per-session throughput note, the Revolut case and the concurrency-per-profile paragraph in the team sizing section). The December 10 addition under [one machine for a small team](#one-machine-for-a-small-team) reviews a December 7 Mac Studio demonstration and proposes a split-host benchmark. It does not refresh the earlier price tables. Memory prices rose sharply through 2026: TrendForce reported conventional DRAM contract prices up 93-98% quarter over quarter in Q1 2026 and forecast another 58-63% in Q2 ([TrendForce, June 1, 2026](https://www.trendforce.com/presscenter/news/20260601-13070.html), not re-read for this revision), so 128 GB-class machines can cost markedly more than at launch. GPU prices move by double digits in weeks, cloud providers reprice without notice, and model families get replaced. Treat the tables as a method to reproduce, not a permanent price list. The queries and CLI commands used to produce this page are included so you can rerun them.
 
@@ -158,11 +160,13 @@ These are indicative French hardware purchase prices excluding VAT. They use sta
 | 1 NVIDIA DGX Spark Founders Edition, GB10, 128 GB, 4 TB SSD | €6,241.63 | €6,242 |
 | M5 Max above + 1 Spark | €11,399.13 | €11,399 |
 | Mac Studio M5 Ultra, 36-core CPU, 80-core GPU, 256 GB, 4 TB SSD | €11,732.50 | €11,733 |
+| 2 Sparks | €12,483.26 | €12,483 |
 | M5 Max above + 2 Sparks | €17,640.76 | €17,641 |
 | Mac Studio M5 Ultra, 36-core CPU, 80-core GPU, 512 GB, 1 TB SSD | €20,899.17 | €20,899 |
+| Mac Studio M5 Ultra, 36-core CPU, 80-core GPU, 512 GB, 4 TB SSD | €22,274.17 | €22,274 |
 | 4 Sparks | €24,966.52 | €24,967 |
 
-The standard [Apple France configurator](https://www.apple.com/fr/shop/buy-mac/mac-studio) prices, including VAT, are €6,189 for the M5 Max (€3,659 + €2,200 memory + €330 storage), €14,079 for the 256 GB M5 Ultra (€8,029 + €4,400 memory + €1,650 storage), and €25,079 for the 512 GB M5 Ultra (€8,029 + €17,050 memory). Divide by 1.20 to remove [French standard-rate VAT](https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mes-autres-impots-et-taxes/tva-quels-sont-les-taux-de-votre-quotidien). The [LDLC Pro listings for the M5 Max](https://www.ldlc.pro/fiche/PB00761717.html), [M5 Ultra 256 GB / 4 TB](https://www.ldlc.pro/fiche/PB00767173.html) and [DGX Spark Founders Edition](https://www.ldlc.pro/fiche/PB00770100.html) show their prices excluding VAT directly. [Materiel.net lists the same 256 GB / 4 TB part number](https://www.materiel.net/produit/202612060003.html) at €14,079 including VAT. Use the [Apple specifications](https://support.apple.com/fr-fr/128107) for chip and memory options. Vendor listings can change after the snapshot.
+The standard [Apple France configurator](https://www.apple.com/fr/shop/buy-mac/mac-studio) prices, including VAT, are €6,189 for the M5 Max (€3,659 + €2,200 memory + €330 storage), €14,079 for the 256 GB M5 Ultra (€8,029 + €4,400 memory + €1,650 storage), and €25,079 for the 512 GB M5 Ultra (€8,029 + €17,050 memory). Divide by 1.20 to remove [French standard-rate VAT](https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mes-autres-impots-et-taxes/tva-quels-sont-les-taux-de-votre-quotidien). The [LDLC Pro listings for the M5 Max](https://www.ldlc.pro/fiche/PB00761717.html), [M5 Ultra 256 GB / 4 TB](https://www.ldlc.pro/fiche/PB00767173.html) and [DGX Spark Founders Edition](https://www.ldlc.pro/fiche/PB00770100.html) show their prices excluding VAT directly. [Materiel.net lists the same 256 GB / 4 TB part number](https://www.materiel.net/produit/202612060003.html) at €14,079 including VAT. Use the [Apple specifications](https://support.apple.com/fr-fr/128107) for chip and memory options. [LDLC Pro lists the 512 GB / 4 TB variant](https://www.ldlc.pro/fiche/PB00762636.html) at €22,274.17 excluding VAT (€26,729 including VAT). Vendor listings can change after the snapshot.
 
 At the same 256 GB memory and 36-core CPU / 80-core GPU tier, [LDLC Pro lists the 1 TB version](https://www.ldlc.pro/fiche/PB00760889.html) at €10,357.50 excluding VAT. The 4 TB version costs €1,375 more. See the [five- to ten-session comparison](#local-and-cloud-costs-at-five-to-ten-sessions) for its cost including estimated electricity.
 
@@ -174,9 +178,9 @@ Multiple Sparks provide a separate 128 GB memory pool per node. A workload that 
 
 **France, December 30, 2026, excluding VAT.** To cover the 256 GB / 4 TB Mac Studio and estimated electricity over 36 months, the API bill would need to drop by **€334.82 per month** for equivalent work. Test task quality and capacity at five to ten concurrent coding sessions before counting any savings.
 
-[![France, December 30, 2026, excluding VAT. Purchase cost, monthly cost over 36 months including estimated electricity, and payback at €1,000 a month of actual API savings: DGX Spark €6,241.63, €181.75 and 6.29 months. Mac Studio M5 Ultra 256 GB with 4 TB SSD €11,732.50, €334.82 and 11.84 months. RTX PRO 6000 Max-Q system from €27,800, €792.15 and 28.37 months at that price. Scaleway estimate for five to ten active sessions €2,119 to €7,112 per month. The tables below give exact amounts and assumptions.](../images/local-vs-cloud-comparatif-pro-2026-12-30-en.webp)](../images/local-vs-cloud-comparatif-pro-2026-12-30-en.webp)
+[![France, December 30, 2026, excluding VAT. Purchase cost, monthly cost over 36 months including estimated electricity, and payback at €1,000 a month of actual API savings: DGX Spark €6,241.63, €181.75 and 6.29 months. Mac Studio M5 Ultra 256 GB with 4 TB SSD €11,732.50, €334.82 and 11.84 months. RTX PRO 6000 Max-Q system from €27,800, €792.15 and 28.37 months at that price. Scaleway estimate for five to ten active sessions €2,119 to €7,112 per month. The first two tables below give exact amounts and assumptions for these examples.](../images/local-vs-cloud-comparatif-pro-2026-12-30-en.webp)](../images/local-vs-cloud-comparatif-pro-2026-12-30-en.webp)
 
-*December 30 professional comparison, English. Cloud amounts in the illustration are rounded to the nearest euro.* [Infographie en français, 30 décembre 2026](../images/local-vs-cloud-comparatif-pro-2026-12-30-fr.webp).
+*December 30 cost illustration for one Spark, the 256 GB Mac Studio, one RTX workstation and two Scaleway models. Cloud amounts are rounded to the nearest euro.* [Infographie en français, 30 décembre 2026](../images/local-vs-cloud-comparatif-pro-2026-12-30-fr.webp). The [expanded hardware table](#deepseek-flash-1214-throughput) covers the additional configurations and published throughput.
 
 | Local option | Purchase excl. VAT | Hardware ÷ 36 | Estimated electricity per month | 36-month cost per month | Payback if €1,000/month of API spend is avoided |
 |---|---:|---:|---:|---:|---:|
@@ -194,6 +198,45 @@ Monthly cost is purchase price divided by 36 plus estimated electricity. The cal
 | Qwen3.6-35B-A3B | €0.25 | €1.50 | €3,556.08 | €7,112.16 |
 
 The cloud simulation uses [Scaleway's published rates](https://www.scaleway.com/fr/tarifs/model-as-a-service/) excluding VAT. Each session sends 4,400 input tokens and receives 15 output tokens per second for 176 hours per month. Multiply each rate per million tokens by its corresponding token total and add the two charges. The model assumes full input pricing without a cache discount. These simulated bills describe a different scenario from the €1,000 in actually avoided charges used for payback. Use the [pre-purchase pilot](#test-the-hybrid-workflow-before-buying) to measure task quality, concurrency and any savings for your workload.
+
+### DeepSeek Flash 1214 throughput
+
+The prices below are December 30, 2026 B2B listings excluding VAT, education discounts, and networking. The purchase price divided by 36 covers hardware only. The throughput column reports decode across all active streams in each author's test. The vendor listings price the configurations for sale. The benchmark links describe the rigs actually tested.
+
+| Hardware | Purchase excl. VAT | Hardware ÷ 36 per month | Reported aggregate decode | Sources |
+|---|---:|---:|---:|---|
+| 1 NVIDIA DGX Spark Founders Edition, 128 GB, 4 TB SSD | €6,241.63 | €173.38 | 59.8 tok/s at 4 streams | [LDLC Pro price](https://www.ldlc.pro/fiche/PB00770100.html), [MiaAI-Lab run](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-One-DGX-Spark#performance-1-dgx-spark--official-sparkdash) |
+| 2 DGX Sparks, same configuration per node | €12,483.26 | €346.76 | 129.6 tok/s at 4 streams | [LDLC Pro unit price](https://www.ldlc.pro/fiche/PB00770100.html), [MiaAI-Lab run](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks#performance) |
+| 4 DGX Sparks, same configuration per node | €24,966.52 | €693.51 | 252.1 tok/s at 8 streams | [LDLC Pro unit price](https://www.ldlc.pro/fiche/PB00770100.html), [MiaAI-Lab run](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-4x-DGX-Sparks#performance) |
+| Mac Studio M5 Ultra, 36-core CPU, 80-core GPU, 256 GB, 4 TB SSD | €11,732.50 | €325.90 | 132.8 tok/s at 8 streams | [LDLC Pro price](https://www.ldlc.pro/fiche/PB00767173.html), [BotDev model card](https://huggingface.co/botdevhq/DeepSeek-V4.1-Flash-1214-MLX-256GB-v4) |
+| Mac Studio M5 Ultra, 36-core CPU, 80-core GPU, 512 GB, 4 TB SSD | €22,274.17 | €618.73 | 156.0 tok/s at 8 streams | [LDLC Pro price](https://www.ldlc.pro/fiche/PB00762636.html), [BotDev model card](https://huggingface.co/botdevhq/DeepSeek-V4.1-Flash-1214-MLX-Lossless) |
+| TRX50 workstation, 2 RTX PRO 6000 Blackwell Max-Q (96 GB each), 512 GB ECC, 2 TB SSD | €52,652.00 | €1,462.56 | 327.2 tok/s at 16 streams | [IBFusion price](https://ibfusion.com/fr/9970x-trx50-512gb-ecc-2x-rtx-pro-6000-blackwell-96gb-vram-192gb/), [Ombori run](https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell) |
+| WRX90 workstation, 4 RTX PRO 6000 Blackwell Max-Q (96 GB each), 512 GB ECC, 1 TB SSD | €88,021.00 | €2,445.03 | 1,264–1,433 tok/s at 16 streams | [IBFusion price](https://ibfusion.com/de/threadripper-pro-9955wx-wrx90-512gb-ecc-4x-rtx-pro-6000-blackwell-max-q-96gb/), [Ombori run](https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell) |
+
+- **DGX Spark.** MiaAI-Lab used EXL3 on one and two nodes and the FP8/MXFP4 checkpoint on four. The reported aggregate figures come from prose runs. The two-node run used dual-rail 200 GbE RoCEv2, and the four-node run used a 200G ConnectX-7 RoCE switch. Budget the required network separately. In a separate two-Spark test with six active multi-turn chats starting at 16K–96K tokens, MiaAI-Lab reports 12–13 tok/s per stream while all six generate and a p95 time to first token of 9.1–9.9 s.
+- **Mac Studio.** BotDev used `mlx-serve`, with a requantized build on 256 GB and a lossless conversion of the upstream weights on 512 GB. Dividing the totals by eight gives 16.6 and 19.5 tok/s per stream as arithmetic averages. Neither figure measures the slowest request. The 512 GB price here includes a 4 TB SSD. The 1 TB option above is €20,899.17 excluding VAT.
+- **RTX workstations.** Ombori's native Rust engine reports the cited totals at 16 active requests. The two-GPU run stages part of the model from host RAM. The four-GPU result uses speculative decoding. The table gives no result at eight streams or at a one-million-token context. The IBFusion listings are for complete systems with 512 GB ECC and price a different build from the single-GPU example in the infographic.
+
+The authors report these figures on different engines, checkpoints, prompt mixes, and sampling settings. This guide did not reproduce them. Four, eight, and sixteen active inference streams do not establish capacity for five to ten coding agents. Replay your coding tasks at the target load and compare time to first token, per-stream decode, task acceptance, and the cost per accepted task.
+
+Two other prices help when requesting a French quote. [Happy Mining](https://happymining.fr/products/station-ia-threadripper-rtx-pro-6000) starts at €42,800 excluding VAT for two cards with 128 GB ECC, below Ombori's recommended 256 GiB of host RAM. Its four-card configuration is quote-only. [Infomax](https://infomaxparis.com/fr/pc-professionnel/33700-pc-ai-station-quad-rtx-6000-blackwell.html) lists a four-card base at €89,695 including VAT and a €11,399 upgrade to 256 GB ECC. Dividing the €101,094 configured price by 1.20 gives €84,245 excluding VAT.
+
+### Monthly savings needed for the expanded shortlist
+
+The 36-month threshold is the monthly reduction in API spending needed to cover the purchase and the electricity included in the estimate. The payback column uses a fictional €1,000 per month of API savings. For example, an API bill that falls from €1,300 to €300 saves €1,000. Keep any unchanged subscriptions outside that figure, even if they had covered some of the work.
+
+| Local option | Purchase excl. VAT | Estimated electricity per month | Monthly savings needed for 36 months | Payback if €1,000/month is avoided |
+|---|---:|---:|---:|---:|
+| 1 DGX Spark | €6,241.63 | €8.37 | €181.75 | 6.29 months |
+| 2 DGX Sparks | €12,483.26 | €16.73 | €363.49 | 12.70 months |
+| 4 DGX Sparks | €24,966.52 | €33.47 | €726.98 | 25.83 months |
+| M5 Ultra 256 GB / 4 TB | €11,732.50 | €8.91 | €334.82 | 11.84 months |
+| M5 Ultra 512 GB / 4 TB | €22,274.17 | €8.91 | €627.64 | 22.47 months |
+| M5 Ultra 256 GB / 4 TB + 4 DGX Sparks | €36,699.02 | €42.38 | €1,061.80 | 38.32 months |
+| 2 RTX PRO 6000 Max-Q workstation | €52,652.00 | Unmeasured | €1,462.56 before electricity | At least 52.65 months |
+| 4 RTX PRO 6000 Max-Q workstation | €88,021.00 | Unmeasured | €2,445.03 before electricity | At least 88.02 months |
+
+For the Spark groups, multiply the single-node electricity estimate by the number of nodes. Both Macs use the same illustrative 250 W active and 20 W idle draw. The Mac plus four Sparks costs €1,019.42 per month for hardware alone. It misses the 36-month target in the €1,000 savings scenario even before networking and maintenance. The two multi-GPU stations exceed the same target on hardware alone. Their quoted payback bounds assume zero electricity for the calculation. Measure each complete system at the wall and recompute using actual invoices and any subscriptions you retain.
 
 ---
 
@@ -279,7 +322,7 @@ CPU offload changes where weights live. It still needs capacity for the chosen c
 | [Qwen3-Coder-Next Q4_K_M](https://huggingface.co/Qwen/Qwen3-Coder-Next-GGUF/tree/b82fb7382639d97b38fa7672e526c760c2fb358e/Qwen3-Coder-Next-Q4_K_M) and [GLM-4.7-Flash](https://huggingface.co/zai-org/GLM-4.7-Flash) | Qwen publishes about 48.4 GB of GGUF files. Z.ai lists 30B total and 3B active for GLM-4.7-Flash. Both are candidates to qualify on a 128 GB host, with memory and quality depending on the exact build. |
 | [Qwen3.8-Flash-Next UD-Q3_K_XL](https://gpuwerk.com/models/qwen38-flash-next/) | GPUwerk lists 89.5 GB of weights and about 95 GB for its Spark preset. This supports a starting configuration on that service. Check context, cache and mixed-load headroom before using that number for a different runtime. |
 | GLM-5.3-Flash 4-bit and DeepSeek-V4-Flash-0731 | [Fireside Labs](https://github.com/fireside-labs/m5-ultra-llm-benchmarks) publishes runs on a 256 GB M5 Ultra with oMLX. The DeepSeek build tested was 0731. The GLM checkpoint and runtime on Mac differ from the NVFP4 Spark setup above. |
-| DeepSeek-V4.1-Flash-1017 and -1214 | The [1017 community recipe](https://github.com/Elevatormusic/DeepSeek-V4.1-Flash-1017-EXL3-TensorFold-2x-DGX-Spark) uses two 128 GB Sparks, a 2.9-bit quantization and SSD-resident Engram tables. The current [1214 model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) lists 763B parameters. The 1017 recipe does not verify 1214 on the same pair or on a Mac. |
+| DeepSeek-V4.1-Flash-1017 and -1214 | The [1017 community recipe](https://github.com/Elevatormusic/DeepSeek-V4.1-Flash-1017-EXL3-TensorFold-2x-DGX-Spark) uses two 128 GB Sparks, a 2.9-bit quantization and SSD-resident Engram tables. The current [1214 model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) lists 763B parameters. See the [1214 throughput table](#deepseek-flash-1214-throughput) for separate published runs on Spark, Mac and multi-GPU systems. |
 
 Coding evidence also belongs to one configuration. The [Pairing Matters results](https://raw.githubusercontent.com/lisazhao-gz/pairing-matters/main/data/cell_summary.csv) report 61 resolutions out of 100 for Qwen3-Coder-Next with OpenCode. The study used an FP8 checkpoint served through vLLM on H100 NVL. Qualify the GGUF build and your own harness on the same acceptance tests before relying on either result.
 

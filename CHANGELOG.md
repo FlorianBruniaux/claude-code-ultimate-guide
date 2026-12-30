@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Local and cloud inference
 
+- Add seven sourced DeepSeek Flash 1214 hardware and throughput comparisons, with reported stream counts and separate 36-month savings thresholds. Label the original December infographics as a three-configuration cost illustration.
 - Document per-request data controls, a cloud-to-local coding pilot, and verification of the interface, tool host and inference endpoint. Refresh selected Mac and Spark configurations, model-fit evidence and GPUwerk pricing. Keep the October purchasing case as a dated comparison.
 - Add an infographic for request routing and the pre-purchase pilot. Date the historical purchase chart and state its payback assumption. Distinguish the GLM-5.3-Flash checkpoint tested on Spark from the oMLX builds tested on Mac.
 - Add December 30 French purchase prices excluding VAT for seven Mac Studio and DGX Spark configurations. Compare hardware, electricity and simulated API costs for five to ten sessions, with English and French infographics. Clarify the SSD sizes and education pricing in the October purchasing case.
