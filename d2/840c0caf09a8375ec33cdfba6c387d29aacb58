@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_521a7d6287e26e::t_a46ead97d61d9a 9-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d2840c0caf09a8375ec33cdfba6c387d29aacb58",
+  "prompts": {},
+  "sessions": {
+    "s_521a7d6287e26e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2502f-851b-7272-bda1-4a5c61fdcbe7",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
