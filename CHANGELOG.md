@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Code review evaluation
+
+- Add anonymized Codex replay results to the multi-provider review workflow and its resource evaluation. Explain the contribution of unchanged dependencies and record the repeated prompt comparison.
+
 ### MCP index metadata
 
 - Regenerate the MCP product manifest and chapter-range reference digest after the index update. The manifest now matches the 2,094 entries loaded by the server; runtime assertions remain unchanged.
