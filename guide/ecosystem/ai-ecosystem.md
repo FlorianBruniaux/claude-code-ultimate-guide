@@ -2271,7 +2271,7 @@ cargo install goose-cli
 goose configure
 ```
 
-See [Goose Quickstart](https://block.github.io/goose/docs/quickstart/) for detailed setup.
+See [Goose Quickstart](https://goose-docs.ai/docs/quickstart/) for detailed setup.
 
 ### Positioning
 

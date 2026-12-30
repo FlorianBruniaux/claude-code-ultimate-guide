@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### External reference availability
 
+- Point the Goose Quickstart reference to its new official documentation domain after the old address started returning 404.
 - Replace the unstable hosted DarkMoon demo link with an explicit HTTPS availability limitation. Retain the report-export requirement and the limits of the original review.
 
 ### Local and cloud inference
