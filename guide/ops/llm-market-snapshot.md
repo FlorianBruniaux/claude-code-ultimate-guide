@@ -80,7 +80,7 @@ USD per 1 million tokens, standard tier, read on 2026-09-30 unless stated otherw
 | Together Qwen3.6-Plus | $0.50 | n/a | $3.00 | Qwen3.7-Plus listed at $0.32 / $1.28 | [Together pricing](https://www.together.ai/pricing) |
 | Fireworks DeepSeek V4.1 Flash | $0.30 | $0.006 | $1.20 | Batch -50%; Priority +25%; launched US-only models 1.5x | [Fireworks pricing](https://docs.fireworks.ai/serverless/pricing) |
 | Groq GPT-OSS 120B | $0.15 | $0.075 | $0.60 | | [Groq model page](https://console.groq.com/docs/model/openai/gpt-oss-120b) |
-| OVHcloud AI Endpoints GPT-OSS 120B | €0.08 | n/a | €0.40 | EUR, as published | [OVHcloud catalog](https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/gpt-oss-120b/) |
+| OVHcloud AI Endpoints GPT-OSS 120B | €0.08 | n/a | €0.40 | EUR, as published | [OVHcloud France public price catalog](https://eu.api.ovh.com/1.0/order/catalog/public/cloud?ovhSubsidiary=FR) |
 | OpenRouter (gateway) | Provider list price | Per endpoint | Provider list price | No inference markup; credit purchase fee 5.5% (Standard) or 8% (Business); bring-your-own-key free up to $25,000 of list-price inference per month ($200,000 on Enterprise), then 5% | [OpenRouter pricing](https://openrouter.ai/pricing) |
 
 **Per-token prices do not compare across tokenizers.** Anthropic documents that Claude 4.7 and later models produce roughly 30% more tokens for the same text than earlier Claude models. Tokenizers also differ between vendors, so the same prompt can produce a different token count on each, and a cheaper per-token price can still produce a larger bill.
