@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### MCP index metadata
+
+- Regenerate the MCP product manifest and chapter-range reference digest after the index update. The manifest now matches the 2,094 entries loaded by the server; runtime assertions remain unchanged.
+
 ### External reference availability
 
 - Replace the unstable hosted DarkMoon demo link with an explicit HTTPS availability limitation. Retain the report-export requirement and the limits of the original review.
