@@ -1,0 +1,21 @@
+CHANGELOG.md
+  s_521a7d6287e26e::t_2f5874b4435a57 9-12
+docs/resource-evaluations/darkmoon-strix-agentic-pentesting.md
+  s_521a7d6287e26e::t_46abb6c087c8ab 77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "832d9d3a0a4bc6fdd0696a65b55a509af9b94db3",
+  "prompts": {},
+  "sessions": {
+    "s_521a7d6287e26e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2502f-851b-7272-bda1-4a5c61fdcbe7",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
