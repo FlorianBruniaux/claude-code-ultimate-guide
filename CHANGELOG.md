@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Local and cloud inference
+
+- Document per-request data controls, a cloud-to-local coding pilot, and verification of the interface, tool host and inference endpoint. Refresh selected Mac and Spark configurations, model-fit evidence and GPUwerk pricing. Keep the October purchasing case as a dated comparison.
+- Add an infographic for request routing and the pre-purchase pilot. Date the historical purchase chart and state its payback assumption. Distinguish the GLM-5.3-Flash checkpoint tested on Spark from the oMLX builds tested on Mac.
+
 ### Qualification tooling
 
 - Record the private lab's observed native Claude Code OAuth flow on loopback, real macOS clipboard copy and native browser zoom at 200% and 400%. Keep VoiceOver explicitly unverified and deferred; these checks do not establish remote production OAuth readiness or site-wide accessibility conformance.

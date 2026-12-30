@@ -2924,6 +2924,8 @@ below on feature degradation still apply when you route to a non-Claude model.
 API to reach a subscription you are not licensed to consume that way is a
 different matter, and the warning below is unchanged for it.
 
+For self-hosted inference, distinguish the [interface, worker host and model endpoint](./local-vs-cloud-inference.md#where-the-interface-tools-and-inference-run). Test the client against the supported protocol and verify streamed tool calls, edits and tests with the chosen model. Use the [per-request routing policy and hybrid pilot](./local-vs-cloud-inference.md#route-each-request-by-data-policy) to check which context can leave the host.
+
 ### Community workarounds
 
 > ⚠️ **Disclaimer**: This subsection documents reverse-engineered techniques
