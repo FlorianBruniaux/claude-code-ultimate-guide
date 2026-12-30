@@ -1,0 +1,23 @@
+.github/workflows/index-integrity.yml
+  s_5afdbd947f75fb::t_e3c30622c0a42b 169
+CHANGELOG.md
+  s_5afdbd947f75fb::t_f1c011715a94cd 12
+guide/ecosystem/agent-harness-landscape.md
+  s_5afdbd947f75fb::t_7a9d9826aa0a96 95-97,100,102-105,107-108,112,114-116,119-120,122-131,133-135,168,170-178,180-183,259-275,277-280,288-304,312-329,337-361,369-383,391-395,403-409,411-414,422-425,433-442,450-468,476-483,491-495,507-509,513-514,517,522-525,528,530-535,537-538,615
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dad9274614ef4cb662f3c0d9a04d706917d2924c",
+  "prompts": {},
+  "sessions": {
+    "s_5afdbd947f75fb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bec-4cae-73d0-83f3-d7906c69eb47",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
