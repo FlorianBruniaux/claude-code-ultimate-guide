@@ -1114,7 +1114,7 @@ app.sendFollowUpMessage('Applied filters: EU, Active');
 
 | Platform | MCP Apps Support | Notes |
 |----------|------------------|-------|
-| **Claude Desktop** | ✅ Available now | Customize → Connectors → Discover (Pro/Max/Team/Enterprise) |
+| **Claude Desktop** | ✅ Available now | Open **Plugins** in the sidebar and filter by **Connectors** (Pro/Max/Team/Enterprise) |
 | **Claude Cowork** | 🔄 Coming soon | Agentic workflow integration planned |
 | **VS Code** | ✅ Insiders build | [Official blog post](https://code.visualstudio.com/blogs/2026/01/26/mcp-apps-support) |
 | **ChatGPT** | 🔄 Rolling out | Week of Jan 26, 2026 |

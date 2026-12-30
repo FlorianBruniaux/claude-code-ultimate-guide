@@ -11829,13 +11829,13 @@ MCP Apps enable MCP servers to deliver **interactive interfaces** that render di
 
 **Coming soon**: Salesforce (Agentforce 360), Claude Cowork integration
 
-→ **Access**: [Customize → Connectors → Discover](https://claude.ai/customize) (Pro/Max/Team/Enterprise plans)
+→ **Access**: Open the [Plugins page](https://claude.ai/plugins) and filter by **Connectors** to find interactive tools (Pro/Max/Team/Enterprise plans).
 
 #### Platform Support
 
 | Platform | Support | How to Use |
 |----------|---------|------------|
-| **Claude Desktop** | ✅ Now | Customize → Connectors → Discover - connect interactive tools |
+| **Claude Desktop** | ✅ Now | Open **Plugins** in the sidebar and filter by **Connectors** to connect interactive tools |
 | **Claude Cowork** | 🔄 Coming | Agentic workflows with file/project access |
 | **VS Code** | ✅ Insiders | Install Insiders build, configure MCP Apps |
 | **ChatGPT** | 🔄 Rollout | Week of Jan 26, 2026 |
