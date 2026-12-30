@@ -1,0 +1,23 @@
+CHANGELOG.md
+  s_5afdbd947f75fb::t_f75a3215e0bc9d 9-12
+machine-readable/agent-harnesses-github.json
+  s_5afdbd947f75fb::t_dd50ce15486127 1-2131
+mcp-server/content/agent-harnesses-github.json
+  s_5afdbd947f75fb::t_1149e7645e859c 1-2131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b03124bc7c866723ef4fb34c2464f63956f9b9a1",
+  "prompts": {},
+  "sessions": {
+    "s_5afdbd947f75fb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bec-4cae-73d0-83f3-d7906c69eb47",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
