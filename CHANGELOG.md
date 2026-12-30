@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - Record the private lab's observed native Claude Code OAuth flow on loopback, real macOS clipboard copy and native browser zoom at 200% and 400%. Keep VoiceOver explicitly unverified and deferred; these checks do not establish remote production OAuth readiness or site-wide accessibility conformance.
 
+### Guide references
+
+- Update Lean references for error-proofing, waste and value-stream mapping in Loop & Graph Engineering and Methodologies.
+
 ### Agent Harness catalog
 
 - Add the verified GitHub metadata snapshot for 177 repositories, collected on 2026-12-28 by the [scheduled run](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/actions/runs/52337668912), to the catalog and its MCP bundle.
