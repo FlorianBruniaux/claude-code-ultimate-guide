@@ -16,11 +16,33 @@ Keep quality and autonomy out of the cost claim. Roblox's 73% finding uptake and
 
 ## Verification scope
 
-The primary sources above were re-read on December 27, 2026. This evaluation distinguishes product documentation from the operators' production reports. It does not establish a local cost or review-quality result.
+The primary sources above were re-read on December 27, 2026. The operator reports describe production results. The offline pilot below measures review findings on a separate corpus.
 
 ## Probe request compatibility
 
 Use a synthetic diff with an arm-specific nonce before the diff and the instruction to return a short fixed response. Keep that nonce identical within an arm. Compare agents with different early markers, a shared diff with different task suffixes, and identical complete tasks with different agent labels. Add a sequential version of the varied-suffix arm to distinguish scheduling from request compatibility. Keep agent options, model, effort and working directory fixed. From [OpenTelemetry API-request events](https://code.claude.com/docs/en/monitoring-usage), compare `cache_read_tokens` and `cache_creation_tokens` by agent. Record the expected request count so retries remain visible. Inspect billed cost separately from token reuse.
+
+## Private-repository review pilot
+
+An offline replay on 12 historical merge requests from one private frontend repository used nine reference defects across six changes and six controls with no known defect in the available records. The review inputs excluded the reference labels. Findings were adjudicated against the fixed revisions with the review variant masked. The pilot had no role in merge decisions.
+
+| Comparison | Full diff | Targeted hunks |
+|---|---:|---:|
+| Codex, diff only | 0/9 | 0/9 |
+| Same model, effort and instructions with selected unchanged dependencies | 1/9 | 1/9 |
+| Same enriched inputs with more precise instructions, first pass | 2/9 | 1/9 |
+
+Adding unchanged dependencies exposed the other half of a defect. The patch showed a fixed query cache key. An unchanged helper showed that the request URL depended on the active workspace. Codex connected the two and flagged the possibility of serving stale data when the workspace changed. Both review scopes recovered the same reference defect. The extra files were selected from local imports at the pinned revision and shared across both scopes. The diff-only comparison used one prior run per condition.
+
+The longer prompt asked reviewers to trace behavior, walk boundary cases and test assertions, and check nearby guards before reporting a finding. Three new paired passes with the same enriched full diff, GPT-6.1 Sol and low effort gave the following results.
+
+| Pass | Original instructions | More precise instructions |
+|---|---:|---:|
+| 1 | 1/9 | 1/9 |
+| 2 | 1/9 | 0/9 |
+| 3 | 1/9 | 1/9 |
+
+The query-cache defect was the only reference defect recovered in the 72 repeat reviews. The HTML formatting defect that raised the first precise-prompt score to 2/9 never reappeared. The original instructions produced two false alerts and the precise instructions produced zero across the repeats. Verified findings outside the reference set were counted separately. The repeated scores describe stability on nine distinct defects. This sample leaves the effect on new changes unmeasured.
 
 ## Protocol for a larger comparison
 

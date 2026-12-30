@@ -116,6 +116,8 @@ When several reviewers use the same material, price a shared prefix against targ
 
 Replay the same base and head revisions with scoped diffs and with a shared diff. Hold reviewer rules, model and effort constant within each comparison. Test a cold diff and a repeat within the cache lifetime. Count the warmup request, cache writes and reads, uncached input, output, retries and later turns. Compare total billed cost and p95 latency per PR alongside known serious defects found and false alarms on clean changes. Repeated reads of a large diff can outweigh the saving when each reviewer needs only a small slice. Cache reuse depends on request compatibility within a model and provider scope. Keep reviewer judgments separate when the job calls for an independent pass. See [Claude Code workflow fan-out](./dynamic-workflows.md#prompt-caching-in-a-fan-out) for the documented product behavior.
 
+In an offline Codex pilot on 12 fixed merge requests, adding unchanged local dependencies moved both the full diff and the targeted hunks from 0/9 to 1/9 known defects detected. An unchanged file supplied the missing dependency between a request URL and the active workspace. A more precise prompt reached 2/9 once on the enriched full diff. Three new paired passes never reached 2/9 again. When a finding depends on behavior outside the diff, include the relevant dependency and grade the resulting review. Repeat prompt comparisons on frozen inputs before changing a default. See the [anonymized pilot and per-pass scores](../../docs/resource-evaluations/parallel-review-prompt-caching.md#private-repository-review-pilot).
+
 ---
 
 ## Cutting redundant reviews: Delta-Review
