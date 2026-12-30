@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Agent Harness catalog
+
+- Add the verified GitHub metadata snapshot for 177 repositories, collected on 2026-12-28 by the [scheduled run](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/actions/runs/52337668912), to the catalog and its MCP bundle.
+
 ### Guide navigation
 
 - Point Code Review to Claude Ship settings and show both supported admin roles. Update the connector directory and r/ClaudeAI links in English and French.
