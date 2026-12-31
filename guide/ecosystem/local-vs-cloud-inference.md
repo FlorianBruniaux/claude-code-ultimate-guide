@@ -30,6 +30,8 @@ tags: [ecosystem, hardware, local-llm, cloud, cost, benchmarks]
 - [Local and Cloud Costs at Five to Ten Sessions](#local-and-cloud-costs-at-five-to-ten-sessions)
   - [DeepSeek Flash 1214 throughput](#deepseek-flash-1214-throughput)
   - [Monthly savings needed for the expanded shortlist](#monthly-savings-needed-for-the-expanded-shortlist)
+- [Recent Local Coding Tests](#recent-local-coding-tests)
+  - [What to measure at five and ten agents](#what-to-measure-at-five-and-ten-agents)
 - [Memory Bandwidth, Prefill and ECC](#memory-bandwidth-prefill-and-ecc)
 - [What Actually Fits: Named Models](#what-actually-fits-named-models)
 - [Which Local Machine for Which Usage](#which-local-machine-for-which-usage)
@@ -53,6 +55,8 @@ tags: [ecosystem, hardware, local-llm, cloud, cost, benchmarks]
 ## Data snapshot date
 
 The **December 30, 2026** update covers the hybrid workflow, selected model builds, Apple and NVIDIA configuration limits, the GPUwerk Spark rate, [French hardware prices excluding VAT](#french-hardware-prices-on-december-30-2026), [estimated costs for five to ten coding sessions](#local-and-cloud-costs-at-five-to-ten-sessions), and [published DeepSeek Flash 1214 throughput](#deepseek-flash-1214-throughput). Earlier tables and the October worked example retain their original comparison dates.
+
+The **December 31, 2026** review adds [published coding and serving tests](#recent-local-coding-tests) and a [measurement plan for five and ten agents](#what-to-measure-at-five-and-ten-agents). The prices retain their original observation dates.
 
 The historical price, specification, and throughput tables start from **August 2026**, with dated rechecks on **October 1, 2026** (Mac Studio, Strix Halo and Gorgon Halo rows, the bandwidth table, and the small-team section) or on **October 21, 2026** (DGX Spark and GB10 prices, the 64 GB GB10 variant, Strix Halo and Gorgon Halo listings, RTX Spark laptops, and the long-prompt measurements in the bandwidth section) or on **October 22, 2026** (the worked example at the end of the page) or on **October 24, 2026** (the multi-session Qwen3.6-35B-A3B figures in the MLX, small-team and worked-example sections, and the tool-call note under prefix caching) or on **November 3, 2026** (Mac Studio M5 Ultra 256 GB and 512 GB prices on Apple France, the GB10 and Mac Studio prices in the worked example, and the GLM-5.3-Flash and DeepSeek-V4.1-Flash-1017 rows) or on **November 4, 2026** (Nebius spot prices under cloud GPU rental, the per-session throughput note, the Revolut case and the concurrency-per-profile paragraph in the team sizing section). The December 10 addition under [one machine for a small team](#one-machine-for-a-small-team) reviews a December 7 Mac Studio demonstration and proposes a split-host benchmark. It does not refresh the earlier price tables. Memory prices rose sharply through 2026: TrendForce reported conventional DRAM contract prices up 93-98% quarter over quarter in Q1 2026 and forecast another 58-63% in Q2 ([TrendForce, June 1, 2026](https://www.trendforce.com/presscenter/news/20260601-13070.html), not re-read for this revision), so 128 GB-class machines can cost markedly more than at launch. GPU prices move by double digits in weeks, cloud providers reprice without notice, and model families get replaced. Treat the tables as a method to reproduce, not a permanent price list. The queries and CLI commands used to produce this page are included so you can rerun them.
 
@@ -91,6 +95,8 @@ A capacity check only answers whether the weights can be loaded. It does not sho
 | Acceptance tests, tool-call failures, and human corrections | Mistaking a fast response or a patch that compiles for a completed ticket |
 | Wall power during the same run | Converting a TDP ceiling into a fictional joules-per-token measurement |
 | Purchase, electricity, maintenance, and measured utilization | Comparing a hardware purchase with an hourly rental price as if both had the same capacity and operations cost |
+
+For the exact run sequence and metrics, see [what to measure at five and ten agents](#what-to-measure-at-five-and-ten-agents).
 
 The talks indexed during this page's review show why each field matters. In a Devoxx experiment on a Ryzen AI Max+ 395 running a Q4 Qwen 122B model, the speakers separate prefill from decode, identify memory bandwidth as the decode bottleneck, and show that GPU offload trades capacity for transfer cost ([memory bandwidth at 21:58](https://youtube.com/watch?v=DXEsG3Vo6F4&t=1318s), [GPU offload at 28:46](https://youtube.com/watch?v=DXEsG3Vo6F4&t=1726s), [hardware run at 37:05](https://youtube.com/watch?v=DXEsG3Vo6F4&t=2225s)). A RamaLama demo reports roughly 1,300 input tokens/sec and 60-70 output tokens/sec on the same laptop, two numbers that cannot be collapsed into one "tokens/sec" result ([17:24](https://youtube.com/watch?v=CYxwXobrL28&t=1044s)).
 
@@ -244,6 +250,29 @@ The 36-month threshold is the monthly reduction in API spending needed to cover 
 | 4 RTX PRO 6000 Max-Q workstation | €88,021.00 | Unmeasured | €2,445.03 before electricity | At least 88.02 months |
 
 For the Spark groups, multiply the single-node electricity estimate by the number of nodes. Both Macs use the same illustrative 250 W active and 20 W idle draw. The Mac plus four Sparks costs €1,019.42 per month for hardware alone. It misses the 36-month target in the €1,000 savings scenario even before networking and maintenance. The two multi-GPU stations exceed the same target on hardware alone. Their quoted payback bounds assume zero electricity for the calculation. Measure each complete system at the wall and recompute using actual invoices and any subscriptions you retain.
+
+---
+
+## Recent local coding tests
+
+These third-party results cover different parts of a coding workflow. An output-throughput test measures the server. An end-to-end run measures the model, quantization, engine, harness and workload together.
+
+| Test | Published result | What the test covers |
+|---|---|---|
+| MacBook Pro M5 Max 128 GB, Qwen4-35B-A3B ([Fits In Memory, Dec 23](https://www.youtube.com/watch?v=9q1TsloLdEA&t=197s)) | With Hermes Agent and llama.cpp, IQ4_XS passed **8/8** multi-file projects under hidden tests, against **4/8** at 1 bit and **6/8** at Q8. On the hardest project, Hermes took nearly **19 min** and Claude Code just over **2 min**. | The author reports one attempt per project, a 65,536-token window and a 30-minute cap. The cloud comparison changes the harness and model together. |
+| Mac Studio M5 Ultra 512 GB, DeepSeek and GLM ([l8w8, Dec 4](https://github.com/l8w8/videos/blob/main/2026/003-m5-ultra-coding-agents-512k/README.md)) | At **512K starting tokens**, DeepSeek V4.1 Flash with oMLX scored **8/8** clean solves with an **8 min 30 s** median. GLM 5.3 Flash with llama.cpp scored **6/8** with a **21 min 51 s** median. Cold time to first token was **5 min 56 s** and **19 min 52 s** respectively. Cached follow-ups started in **7.5 s** and **9.6 s**. | Eight frozen Pi tasks plus separate controlled timing runs, with [per-turn CSVs](https://github.com/l8w8/videos/blob/main/2026/003-m5-ultra-coding-agents-512k/evidence/long-context-turns.csv). The DeepSeek checkpoint predates 1214. Each model used its own quantization and engine. |
+| ASUS Ascent GX10, GB10 128 GB ([DG1001, four-task series](https://github.com/DG1001/local-agentic-coding-128gb/blob/main/docs/benchmark.md#results-in-detail)) | DeepSeek V4-Flash, Laguna and Qwen3.6-27B each passed **86/86 hidden checks** across four tasks. The reported task times vary substantially. | The checks are grouped within four coding tasks, and the reported setups use different harnesses and engines. The repo publishes the tasks, hidden-test fixtures and run procedure. |
+| One DGX Spark, Qwen4-35B-A3B ([GPUwerk, Dec 6](https://gpuwerk.com/blog/qwen4-35b-a3b-dgx-spark/)) | **64.4 tok/s** for one stream with llama.cpp Q4_K_M and MTP. With vLLM FP8 and MTP, **38.2 tok/s** for one stream and **261.8 tok/s aggregate** at 32 requests. | GPUwerk measured on its own hardware and publishes raw logs. The runs used 12 prompts and 512 output tokens per request. The engine and weight format both change, and the workload measures serving throughput. |
+| Two DGX Sparks, Qwen4-35B-A3B ([evanwtf, Dec 23 run log](https://github.com/evanwtf/local-llm/commit/40dadac3a0de99efb7d8a797ad2e1c4aaf4902f6)) | **12/14** passes with Tesserax and OpenCode, with two timeouts. The run exceeded the benchmark's time cutoff. | The result applies to that build and task suite. The cutoff comparison used a historical run under a different OpenCode version. |
+| RTX PRO 6000 Workstation and RTX 5090, DeepSeek V4.1 Flash 1214 ([NInfer, Dec 23–24](https://iamwavecut.github.io/ninfer-all/docs/performance-deepseek-inkling.html#deepseek-v41-flash-1214-by-card)) | At a **63,986-token** prompt, with DSpark and experts in host RAM, the workstation card reported **128.7 tok/s** and **14.7 s** to first token. The 5090 reported **81.4 tok/s** and **16.5 s**. | IQ1_M, one request at a time, thinking off and one run per row on different host CPUs. The workstation card is the 600 W edition. |
+
+### What to measure at five and ten agents
+
+On the 512 GB Mac Studio, l8w8's two staggered DeepSeek agents completed both tasks in **5 min 9 s**, against **5 min 31 s** sequentially. The separate three- and four-agent groups solved **2/3** and **3/4** tasks, while their sequential reference runs solved every task. For five and ten agents, the open question is how many tasks each setup can complete to the same acceptance standard within the latency budget. [Parallel runs and controls](https://github.com/l8w8/videos/blob/main/2026/003-m5-ultra-coding-agents-512k/README.md#original-context-model-harness-effort-and-concurrency-results).
+
+1. Freeze the task set, hidden acceptance tests, harness, model, quantization, engine build, context policy and per-task time limit. Start at one agent, then repeat at **five and ten** with separate worktrees. Run both synchronized starts and staggered arrivals. Keep the same background builds and tests when comparing a combined host with a separate inference server.
+2. Run cold-cache and warm-cache batches with the same prompt lengths and output limits. Record the number of active decode streams, queue time, cache reuse, prefill, time to first token, and decode rate for each stream and in aggregate. Report median and p95 latency with sample counts. Keep individual timings when the sample is too small for a useful p95.
+3. Count clean solves, timeouts, tool failures, human corrections and accepted tickets per hour. Log peak RAM or VRAM, swap or offload, and wall power during the same run. Set a minimum clean-solve rate and maximum task latency before running the comparison. Keep failed attempts in the denominator.
 
 ---
 
@@ -954,7 +983,7 @@ The section above sizes GPU clusters. Many teams ask a smaller question first: c
 | DGX Spark, vLLM 0.27.2 with DSpark (K=8), Qwen3.6-35B-A3B NVFP4 | 1 → 8 streams | Agent/tool task: 103.1 tok/s for one stream, 232.7 at 4, 309.8 aggregate at 8; prompt size not stated, result files dated August 15, 2026 | [sojufx recipe](https://github.com/sojufx/Qwen3.6-35B-NVFP4-DGX-Spark-Recipe) |
 | DGX Spark, vLLM with MTP, Qwen3.6-35B-A3B NVFP4 (vision build) | 1 → 8 streams, ≈20K-token prompt each | 52 tok/s for one stream; 231 tok/s aggregate at 8 (33 per request), time to first token ≈25 s at 8 against ≈5 s at 1 | [frischeDaten card](https://huggingface.co/frischeDaten/Qwen3.6-VL-35B-A3B-NVFP4-DGX-Spark-VisionSafe) |
 | MacBook Pro M5 Max 128 GB, `Qwen3.6-35B-A3B-8bit`, ≈8K shared prefix | 5 streams | 173.6 tok/s aggregate with `mlx-lm` (≈40 per stream); 98.2 with oMLX 0.6.4 on the same prompt, see [several sessions on one Mac](#several-sessions-on-one-mac-the-throughput-is-shared) | [jundot/omlx#3348](https://github.com/jundot/omlx/issues/3348) |
-| Mac Studio M5 Max / M5 Ultra | Several users | The cited sources do not establish an independent controlled multi-user comparison | See the reported 512 GB demonstration below, which does not supply that comparison |
+| Mac Studio M5 Ultra 512 GB, DeepSeek V4.1 Flash, Pi | 2 to 4 staggered agents | 2/2 clean solves at two agents. Separate groups solved 2/3 and 3/4, against all tasks solved sequentially. | [l8w8 runs](#what-to-measure-at-five-and-ten-agents) |
 | Mac Studio M5 Ultra 512 GB, oMLX | Ten agents with contexts up to roughly 250K each, reported | Capacity demo with slowdown and agents taking turns under load; no per-agent p95 TTFT or controlled task-success result established here | [IndyDevDan, December 7, 2026, 07:00](https://www.youtube.com/watch?v=NiFJ-ooQJIo&t=420s) and [15:00](https://www.youtube.com/watch?v=NiFJ-ooQJIo&t=900s), automatic captions reviewed December 10 |
 
 Three practical consequences:

@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Local and cloud inference
 
+- Add sourced local coding and serving tests and specify the remaining measurement protocol at five and ten agents.
 - Distinguish published and calculated per-stream throughput for DeepSeek Flash 1214. Flag the inconsistent LDLC Mac Studio listing and add two separately dated vendor references.
 - Add seven sourced DeepSeek Flash 1214 hardware and throughput comparisons, with reported stream counts and separate 36-month savings thresholds. Label the original December infographics as a three-configuration cost illustration.
 - Document per-request data controls, a cloud-to-local coding pilot, and verification of the interface, tool host and inference endpoint. Refresh selected Mac and Spark configurations, model-fit evidence and GPUwerk pricing. Keep the October purchasing case as a dated comparison.
