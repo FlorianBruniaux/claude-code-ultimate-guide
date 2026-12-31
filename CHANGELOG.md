@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - Add anonymized Codex replay results to the multi-provider review workflow and its resource evaluation. Explain the contribution of unchanged dependencies and record the repeated prompt comparison.
 
+- Add the anonymized context and prompt experiment, the paired local model comparison, and the blind recheck of disputed findings. Record the limits of automated adjudication.
+
 ### MCP index metadata
 
 - Regenerate the MCP product manifest and chapter-range reference digest after the index update. The manifest now matches the 2,094 entries loaded by the server; runtime assertions remain unchanged.
