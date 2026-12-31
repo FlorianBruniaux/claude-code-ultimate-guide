@@ -1,0 +1,23 @@
+CHANGELOG.md
+  s_1caf1c918828b5::t_223061520ae9ed 13-14
+docs/resource-evaluations/parallel-review-prompt-caching.md
+  s_1caf1c918828b5::t_1882245c965509 47-74
+guide/workflows/multi-provider-code-review.md
+  s_1caf1c918828b5::t_859a5128692064 119-121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "58f1d75a4a5ffa3c0120787034d4f7db3b380575",
+  "prompts": {},
+  "sessions": {
+    "s_1caf1c918828b5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e833-9c41-7f21-ae53-8316f45ef013",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
