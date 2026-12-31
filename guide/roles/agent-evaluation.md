@@ -482,15 +482,16 @@ jq -s 'group_by(.evaluation) | map({evaluation: .[0].evaluation, count: length})
 
 #### Configuration ablation runners
 
-These tools run the same cases with and without one component. Each targets a specific unit, and none documents a direct arm for a `CLAUDE.md` file or a `.claude/rules/` file. To test those, prepare two otherwise identical workspaces and run the same cases in both. All three launch real agent runs on your own credentials, so every case costs at least two runs per repetition. For the official skill loop, see [Skill Evals](../ultimate-guide.md#5y-skill-evals).
+These tools run the same cases with and without one component. The first three each target a specific unit. In testbud you define the arms yourself, and a `CLAUDE.md` file can be one of them. None documents a direct arm for a `.claude/rules/` file. To test a rules file, prepare two otherwise identical workspaces and run the same cases in both. All four launch real agent runs on your own credentials, so every case costs at least two runs per repetition. For the official skill loop, see [Skill Evals](../ultimate-guide.md#5y-skill-evals).
 
 | Tool | Unit compared | Reports | Boundary |
 |---|---|---|---|
 | `claude plugin eval` (native; options read from the Claude Code 2.1.312 help) | A plugin against a no-plugin baseline arm (`--ablation with-without`) | Grader scores per case and run, score delta, `--json` result, exit 1 below `--threshold` | Plugin scope. `--max-cost-usd` sets a hard ceiling; real MCP servers start only with explicit flags |
 | [skill-eval-harness](https://github.com/adewale/skill-eval-harness) (MIT) | A skill: `with_skill`, `without_skill`, optional `old_skill` and ablation arms | Paired lift with significance, token and cost telemetry, deterministic local grading | Skill manifests; runners for Claude, Codex, Gemini CLI and Mistral Vibe |
 | [agent-skill-eval](https://github.com/tardigrde/agent-skill-eval) (MIT) | A `SKILL.md` installed into a fresh workspace, against a no-skill baseline | Pass rate, pass@k, tokens, cost, wall time, recorded effective configuration | Skills only; LLM rubric grading needs an OpenRouter or OpenAI key; no GitHub release listed on 2026-10-28 |
+| [testbud](https://github.com/zernie/testbud) (MIT) | Arms you define: a `CLAUDE.md` file ([example](https://github.com/zernie/testbud/blob/main/examples/evals/stay-in-folder.eval.ts)), a skill, a hook or a model, also against each other, such as the same rule in `CLAUDE.md` and as a hook | Pass rate per arm, whether the difference is significant, tokens, cost and duration; how often a skill triggers | Claude Code; Codex support is in progress. You write the task and the check in TypeScript or JavaScript |
 
-Size the run with [Size the comparison to the decision](#size-the-comparison-to-the-decision) before reading a delta. These descriptions come from each project's documentation; the guide has not run the two external harnesses.
+Size the run with [Size the comparison to the decision](#size-the-comparison-to-the-decision) before reading a delta. These descriptions come from each project's documentation; the guide has not run the three external harnesses.
 
 ---
 

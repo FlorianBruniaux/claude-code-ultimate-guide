@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Agent evaluation
+
+- Add testbud to the configuration ablation runners in `guide/roles/agent-evaluation.md` and correct the sentence that said no tool documents a direct arm for a `CLAUDE.md` file ([#165](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/issues/165)).
+
 ### Code review evaluation
 
 - Add anonymized Codex replay results to the multi-provider review workflow and its resource evaluation. Explain the contribution of unchanged dependencies and record the repeated prompt comparison.
