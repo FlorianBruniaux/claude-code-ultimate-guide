@@ -44,6 +44,34 @@ The longer prompt asked reviewers to trace behavior, walk boundary cases and tes
 
 The query-cache defect was the only reference defect recovered in the 72 repeat reviews. The HTML formatting defect that raised the first precise-prompt score to 2/9 never reappeared. The original instructions produced two false alerts and the precise instructions produced zero across the repeats. Verified findings outside the reference set were counted separately. The repeated scores describe stability on nine distinct defects. This sample leaves the effect on new changes unmeasured.
 
+### Crossing context and instructions, then changing the model
+
+The follow-up used a 12-MR cohort with nine reference defects across seven changes and five controls with no known defect in the available records. Before review, the reference evidence was checked at the pinned revisions and its anchors were covered by the shared diffs. The reference labels and later fixes stayed out of the review prompts.
+
+The 2×2 used Qwen3.8 27B locally for 48 reviews. The supplemented context kept the existing excerpts and added code from the same commit. The revised instructions clarified when regressions in tests and observable rendering should be reported. The four conditions used the same diffs and output schema.
+
+| Context | Instructions | Reference defects found | False alerts | Median latency per MR |
+| --- | --- | ---: | ---: | ---: |
+| Existing | Original | 1/9 | 3 | 20.1 s |
+| Supplemented | Original | 1/9 | 3 | 23.1 s |
+| Existing | Revised | 1/9 | 2 | 23.9 s |
+| Supplemented | Revised | 1/9 | 4 | 33.2 s |
+
+All four conditions found the same defect. The additional context and instructions showed no recall gain on this cohort. Some contracts remained outside the supplied context, including a UI dependency's accessibility behavior. There was one pass per condition and revision.
+
+The next 24 reviews changed the model while keeping the existing context and original instructions identical for each pair on the same 12 revisions. The two automated judges initially scored Qwen at 0/9 and 1/9, respectively, and Devstral at 0/9 in both judgments. They disagreed on 13 of 18 findings. A blind recheck against the frozen code revised the classification of those 13 and carried forward the five agreements.
+
+| After adjudication | Qwen3.8 27B | Devstral 64K |
+| --- | ---: | ---: |
+| Reference defects confirmed | 0/9 | 0/9 |
+| Other regressions supported by static review | 10 | 6 |
+| Findings contradicted by the code | 0 | 1 |
+| Pre-existing issues | 0 | 1 |
+| Median latency per MR | 19.7 s | 25.2 s |
+| p95 latency per MR | 51.0 s | 43.5 s |
+
+The recheck used Devstral as a blind reader, and Devstral was also one of the models under comparison. It checked the cited lines at the pinned revision and required the same trigger and effect for a reference match. A targeted replay confirmed the historical positive control, with the same assertion failing at the review commit and passing after the fix. The Qwen finding received no credit for that reference after the recheck. The additional check with a separate reader did not complete. Treat the other regression counts as static, model-assisted assessments. They have no independent human confirmation. The targeted sample and single paired pass leave the relative performance on unseen PRs open.
+
 ## Protocol for a larger comparison
 
 Freeze base and head commits, label defects in advance, and include clean PRs. Keep pilot cases out of the held-out sample. Pair selected hunks, full diff without deliberate warmup, full diff with one explicit warmup when the harness supports it, short-context delegation, and reviewers that read patches from disk. Use identical prompt intent and findings schemas where possible. Record the cache condition, successful reuse and model for each run. Include the warmup and orchestration requests, retries, tool traffic, and follow-up turns in the per-PR totals. Report actual billed cost with provider billing records when available.
